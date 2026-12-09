@@ -12,6 +12,7 @@
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <RuntimeIdentifiers>win</RuntimeIdentifiers>
     <TargetFrameworkProfile />
     <PublishUrl>publish\</PublishUrl>
     <Install>true</Install>
@@ -242,6 +243,7 @@
     <Compile Include="CustomClasses\BusSatisfactionService.cs" />
     <Compile Include="CustomClasses\Utilities\AssemblyData.cs" />
     <Compile Include="CustomClasses\Utilities\DateTimeUtilities.cs" />
+    <Compile Include="CustomClasses\Utilities\DriverNameTable.cs" />
     <Compile Include="CustomClasses\Utilities\Graphics_TSSET.cs" />
     <Compile Include="CustomClasses\Utilities\IO_Utilities.cs" />
     <Compile Include="CustomClasses\Utilities\NumericUtilities.cs" />
@@ -574,7 +576,22 @@
       <Install>false</Install>
     </BootstrapperPackage>
   </ItemGroup>
-  <ItemGroup />
+<ItemGroup>
+    <!-- 语言基线：lngfile.txt 的副本，编进 exe 兜底；外部文件优先 -->
+    <EmbeddedResource Include="Resources\lang\*\lngfile.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="lang\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <!-- 司机姓名基线：同一份 CSV 随 lang 输出，同时编进 exe 兜底 -->
+    <EmbeddedResource Include="lang\Default\ETS2\driver_names.csv">
+      <LogicalName>TS_SE_Tool.driver_names_ets2.csv</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="lang\Default\ATS\driver_names.csv">
+      <LogicalName>TS_SE_Tool.driver_names_ats.csv</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PostBuildEvent>if not exist "$(TargetDir)libs\x86\" md "$(TargetDir)libs\x86\"

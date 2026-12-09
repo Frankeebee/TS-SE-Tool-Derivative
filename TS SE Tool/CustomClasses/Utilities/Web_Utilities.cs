@@ -41,13 +41,8 @@ namespace TS_SE_Tool.Utilities
     {
         internal static Web_Utilities External = new Web_Utilities();
 
-        // [custom build] The tool no longer performs any online version check - it never decides
-        // whether the current build is the latest one, and FormSplash.CheckLatestVersion only
-        // runs the LOCAL integrity check (MainForm.TssetFoldersExist).
-        //
-        // linkCheckVersion / linkDownloadVersion and their *2 twins below are leftovers of the
-        // removed updater: no code reads them any more. They are only kept as a reminder of the
-        // old endpoints, so do not assume they are wired to anything when an updater is restored.
+        // 无在线版本检查；FormSplash.CheckLatestVersion 只做本地完整性检查。
+        // 版本检查 URL 为预留字段，当前无引用。
 
         internal string linkCheckVersion    = "https://rebrand.ly/TS-SET-CheckVersion";
         internal string linkDownloadVersion = "https://rebrand.ly/TS-SET-Download";

@@ -106,7 +106,11 @@ namespace TS_SE_Tool
 
         private void buttonOK_ClickCloseApp(object sender, EventArgs e)
         {
-            Application.Exit();
+            // Application.Exit() enumerates Application.OpenForms; when this handler runs
+            // from a button click the forms collection can still be changing, which throws
+            // "Collection was modified" and shows an error dialog instead of closing.
+            // Terminate the process directly so the Close button always works.
+            Environment.Exit(0);
         }
 
         private void buttonSupportDeveloper_Click(object sender, EventArgs e)

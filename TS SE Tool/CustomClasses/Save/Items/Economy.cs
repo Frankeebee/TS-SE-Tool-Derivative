@@ -1440,11 +1440,8 @@ namespace TS_SE_Tool.Save.Items
         }
 
         /// <summary>
-        /// Highest level the in-game ladder describes. A level exactly at the cap is still a
-        /// normal level and keeps being written; levels strictly above it are extrapolated for
-        /// display only and never written back to the save (setPlayerExp returns early). The UI
-        /// uses the same "> 150" boundary when it hides the next-level threshold, so the two
-        /// never disagree at 150.
+        /// 游戏等级表描述的最高等级。等于该值仍为正常等级并写回；高于该值仅在显示时外推，
+        /// setPlayerExp 提前返回，不写回存档。
         /// </summary>
         private const int MaxSupportedLevel = 150;
 
@@ -1472,10 +1469,7 @@ namespace TS_SE_Tool.Save.Items
                 currentLvl++;
             }
 
-            // Past the end of the table every level costs the same as the last step.
-            // threshold now holds the start of currentLvl, so the level is the number of
-            // whole steps that fit inside the remaining XP (not +1: an exact step boundary
-            // is the start of the next level, never one level above it).
+            // 表外每级消耗与最后一级相同。threshold 存当前等级起点，等级为剩余经验可容纳的完整步数。
             if (finalThreshold > 0 && threshold <= experience_points)
             {
                 System.Numerics.BigInteger remaining = experience_points.Value - threshold.Value;
@@ -1512,9 +1506,7 @@ internal void setPlayerExp(int _plLvl)
             int ladderLen = Globals.PlayerLevelUps.Length;
             int lastStep = Globals.PlayerLevelUps[ladderLen - 1];
 
-            // The ladder cannot describe anything above the in-game cap (level 150). A save whose
-            // XP already maps past 150 keeps its original value, so the editor never downgrades a
-            // player who is beyond the built-in ladder.
+            // 等级表无法描述 150 以上；经验值超出 150 的存档保留原值，不降级。
             if (getPlayerLvl()[0] > MaxSupportedLevel)
                 return;
 
@@ -1551,11 +1543,9 @@ for (int i = 0; i < _plLvl; i++)
         /// 检查技能菜单是否仍处于"已解锁/已访问"状态（存档里还残留 screen.skills）。
         /// </summary>
         /// <remarks>
-        /// 本段注释保留中文，避免翻译造成误会。
-        /// 解决方案来自哔哩哔哩UP主：I64I，原视频 BV号：1ezVEeKE9D。
-        /// 存档里只要还有 screen.skills，游戏就认为技能界面已经打开过，
-        /// 即使工具把等级改高也不会发放可分配的技能点；把它清掉后游戏会重新结算。
-        /// 保存时先用这个方法判断，只有"未解锁/仍有残留"才执行一次清理。
+        /// 方案来源：哔哩哔哩 UP 主 I64I，视频 BV1ezVEeKE9D。
+        /// 存档残留 screen.skills 时游戏不会发放技能点；清理后重新结算。
+        /// 保存时仅对未解锁且有残留的存档执行一次清理。
         /*
         1. 打开存档文件找到代码screen.skills
         2. 删除这一行screen_access_list[?]: "screen.skills"
@@ -1612,8 +1602,7 @@ for (int i = 0; i < _plLvl; i++)
         /// Removes the "screen.skills" entry from <see cref="screen_access_list"/>.
         /// </summary>
         /// <remarks>
-        /// 本段注释保留中文，避免翻译造成误会。
-        /// 解决方案来自哔哩哔哩UP主：I64I，原视频 BV号：1ezVEeKE9D。
+        /// 方案来源：哔哩哔哩 UP 主 I64I，视频 BV1ezVEeKE9D。
         /// 具体操作（对应附录）：
         ///   1. 打开存档文件找到代码 screen.skills；
         ///   2. 删除这一行 screen_access_list[?]: "screen.skills"；

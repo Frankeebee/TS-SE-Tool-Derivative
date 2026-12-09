@@ -80,6 +80,7 @@ namespace TS_SE_Tool
             FillHQcities();
 
             FillVisitedCities(0);
+            FillViewpoints(0);
             FillGaragesList(0);
             PopulateDriversList();
         }
@@ -265,7 +266,7 @@ namespace TS_SE_Tool
             {
                 int selbefore = textBoxUserCompanyMoneyAccount.SelectionStart;
 
-                // Empty text has no character to measure: keep the caret at 0 instead of reading Text[0].
+                // 空文本无字符可测，光标置 0。
                 if (textBoxUserCompanyMoneyAccount.TextLength > 0)
                 {
                     var charIndex = textBoxUserCompanyMoneyAccount.GetCharIndexFromPosition(e.Location);
@@ -286,7 +287,7 @@ namespace TS_SE_Tool
 
                 newtext += CurrencyDictFormat[Globals.CurrencyName][1];
 
-                // Caret position cannot be negative; the account value itself may be (bank overdraft).
+                // 光标位置不能为负；账户值可为负（透支）。
                 textBoxUserCompanyMoneyAccount.SelectionStart = Math.Max(0, selbefore - newtext.Length);
 
                 MoneyAccountEntered = false;
@@ -360,7 +361,7 @@ namespace TS_SE_Tool
 
                 if (!Int64.TryParse(onlyDigits, NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign, CultureInfo.CurrentCulture, out long valueBefore))
                 {
-                    // A lone "-" is a half-typed negative number, so keep the text instead of forcing 0.
+                    // 单独 "-" 为输入中的负号，保留原文本。
                     if (onlyDigits.Trim(new char[] { ' ', '-', ',', '.' }).Length == 0)
                         return;
 
@@ -584,6 +585,143 @@ namespace TS_SE_Tool
                 }
 
             FillVisitedCities(listBoxVisitedCities.TopIndex);
+        }
+
+        //Viewpoints
+        //Fill
+        public void FillViewpoints(int _vindex)
+        {
+            listBoxViewpoints.BeginUpdate();
+            listBoxViewpoints.Items.Clear();
+
+            if (ViewpointsList == null)
+            {
+                listBoxViewpoints.EndUpdate();
+                labelUserCompanyViewpointsCurrent.Text = "0";
+                labelUserCompanyViewpointsTotal.Text = "0";
+                return;
+            }
+
+            int unlocked = 0;
+            foreach (Viewpoint viewpoint in ViewpointsList)
+            {
+                if (viewpoint.Visited)
+                    unlocked++;
+
+                listBoxViewpoints.Items.Add(viewpoint);
+            }
+
+            listBoxViewpoints.TopIndex = _vindex;
+            listBoxViewpoints.EndUpdate();
+
+            labelUserCompanyViewpointsCurrent.Text = unlocked.ToString();
+            labelUserCompanyViewpointsTotal.Text = listBoxViewpoints.Items.Count.ToString();
+        }
+
+        //Draw
+        private void listBoxViewpoints_MeasureItem(object sender, MeasureItemEventArgs e)
+        {
+            e.ItemHeight = (int)(VisitedCitiesPictureHeight + 2 * VisitedCitiesItemMargin);
+        }
+
+        private void listBoxViewpoints_DrawItem(object sender, DrawItemEventArgs e)
+        {
+            if (e.Index < 0)
+                return;
+
+            ListBox lst = sender as ListBox;
+            Viewpoint viewpoint = (Viewpoint)lst.Items[e.Index];
+
+            StringFormat format = new StringFormat();
+            Brush br;
+            Font regularFont = new Font(this.Font.FontFamily, 9f);
+            Font boldFont = new Font(this.Font, FontStyle.Bold);
+
+            e.DrawBackground();
+
+            if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
+                br = SystemBrushes.HighlightText;
+            else
+                br = new SolidBrush(e.ForeColor);
+
+            Image icon = viewpoint.Visited ? CitiesImg[1] : CitiesImg[0];
+            RectangleF sourceRect = new RectangleF(0, 0, icon.Width, icon.Height);
+            float scale = VisitedCitiesPictureHeight / icon.Height;
+            float pictureWidth = scale * icon.Width;
+            RectangleF destRect = new RectangleF(e.Bounds.Left + VisitedCitiesItemMargin, e.Bounds.Top + VisitedCitiesItemMargin, pictureWidth, VisitedCitiesPictureHeight);
+
+            e.Graphics.DrawImage(icon, destRect, sourceRect, GraphicsUnit.Pixel);
+
+            // 按界面语言选名字，空值回退另一列。
+            bool chinese = IsSimplifiedChineseUI();
+            string name = chinese ? viewpoint.Name : viewpoint.NameEn;
+            if (string.IsNullOrEmpty(name))
+                name = chinese ? viewpoint.NameEn : viewpoint.Name;
+
+            SizeF itemSize = e.Graphics.MeasureString(name, regularFont);
+            float x = e.Bounds.Left + pictureWidth + 3 * VisitedCitiesItemMargin;
+            float y = e.Bounds.Top + (e.Bounds.Height - itemSize.Height) / 2;
+            e.Graphics.DrawString(name, regularFont, br, new RectangleF(x, y, itemSize.Width, itemSize.Height));
+
+            // 右侧地区 / DLC 标签按语言选，空值回退。
+            string region = chinese ? viewpoint.Region : viewpoint.RegionEn;
+            if (string.IsNullOrEmpty(region))
+                region = chinese ? viewpoint.RegionEn : viewpoint.Region;
+            string tag = string.IsNullOrEmpty(region) ? viewpoint.Dlc : region;
+            if (!string.IsNullOrEmpty(tag))
+            {
+                string txt = "[ " + tag + " ]";
+                itemSize = e.Graphics.MeasureString(txt, boldFont);
+                x = e.Bounds.Right - itemSize.Width - GarageItemMargin;
+                y = e.Bounds.Top + (e.Bounds.Height - itemSize.Height) / 2 + 1;
+                format.Alignment = StringAlignment.Far;
+                e.Graphics.DrawString(txt, boldFont, br, new RectangleF(x, y, itemSize.Width, itemSize.Height), format);
+            }
+
+            e.DrawFocusRectangle();
+        }
+
+        //Buttons
+        private void buttonViewpointsUnlock_Click(object sender, EventArgs e)
+        {
+            if (listBoxViewpoints.SelectedItems.Count == 0)
+            {
+                foreach (Viewpoint viewpoint in listBoxViewpoints.Items)
+                    viewpoint.Visited = true;
+            }
+            else
+            {
+                foreach (Viewpoint viewpoint in listBoxViewpoints.SelectedItems)
+                    viewpoint.Visited = true;
+            }
+
+            FillViewpoints(listBoxViewpoints.TopIndex);
+        }
+
+        private void buttonViewpointsCancel_Click(object sender, EventArgs e)
+        {
+            if (listBoxViewpoints.SelectedItems.Count == 0)
+            {
+                foreach (Viewpoint viewpoint in listBoxViewpoints.Items)
+                    viewpoint.Visited = false;
+            }
+            else
+            {
+                foreach (Viewpoint viewpoint in listBoxViewpoints.SelectedItems)
+                    viewpoint.Visited = false;
+            }
+
+            FillViewpoints(listBoxViewpoints.TopIndex);
+        }
+
+        private void buttonUserCompanyViewpointsSelectAll_Click(object sender, EventArgs e)
+        {
+            ChangeSelectionUserCompanyListboxes(listBoxViewpoints, true);
+        }
+
+        private void buttonUserCompanyViewpointsUnSelectAll_Click(object sender, EventArgs e)
+        {
+            ChangeSelectionUserCompanyListboxes(listBoxViewpoints, false);
         }
 
         //Garages
@@ -1278,13 +1416,7 @@ namespace TS_SE_Tool
 
         // Events
 
-        // Hiring / firing is temporarily unavailable in this build. The newer game version
-        // tweaked several driver-related save fields (driver_quit_warned, driver_readiness_timer,
-        // the driver's job block, and others), so the legacy edits below can no longer produce a
-        // save the game accepts. Every hire / fire entry point - both the buttons and the two
-        // context-menu items - now shows the notice below instead of touching the save. The
-        // original routines are left intact and can be re-enabled once a later version adapts
-        // them to the new field layout.
+        // 雇佣/解雇入口仅显示提示，不改动存档；原保留作参考实现。
         private const string DriverHireFireUnavailableText =
             "由于游戏新版本微调了部分存档字段，当前工具无法处理雇佣、解雇。请期待后续版本完善此功能。";
 

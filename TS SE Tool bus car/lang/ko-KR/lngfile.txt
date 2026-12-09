@@ -1,0 +1,873 @@
+﻿[ko-KR]
+buttonAccept;수락
+buttonAddCustomPath;추가
+buttonAddUserColor;+ 슬롯
+buttonApply;적용
+buttonCancel;취소
+buttonCargoMarketRandomizeCargoCity;랜덤 화물 도시
+buttonCargoMarketRandomizeCargoCompany;화물 회사 랜덤
+buttonCargoMarketResetCargoCity;화물 도시 초기화
+buttonCargoMarketResetCargoCompany;화물 회사 초기화
+buttonChooseFolder;폴더 선택
+buttonClearColor;취소
+buttonCloneProfile;프로필 복제
+buttonConvoyToolsGPSCurrentPositionCopy;사용자 위치 복사
+buttonConvoyToolsGPSCurrentPositionPaste;사용자 위치 붙여넣기
+buttonConvoyToolsGPSStoredGPSPathCopy;GPS 경로 복사
+buttonConvoyToolsGPSStoredGPSPathPaste;GPS 경로 붙여넣기
+buttonConvoyToolsGPSTruckPositionMultySaveCopy;여러 저장에서 트럭 위치 복사
+buttonConvoyToolsGPSTruckPositionMultySavePaste;다른 트럭 위치로 여러 저장 생성
+buttonDBClear;취소
+buttonDBExport;내보내기
+buttonDBImport;들여오기
+buttonEditCPlist;리스트 수정
+buttonExport;내보내기
+buttonExportSettings;내보내기
+buttonFreightMarketAddJob;작업 추가
+buttonFreightMarketClearJobList;작업 취소
+buttonFreightMarketRandomizeCargo;랜덤
+buttonImport;불러오기
+buttonImportSettings;불러오기
+buttonMainAddCustomFolder;사용자 폴더 추가
+buttonMainCloseSave;세이브 파일 언로드
+buttonMainDecryptSave;암호 해독
+buttonMainGameSwitchATS;ATS
+buttonMainGameSwitchETS;ETS2
+buttonMainLoadSave;버스 세이브 파일 불러오기
+buttonMainLoadSaveSteamCloud;스팀 클라우드 비활성화
+buttonMainWriteSave;저장
+buttonPlayerLevelMaximum;최대 >>
+buttonPlayerLevelMinimum;<< 최소
+buttonProfilesAndSavesOpenSaveFolder;폴더 열기
+buttonRenameProfile;프로필 이름 변경
+buttonReplaceColors;↑↑↑ 교체 ↑↑↑
+buttonRestoreProfileBackup;프로필 백업 복원
+buttonSave;저장
+buttonSelectFile;파일 선택 ...
+buttonShareTruckTruckDetailsCopy;버스 데이터 복사
+buttonShareTruckTruckDetailsPaste;버스 데이터 붙여넣기
+buttonShareTruckTruckPaintCopy;페인트 설정을 복사하세요
+buttonShareTruckTruckPaintPaste;붙여넣기 페인트 설정
+buttonShareTruckWholeTruckCopy;모든 버스 설정 복사
+buttonShareTruckWholeTruckPaste;모든 버스 설정 붙여넣기
+buttonUserColorsShareColors;색 공유
+buttonUserCompanyCitiesUnVisit;방문안함
+buttonUserCompanyCitiesVisit;방문함
+buttonUserCompanyGaragesBuy;차고 구매
+buttonUserCompanyGaragesBuyDowngrade;차고 다운그레이드
+buttonUserCompanyGaragesBuyUpgrade;차고 업그레이드
+buttonUserCompanyGaragesManage;차고 매니저
+buttonUserCompanyGaragesSell;차고 판매
+buttonUserCompanyGaragesUpgrade;차고 업그레이드
+buttonUserTrailerSelectCurrent;플레이어의 현재 트레일러
+buttonUserTrailerSwitchCurrent;현재 트레일러 교체
+buttonUserTruckSelectCurrent;플레이어의 현재 버스
+buttonUserTruckSwitchCurrent;현재 버스로 설정
+checkBoxCreateBackup;백업 .zip 파일 만들기
+checkBoxFreightMarketFilterDestination;필터 대상
+checkBoxFreightMarketFilterSource;필터 소스
+checkBoxFreightMarketRandomDest;무작위 목적지
+checkBoxFullCloning;모든 세이브 복제
+checkBoxMutiCloning;멀티 복제
+checkBoxProfilesAndSavesProfileBackups;프로필 백업
+dialogCaptionNoBackwardCompatibility;이전 버전과의 호환성 없음
+dialogCaptionUnsupportedVersion;테스트되지 않은 저장 파일 버전
+dialogTextNoBackwardCompatibility;저장 파일 버전 {0} 너무 오래되었다.\r\n이 버전의 프로그램은 작업할 수 없습니다..\r\n(저장 파일의 암호를 해독하고 언제든지 수동으로 편집할 수 있습니다.)
+dialogTextUnsupportedVersion;저장 파일 버전 {0} 테스트되지 않음.\r\n진행할 수 있습니다, 저장 후 세이브 파일을 손상시킬 수 있습니다.\r\n이 경우 자동 저장 대신 수동 저장을 사용하십시오!\r\n\r\n이 세이브 파일을 로드하시겠습니까?
+error_could_not_complete_jobs_loop;작업 루프를 완료할 수 없습니다.
+error_could_not_decode_file;프로그램이 파일을 디코딩할 수 없습니다
+error_could_not_find_file;프로그램이 파일을 찾을 수 없습니다
+error_could_not_write_to_file;프로그램이 파일에 쓸 수 없습니다.
+error_during_importing_db;데이터베이스를 가져오는 동안 오류가 발생했습니다.
+error_exception;프로그램 예외
+error_file_not_decoded;파일이 디코딩되지 않음
+error_file_was_modified;게임에서 파일을 수정
+error_job_parameters_not_filled;모든 작업 매개변수가 채워지지 않았습니다.
+error_save_version_not_detected;저장 파일 버전이 감지되지 않았습니다.
+error_sql_exception;데이터베이스 예외
+FormAboutBox;정보 {0}
+FormAddCustomFolder;사용자 폴더 수정
+FormColorPicker;색 선택기
+FormLicensePlateEdit;번호판 편집기
+FormProfileEditor;포로필 매니저
+FormProfileEditorRenameCloneCloning;복제
+FormProfileEditorRenameCloneRenaming;이름 변경
+FormProfileEditorSettingsImportExportExporting;다음에서 내보내기 {0}
+FormProfileEditorSettingsImportExportImporting;다음으로 가져오기 {0}
+FormProgramSettings;프로그램 설정
+FormSettings;설정
+FormShareUserColors;사용자 색 공유
+groupBoxDataBase;데이터베이스
+groupBoxFolderType;폴더 종류
+groupBoxGameType;게임
+groupBoxImportedColors;색 가져요기
+groupBoxMainProfilesAndSaves;프로필 및 저장
+groupBoxOptions;옵션
+groupBoxProfilePlayerLevel;플레이어 레벨
+groupBoxProfileSkill;스킬
+groupBoxProfileUserColors;사용자 색
+groupBoxSelectFileExporting;.zip 파일로 압축
+groupBoxSelectFileImporting;.zip 파일로 부터
+groupBoxTargetProfileExporting;...에 넣다
+groupBoxTargetProfileImporting;...에서 가져오기
+groupBoxUserTrailerShareTrailerSettings;트레일러 설정 공유
+groupBoxUserTrailerTrailer;트레일러
+groupBoxUserTrailerTrailerDetails;세부사항
+groupBoxUserTruckShareTruckSettings;버스 설정 공유
+groupBoxUserTruckTruck;버스
+groupBoxUserTruckTruckDetails;세부사항
+labelCargoMarketCity;도시
+labelCargoMarketCompany;회사
+labelCargoMarketSource;소스
+labelCheckUpdatesOnStartup;시작 시 업데이트 확인
+labelCity;도시
+labelCountry;국가
+labelCurrency;화폐
+labelDayShort;D
+labelDistance;거리
+labelDownloadDescription;최신 버전을 다운로드할 수 있습니다.
+labelFreightMarketCargo;화물
+labelFreightMarketCity;도시
+labelFreightMarketCompany;회사
+labelFreightMarketCompanyF;회사
+labelFreightMarketCountryF;나라
+labelFreightMarketDestination;목적지
+labelFreightMarketDistance;전체 경로 길이:
+labelFreightMarketFilterMain;필터
+labelFreightMarketSource;출처
+labelFreightMarketTrailer;트레일러
+labelFreightMarketUrgency;중요도
+labelHourShort;h
+labelHowtoDescription;사용 방법
+labelJobPickupTime;화물 관련 시간
+labelLicensePlate;번호판
+labelLoopEvery;루프 간격
+labelnew;신형
+labelNewNameCloning;복제된 프로필의 이름:
+labelNewNameRenaming;새 프로필 이름:
+labelold;구형
+labelOr;— 또는 —
+labelor;또는
+labelProfileName;프로필 이름:
+labelProfileSkill0;더 긴 임무
+labelProfileSkill1;촉박한 일정
+labelProfileSkill2;프리미엄 서비스
+labelProfileSkill3;편안한 여정
+labelProfileSkill4;선호하는 승객
+labelProfileSkill5;연비 주행
+labelSettings;설정
+labelShowSplashOnStartup;시작 시 시작 화면 표시
+labelSupportedGameVersions;지원되는 게임 버전
+labelTrailerPartNameBody;바디
+labelTrailerPartNameCargo;화물
+labelTrailerPartNameChassis;샤시
+labelTrailerPartNameWheels;휠
+labelTruckDetailsFuel;연료
+labelTruckPartNameCabin;캐빈
+labelTruckPartNameChassis;샤시
+labelTruckPartNameEngine;엔진
+labelTruckPartNameTransmission;변속기
+labelTruckPartNameWheels;휠
+labelUserCompanyCompanyName;회사 이름
+labelUserCompanyGarages;차고
+labelUserCompanyHQcity;본사
+labelUserCompanyMoneyAccount;돈
+labelUserCompanyVisitedCities;방문 도시
+labelUserTrailerLicensePlate;트레일러 번호판
+labelUserTruckLicensePlate;트럭 번호판
+labelVersion;버전 {0} (알파)
+labelWeight;중량
+message_database_created;데이터베이스 구조가 생성.
+message_database_missing_creating_db;데이터베이스 파일이 없습니다. 데이터베이스 생성...
+message_database_missing_creating_db_structure;데이터베이스 파일이 없습니다. 데이터베이스 구조 생성...
+message_decoding_save_file;세이브 파일 디코딩...
+message_exporting_database;데이터베이스 내보내기...
+message_file_saved;파일 저장.
+message_importing_database;데이터베이스 불러오기...
+message_loading_save_file;세이브파일 불러오기...
+message_no_matching_cities;필터 설정과 일치하는 도시가 없습니다..
+message_operation_finished;작업 완료.
+message_preparing_data;데이터 준비...
+message_saving_file;파일 저장...
+radioButtonProfileFolderType;프로필 폴더
+radioButtonRootFolderType;루트 폴더
+radioButtonSaveFolderType;저장 폴더
+radioButtonUnknownFolderType;알려지지 않음
+stringCargoContainer;(컨테이너)
+stringDriverShort;D
+stringKilograms;kg
+stringKilometers;Km
+stringKilometersShort;km
+stringLarge;대형
+stringMiles;mile
+stringMilesShort;mi
+stringNot owned;소유 안함
+stringPounds;lb
+stringSmall;소형
+stringTiny;초소형
+stringTrailerShort;T
+stringVehicleShort;V
+tabPageCargoMarket;계약 업무
+tabPageCompany;회사
+tabPageConvoyTools;콘보이 도구
+tabPageFreightMarket;관광 업무
+tabPageProfile;프로필
+tabPageTrailer;트레일러
+tabPageTruck;버스
+toolStripMenuItemAbout;정보
+toolStripMenuItemCheckUpdates;업데이트 확인
+toolStripMenuItemCreateTrFile;번역 만들기
+toolStripMenuItemDownload;다운로드
+toolStripMenuItemExit;닫기
+toolStripMenuItemHelp;도움말
+toolStripMenuItemLanguage;언어
+toolStripMenuItemLocalPDF;로컬 PDF 파일
+toolStripMenuItemProgram;프로그램
+toolStripMenuItemProgramSettings;프로그램 설정
+toolStripMenuItemSettings;설정
+toolStripMenuItemTutorial;사용 방법
+toolStripMenuItemYouTubeVideo;YouTube 영상
+tooltipbuttonADR0;폭발물
+tooltipbuttonADR1;가스
+tooltipbuttonADR2;가연성 액체
+tooltipbuttonADR3;가연성 고체
+tooltipbuttonADR4;독성 및 전염성 물질
+tooltipbuttonADR5;부식성 물질
+tooltipbuttonPlayerLevelMaximum;100 레벨
+tooltipbuttonPlayerLevelMinimum;0 레벨
+tooltipbuttonProfilesAndSavesEditProfile;프로필 매니저
+tooltipbuttonProfilesAndSavesRefreshAll;새로고침
+tooltipbuttonProfilesAndSavesRestoreBackup;백업에서 복원
+tooltipbuttonSkill;{0} 레벨
+tooltipbuttonTrailerElRepair;이 부분 수리
+tooltipbuttonTrailerLicensePlateEdit;번호판 수정
+tooltipbuttonTrailerRepair;전체 트레일러 수리
+tooltipbuttonTruckElRepair;이 부분 수리
+tooltipbuttonTruckLicensePlateEdit;번호판 수정
+tooltipbuttonTruckReFuel;버스에 연료 주입
+tooltipbuttonTruckRepair;버스 전체 수리
+tooltipbuttonUserCompanyGaragesManage;매니저
+tooltipcomboBoxPrevProfiles;[L] - 로컬 저장\r\n[S] - 스팀 (불러오기 전용)\r\n[C] - 커스텀
+tooltiplabelJobPickupTime;화물이 시장에서 사라질 때까지 시간\r\n(모든 화물에 추가)
+tooltipprofileSkillsPanel0;ADR
+tooltipprofileSkillsPanel1;장거리
+tooltipprofileSkillsPanel2;고부가가치 화물
+tooltipprofileSkillsPanel3;깨지기 쉬운 화물
+tooltipprofileSkillsPanel4;정시 배송
+tooltipprofileSkillsPanel5;연비 운전
+stringPlayerLevelNameNewbie;초보자
+stringPlayerLevelNameEnthusiast;준경력자
+stringPlayerLevelNameWorkhorse;경력자
+stringPlayerLevelNameEntrepeneur;전문가
+stringPlayerLevelNameMaster;마스터
+stringPlayerLevelNameInstructor;강사
+stringPlayerLevelNameElite;엘리트
+stringPlayerLevelNameKingoftheRoad;도로의 제왕
+stringPlayerLevelNameLegend;전설
+stringPlayerLevelNameDivineChampion;훌륭한 챔피언
+labelDriverSkill0;ADR
+labelDriverSkill1;장거리
+labelDriverSkill2;고부가가치 화물
+labelDriverSkill3;파손 주의 화물
+labelDriverSkill4;정시배송
+labelDriverSkill5;에코 드라이빙
+tooltipdriverSkillsPanel0;ADR
+tooltipdriverSkillsPanel1;장거리
+tooltipdriverSkillsPanel2;고부가가치 화물
+tooltipdriverSkillsPanel3;파손 주의 화물
+tooltipdriverSkillsPanel4;정시배송
+tooltipdriverSkillsPanel5;에코 드라이빙
+groupBoxDriverSkill;스킬
+messageUnderDevelopment;새 버전의 필드 변경으로 인해 현재 개발 중입니다
+labelWorkInProgressCargoMarket;개발 중
+labelWorkInProgressConvoyTools;개발 중
+bcWorkInProgress;개발 중
+bcBusNoDrivers;버전 1.62 버스 모드에는 문서 기능이 없습니다
+bcCarNoDrivers;버전 1.62 승용차 모드는 현재 기사 기능이 없습니다
+bcBusDriversHint;버스 프로필에는 직원 운전자 데이터가 없습니다; 채용/해고 버튼이 비활성화되어 있어, 운전자를 작성하면 세이브 파일이 로드되지 않을 뿐입니다.
+bcCarDriversHint;승용차 프로필에는 직원 기사 데이터가 없습니다; 채용/거부 버튼이 비활성화되어 있습니다; 기사에 글을 쓰면 세이브 파일이 로드되지 않습니다.
+bcTabDispatchMarket;시장 출동
+bcTabTouristJobs;관광 미션
+bcSetCurrentBus;현재 버스로 설정하세요
+bcTooltipPassengerSatisfaction;승객 만족도 (인터벌별 편집)
+bcTooltipSetCurrentBus;선택한 버스를 현재 주행 차량으로 설정하세요
+bcCarTooltipCargoDamage;화물 정보 / 손상 범위 (수리하려면 클릭)
+bcNoBusesSuffix;(버스 이용 없음)
+bcNoSaveLoaded;저장 해제된 저장 파일
+bcColBus;버스
+bcColCar;승용차
+bcColLicensePlate;번호판
+bcColStatus;상태
+bcColCity;도시
+bcColMileage;마일리지
+bcOwnedBusesFormat;자체 버스: {0} 차량
+bcUnknownVehicleType;미확인 차량 모델
+bcNoOwnedBuses;세이브 파일에 자체 소유 버스가 없습니다
+bcStateCurrent;현재 주행
+bcStateNotParked;주차되어 있지 않아
+bcStateInGarage;주차장 주차
+bcStateInCity;도심 내 주차
+bcGarageHintBusLine1;현재 운전 중 = 현재 운영 중인 버스; 자동차 주차 = 자체 주차장이 있는 도시 내 주차;
+bcGarageHintBusLine2;도시 내 주차 = 도시에는 자체 주차장이 없습니다; 주차되지 않은 경우 = 세이브 파일에 차량의 주차 위치가 없습니다.
+bcGarageHintCarLine1;현재 운전 = 현재 승용차를 운전 중; 자동차 주차 = 자체 주차장이 있는 도심 내 주차;
+bcGarageHintCarLine2;도시 내 주차 = 도시에는 자체 주차장이 없습니다; 주차되지 않은 경우 = 세이브 파일에 차량의 주차 위치가 없습니다.
+bcLoadBusSave;버스 세이브 파일 로드
+bcLoadCarSave;승용차 세이브 파일 불러오기
+bcNoLevelSystem;등급 매기기 없음(운송 기록 등급 기준)
+bcErrNoBusSelected;유효한 버스가 선택되지 않았습니다.
+bcErrQuickJobBus;이 차량은 현재 버스 퀘스트에서 제공하는 차량([fast])으로, 플레이어의 것이 아니며 현재 버스로 설정할 수 없습니다.
+bcErrNoVehicleSlots;세이브 파일에는 차량 슬롯(player_vehicles)이 없습니다.
+bcErrNoCurrentSlot;현재 사용 중인 차량에 맞는 슬롯을 찾지 못하면, 먼저 게임 내에서 버스를 한 번 운전해 보세요.
+bcErrSlotEmpty;현재 슬롯에는 차량이 없어 어떤 버스를 교체해야 할지 결정하는 것이 불가능합니다.
+bcErrAssignFailed;쓰기 player.assigned_vehicles 실패했습니다.
+bcSatFormTitle;승객 만족도 편집 (범위별)
+bcSatKindLoading;작업 유형: 읽기...
+bcSatKindNone;작업 유형: 작업 없음
+bcSatKindWithDetail;작업 유형: {0}({1})
+bcSatKindOnly;작업 유형: {0}
+bcSatColLeg;인터벌
+bcSatColRoute;시작→ 끝
+bcSatColStatus;상태
+bcSatColPassengers;승객
+bcSatColSatisfaction;만족
+bcSatColNote;설명
+bcSatChineseCities;중국 도시 이름 표시(실험적)
+bcSatSelectLeg;목록에서 범위를 선택해 주세요
+bcSatFaceGreen;초록 얼굴
+bcSatFaceYellow;노란 얼굴
+bcSatFaceOrange;주황색 얼굴
+bcSatFaceRed;얼굴이 붉어지며
+bcSatFaceUnitFormat;싱글 플레이는 {0:0.0}%
+bcSatSumZero;총 0명 / 0명
+bcSatPreviewZero;만족도 0.0%
+bcSatLegendLine1;구간 만족도 = 이 구간의 평균 승객 값: 현재 구간에는 현재 환승 중인 승객, 완료된 구간에는 해당 구간에 하차한 승객, 여행 과제에는 모든 승객이 포함됩니다.
+bcSatLegendLine2;초록색 얼굴→ 행복(만족), 노란 얼굴→ 평균, 주황색 얼굴→ 불만족, 빨간 얼굴 → 화가 났다; 네 얼굴의 합은 해당 범위에 속하는 사람 수와 같아야 하며, 모두 초록 = 100%입니다.
+bcSatBtnAverage;현재 속도로
+bcSatBtnVerify;인원 수 확인
+bcSatBtnAllHappy;이 섹션은 모두 초록색(만족) 상태입니다
+bcSatBtnAllAngry;이 부분은 온통 빨간색(화난 상태)입니다
+bcSatBtnClear;모든 수정은 포기하세요
+bcSatBtnCancel;취소
+bcSatBtnApply;응용 분야
+bcSatPosition;총 구간 수: {0} 구간 ({1} 웨이포인트) 현재 구간: {2} 구간 / 총 {3} 구간 {4} ({5})
+bcSatPositionNoCurrent;총 구간 수: {0} 세그먼트 ({1} 웨이포인트) 현재 세그먼트: 없음 (작업이 최종 정거장에 도달했으나 아직 완료되지 않음)
+bcSatTotals;차량 내 승객 {0} · 현재 구간 만족도 {1:0.0}% · 완료된 {2} 구간 / {3} 구간이 시작되지 않음
+bcSatPassengerCount;{0} 사람들
+bcSatRowDataMissing;간격 데이터가 누락됨
+bcSatNotStarted;아직 시작도 안 했어
+bcSatRowNoEditablePassengers;편집 가능한 승객 없음
+bcSatRowEditedSuffix; · 수정됨
+bcSatTipStarting;초기 만족감:
+bcSatTipRecorded;게임 기록 범위 점수:
+bcSatTipMean;해당 구간의 평균 승객 수치:
+bcSatTipMeanValue;{0:0.0}%({1} 사람들)
+bcSatPassengers;승객
+bcSatWhoFormat;{0} · {1} {2} 사람들
+bcSatEditorTitle;수정: {0} {1}({2})
+bcSatEditorTitleLocked;{0} {1}:{2}{3}, 편집 불가
+bcSatSumFormat;{0} 총 {1} / {2} 명
+bcSatPreviewFormat;추정 만족도 {0:0.0}%
+bcSatApplyStaged;응용 프로그램 ({0} 세그먼트)
+bcSatNoSave;세이브 파일이 아직 로드되지 않았습니다.
+bcSatNoActiveJob;현재 세이브 파일에는 진행 중인 버스 작업이 없습니다. (승객 만족도는 작업이 진행 중일 때만 편집할 수 있습니다)
+bcSatJobBlockMissing;현재 버스 작업의 블록({0})을 찾을 수 없습니다.
+bcSatNoStops;현재 버스 작업에는 사이트 데이터가 없습니다.
+bcSatStageBlockMissing;구간 데이터 블록을 찾을 수 없습니다
+bcSatUnsupportedKind;이 작업 유형은 현재 편집에 지원되지 않습니다
+bcSatNoOnboardCurrent;현재 이 구간에는 승객이 없습니다
+bcSatNoAlighting;이 구간에는 하차하는 승객이 없습니다
+bcPassengerSourceOnboard;차 안에 탑승한 승객들
+bcPassengerSourceAll;모든 승객
+bcPassengerSourceAlighted;승객들은 이 구간에서 하차합니다
+bcPassengerSourceOnboardNoAlight;버스 탑승자 (이 구간에는 하차 없음)
+bcSatTitle;승객 만족도
+bcSatNoJob;승객 만족도(지속적인 업무 없음)
+bcSatLegOf;단락 {0}/{1}
+bcSatLegTotal;세그먼트 {0}
+bcSatLegIndex;단락 {0}
+bcSatStateCompleted;완료됨
+bcSatStateInProgress;진행 중
+bcKindNone;임무 없음
+bcKindQuickJob;빠른 작업
+bcKindQuickJobDetail;이 회사는 버스를 제공합니다
+bcKindCompanyJob;계약 업무
+bcKindCompanyJobDetail;본인 버스를 이용하세요
+bcKindTouristJob;관광 미션
+bcKindTouristJobDetail;관광 명소 왕복 여행
+bcKindUnknown;미확인 작업
+bcSatUnknownKindMessage;인식되지 않는 버스 작업 유형(job_type = {0}), 세이브 파일이 손상되지 않도록 편집이 일시적으로 지원되지 않습니다.
+bcSatErrNoEdits;구간을 따로 쓸 필요가 없습니다.
+bcSatErrNegativeFaces;액면상은 부정적일 수 없습니다.
+bcSatErrLegMissing;세그먼트 {0}를 찾을 수 없습니다.
+bcSatErrLegNotEditable;단락 {0}은 먹을 수 없습니다: {1}
+bcSatErrFaceTotalMismatch;{0} 구간에 있는 네 개의 얼굴은 {1} 명이었으나, 그 구간의 승객 수는 {2}였으므로 반드시 같아야 했다.
+bcSatErrPassengerBlockMissing;승객 블록 찾지 않음 ({0}).
+bcSatErrWriteFailed;승객 만족도를 작성하지 못했습니다({0}).
+bcSatViewpointSuffix;(관람 지점)
+bcSatVerifyNoLegs;현재 검증 가능한 신뢰할 수 있는 간격은 없습니다.
+bcSatVerifyPass;검증 통과: {0} 구역의 네 얼굴은 총 {1}명으로, 이 구역의 승객 수({1}명)와 일치했습니다.
+bcSatVerifyMismatch;숫자 불일치: {0} 구간의 네 얼굴은 총 {1}명이었고, 구간에는 {2} 승객이 있었다(차이는 {3}). "현재 비율에 따라 재분배"를 클릭하거나 신청 전에 수동으로 조정할 수 있습니다.
+bcSatApplyMismatch;구간 {0} ({1})에는 네 면에 걸쳐 총 {2} 명의 승객이 탑승하지만, 이 구간의 승객 수는 {3}와 같아야 합니다.
+bcSatDialogTitle;승객 만족도 에디터
+bcJobEmptySlot;(비어 있는 슬롯)
+bcJobWaypoints;추월 지점
+bcJobClose;닫기
+bcJobSuccessHeader;작업 생성이 성공적으로 완료되었으며, 다음 필드가 추가되었습니다:
+bcJobFieldType;유형:
+bcJobKindTourist;여행
+bcJobKindContract;계약
+bcJobFieldSource;출발 스테이션:
+bcJobFieldViewpoint;관람 지점:
+bcJobFieldWaypoints;정차:
+bcJobFieldStops;정거장 수:
+bcJobFieldDeparture;출발:
+bcJobFieldArrival;도착:
+bcJobFieldReward;보상:
+bcJobFieldVehicle;버스 ：
+bcJobFieldTips;팁:
+bcJobSearchCity;도시를 수색해
+bcJobSourceStop;출발 지점
+bcJobRefresh;새로고침
+bcJobColType;유형
+bcJobColRoute;노선
+bcJobColStops;부두
+bcJobColDeparture;가자
+bcJobColArrival;도착하세요
+bcJobColReward;보상
+bcJobAddTourist;새로운 여행 과제
+bcJobAddContract;신규 계약 업무
+bcJobRemoveSelected;선택 영역을 삭제하세요
+bcJobLoadSaveFirst;먼저 버스 세이브 파일을 불러오세요
+bcJobSummary;총 {0} 항목 {1}
+bcJobSummaryExpired;, 여기서 {0}가 만료되었습니다
+bcJobExpired;만료됨
+bcJobDays;{0} 일
+bcJobHours;{0} 시간
+bcJobErrNoSave;먼저 ETS2 1.62 버스 세이브 파일을 불러오세요.
+bcJobErrNoSource;먼저 시작 스테이션을 선택해 주세요.
+bcJobErrGenerateFailed;세대 실패:
+bcJobResultTitle;작업이 결과를 생성합니다
+bcJobErrNoSelection;먼저 목록에서 작업을 선택해 주세요.
+bcJobConfirmDelete;이 퀘스트를 삭제하시나요? 이 슬롯이 비어 있고, 다음 새로고침 때 게임이 다시 채워줍니다.
+bcJobDialogTitle;출장 / 계약 업무
+bcJobViewpoint;전망대
+bcJobDestination;목적지
+bcJobAdd;추가
+bcJobRemoveLast;마지막 항목 제거
+bcJobClear;비어 있어
+bcJobLongLife;장기 유효성(게임에 의해 새로고침되지 않음)
+bcJobGenerate;생성됨
+bcJobCancel;취소
+bcJobErrDuplicateStop;이 위치는 이미 이 노선에 있습니다.
+bcJobErrTooManyStops;한 노선은 터미널 포함으로 최대 {0} 개의 목적지를 제공합니다(총 10개의 정거장).
+bcJobNoDestination;목적지가 아직 선택되지 않았습니다.
+bcJobEstimatePrefix;주행거리 계산:
+bcJobEstimateUnknown;({0} 구간은 계산할 수 없으며 300 km로 처리됩니다)
+bcJobErrSelectViewpoint;관람 장소를 선택해 주세요.
+bcJobErrAddDestination;최소한 하나의 목적지를 추가해 주세요.
+bcBusLevel0;코치 연수중
+bcBusLevel1;수습사원
+bcBusLevel2;전속기사
+bcBusLevel3;배차 책임자
+bcBusLevel4;실무 관리자
+bcBusLevel5;기능 강사
+bcBusLevel6;모범사원
+bcBusLevel7;교통 안전 관리자
+bcBusLevel8;노련한 버스 기사
+bcBusLevel9;신성한 코치
+bcCarQuickJobNotice;이 차량은 현재 승용차 퀘스트([빠름])에서 제공하는 차량으로, 플레이어 소유가 아니므로 현재 승용차 (승용차 차량)로 설정할 수 없습니다. 먼저 게임 내에서 이 승용차 구매를 해 주세요.
+bcBusQuickJobNotice;이 차량은 현재 버스 퀘스트([Fast])에서 제공되며, 플레이어 소유가 아니며 현재 버스로 설정할 수 없습니다. 이 버스는 먼저 게임 내에서 구매해 주세요.
+bcSetCurrentCar;현재 승용차에 맞춰 설정됨
+bcSaveUnidLine1;이 세이브 파일의 세이브 버전은 {0}로, 이 프로그램의 완전 지원 버전({1})보다 최신이기 때문에 프로그램이 일시적으로 인식할 수 없는 데이터 블록이 발생합니다.
+bcSaveUnidReason;이유: 새 버전의 게임은 데이터 블록 구조를 추가하거나 변경하며, 이 프로그램에는 아직 대응하는 파서가 없습니다.
+bcSaveUnidHandling;처리 방식: 이 데이터 블록들은 세이브 파일을 잃거나 손상시키지 않고 그대로 보존되고 다시 기록됩니다; 하지만 관련 기능은 일시적으로 사용할 수 없습니다.
+bcSaveUnidTypesHeader;미확인 데이터 블록 유형:
+bcSaveUnidHelp;예외가 발생하면 errorlog.log를 개발자에게 보내 주세요 <{0}>.
+bcSaveUnidTitle;저장 파일 내 인식되지 않는 데이터 블록
+bcSaveStructLine1;저장 파일 작성 전 구조 검증이 실패합니다(블록 괄호가 일치하지 않음).
+bcSaveStructLine2;손상된 저장 파일을 방지하기 위해 이 저장 파일은 일시 중지되었으며 원본 파일은 수정되지 않았습니다.
+bcSaveAborted;저장이 중단되었습니다
+bcRawMinimum;원시 데이터에는 최소한 첫 번째 행과 블록의 끝에 "}"가 붙어야 합니다.
+bcRawHeaderPrefix;헤더 라인은 "car_job_log_entry: <name> {"로 시작해야 합니다.
+bcRawHeaderEndsWith;블록의 첫 줄은 반드시 "{"로 끝나야 합니다.
+bcRawHeaderMissingName;헤더 라인이 누락되었습니다: <name>.
+bcRawNameMustStay;블록의 첫 번째 행의 레코드 이름은 {0}(현재 {1})로 유지되어야 합니다.
+bcRawLastLine;마지막 줄은 반드시 "}"이어야 합니다.
+bcRawExtraBrace;괄호가 일치하지 않으며, 추가 "}"가 나타납니다.
+bcRawMissingBraces;중괄호가 일치하지 않음: {0} "}" 누락됨.
+bcSatStateNotStarted;아직 시작하지 않았다
+buttonCopy;복제
+buttonEdit;편집자
+buttonOK;확인
+buttonPaste;붙여넣기
+buttonUserCompanyDriversFire;해고
+buttonUserCompanyDriversHire;고용
+contextMenuStripCompanyDriversEdit;편집자
+contextMenuStripCompanyDriversFire;해고
+contextMenuStripCompanyDriversHire;고용
+contextMenuStripFreightMarketJobListDelete;삭제
+contextMenuStripFreightMarketJobListEdit;편집자
+FormAIDriverEditor;기사 편집자
+FormVehicleEditor;차량 편집기
+groupBoxProfileUserColorsShort;사용자 색상
+labelDriverName;기사 제목:
+labelUserCompanyDrivers;기사
+stringFormAboutBoxtextBoxDescription;(원저자의 소스 코드를 기반으로 수정됨) \r\n 이 프로그램의 원저자: LIPtoH <{0}> \r\n{1}\r\n\r\n 이 도구를 만드는 데 사용된 프로젝트 및 라이브러리: \r\n\r\n
+stringQuickJobTruckShort;Q
+stringUsersTruckShort;U
+stringInUse;사용 중
+stringItemMissing;-- 없음 --
+stringBodyType;{0}
+stringAxlesCount;축 수 - {0}
+stringChainType;{0}
+tabPageDrivers;기사
+tabPageGarages;차고
+tabPageVisitedCities;방문한 도시
+panelShareColorsHelpDragDrop;[드래그 앤 드롭]을 사용하여 가져온 색상을 [개별적으로] 또는 [그룹으로] 팔레트로 이동하세요.
+buttonUserCompanyGaragesSelectAll;모두 선택
+buttonUserCompanyGaragesUnSelectAll;모든 선택 취소
+buttonUserCompanyDriversSelectAll;모두 선택
+buttonUserCompanyDriversUnSelectAll;모든 선택 취소
+buttonUserCompanyCitiesSelectAll;모두 선택
+buttonUserCompanyCitiesUnSelectAll;모든 선택 취소
+partname_none;없음
+partname_overweight;중장비
+ui_ok;확인
+ui_cancel;취소
+ui_save;저장
+ui_apply;응용 분야
+ui_edit;편집자
+ui_delete;삭제
+ui_clear;지우기
+ui_close;닫기
+ui_export;내보내기
+ui_import;가져오기
+ui_prepare;준비됐습니다
+ui_download;다운로드
+ui_checking_for_updates;업데이트 확인
+ui_select_all;모두 선택
+ui_unselect_all;모든 선택 취소
+ui_drivers;기사
+ui_garages;차고
+ui_trucks;트럭
+ui_trailer;트레일러
+ui_truck;트럭
+ui_company;회사
+ui_city;도시
+ui_country;국가
+ui_details;세부 사항
+ui_filter;필터링
+ui_skills;기술
+ui_hire;고용
+ui_fire;해고
+ui_description;설명
+ui_version;버전
+ui_product_name;제품명
+ui_copyright;모든 권리 보유
+ui_supported_game_versions;지원되는 게임 버전
+ui_aboutbox;소개
+ui_settings;설정
+ui_local_pdf;로컬 PDF
+ui_color_picker;색상 선택기
+ui_choose_folder;폴더를 선택하세요
+ui_folder_type;폴더 유형
+ui_unknown;미상
+ui_user_colors;사용자 색상
+ui_license_plate;번호판
+ui_expand_help;도움말 확장
+ui_work_in_progres;개발 중
+ui_work_in_progress;개발 중
+ui_saved_items;저장된 항목
+ui_items_to_sort;분류할 항목
+ui_saving_content_after_garages_sell;차고 세일 후 내용물이 보관되고 있습니다
+ui_slot;색상 행 추가하기
+ui_add_job_to_list;목록에 작업 추가
+ui_randomize_cargo_list;화물 목록 무작위로 지정하세요
+ui_reset_cargo_list;화물 목록 재설정
+ui_updater_exe_doesn_t_exist;업데이트 프로그램이 존재하지 않습니다
+ui_close_application;프로그램 종료
+ui_do_you_really_want_to_close_down_application;정말 프로그램을 종료하고 싶은 거야?
+ui_copy_paint_settings;카피 페인트 설정
+ui_paste_paint_settings;붙여넣기 페인트 설정
+ui_copy_truck_datails;카피 트럭 세부 정보
+ui_paste_truck_datails;트럭 세부사항 붙여넣기
+ui_copy_all_truck_settings;모든 트럭 설정 복사
+ui_paste_all_truck_settings;모든 트럭 설정 붙여넣기
+buttonShareTrailerTrailerDetailsCopy;트레일러 데이터 복사
+buttonShareTrailerTrailerDetailsPaste;트레일러 데이터 붙여넣기
+buttonShareTrailerTrailerPaintCopy;페인트 설정을 복사하세요
+buttonShareTrailerTrailerPaintPaste;붙여넣기 페인트 설정
+buttonShareTrailerWholeTrailerCopy;모든 트레일러 설정 복사
+buttonShareTrailerWholeTrailerPaste;모든 트레일러 설정 붙여넣기
+ui_collapse_help;도움말 숨기기
+ui_switching_game;게임 전환
+ui_savefile_not_saved_do_you_want_to_discard_changes_and_switch_game_type;세이브 파일이 아직 저장되지 않았습니다. 게임 모드를 포기하고 게임 타입을 바꾸는 게 정말 확실하신가요?
+ui_download_and_update;다운로드 및 업데이트
+ui_new_version_click_download;새 버전 {0}가 제공됩니다! {1} 업데이트를 시작하려면 "다운로드"를 클릭하세요.
+ui_checking_file;파일 확인 중...
+ui_hash_not_matching;체크섬 불일치!
+ui_ready_for_update;업데이트 준비 완료.
+ui_msg_download_failed;새 버전을 다운로드할 수 없습니다. 나중에 다시 시도하거나 수동으로 다운로드해 주세요.
+ui_cap_download_failed;다운로드 실패
+ui_starting_updater;업데이트 프로그램 시작
+ui_msg_updater_missing_multiline;찾을 수 Updater.exe 없습니다. {0}수동으로 업데이트해 주세요. {0}새 버전은 Updater 폴더에 있습니다.
+ui_cap_updater_missing;업데이트 프로그램이 존재하지 않으며 수동 업데이트가 필요합니다
+ui_updater_missing;Updater.exe 존재하지 않는다
+ui_update_on_exit;이제 현재 작업을 마무리할 수 있습니다. {0}는 프로그램을 종료한 후 업데이트가 시작됩니다.
+ui_msg_updater_missing;찾을 수 Updater.exe 없으니 수동으로 업데이트해 주세요. 새 버전은 Updater 폴더에 있습니다.
+ui_cap_file_not_exist;파일이 존재하지 않습니다
+ui_new_version_available;새 버전 {0} 출시!
+ui_latest_version;최신 버전을 사용하고 계십니다!
+ui_download_and_repair;다운로드 및 복구
+ui_hello_developer;안녕하세요, 개발자 =)
+ui_cannot_check_for_updates;업데이트를 확인할 수 없습니다!
+ui_downloading;다운로드 중...
+ui_checking;검사 
+ui_lacking_files_getting_link;귀하의 버전에 중요한 파일이 누락되었습니다! {0}가 링크를 검색하고 있습니다 
+ui_getting_restore_link;중요한 파일 복구를 위한 링크 가져오기
+ui_new_version_available_download;새 버전 {0} 출시! {1} (클릭하여 다운로드)
+ui_latest_version_repair;최신 버전을 사용하고 있습니다! {0} (복구하려면 클릭)
+ui_lacking_files_repair;귀하의 버전에 중요한 파일이 누락되었습니다! {0} (복구하려면 클릭)
+ui_no_save_folders;이 게임의 표준 저장 파일 폴더인 {0}을 찾을 수 없습니다. {1}게임 설치 여부를 확인하거나, 게임 실행 후 프로필 목록을 새로고침하거나, 사용자 지정 경로를 추가해 주세요.
+ui_make_blank_translation;시스템 언어({0})에 대해 빈 번역 파일을 생성하세요.
+ui_restore_backup_msg;백업에서 복원하면 현재 세이브 파일 파일이 덮어써집니다. {0}선택하세요: 예 - 덮어쓰기 | 아니요 - 파일 교체 | 취소 - 복원 포기.
+ui_restore_backup_cap;백업에서 저장 파일 복원
+ui_garage_drivers_trucks_msg;정비소에 팔린 운전자와 트럭은 구해질 수 있나요?
+ui_garage_drivers_trucks_cap;주의! 콘텐츠가 사라질 것입니다
+ui_no_valid_profiles_msg;다른 폴더를 선택해 주세요
+ui_no_valid_profiles_cap;유효한 프로필을 찾을 수 없습니다
+ui_company_name_empty_msg;회사 이름이 비어 있습니다. {0}에는 최소 한 글자가 포함되어야 합니다.
+ui_company_name_empty_cap;회사 이름
+ui_gps_position_copied;트럭 GPS 위치가 복사되었습니다.
+ui_gps_position_inserted;트럭 GPS 위치 삽입.
+ui_wrong_truck_gps_data;데이터가 잘못되었습니다. 예상되는 것은 트럭 GPS 데이터이지만, 실제로 읽힌 것은 {0}{1}{0}입니다.
+ui_decoding_failed;디코딩 과정에서 문제가 발생했습니다.
+ui_gps_path_copied;GPS 경로 데이터가 복사되었습니다.
+ui_gps_path_inserted;GPS 경로 데이터가 삽입되었습니다.
+ui_wrong_gps_path_data;데이터가 올바르지 않습니다. 예상되는 GPS 경로 데이터는 {0}{1}{0}입니다.
+ui_paint_copied;페인트 데이터가 복사되었습니다.
+ui_paint_inserted;페인트 데이터가 삽입되었습니다.
+ui_wrong_paint_data;데이터가 올바르지 않습니다. 예상되는 페인트 데이터는 데이터이지만, 실제로 읽히는 것은 {0}{1}{0}입니다.
+ui_missing_manual_msg;업데이트로 수정할 수 있는 사용자 설명서가 누락됨
+ui_missing_manual_cap;HowTo.pdf 찾지 못했습니다
+ui_file_saved_msg;저장된 파일
+ui_file_saved_cap;저장
+ui_close_app_cap;프로그램 종료
+ui_close_app_unsaved_msg;저장되지 않은 변경 사항이 있습니다. {0}프로그램을 정말 닫으시겠습니까?
+ui_close_app_unsaved_cap;변경 사항을 저장하지 않고 프로그램을 닫지 마세요
+ui_unidentified_blocks_msg;세이브 파일 내 일부 데이터 블록이 인식되지 않아 프로그램 동작에 영향을 줄 수 있습니다. {0} {0}개발자에게 이메일 <{1}>로 연락해 주세요. {0} {0} 자세한 내용은 error.log 파일에서 확인할 수 있습니다.
+ui_unidentified_blocks_cap;세이브 파일에 인식되지 않은 데이터 블록이 존재합니다
+checkSCSForumToolStripMenuItem;SCS 포럼
+checkTMPForumToolStripMenuItem;TruckersMP 포럼
+checkBoxControls;방제
+checkBoxConfig;게임플레이
+checkBoxConfigLocal;오디오 설정
+checkBoxShifterLayouts;기어 변속 배치
+checkBoxChooseFileOption;파일 사용
+groupBoxSettings;설정
+groupBoxTargetProfile;대상 프로필
+labelNewName;새 이름
+ui_profile_restore_msg;백업에서 복원하면 기존 파일이 덮어쓰입니다. {0}선택하세요: 예 - 덮어쓰기 | 아니오 - 파일 교체 | 취소 - 복원 포기.
+ui_profile_restore_cap;백업에서 프로필 복원
+tooltiplabelHelpText;- 게임을 엽니다. \r\n - "메인 메뉴"에서 \r\n를 선택하세요 - "프로필 편집" \r\n - "스팀 클라우드 세이브 파일 사용" \r\n - 변경 사항을 "적용"하세요. \r\n - 세이브 파일 파일을 이동하려면 "게임 계속"을 선택하세요.
+stringProfileTruckingSinceFormat;트럭 경력은 {0}에서 시작되었습니다.
+stringProfileLevelFormat;{0} (레벨 {1})
+stringProfileDistanceFormat;주행 거리: {0} 킬로미터
+stringProfileRoadsExploredFormat;탐색된 경로: {0}%
+stringProfileDeliveriesFormat;완료된 배송: {0}
+stringProfileGaragesFormat;소유 차고: 소형 {0}, 대형 {1}
+stringProfileTrucksFormat;소유 트럭: {0} 차량
+stringProfileTrailersFormat;소유 트레일러: {0} 차량
+stringProfileGameTimeFormat;누적 게임 내 시간: {0} 일 {1} 시간
+stringProfilePlayingTimeFormat;실제 플레이 시간: {0} 시간 {1} 분
+stringBusAtsUnsupported;아직 지원되지 않음
+buttonSpecialThanks;그에게 특별한 감사를 드립니다
+bcCarRecGroup;교통 기록
+bcCarLoadSaveTooltip;버전 1.62에서는 게임 내 중국어 표시가 "승용차"이며, 기본 플레이어 별명 "승용차 "로 설정됩니다
+bcCarRecSummaryEmpty;택배 평점 -- · 총 0건의 배송
+bcCarRecSummaryFormat;택배 평점 {0:0.0} / 5.0 (가장 최근 {1}) · 총 {2} 배송
+bcCarRecBonusEmpty;예상 매출 성장 --
+bcCarRecColStars;별 평점
+bcCarRecColJob;임무
+bcCarRecColDay;천국
+bcCarRecColFrom;출품
+bcCarRecColTo;목적지
+bcCarRecColDistance;마일리지
+bcCarRecColDuration;시간
+bcCarRecColIncome;수입
+bcCarRecHintReadOnly;읽기 전용 모드: 기록은 열람용으로만 사용됩니다.
+bcCarRecHintEdit;편집 모드: 기록을 더블 클릭하여 별점 또는 원시 데이터를 변경하세요.
+bcCarRecSwitchToKm;킬로미터 전환
+bcCarRecSwitchToMiles;마일 전환
+bcCarRecUnitTooltip1;이 표에서 "마일리지" 열(마일 mi/킬로미터 km)의 단위만 변경하세요.
+bcCarRecUnitTooltip2;유닛 설정은 다른 공구 페이지와 독립적이며 ATS 관행에 따라 기본적으로 마일을 표시합니다.
+bcCarRecEditStart;편집해 보세요
+bcCarRecEditExit;편집 종료
+bcCarRecEditTooltip1;활성화 후에는 기록을 더블 클릭하여 별점 및 만족도 평가를 수정하거나, 해당 기록의 원본 데이터를 직접 편집할 수 있습니다.
+bcCarRecEditTooltip2;세이브 파일 필드를 직접 수정하면 세이브 파일이 손상될 위험이 있으니, 먼저 백업해 주세요.
+bcCarRecNoRecords;아직 배송 기록은 없습니다
+bcCarRecBonusStreak;연속 완벽한 배송 (별 다섯 개): {0} 배 · 전체 패키지의 합계 {1} 배
+bcCarRecBonusRating;현재 평가 기본 보너스 (마지막 {0} 평가): {1: 0.0; -0.0; 0.0}%
+bcCarRecBonusPerfect;퍼펙트 트랜스포트 보너스 (5성 콤보 비율): {0: 0.0; -0.0; 0.0}%
+bcCarRecBonusTotal;총 추가 보상: {0: 0.0; -0.0; 0.0}%
+bcCarRecTipDay;Day {0} {1}
+bcCarRecTipJob;작업: {0}{1}
+bcCarRecTipQuickJob;(퀵 퀘스트)
+bcCarRecTipDistance;마일리지: {0} (계획 {1})
+bcCarRecTipDuration;지속 시간: {0} (시간:분)
+bcCarRecTipRating;별점 평점(rating_lvl): {0}/5 · 만족 손상 {1}/2 · 시간 {2}/2 · 차량 상태 {3}/2
+bcCarRecTipIncome;수익: {0} (경기 추정치 {1})
+bcCarRecTipCargoDamage;화물 피해: {0:0.0}% (역사적 기록, 수리 불가)
+bcCarRecTipVehicle;차량:
+bcCarRecRiskCaption;위험 안내 - 편집 시도
+bcCarRecRiskLine1;"Try Edit"는 게임 검증 없이 Savev 파일의 원본 필드(car_job_log_entry)를 직접 수정합니다.
+bcCarRecRiskLine2;레코드를 더블 클릭하면 별점과 만족도 점수 3점을 변경하거나, 전체 원본 데이터(세이브 파일 내 실제 텍스트, 모든 필드 포함)를 직접 편집할 수 있습니다; 원본 데이터가 기록의 전체 구간을 대체합니다. 알고 있는 필드만 변경해 주세요.
+bcCarRecRiskLine3;오류 수정 필드는 저장 파일 불로딩, 기록 전송 이상 발생, 별 등급 오류를 유발할 수 있습니다. 게임 세이브 파일 필드 시스템에 익숙하지 않다면 'try edit' 기능을 사용하지 마세요.
+bcCarRecRiskLine4;먼저 도구에서 세이브 파일을 백업하는 것이 권장됩니다; 수정 사항을 적용한 후에는 메인 인터페이스에서 "저장 파일 저장"을 클릭해야 합니다.
+bcCarRecRiskQuestion;편집 모드를 활성화하시겠습니까?
+bcCarRecRawNotWritten;원본 데이터가 저장 파일로 다시 쓰이지 않았습니다:
+bcCarRecRawInvalid;원본 데이터가 잘못되었습니다
+bcCarRecRawMissing;이 전송 레코드의 원본 데이터 블록은 저장 파일에서 찾을 수 없으며 수정되지 않았습니다.
+bcCarRecEditCaption;전송 기록 편집
+bcCarCargoDamage;물품이 손상되었습니다
+bcCarRepairCargoTooltip;수리: 현재 운송 작업의 모든 손상을 제거하십시오
+bcCarRepairAllTooltip;이 승용차를 수리하고 화물 손상을 수리하세요
+bcCarCurrent;현재 선수: 승용차
+bcCarSetCurrent;현재 승용차에 맞춰 설정됨
+bcCarSwitchTooltip;선택한 승용차 현재 주행 중인 차량으로 설정하세요
+bcCarQuickJobTooltip;이 차량은 퀘스트([Fast])에서 제공하는 차량으로, 플레이어의 것이 아니며 현재 승용차 모드로 설정할 수 없습니다
+bcCarCopyAll;성용차 설정 모두 복사하세요
+bcCarPasteAll;모든 승용차 설정 붙여넣기
+bcCarCopyData;승용차 데이터 복사
+bcCarPasteData;승용차 데이터를 붙여넣기
+bcCarShareGroup;승용차 셋업 공유하기
+bcCarNoSelection;유효한 자주승용차가 선택되지 않았습니다.
+bcCarNoVehicleSlots;세이브 파일에는 차량 슬롯(player_vehicles)이 없습니다.
+bcCarNoUsableSlot;사용 가능한 차량 슬롯을 찾지 못하면, 먼저 게임 내에서 한 번 운전해 보세요.
+bcCarAssignFailed;쓰기 player.assigned_vehicles 실패했습니다.
+bcCarGarageSummary;{0} 승용차 소유
+bcCarUnknownModel;미확인 차량 모델
+bcCarStateCurrent;현재 주행
+bcCarStateUnparked;주차되어 있지 않아
+bcCarStateInGarage;주차장 주차
+bcCarStateInCity;도심 내 주차
+bcCarNoOwnedCars;세이브 파일에는 자체 소유의 승용차가 없습니다
+bcCarCargoNoJob;수송 임무는 없습니다
+bcCarCargoZero;화물 손실 0%
+bcCarCargoPercent;화물 손실 {0:0.0}%
+bcCarRepairNoJob;현재 승용차 수송 임무가 진행 중이지 않아 화물은 수리할 수 없습니다.
+bcCarRepairCargoCaption;그리고 수리된 상품
+bcCarCargoDetailJob;임무: {0}
+bcCarCargoDetailDistance;계획 주행 거리: {0} 주행 거리: {1}
+bcCargoDlgTitle;화물 정보
+bcCargoDlgCargo;상품: {0}
+bcCargoDlgRoute;노선: {0}
+bcCargoDlgDamageCaption;화물 손상 정도
+bcCargoDlgNoJob;현재 진행 중인 성용차 수송 임무는 없습니다.
+bcCargoDlgClose;닫기
+bcCargoDlgRepair;수리품 (화물 손상 제로)
+bcCargoDlgDamageNone;화물 손상: --
+bcCargoDlgDamageZero;화물 피해 0% (물품 무사)
+bcCargoDlgDamagePercent;화물 손실 {0:0.0}%
+bcCargoDlgNoJobNoChange;진행 중인 운송 작업도 발견되지 않았고, 수정된 것도 없습니다.
+bcCargoDlgRepaired;물품은 수리되었고, 손상도 0으로 처리되었습니다. 메인 인터페이스로 돌아가 "파일 저장"을 클릭하세요.
+bcRecEdTitle;전송 기록 편집
+bcRecEdHeader;교통 기록
+bcRecEdFields;빠른 필드 (아래 원본 데이터에서 해당 행을 작성하세요)
+bcRecEdRating;별점 (0-5)
+bcRecEdCargoSat;화물 피해 만족도 (0-2)
+bcRecEdTimeSat;시간 만족 (0-2)
+bcRecEdCarSat;차량 상태 만족도 (0-2)
+bcRecEdRawCaption;원본 데이터({0} 줄을 포함해 세이브 파일에 기록된 전체 텍스트)
+bcRecEdWarning1;원본 데이터가 전체 레코드를 대체합니다: 필드 이름, 들여쓰기, 따옴표 모두 저장 파일 형식으로 다시 기록됩니다.
+bcRecEdWarning2;게임은 데이터를 검증하지 않기 때문에, 오류를 수정하면 세이브 파일이 로드되지 않을 수 있습니다; 적용 후에는 메인 인터페이스에서 "저장 저장"을 클릭해야 합니다.
+bcRecEdApply;응용 분야
+bcRecEdCancel;취소
+bcRecEdRawInvalid;원본 데이터가 잘못되었습니다
+bcRecEdRawEmpty;원시 데이터는 비워 있을 수 없습니다.
+bcDispOrigin;출발점
+bcDispFilter;필터링
+bcDispRefresh;새로고침
+bcDispColCargo;상품
+bcDispColFrom;출발점
+bcDispColTo;종점
+bcDispColDistance;마일리지
+bcDispColCar;차량
+bcDispColExpires;만료됨
+bcDispAddCargo;새 상품 추가
+bcDispRemoveSelected;선택 영역을 삭제하세요
+bcDispAllSources;모든 출발점
+bcDispAnomaly;예외 필드
+bcDispNoSave;먼저 ATS 승용차 세이브 파일을 불러오세요
+bcDispNoOffers;세이브 파일에는 승용차 화물 작업이 없습니다
+bcDispNoMatch;선별 기준을 충족하는 화물 작업 없음
+bcDispSummary;총 {0} / 표시 {1} · 빈 슬롯 {2} · 만료된 {3}
+bcDispTipCargo;상품:
+bcDispTipCargoId;화물 유형 ID:
+bcDispTipJobId;작업 ID:
+bcDispTipSource;출발점:
+bcDispTipTarget;결승선:
+bcDispTipDistance;주행거리:
+bcDispTipCar;차량:
+bcDispTipExpires;만료일:
+bcDispTipUrgent;긴급 배송:
+bcYes;네
+bcNo;아니요
+bcDispNoSaveVersion;먼저 ATS 1.62 승용차 세이브 파일을 불러오세요.
+bcDispCaption;시장 출동
+bcDispNoReference;세이브 파일에는 승용차 견적이 없어 새 화물 작업을 생성할 수 없습니다.
+bcDispWritten;{0} / {1} 화물 작업을 성공적으로 작성했습니다.
+bcDispFailuresHeader;실패 원인:
+bcDispResultCaption;작업이 결과를 생성합니다
+bcDispSelectRow;먼저 목록에서 작업을 선택해 주세요.
+bcDispDeleteConfirm;이 퀘스트를 삭제하시나요? 슬롯이 빈 슬롯으로 되돌아가고, 다음 리프레시 때 게임이 다시 채워줍니다.
+bcDispExpired;만료됨
+bcDispLongTerm;장기적
+bcDispDaysHoursMins;{0} 일, {1} 시간, {2} 분
+bcDispDaysMins;{0} 일 {1} 분
+bcDispHoursMins;{0} 시간 {1} 분
+bcDispHours;{0} 시간
+bcDispMins;{0} 포인트
+bcDispAddTitle;승용차 화물 작업 추가
+bcDispCountry;국가/지역
+bcDispCompany;회사
+bcDispCity;도시
+bcDispCargo;상품
+bcDispDestination;종점
+bcDispRandom;랜덤
+bcDispFilterSource;시작 지점 필터링하기
+bcDispFilterTarget;엔드포인트 필터링
+bcDispAddToList;목록에 작업 추가
+bcDispRandomize;무작위로 생성된 상품
+bcDispReuseExpired;빈 슬롯이 없을 때 만료된 작업을 재사용
+bcDispWriteSave;세이브 파일 쓰기
+bcDispClearList;목록을 지우세요
+bcDispClose;닫기
+bcDispAll;모두
+bcDispPickRoute;먼저 완전한 시작점과 종료점을 선택해 주세요.
+bcDispPickCargo;먼저 상품을 선택해 주세요.
+bcDispCargoIncomplete;화물 정의가 불완전합니다. 다시 선택해 주세요.
+bcDispCannotAdd;추가할 수 없습니다: {0}
+bcDispNoSourceCities;현재 필터 조건에서는 시작 도시가 없습니다. 시스템을 무작위로 생성하기 전에 "국가/지역" 또는 "회사"를 다시 "전체"로 변경해 주세요.
+bcDispAddFirst;먼저 목록에 작업을 추가해 주세요.
+bcDispNotEnoughSlots;현재 {0}개의 빈 슬롯만 있어, {1} 작업에 쓰기에 충분하지 않습니다. 작업 수를 줄이거나 "빈 슬롯이 없을 때 만료된 작업 재사용"을 선택해 주세요.
+bcJobEmptyRequest;빈 요청
+bcJobNoSource;출발점의 부재
+bcJobNoTarget;누락된 엔드포인트
+bcJobSameEnds;시작점과 종료점이 같아서는 안 됩니다
+bcJobNoCargo;분실된 물품
+bcJobNoDefinition;작업 정의가 누락되었습니다
+bcJobNoCar;분실된 차량
+bcJobDistance;주행거리는 0보다 커야 합니다
+bcJobSourceNotInSave;시작 지점이 현재 세이브 파일에 없습니다: {0}
+bcJobTargetNotInSave;현재 세이브 파일에 없는 엔드포인트: {0}
+bcJobCarNotInSave;현재 세이브 파일에 차량이 없음: {0}
+bcJobCargoJobNotInSave;화물/작업 조합이 현재 세이브 파일에 없습니다: {0} {1}
+bcJobNoFreeSlot;사용 가능한 슬롯 없음 (게임은 고정 비율로 1000개의 견적 블록을 보관합니다)
+bcJobReusedExpired;만료된 슬롯 {0} 재사용
+Large;큰
+Miles;마일
+Kilometers;킬로미터
+Tiny;마이크로
+Small;소형
+Not owned;미구매

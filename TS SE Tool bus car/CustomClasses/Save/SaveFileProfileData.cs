@@ -181,9 +181,8 @@ namespace TS_SE_Tool
         {
             get
             {
-                // user_data[11] is the current truck; the presence guard must test this field.
-                // It previously checked ud15_SomeUserData (a copy-paste slip from user_data_15),
-                // which blanked a valid truck whenever user_data[15] happened to be empty.
+                // user_data[11] is the current truck, so the presence guard tests ud11_CurrentTruck;
+                // any other slot would blank a valid truck when that slot is empty.
                 return (!string.IsNullOrEmpty(ud11_CurrentTruck) ? "\"" + ud11_CurrentTruck + "\"" : "\"\"");
             }
             set

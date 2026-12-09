@@ -199,7 +199,6 @@ namespace TS_SE_Tool
 
                 if (result == DialogResult.OK)
                 {
-                    //string val = form.ReturnNewName;  // 旧实现，保留参考，勿执行
 
                     this.labelProfileNameValue.Text = "Export";
                 }
@@ -217,7 +216,6 @@ namespace TS_SE_Tool
 
                 if (result == DialogResult.OK)
                 {
-                    //string val = form.ReturnNewName;  // 旧实现，保留参考，勿执行
 
                     this.labelProfileNameValue.Text = "Import";
                 }

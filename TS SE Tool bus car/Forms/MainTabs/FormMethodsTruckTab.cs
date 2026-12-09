@@ -1278,7 +1278,6 @@ namespace TS_SE_Tool
             string tempPaint = "TruckPaint\r\n";
 
             List<string> paintstr = new List<string>();
-            //List<string> paintstr = UserTruckDictionary[comboBoxUserTruckCompanyTrucks.SelectedValue.ToString()].Parts.Find(xp => xp.PartType == "paintjob").PartData;  // 旧实现（上游原始读取），保留参考，勿执行
 
             foreach (string temp in paintstr)
             {
@@ -1305,7 +1304,6 @@ namespace TS_SE_Tool
                         paintstr.Add(Lines[i]);
                     }
 
-                    //UserTruckDictionary[comboBoxUserTruckCompanyTrucks.SelectedValue.ToString()].Parts.Find(xp => xp.PartType == "paintjob").PartData = paintstr;  // 旧实现（上游原始写回），保留参考，勿执行
 
                     MessageBox.Show("Paint data  has been inserted.");
                 }

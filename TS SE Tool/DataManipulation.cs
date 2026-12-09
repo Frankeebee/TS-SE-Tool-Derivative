@@ -58,6 +58,7 @@ namespace TS_SE_Tool
             PrepareCitiesInitial();
             PrepareGaragesInitial();
             PrepareVisitedCitiesInitial();
+            PrepareViewpointsInitial();
             PrepareGPSInitial();
             PrepareCargoTrailerDefsVariantsLists();
 
@@ -125,11 +126,7 @@ namespace TS_SE_Tool
             {
                 if (MainSaveFileInfoData.Version > SupportedSavefileVersionETS2[1])
                 {
-                    // A savefile written by a newer game version is opened only after the user
-                    // confirms the "untested savefile version" notice (dialogTextUnsupportedVersion).
-                    // It is not silently damaged: the blocks/attributes this build cannot parse are
-                    // kept verbatim on load and merged back on write (see OriginalBlockMerge), so
-                    // saving the file again does not drop the unknown data.
+                    // 未知块/属性按原文保留，写回时合并，不丢弃。
                     string[] returnValues = HelpTranslateDialog("UnsupportedVersion");
                     string dialogText = Regex.Unescape(String.Format(returnValues[1], MainSaveFileInfoData.Version));
                     DialogResult DR = UpdateStatusBarMessage.ShowMessageBox(this, dialogText, returnValues[0], MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
@@ -410,6 +407,22 @@ namespace TS_SE_Tool
             }
         }
 
+        private void PrepareViewpointsInitial()
+        {
+            ViewpointsList = ViewpointCatalog.GetViewpoints(GameType);
+
+            List<SaveNumber> items = SiiNunitData.Economy.discovered_cutscene_items;
+            List<SaveNumber> states = SiiNunitData.Economy.discovered_cutscene_items_states;
+
+            foreach (Viewpoint viewpoint in ViewpointsList)
+            {
+                int idx = items.IndexOf(viewpoint.SaveUid);
+
+                // 仅 state 2 计入已访问；state 1 为已发现但未访问。
+                viewpoint.Visited = idx >= 0 && idx < states.Count && states[idx] == 2;
+            }
+        }
+
         private void PreparePlayerDictionariesInitial()
         {
             foreach (string trck in SiiNunitData.Player.trucks)
@@ -462,8 +475,7 @@ namespace TS_SE_Tool
                 {
                     Save.Items.Player dr = (Save.Items.Player)SiiNunitData.Player;
 
-                    // 1.62 keeps the driven truck in player.assigned_vehicles, so the legacy
-                    // assigned_truck field ("null" in these saves) is only used when it is set.
+                    // assigned_truck 无有效引用时取当前驾驶车辆。
                     DrData.AssignedTruck = IsRealRef(dr.assigned_truck) ? dr.assigned_truck : GetCurrentTruckRef();
                     DrData.AssignedTrailer = dr.assigned_trailer;
                 }
@@ -553,6 +565,42 @@ namespace TS_SE_Tool
                 }
             }
 
+        }
+
+        private void PrepareViewpointsWrite()
+        {
+            List<SaveNumber> items = SiiNunitData.Economy.discovered_cutscene_items;
+            List<SaveNumber> states = SiiNunitData.Economy.discovered_cutscene_items_states;
+
+            // 状态数组按 UID 对齐；缺失状态默认 1（未访问）。
+            while (states.Count < items.Count)
+                states.Add(1);
+
+            foreach (Viewpoint viewpoint in ViewpointsList)
+            {
+                SaveNumber uid = viewpoint.SaveUid;
+                int idx = items.IndexOf(uid);
+
+                if (viewpoint.Visited)
+                {
+                    // 解锁设为 state 2；已存在的 state 1 需提升。
+                    if (idx < 0)
+                    {
+                        items.Add(uid);
+                        states.Add(2);
+                    }
+                    else
+                    {
+                        states[idx] = 2;
+                    }
+                }
+                else
+                {
+                    // 取消解锁保留发现状态，设为 state 1（未访问）。
+                    if (idx >= 0)
+                        states[idx] = 1;
+                }
+            }
         }
 
         private void PrepareCargoTrailerDefsVariantsLists()
@@ -848,9 +896,7 @@ namespace TS_SE_Tool
             }
         }
 
-        // Moves extra drivers from the player's roster back to the global driver pool,
-        // and detaches extra trucks from the player's fleet (adding them to the
-        // nameless-ignore list and removing their matching profit logs).
+        // 多余司机退回司机池；多余车辆脱离车队并清理对应利润记录。
         private void PrepareDriversTrucksWrite()
         {
             extraDrivers.RemoveAll(x => x == null);

@@ -233,7 +233,8 @@
     <Compile Include="CustomClasses\SCSFontLetter.cs" />
     <Compile Include="CustomClasses\SCSLicensePlate.cs" />
     <Compile Include="CustomClasses\Utilities\AssemblyData.cs" />
-    <Compile Include="CustomClasses\Utilities\DateTimeUtilities.cs" />
+<Compile Include="CustomClasses\Utilities\DateTimeUtilities.cs" />
+    <Compile Include="CustomClasses\Utilities\DriverNameTable.cs" />
     <Compile Include="CustomClasses\Utilities\Graphics_TSSET.cs" />
     <Compile Include="CustomClasses\Utilities\IO_Utilities.cs" />
     <Compile Include="CustomClasses\Utilities\NumericUtilities.cs" />
@@ -320,6 +321,7 @@
     <Compile Include="CustomClasses\Save\ItemsExtra\UserCompanyTruckData.cs" />
     <Compile Include="CustomClasses\Save\ItemsExtra\UserCompanyTruckDataPart.cs" />
     <Compile Include="CustomClasses\Save\ItemsExtra\VisitedCity.cs" />
+    <Compile Include="CustomClasses\Save\ItemsExtra\Viewpoint.cs" />
     <Compile Include="DataManipulation.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -476,6 +478,24 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\MainIco.ico" />
+    <Content Include="Resources\ets2_viewpoints_all.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\ats_viewpoints_all.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+<ItemGroup>
+    <Content Include="lang\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <!-- 司机姓名基线：同一份 CSV 随 lang 输出，同时编进 exe 兜底 -->
+    <EmbeddedResource Include="lang\Default\ETS2\driver_names.csv">
+      <LogicalName>TS_SE_Tool.driver_names_ets2.csv</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="lang\Default\ATS\driver_names.csv">
+      <LogicalName>TS_SE_Tool.driver_names_ats.csv</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <Content Include="SII_Decrypt.dll">

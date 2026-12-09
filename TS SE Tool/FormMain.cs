@@ -99,6 +99,7 @@ namespace TS_SE_Tool
         public List<string> extraDrivers;
 
         private List<VisitedCity> VisitedCities;
+        private List<Viewpoint> ViewpointsList;
 
         private List<CompanyTruck> CompanyTruckList;
         private List<CompanyTruck> CompanyTruckListDB;

@@ -70,7 +70,7 @@ namespace TS_SE_Tool.Save.Items
 
                         case "param":
                             {
-                                // [fix] the game writes unsigned event params (e.g. 2147483648)
+                                // Event params can exceed int range (e.g. 2147483648), so parse as SaveNumber.
                                 param = SaveNumber.Parse(dataLine);
                                 break;
                             }

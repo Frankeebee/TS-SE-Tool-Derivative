@@ -45,7 +45,7 @@ namespace TS_SE_Tool
         {
             TssetFoldersExist = true;
 
-            string[] folderPaths = new string[] { "libs", "img", "lang", "updater" };
+            string[] folderPaths = new string[] { "libs", "img", "lang" };
 
             foreach (string path in folderPaths)
             {
@@ -231,7 +231,7 @@ namespace TS_SE_Tool
             {
                 IO_Utilities.LogWriter("truck_brands.txt file is missing");
             }
-        }
+}
 
         private void LoadDriverNamesLng()
         {
@@ -239,17 +239,13 @@ namespace TS_SE_Tool
 
             try
             {
-                string[] tempFile = File.ReadAllLines(Directory.GetCurrentDirectory() + @"\lang\Default\" + GameType + "\\driver_names.csv");
-
-                for (int i = 0; i < tempFile.Length; i++)
-                {
-                    string[] tmp = tempFile[i].Split(new char[] { ';' });
-                    DriverNames.Add(tmp[0], tmp[1]);
-                }
+                // 基线在程序集内，lang 下的 CSV 只做覆盖/追加
+                foreach (KeyValuePair<string, string> driverName in DriverNameTable.Build(GameType))
+                    DriverNames.Add(driverName.Key, driverName.Value);
             }
             catch
             {
-                IO_Utilities.LogWriter("truck_brands.txt file is missing");
+                IO_Utilities.LogWriter("driver_names table is missing");
             }
         }
 
@@ -259,8 +255,6 @@ namespace TS_SE_Tool
 
             //=== UI images
 
-            // [custom build] "Download" 图标现阶段暂时隐藏下载入口后仍保留加载，方便将来恢复
-            // Help -> Download 子菜单时无需改动这里。
             imgNames = new string[] { "Language", "github", "SCS", "TMP", "PDF", "YouTube", 
                                         "ProgramSettings", "Settings", "Cross", "Info", "Download",
                                         "Question", "NetworkCloud", "Reload", "EditList",
@@ -482,8 +476,7 @@ namespace TS_SE_Tool
                     IO_Utilities.LogWriter(outputFile + ".txt file is missing");
                 }
             }
-        }
-        //
+}
 
         private void ExportFormControlstoLanguageFile()
         {
@@ -798,9 +791,8 @@ namespace TS_SE_Tool
                     }
 
                     if (decodeAttempt == 5)
-                    {
+{
                         IO_Utilities.LogWriter("Could not decrypt after 5 attempts");
-                        //UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_could_not_decode_file");
                     }
                 }
                 catch
@@ -809,9 +801,8 @@ namespace TS_SE_Tool
                 }
 
                 if ((tempProfileFileInMemory == null) || (tempProfileFileInMemory[0] != "SiiNunit"))
-                {
+{
                     IO_Utilities.LogWriter("Wrongly decoded Profile file or wrong file format");
-                    //UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_file_not_decoded");
 
                     tempProfileFileInMemory = null;
 
@@ -820,14 +811,13 @@ namespace TS_SE_Tool
                     ToggleControlsAccess(false);
                 }
                 else if (tempProfileFileInMemory != null)
-                {
-                    //UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Clear);
+{
                     MainSaveFileProfileData = new SaveFileProfileData();
                     MainSaveFileProfileData.ProcessData(tempProfileFileInMemory);
                 }
             }
 
-            tempProfileFileInMemory = null; //clearmemory
+            tempProfileFileInMemory = null;
         }
 
         private void worker_ProgressChanged(object sender, ProgressChangedEventArgs e)
@@ -841,18 +831,12 @@ namespace TS_SE_Tool
             {
                 SetDefaultValues(false);
                 ToggleMainControlsAccess(true);
-                ToggleControlsAccess(false);
-
-                //UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Clear);
+ToggleControlsAccess(false);
 
                 return;
             }
 
-            // Blocks this build does not parse are normal on a savefile written by a newer game
-            // version (a 1.62 save at version 105 already carries some). They are preserved
-            // verbatim and merged back on write, so this no longer raises a popup: the user has
-            // already confirmed the "untested savefile version" notice when the save was opened
-            // (see CheckSaveInfoData). The distinct types are recorded in info.log instead.
+            // 未知块/属性按原文保留并在写回时合并；仅在 info.log 记录类型。
             if (SiiNunitData.UnidentifiedBlocks.Count > 0)
             {
                 string blockTypes = SiiNunitData.UnidentifiedBlockTags.Count > 0
@@ -864,19 +848,17 @@ namespace TS_SE_Tool
 
             SiiNunitData.NamelessControlList.Sort();
             SiiNunitData.NamelessIgnoreList.Sort();
-            SiiNunitData.UnidentifiedBlocks.Sort();
+SiiNunitData.UnidentifiedBlocks.Sort();
 
             toolStripProgressBarMain.Value = 0;
-            //ClearFormControls(false);
 
             ToggleMainControlsAccess(true);
             ToggleControlsAccess(true);
 
             PopulateFormControls();
 
-            IO_Utilities.LogWriter("Successfully completed work with " + Globals.SelectedSavePath + " save file");
+IO_Utilities.LogWriter("Successfully completed work with " + Globals.SelectedSavePath + " save file");
 
-            //GC
             GC.Collect();
             GC.WaitForPendingFinalizers();
         }
@@ -899,9 +881,8 @@ namespace TS_SE_Tool
             ClearFormControls(false);
 
             ToggleMainControlsAccess(true);
-            ToggleControlsAccess(false);
+ToggleControlsAccess(false);
 
-            //GC
             GC.Collect();
             GC.WaitForPendingFinalizers();
 
@@ -990,14 +971,13 @@ namespace TS_SE_Tool
                 PrepareCompaniesJobWrite();
                 PrepareDriversTrucksWrite();
                 PrepareVisitedCitiesWrite();
+                PrepareViewpointsWrite();
 
                 PrepareUserColors();
 
                 PrintAddedJobs();
 
-                // Serialise first and validate the block structure before touching any file.
-                // A parser that keeps unknown lines used to duplicate the closing brace of a
-                // block, which produced saves the game could not load at all.
+                // 写文件前先序列化并校验块结构。
                 string saveFileText = SiiNunitData.PrintOut(MainSaveFileInfoData.Version.ClampToUInt32());
 
                 if (!IsStructurallyBalanced(saveFileText))
@@ -1048,9 +1028,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Cheap structural check for a serialised savegame: every block opens one brace and
-        /// closes one, plus the outer SiiNunit pair. Unequal counts mean the file would be
-        /// rejected by the game.
+        /// 校验序列化存档的块括号数量：每个块及外层 SiiNunit 各一对，数量不等即结构无效。
         /// </summary>
         private static bool IsStructurallyBalanced(string _text)
         {
@@ -1094,12 +1072,10 @@ namespace TS_SE_Tool
                     {
                         langTag = File.ReadAllLines(lngfile, Encoding.UTF8)[0].Split(new char[] { '[', ']' })[1];
 
-                        //check
                         Regex rgx = new Regex(@"^[a-zA-Z]{2}-[a-zA-Z]{2}$");
 
                         if (!rgx.IsMatch(langTag))
                             continue;
-                        //
 
                         CultureInfo ci = new CultureInfo(langTag, false);
 

@@ -17,10 +17,8 @@ namespace TS_SE_Tool.Save.Items
 
         //v1.62 player vehicles
         //The driven vehicle is the one player.assigned_vehicles names, and its type is written
-        //to player.assigned_vehicles_mode / my_vehicles_mode ("truck", "car" or "bus").
-        //assigned_truck / my_truck below stay "null" in 1.62 saves even while a truck is driven
-        //(verified on the ATS / ETS2 1.62 save samples), they are kept so pre-1.62 savefiles
-        //still read and write the way they used to.
+        // 对应 player.assigned_vehicles_mode / my_vehicles_mode（"truck" / "car" / "bus"）。
+        // assigned_truck / my_truck 在 1.62 存档中为 "null"，保留字段以兼容旧存档。
         internal string my_vehicles_mode { get; set; } = "";
 
         internal List<string> my_vehicles { get; set; } = new List<string>();

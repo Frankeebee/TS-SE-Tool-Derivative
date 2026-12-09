@@ -1,0 +1,873 @@
+﻿[Default]
+buttonAccept;Accept
+buttonAddCustomPath;Add
+buttonAddUserColor;+ slot
+buttonApply;Apply
+buttonCancel;Cancel
+buttonCargoMarketRandomizeCargoCity;Randomize Cargo list
+buttonCargoMarketRandomizeCargoCompany;Randomize Cargo list
+buttonCargoMarketResetCargoCity;Reset Cargo list
+buttonCargoMarketResetCargoCompany;Reset Cargo list
+buttonChooseFolder;Choose folder
+buttonClearColor;Clear
+buttonCloneProfile;Clone profile
+buttonConvoyToolsGPSCurrentPositionCopy;Copy current position
+buttonConvoyToolsGPSCurrentPositionPaste;Paste current position
+buttonConvoyToolsGPSStoredGPSPathCopy;Copy GPS path
+buttonConvoyToolsGPSStoredGPSPathPaste;Paste GPS path
+buttonConvoyToolsGPSTruckPositionMultySaveCopy;Copy truck position from multiple saves
+buttonConvoyToolsGPSTruckPositionMultySavePaste;Create multiple saves with different truck positions
+buttonCopy;Copy
+buttonDBClear;Clear
+buttonDBExport;Export
+buttonDBImport;Import
+buttonEdit;Edit
+buttonEditCPlist;Edit list
+buttonExport;Export
+buttonExportSettings;Export
+buttonFreightMarketAddJob;Add Job to list
+buttonFreightMarketClearJobList;Clear list
+buttonFreightMarketRandomizeCargo;Random
+buttonImport;Import
+buttonImportSettings;Import
+buttonMainAddCustomFolder;Add Custom Folder
+buttonMainCloseSave;Unload
+buttonMainDecryptSave;Decrypt
+buttonMainGameSwitchATS;ATS
+buttonMainGameSwitchETS;ETS2
+buttonMainLoadSave;Load Bus Save
+buttonMainLoadSaveSteamCloud;Disable Steam Cloud
+buttonMainWriteSave;Save
+buttonOK;OK
+buttonPaste;Paste
+buttonPlayerLevelMaximum;MAX >>
+buttonPlayerLevelMinimum;<< MIN
+buttonProfilesAndSavesOpenSaveFolder;Open Folder
+buttonRenameProfile;Rename profile
+buttonReplaceColors;↑↑↑ Replace ↑↑↑
+buttonRestoreProfileBackup;Restore profile Backup
+buttonSave;Save
+buttonSelectFile;Select file ...
+buttonShareTruckTruckDetailsCopy;Copy Bus Details
+buttonShareTruckTruckDetailsPaste;Paste Bus Details
+buttonShareTruckTruckPaintCopy;Copy Paint Settings
+buttonShareTruckTruckPaintPaste;Paste Paint Settings
+buttonShareTruckWholeTruckCopy;Copy All Bus Settings
+buttonShareTruckWholeTruckPaste;Paste All Bus Settings
+buttonUserColorsShareColors;Share colors
+buttonUserCompanyCitiesUnVisit;Unvisit
+buttonUserCompanyCitiesVisit;Visit
+buttonUserCompanyDriversFire;Fire
+buttonUserCompanyDriversHire;Hire
+buttonUserCompanyGaragesBuy;Buy
+buttonUserCompanyGaragesBuyDowngrade;Downgrade
+buttonUserCompanyGaragesBuyUpgrade;Buy and Upgrade
+buttonUserCompanyGaragesSell;Sell
+buttonUserCompanyGaragesUpgrade;Upgrade
+buttonUserTrailerSelectCurrent;Select Current Trailer
+buttonUserTrailerSwitchCurrent;Set as Current Trailer
+buttonUserTruckSelectCurrent;Select Current Bus
+buttonUserTruckSwitchCurrent;Set as Current Bus
+checkBoxCreateBackup;Make backup .zip file
+checkBoxFreightMarketFilterDestination;Filter
+checkBoxFreightMarketFilterSource;Filter
+checkBoxFreightMarketRandomDest;RND
+checkBoxFullCloning;Full save cloning
+checkBoxMutiCloning;Multiple clones
+checkBoxProfilesAndSavesProfileBackups;Backups
+contextMenuStripCompanyDriversEdit;Edit
+contextMenuStripCompanyDriversFire;Fire
+contextMenuStripCompanyDriversHire;Hire
+contextMenuStripFreightMarketJobListDelete;Delete
+contextMenuStripFreightMarketJobListEdit;Edit
+dialogCaptionNoBackwardCompatibility;No Backward Compatibility
+dialogCaptionUnsupportedVersion;Untested savefile version
+dialogTextNoBackwardCompatibility;Savefile version {0} is too OLD.\r\nThis version of the program is not able to work with it.\r\n(You can decrypt save file and manually edit it at any time)
+dialogTextUnsupportedVersion;Savefile version {0} was NOT TESTED.\r\nYou can proceed, but it can DAMAGE savefile AFTER SAVING.\r\nPlease use MANUAL SAVES instead of autosaves in this case!\r\n\r\nDo you want to try and LOAD THIS savefile?
+error_could_not_complete_jobs_loop;Could not complete jobs loop
+error_could_not_decode_file;Program was unable to decode file
+error_could_not_find_file;Program was unable to find file
+error_could_not_write_to_file;Program was unable to write to file
+error_during_importing_db;Error during importing DataBase
+error_exception;Program exception
+error_file_not_decoded;File not decoded
+error_file_was_modified;File was modified by the game
+error_job_parameters_not_filled;Not all job parameters are filled
+error_save_version_not_detected;Save file version was not detected
+error_sql_exception;DataBase exception
+FormAboutBox;About {0}
+FormAddCustomFolder;Edit Custom folders
+FormAIDriverEditor;Driver editor
+FormColorPicker;Colour picker
+FormLicensePlateEdit;License Plate Editor
+FormProfileEditor;Profile manager
+FormProfileEditorRenameCloneCloning;Cloning
+FormProfileEditorRenameCloneRenaming;Renaming
+FormProfileEditorSettingsImportExportExporting;Exporting from {0}
+FormProfileEditorSettingsImportExportImporting;Importing to {0}
+FormProgramSettings;Program Settings
+FormSettings;Settings
+FormShareUserColors;Share User colors
+FormVehicleEditor;Vehicle Editor
+groupBoxDataBase;Database
+groupBoxDriverSkill;Skills
+groupBoxFolderType;Folder type
+groupBoxGameType;Game
+groupBoxImportedColors;Imported colors
+groupBoxMainProfilesAndSaves;Profiles And Saves
+groupBoxOptions;Options
+groupBoxProfilePlayerLevel;Player level
+groupBoxProfileSkill;Skills
+groupBoxProfileUserColors;User colors
+groupBoxProfileUserColorsShort;User colors
+groupBoxSelectFileExporting;Pack into .zip file
+groupBoxSelectFileImporting;Form .zip file
+groupBoxTargetProfileExporting;Put into ...
+groupBoxTargetProfileImporting;Grab from ...
+groupBoxUserTrailerShareTrailerSettings;Share Trailer Settings
+groupBoxUserTrailerTrailer;Trailer
+groupBoxUserTrailerTrailerDetails;Details
+groupBoxUserTruckShareTruckSettings;Share Bus Settings
+groupBoxUserTruckTruck;Bus
+groupBoxUserTruckTruckDetails;Details
+labelCargoMarketCity;City
+labelCargoMarketCompany;Company
+labelCargoMarketSource;Source
+labelCheckUpdatesOnStartup;Check updates on startup
+labelCity;city
+labelCountry;Country
+labelCurrency;Currency
+labelDayShort;D
+labelDistance;Distance
+labelDownloadDescription;You can download latest version from
+labelDriverName;Driver name:
+labelFreightMarketCargo;Cargo
+labelFreightMarketCity;City
+labelFreightMarketCompany;Company
+labelFreightMarketCompanyF;Company
+labelFreightMarketCountryF;Country
+labelFreightMarketDestination;Destination
+labelFreightMarketDistance;Total path length:
+labelFreightMarketFilterMain;Filter
+labelFreightMarketSource;Source
+labelFreightMarketTrailer;Trailer
+labelFreightMarketUrgency;Urgency
+labelHourShort;h
+labelHowtoDescription;How to use it
+labelJobPickupTime;Cargo relevance time
+labelLicensePlate;License plate
+labelLoopEvery;Loop every
+labelnew;new
+labelNewNameCloning;Name(s) for cloned profile(s):
+labelNewNameRenaming;New profile name:
+labelold;old
+labelOr;- OR -
+labelor;or
+labelProfileName;Profile name:
+labelProfileSkill0;Longer Duties
+labelProfileSkill1;Demanding Timetables
+labelProfileSkill2;Premium Service
+labelProfileSkill3;Cushioned Journey
+labelProfileSkill4;Passenger Favourite
+labelProfileSkill5;Ecodriving
+labelSettings;Settings
+labelShowSplashOnStartup;Show splash screen on startup
+labelSupportedGameVersions;Supported game versions
+labelTrailerPartNameBody;Body
+labelTrailerPartNameCargo;Cargo
+labelTrailerPartNameChassis;Chassis
+labelTrailerPartNameWheels;Wheels
+labelTruckDetailsFuel;Fuel
+labelTruckPartNameCabin;Cabin
+labelTruckPartNameChassis;Chassis
+labelTruckPartNameEngine;Engine
+labelTruckPartNameTransmission;Transmission
+labelTruckPartNameWheels;Wheels
+labelUserCompanyCompanyName;Company name
+labelUserCompanyDrivers;Drivers
+labelUserCompanyGarages;Garages
+labelUserCompanyHQcity;HQ city
+labelUserCompanyMoneyAccount;Account money
+labelUserCompanyVisitedCities;Visited cities
+labelUserTrailerLicensePlate;Licence plate
+labelUserTruckLicensePlate;Licence plate
+labelVersion;Version {0} (alpha)
+labelWeight;Weight
+message_database_created;Database structure created.
+message_database_missing_creating_db;Database file is missing. Creating Database...
+message_database_missing_creating_db_structure;Database file is missing. Creating Database structure...
+message_decoding_save_file;Decoding save file...
+message_exporting_database;Exporting DataBase...
+message_file_saved;File saved.
+message_importing_database;Importing DataBase...
+message_loading_save_file;Loading save file...
+message_no_matching_cities;No Cities matching filter settings.
+message_operation_finished;Task complete.
+message_preparing_data;Preparing data...
+message_saving_file;Saving file...
+radioButtonProfileFolderType;Profile folder
+radioButtonRootFolderType;Root folder
+radioButtonSaveFolderType;Save folder
+radioButtonUnknownFolderType;Unknown
+stringCargoContainer;(Container)
+stringDriverShort;D
+stringFormAboutBoxtextBoxDescription;Modified from the original author's source code\r\nOriginal author: LIPtoH <{0}>\r\n{1}\r\n\r\nTools and projects used to create this tool:\r\n\r\n
+stringKilograms;Kilograms
+stringKilometers;Kilometers
+stringKilometersShort;km
+stringLarge;Large
+stringMiles;Miles
+stringMilesShort;mi
+stringNot owned;Not owned
+stringPounds;Pounds
+stringSmall;Small
+stringTiny;Tiny
+stringTrailerShort;T
+stringVehicleShort;V
+stringQuickJobTruckShort;Q
+stringUsersTruckShort;U
+stringInUse;In use
+stringItemMissing;-- NONE --
+stringBodyType;{0}
+stringAxlesCount;Axles - {0}
+stringChainType;{0}
+tabPageCargoMarket;Contract Jobs
+tabPageCompany;Company
+tabPageConvoyTools;Convoy Tools
+tabPageDrivers;Drivers
+tabPageFreightMarket;Tour Jobs
+tabPageGarages;Garages
+tabPageProfile;Profile
+tabPageTrailer;Trailer
+tabPageTruck;Bus
+tabPageVisitedCities;Visited cities
+toolStripMenuItemAbout;About
+toolStripMenuItemCheckUpdates;Check for updates
+toolStripMenuItemCreateTrFile;Make translation
+toolStripMenuItemDownload;Download
+toolStripMenuItemExit;Exit
+toolStripMenuItemHelp;Help
+toolStripMenuItemLanguage;Language
+toolStripMenuItemLocalPDF;Local PDF file
+toolStripMenuItemProgram;Program
+toolStripMenuItemProgramSettings;Program settings
+toolStripMenuItemSettings;Settings
+toolStripMenuItemTutorial;How to use it
+toolStripMenuItemYouTubeVideo;YouTube Video
+tooltipbuttonADR0;Explosives
+tooltipbuttonADR1;Gases
+tooltipbuttonADR2;Flammable liquids
+tooltipbuttonADR3;Flammable solids
+tooltipbuttonADR4;Toxic and infectious substances
+tooltipbuttonADR5;Corrosive substances
+tooltipbuttonPlayerLevelMaximum;Level 100
+tooltipbuttonPlayerLevelMinimum;0 level
+tooltipbuttonProfilesAndSavesEditProfile;Profile manager
+tooltipbuttonProfilesAndSavesRefreshAll;Refresh
+tooltipbuttonProfilesAndSavesRestoreBackup;Restore from Backup
+tooltipbuttonSkill;{0} level
+tooltipbuttonTrailerElRepair;Repair this part
+tooltipbuttonTrailerLicensePlateEdit;Edit License plate
+tooltipbuttonTrailerRepair;Repair whole trailer
+tooltipbuttonTruckElRepair;Repair this part
+tooltipbuttonTruckLicensePlateEdit;Edit License plate
+tooltipbuttonTruckReFuel;Refuel the bus
+tooltipbuttonTruckRepair;Repair whole bus
+tooltipbuttonUserCompanyGaragesManage;Manage
+tooltipcomboBoxPrevProfiles;[L] - Local saves\r\n[S] - Steam (only load)\r\n[C] - Custom
+tooltiplabelJobPickupTime;How much time till cargo will disapeare from market\r\n(adds for every cargo)
+tooltipprofileSkillsPanel0;ADR
+tooltipprofileSkillsPanel1;Long Distance
+tooltipprofileSkillsPanel2;High Value Cargo
+tooltipprofileSkillsPanel3;Fragile Cargo
+tooltipprofileSkillsPanel4;Just-In-Time Delivery
+tooltipprofileSkillsPanel5;Ecodriving
+panelShareColorsHelpDragDrop;Use [Drag & Drop] to move imported colors [One by one] or as a [Group] into the palette.
+buttonUserCompanyGaragesSelectAll;Select All
+buttonUserCompanyGaragesUnSelectAll;Unselect All
+buttonUserCompanyDriversSelectAll;Select All
+buttonUserCompanyDriversUnSelectAll;Unselect All
+buttonUserCompanyCitiesSelectAll;Select All
+buttonUserCompanyCitiesUnSelectAll;Unselect All
+partname_none;None
+partname_overweight;Overweight
+ui_ok;OK
+ui_cancel;Cancel
+ui_save;Save
+ui_apply;Apply
+ui_edit;Edit
+ui_delete;Delete
+ui_clear;Clear
+ui_close;Close
+ui_export;Export
+ui_import;Import
+ui_prepare;Prepare
+ui_download;Download
+ui_checking_for_updates;Checking for updates
+ui_select_all;Select All
+ui_unselect_all;Unselect All
+ui_drivers;Drivers
+ui_garages;Garages
+ui_trucks;Trucks
+ui_trailer;Trailer
+ui_truck;Truck
+ui_company;Company
+ui_city;City
+ui_country;Country
+ui_details;Details
+ui_filter;Filter
+ui_skills;Skills
+ui_hire;Hire
+ui_fire;Fire
+ui_description;Description
+ui_version;Version
+ui_product_name;Product Name
+ui_copyright;Copyright
+ui_supported_game_versions;Supported game versions
+ui_aboutbox;AboutBox
+ui_settings;Settings
+ui_local_pdf;Local PDF
+ui_color_picker;Color Picker
+ui_choose_folder;Choose folder
+ui_folder_type;Folder type
+ui_unknown;Unknown
+ui_user_colors;User colors
+ui_license_plate;License plate
+ui_expand_help;Expand help
+ui_work_in_progres;Work In Progres
+ui_work_in_progress;Work In Progress
+ui_saved_items;Saved items
+ui_items_to_sort;Items to sort
+ui_saving_content_after_garages_sell;Saving content after Garages Sell
+ui_slot;+ slot
+ui_add_job_to_list;Add Job to list
+ui_randomize_cargo_list;Randomize Cargo list
+ui_reset_cargo_list;Reset Cargo list
+ui_updater_exe_doesn_t_exist;Updater.exe doesn't exist
+ui_close_application;Close Application
+ui_do_you_really_want_to_close_down_application;Do you really want to close down application?
+ui_copy_paint_settings;Copy Paint Settings
+ui_paste_paint_settings;Paste Paint Settings
+ui_copy_truck_datails;Copy Truck Datails
+ui_paste_truck_datails;Paste Truck Datails
+ui_copy_all_truck_settings;Copy All Truck Settings
+ui_paste_all_truck_settings;Paste All Truck Settings
+buttonShareTrailerTrailerDetailsCopy;Copy Trailer Datails
+buttonShareTrailerTrailerDetailsPaste;Paste Trailer Datails
+buttonShareTrailerTrailerPaintCopy;Copy Paint Settings
+buttonShareTrailerTrailerPaintPaste;Paste Paint Settings
+buttonShareTrailerWholeTrailerCopy;Copy All Trailer Settings
+buttonShareTrailerWholeTrailerPaste;Paste All Trailer Settings
+ui_collapse_help;Collapse help
+ui_switching_game;Switching game
+ui_savefile_not_saved_do_you_want_to_discard_changes_and_switch_game_type;Savefile not saved. Do you want to discard changes and switch game type?
+ui_download_and_update;Download && Update
+ui_new_version_click_download;New version {0} available!{1}Click on Download to update.
+ui_checking_file;Checking file...
+ui_hash_not_matching;Hash not matching!
+ui_ready_for_update;Ready for update.
+ui_msg_download_failed;Unable to download new version. Try later or download new version manually.
+ui_cap_download_failed;Download failed
+ui_starting_updater;Starting Updater
+ui_msg_updater_missing_multiline;Unable to find Updater.exe.{0}Please update manually.{0}New version located in Updater folder.
+ui_cap_updater_missing;Updater not exist. Manual update
+ui_updater_missing;Updater.exe doesn't exist
+ui_update_on_exit;You can now finish your work.{0}Update will start on exit.
+ui_msg_updater_missing;Unable to find Updater.exe. Please update manually. New version located in Updater folder.
+ui_cap_file_not_exist;File not exist
+ui_new_version_available;New version {0} available!
+ui_latest_version;You are using latest version!
+ui_download_and_repair;Download && Repair
+ui_hello_developer;Hello developer =)
+ui_cannot_check_for_updates;Cannot check for updates!
+ui_downloading;Downloading...
+ui_checking;Checking 
+ui_lacking_files_getting_link;Your version lacking important files!{0}Getting link 
+ui_getting_restore_link;Getting a link to restore important files
+ui_new_version_available_download;New version {0} available!{1}(Download)
+ui_latest_version_repair;You are using latest version!{0}(Repair)
+ui_lacking_files_repair;Your version lacking important files!{0}(Repair)
+ui_no_save_folders;Standart Save folders does not exist for this game - {0}.{1}{2}{1}Check game installation, Start game and Refresh profiles list or Add Custom paths.
+ui_make_blank_translation;Make Blank translation for system language ({0})
+ui_restore_backup_msg;Restoring from backup file will overwrite existing save file.{0}Select: Yes - Overwrite | No - Swap files | Cancel - Abort restoring.
+ui_restore_backup_cap;Restoring Save file from Backup
+ui_garage_drivers_trucks_msg;Do you want to save Drivers and Trucks from sold garages?
+ui_garage_drivers_trucks_cap;Attention! Loosing content
+ui_no_valid_profiles_msg;Please select another folder
+ui_no_valid_profiles_cap;No valid profiles found
+ui_company_name_empty_msg;Company name is empty.{0}It must contain at least 1 letter. 
+ui_company_name_empty_cap;Company name
+ui_gps_position_copied;Truck GPS position has been copied.
+ui_gps_position_inserted;Truck GPS position has been inserted.
+ui_wrong_truck_gps_data;Wrong data. Expected Truck GPS data but{0}{1}{0}was found.
+ui_decoding_failed;Something gone wrong with decoding.
+ui_gps_path_copied;GPS Path data has been copied.
+ui_gps_path_inserted;GPS Path data has been inserted.
+ui_wrong_gps_path_data;Wrong data. Expected GPS Path data but{0}{1}{0}was found.
+ui_paint_copied;Paint data has been copied.
+ui_paint_inserted;Paint data  has been inserted.
+ui_wrong_paint_data;Wrong data. Expected Paint data but{0}{1}{0}was found.
+ui_missing_manual_msg;Missing manual. Try to repair via update
+ui_missing_manual_cap;HowTo.pdf not found
+ui_file_saved_msg;File saved
+ui_file_saved_cap;Saving
+ui_close_app_cap;Close Application
+ui_close_app_unsaved_msg;You have unsaved changes.{0}Do you really want to close down application?
+ui_close_app_unsaved_cap;Close Application without saving changes
+ui_unidentified_blocks_msg;Some of the blocks in save file was not recognized and it may affect Program behavior.{0}{0}Please contact Developer via e-mail <{1}>{0}{0}Information can be found in error.log file.
+ui_unidentified_blocks_cap;Unidentified blocks in save file
+labelDriverSkill0;ADR
+labelDriverSkill1;Long Distance
+labelDriverSkill2;High Value Cargo
+labelDriverSkill3;Fragile Cargo
+labelDriverSkill4;Just-In-Time Delivery
+labelDriverSkill5;Ecodriving
+tooltipdriverSkillsPanel0;ADR
+tooltipdriverSkillsPanel1;Long Distance
+tooltipdriverSkillsPanel2;High Value Cargo
+tooltipdriverSkillsPanel3;Fragile Cargo
+tooltipdriverSkillsPanel4;Just-In-Time Delivery
+tooltipdriverSkillsPanel5;Ecodriving
+checkSCSForumToolStripMenuItem;Check SCS Forum
+checkTMPForumToolStripMenuItem;Check TMP Forum
+checkBoxControls;Controls
+checkBoxConfig;Gameplay
+checkBoxConfigLocal;Audio settings
+checkBoxShifterLayouts;Shifter layouts
+checkBoxChooseFileOption;Use file
+groupBoxSettings;Settings
+groupBoxTargetProfile;Target profile
+labelNewName;New Name
+ui_profile_restore_msg;Restoring from backup file will overwrite existing file.{0}Select: Yes - Overwrite | No - Swap files | Cancel - Abort restoring.
+ui_profile_restore_cap;Restoring Profile from Backup
+tooltiplabelHelpText;- Open game.\r\n- In "Main menu" select\r\n- "Edit profile"\r\n- Turn off "Use Steam Cloud"\r\n- "Apply" changes.\r\n- "Continue game" in order to move save files.
+stringProfileTruckingSinceFormat;Trucking since: {0}
+stringProfileLevelFormat;{0} (Level {1})
+stringProfileDistanceFormat;Distance driven: {0} km
+stringProfileRoadsExploredFormat;Roads explored: {0}%
+stringProfileDeliveriesFormat;Deliveries finished: {0}
+stringProfileGaragesFormat;Owned Garages: small: {0}, large: {1}
+stringProfileTrucksFormat;Owned Trucks: {0}
+stringProfileTrailersFormat;Owned Trailers: {0}
+stringProfileGameTimeFormat;Total game time spent: {0} day(s) {1} hour(s)
+stringProfilePlayingTimeFormat;Playing time: {0} h {1} min
+stringPlayerLevelNameNewbie;Newbie
+stringPlayerLevelNameEnthusiast;Enthusiast
+stringPlayerLevelNameWorkhorse;Workhorse
+stringPlayerLevelNameEntrepeneur;Entrepeneur
+stringPlayerLevelNameMaster;Master
+stringPlayerLevelNameInstructor;Instructor
+stringPlayerLevelNameElite;Elite
+stringPlayerLevelNameKingoftheRoad;King of the Road
+stringPlayerLevelNameLegend;Legend
+stringPlayerLevelNameDivineChampion;Divine Champion
+stringBusAtsUnsupported;Not supported yet
+buttonSpecialThanks;Special Thanks
+messageUnderDevelopment;Work In Progress
+labelWorkInProgressCargoMarket;Work In Progress
+labelWorkInProgressConvoyTools;Work In Progress
+bcWorkInProgress;Work In Progress
+bcBusNoDrivers;Hired drivers are not available in 1.62 bus mode
+bcCarNoDrivers;Hired drivers are not available in 1.62 car mode
+bcBusDriversHint;Bus profiles have no driver data. Hire / fire is disabled because writing drivers would make the save unloadable.
+bcCarDriversHint;Car profiles have no driver data. Hire / fire is disabled because writing drivers would make the save unloadable.
+bcTabDispatchMarket;Dispatch Market
+bcTabTouristJobs;Tourist Jobs
+bcSetCurrentBus;Set as Current Bus
+bcTooltipPassengerSatisfaction;Passenger satisfaction (edit by leg)
+bcTooltipSetCurrentBus;Set the selected bus as the current vehicle
+bcCarTooltipCargoDamage;Cargo info / damage (click to repair cargo)
+bcNoBusesSuffix; (no buses)
+bcNoSaveLoaded;No save loaded
+bcColBus;Bus
+bcColCar;Car
+bcColLicensePlate;License plate
+bcColStatus;Status
+bcColCity;City
+bcColMileage;Mileage
+bcOwnedBusesFormat;{0} buses owned
+bcUnknownVehicleType;Unrecognized vehicle type
+bcNoOwnedBuses;No owned buses in this save
+bcStateCurrent;Current
+bcStateNotParked;Not parked
+bcStateInGarage;In garage
+bcStateInCity;In city
+bcGarageHintBusLine1;Current = the bus being driven; In garage = parked in a city where you own a garage;
+bcGarageHintBusLine2;In city = parked in a city without your garage; Not parked = no parking position for this vehicle in the save.
+bcGarageHintCarLine1;Current = the car being driven; In garage = parked in a city where you own a garage;
+bcGarageHintCarLine2;In city = parked in a city without your garage; Not parked = no parking position for this vehicle in the save.
+bcLoadBusSave;Load Bus Save
+bcLoadCarSave;Load Car Save
+bcNoLevelSystem;No level system (rated by transport record)
+bcErrNoBusSelected;No valid bus selected.
+bcErrQuickJobBus;This vehicle is lent by the current bus job ([Q]) and does not belong to the player, so it cannot be set as the current bus.
+bcErrNoVehicleSlots;The save has no vehicle slots (player_vehicles).
+bcErrNoCurrentSlot;No slot found for the currently driven vehicle. Drive a bus once in the game first.
+bcErrSlotEmpty;The current slot holds no vehicle, so the bus to replace is unknown.
+bcErrAssignFailed;Failed to write player.assigned_vehicles.
+bcSatFormTitle;Passenger satisfaction editor (by leg)
+bcSatKindLoading;Job type: reading...
+bcSatKindNone;Job type: no job
+bcSatKindWithDetail;Job type: {0} ({1})
+bcSatKindOnly;Job type: {0}
+bcSatColLeg;Leg
+bcSatColRoute;From → To
+bcSatColStatus;Status
+bcSatColPassengers;Passengers
+bcSatColSatisfaction;Satisfaction
+bcSatColNote;Note
+bcSatChineseCities;Show Chinese city names (experimental)
+bcSatSelectLeg;Select a leg in the list
+bcSatFaceGreen;Green face
+bcSatFaceYellow;Yellow face
+bcSatFaceOrange;Orange face
+bcSatFaceRed;Red face
+bcSatFaceUnitFormat;One passenger = {0:0.0}%
+bcSatSumZero;Total 0 / 0 passengers
+bcSatPreviewZero;Satisfaction 0.0%
+bcSatLegendLine1;Leg satisfaction = the mean of its passengers: the current leg uses the passengers on board, completed legs use the ones who got off there, tourist jobs use the whole group.
+bcSatLegendLine2;Green → happy (satisfied), yellow → average, orange → unhappy, red → angry. The four faces must add up to this leg's passenger count; all green = 100%.
+bcSatBtnAverage;Use current ratio
+bcSatBtnVerify;Verify counts
+bcSatBtnAllHappy;All green (happy)
+bcSatBtnAllAngry;All red (angry)
+bcSatBtnClear;Discard all changes
+bcSatBtnCancel;Cancel
+bcSatBtnApply;Apply
+bcSatPosition;Legs: {0} ({1} waypoints)   Current leg: {2} / {3}   {4} ({5})
+bcSatPositionNoCurrent;Legs: {0} ({1} waypoints)   Current leg: none (the job reached its last stop and is not settled yet)
+bcSatTotals;On board {0} · current leg satisfaction {1:0.0}% · completed {2} / not started {3}
+bcSatPassengerCount;{0} passengers
+bcSatRowDataMissing;Leg data missing
+bcSatNotStarted;Not started
+bcSatRowNoEditablePassengers;No editable passengers
+bcSatRowEditedSuffix; · edited
+bcSatTipStarting;Starting satisfaction: 
+bcSatTipRecorded;Recorded leg score: 
+bcSatTipMean;Passenger mean: 
+bcSatTipMeanValue;{0:0.0}% ({1} passengers)
+bcSatPassengers;Passengers
+bcSatWhoFormat;{0} · {1} {2} passengers
+bcSatEditorTitle;Edit: {0}   {1} ({2})
+bcSatEditorTitleLocked;{0}   {1}: {2}{3}, not editable
+bcSatSumFormat;{0}Total {1} / {2} passengers
+bcSatPreviewFormat;Estimated satisfaction {0:0.0}%
+bcSatApplyStaged;Apply ({0} legs)
+bcSatNoSave;No save loaded.
+bcSatNoActiveJob;No bus job is in progress in this save. Passenger satisfaction can only be edited while a job is running.
+bcSatJobBlockMissing;Bus job block not found ({0}).
+bcSatNoStops;The current bus job has no stop data.
+bcSatStageBlockMissing;Leg data block not found
+bcSatUnsupportedKind;This job type cannot be edited yet
+bcSatNoOnboardCurrent;No passengers on board for the current leg
+bcSatNoAlighting;No passengers got off on this leg
+bcPassengerSourceOnboard;Passengers on board
+bcPassengerSourceAll;All passengers
+bcPassengerSourceAlighted;Passengers who got off this leg
+bcPassengerSourceOnboardNoAlight;Passengers on board (nobody got off on this leg)
+bcSatTitle;Passenger satisfaction
+bcSatNoJob;Passenger satisfaction (no job in progress)
+bcSatLegOf;Leg {0}/{1}
+bcSatLegTotal;{0} legs
+bcSatLegIndex;Leg {0}
+bcSatStateCompleted;Completed
+bcSatStateInProgress;In progress
+bcKindNone;No job
+bcKindQuickJob;Quick job
+bcKindQuickJobDetail;Company provides the bus
+bcKindCompanyJob;Company job
+bcKindCompanyJobDetail;Drives your own bus
+bcKindTouristJob;Tourist job
+bcKindTouristJobDetail;Round trip to a viewpoint
+bcKindUnknown;Unrecognized job
+bcSatUnknownKindMessage;Unrecognized bus job type (job_type = {0}). Editing stays disabled to avoid corrupting the save.
+bcSatErrNoEdits;No legs to write.
+bcSatErrNegativeFaces;Face counts cannot be negative.
+bcSatErrLegMissing;Leg {0} not found.
+bcSatErrLegNotEditable;Leg {0} cannot be edited: {1}
+bcSatErrFaceTotalMismatch;Leg {0}: the four faces add up to {1} passengers, but this leg has {2}. They must match.
+bcSatErrPassengerBlockMissing;Passenger block not found ({0}).
+bcSatErrWriteFailed;Failed to write passenger satisfaction ({0}).
+bcSatViewpointSuffix; (viewpoint)
+bcSatVerifyNoLegs;There are no legs to verify.
+bcSatVerifyPass;Verified: the four faces of leg {0} add up to {1}, matching the {1} passengers of this leg.
+bcSatVerifyMismatch;Count mismatch: the four faces of leg {0} add up to {1}, but this leg has {2} passengers ({3} off). Use "Use current ratio" to redistribute, or adjust manually and apply again.
+bcSatApplyMismatch;Leg {0} ({1}): the four faces add up to {2} passengers, but this leg has {3}. They must match.
+bcSatDialogTitle;Passenger satisfaction editor
+bcJobEmptySlot;(empty slot)
+bcJobWaypoints;Waypoints
+bcJobClose;Close
+bcJobSuccessHeader;Job generated successfully. The following fields were added:
+bcJobFieldType;Type: 
+bcJobKindTourist;Tourist
+bcJobKindContract;Contract
+bcJobFieldSource;Source stop: 
+bcJobFieldViewpoint;Viewpoint: 
+bcJobFieldWaypoints;Waypoints: 
+bcJobFieldStops;Stops: 
+bcJobFieldDeparture;Departure: 
+bcJobFieldArrival;Arrival: 
+bcJobFieldReward;Reward: 
+bcJobFieldVehicle;Bus: 
+bcJobFieldTips;Notes:
+bcJobSearchCity;Search city
+bcJobSourceStop;Source stop
+bcJobRefresh;Refresh
+bcJobColType;Type
+bcJobColRoute;Route
+bcJobColStops;Stops
+bcJobColDeparture;Departure
+bcJobColArrival;Arrival
+bcJobColReward;Reward
+bcJobAddTourist;Add tourist job
+bcJobAddContract;Add contract job
+bcJobRemoveSelected;Remove selected
+bcJobLoadSaveFirst;Load a bus save first
+bcJobSummary;{0} jobs{1}
+bcJobSummaryExpired;, {0} expired
+bcJobExpired;Expired
+bcJobDays;{0} days
+bcJobHours;{0} hours
+bcJobErrNoSave;Load an ETS2 1.62 bus save first.
+bcJobErrNoSource;Select a source stop first.
+bcJobErrGenerateFailed;Generation failed: 
+bcJobResultTitle;Job generation result
+bcJobErrNoSelection;Select a job in the list first.
+bcJobConfirmDelete;Delete this job? The slot becomes empty and the game refills it on the next refresh.
+bcJobDialogTitle;Tourist / contract jobs
+bcJobViewpoint;Viewpoint
+bcJobDestination;Destination
+bcJobAdd;Add
+bcJobRemoveLast;Remove last
+bcJobClear;Clear
+bcJobLongLife;Long-lived (so the game does not refresh it away)
+bcJobGenerate;Generate
+bcJobCancel;Cancel
+bcJobErrDuplicateStop;This stop is already on the route.
+bcJobErrTooManyStops;A route takes at most {0} destinations (10 stops including the final one).
+bcJobNoDestination;No destination selected yet.
+bcJobEstimatePrefix;Estimated distance: 
+bcJobEstimateUnknown; ({0} legs cannot be estimated and are counted as 300 km)
+bcJobErrSelectViewpoint;Select a viewpoint.
+bcJobErrAddDestination;Add at least one destination.
+bcBusLevel0;Coach Cadet
+bcBusLevel1;Depot Trainee
+bcBusLevel2;Line Driver
+bcBusLevel3;Route Captain
+bcBusLevel4;Fleet Veteran
+bcBusLevel5;Instructor Driver
+bcBusLevel6;Depot Elite
+bcBusLevel7;Highway Master
+bcBusLevel8;Legendary Busman
+bcBusLevel9;Divine Coach
+bcCarQuickJobNotice;This vehicle is lent by the current car job ([Q]) and does not belong to the player, so it cannot be set as the current car. Buy this car in the game first.
+bcBusQuickJobNotice;This vehicle is lent by the current bus job ([Q]) and does not belong to the player, so it cannot be set as the current bus. Buy this bus in the game first.
+bcSetCurrentCar;Set as Current Car
+bcSaveUnidLine1;This save was written by version {0}, which is newer than the version this program fully supports ({1}), so it contains data blocks this program cannot recognize yet.
+bcSaveUnidReason;Reason: a newer game version added or changed the block structure and this program has no parser for it yet.
+bcSaveUnidHandling;Handling: these blocks are kept as they are and written back, so nothing is lost or corrupted - only the features that depend on them stay unavailable for now.
+bcSaveUnidTypesHeader;Unidentified block types:
+bcSaveUnidHelp;If you run into an error, please send errorlog.log to the developer <{0}>.
+bcSaveUnidTitle;Unidentified blocks in save file
+bcSaveStructLine1;The structural check before writing failed (block braces are unbalanced).
+bcSaveStructLine2;The save was aborted to protect the file; the original file was not modified.
+bcSaveAborted;Save aborted
+bcRawMinimum;The raw data must contain at least the block header line and the closing "}".
+bcRawHeaderPrefix;The header line must start with "car_job_log_entry : <name> {".
+bcRawHeaderEndsWith;The header line must end with "{".
+bcRawHeaderMissingName;The header line is missing ": <name>".
+bcRawNameMustStay;The header record name must stay {0} (it is {1}).
+bcRawLastLine;The last line must be "}".
+bcRawExtraBrace;Unbalanced braces: an extra "}".
+bcRawMissingBraces;Unbalanced braces: {0} closing "}" missing.
+bcSatStateNotStarted;Not started
+bcCarRecGroup;Transport history
+bcCarLoadSaveTooltip;In game version 1.62 the Chinese name is “passenger car”; the tool keeps the common name “car”.
+bcCarRecSummaryEmpty;Courier rating -- · 0 transports
+bcCarRecSummaryFormat;Courier rating {0:0.0} / 5.0 (last {1}) · {2} transports
+bcCarRecBonusEmpty;Estimated bonus --
+bcCarRecColStars;Rating
+bcCarRecColJob;Job
+bcCarRecColDay;Day
+bcCarRecColFrom;From
+bcCarRecColTo;To
+bcCarRecColDistance;Distance
+bcCarRecColDuration;Duration
+bcCarRecColIncome;Income
+bcCarRecHintReadOnly;Read-only mode: the records are shown for reference only.
+bcCarRecHintEdit;Edit mode: double-click a record to change its rating or its raw data.
+bcCarRecSwitchToKm;Show km
+bcCarRecSwitchToMiles;Show mi
+bcCarRecUnitTooltip1;Switches the unit of the Distance column only (miles mi / kilometres km).
+bcCarRecUnitTooltip2;It is independent of the unit setting of the other pages and defaults to miles as ATS does.
+bcCarRecEditStart;Experimental Edit
+bcCarRecEditExit;Exit Edit Mode
+bcCarRecEditTooltip1;Once enabled, double-click a record to change its rating and satisfaction values, or to edit the complete raw data of the record.
+bcCarRecEditTooltip2;Editing save fields directly can corrupt the save; back it up first.
+bcCarRecNoRecords;No transports yet
+bcCarRecBonusStreak;Consecutive perfect transports (five stars): {0} · {1} in total
+bcCarRecBonusRating;Base bonus of the current rating (last {0} transports): {1:+0.0;-0.0;0.0}%
+bcCarRecBonusPerfect;Extra perfect-transport bonus (five-star streak): {0:+0.0;-0.0;0.0}%
+bcCarRecBonusTotal;Total extra bonus: {0:+0.0;-0.0;0.0}%
+bcCarRecTipDay;Day {0}  {1}
+bcCarRecTipJob;Job: {0}{1}
+bcCarRecTipQuickJob; (quick job)
+bcCarRecTipDistance;Distance: {0} (planned {1})
+bcCarRecTipDuration;Duration: {0} (h:mm)
+bcCarRecTipRating;Rating (rating_lvl): {0}/5 · satisfaction cargo {1}/2 · time {2}/2 · vehicle {3}/2
+bcCarRecTipIncome;Income: {0} (game estimate {1})
+bcCarRecTipCargoDamage;Cargo damage: {0:0.0}% (historical record, cannot be repaired)
+bcCarRecTipVehicle;Vehicle: 
+bcCarRecRiskCaption;Warning - Experimental Edit
+bcCarRecRiskLine1;"Experimental Edit" directly modifies raw fields in your save file (car_job_log_entry), bypassing game validation.
+bcCarRecRiskLine2;Double-click an entry to edit its star rating and three satisfaction metrics, or directly edit the entry's complete raw data (the actual text in the save file, containing all fields). Raw data will overwrite the entire entry block—only modify fields you recognize.
+bcCarRecRiskLine3;Incorrect edits may corrupt your save file (preventing it from loading), cause glitched delivery logs, or break star rating statistics. If you are unfamiliar with the game's save file structure, do NOT use this feature.
+bcCarRecRiskLine4;Backing up your save in this tool first is strongly recommended. After applying changes, you must also click “Save” on the main screen.
+bcCarRecRiskQuestion;Are you sure you want to enable Edit Mode?
+bcCarRecRawNotWritten;The raw data was not written back:
+bcCarRecRawInvalid;Invalid raw data
+bcCarRecRawMissing;The raw block of this transport record was not found in the save; nothing was changed.
+bcCarRecEditCaption;Edit transport record
+bcCarCargoDamage;Cargo damage
+bcCarRepairCargoTooltip;Repair cargo: set the cargo damage of the running transport job to zero
+bcCarRepairAllTooltip;Repair this car and the cargo damage
+bcCarCurrent;Player's current car
+bcCarSetCurrent;Set as current car
+bcCarSwitchTooltip;Set the selected car as the driven vehicle
+bcCarQuickJobTooltip;This vehicle is provided by the job (quick job), not owned by the player, so it cannot be set as the current car
+bcCarCopyAll;Copy all car settings
+bcCarPasteAll;Paste all car settings
+bcCarCopyData;Copy car data
+bcCarPasteData;Paste car data
+bcCarShareGroup;Share car settings
+bcCarNoSelection;No valid owned car is selected.
+bcCarNoVehicleSlots;The save has no vehicle slots (player_vehicles).
+bcCarNoUsableSlot;No usable vehicle slot was found; drive the car in the game once first.
+bcCarAssignFailed;Failed to write player.assigned_vehicles.
+bcCarGarageSummary;Owned cars: {0}
+bcCarUnknownModel;Unknown model
+bcCarStateCurrent;Current
+bcCarStateUnparked;Not parked
+bcCarStateInGarage;Parked in garage
+bcCarStateInCity;Parked in city
+bcCarNoOwnedCars;No owned cars in the save
+bcCarCargoNoJob;No running job
+bcCarCargoZero;Cargo damage 0%
+bcCarCargoPercent;Cargo damage {0:0.0}%
+bcCarRepairNoJob;There is no running car transport job, the cargo cannot be repaired.
+bcCarRepairCargoCaption;Repair cargo
+bcCarCargoDetailJob;Job: {0}
+bcCarCargoDetailDistance;Planned distance: {0}    Driven: {1}
+bcCargoDlgTitle;Cargo info
+bcCargoDlgCargo;Cargo: {0}
+bcCargoDlgRoute;Route: {0}
+bcCargoDlgDamageCaption;Cargo damage
+bcCargoDlgNoJob;There is no running car transport job.
+bcCargoDlgClose;Close
+bcCargoDlgRepair;Repair cargo (damage to zero)
+bcCargoDlgDamageNone;Cargo damage: --
+bcCargoDlgDamageZero;Cargo damage 0% (cargo intact)
+bcCargoDlgDamagePercent;Cargo damage {0:0.0}%
+bcCargoDlgNoJobNoChange;No running transport job was found; nothing was changed.
+bcCargoDlgRepaired;Cargo repaired, damage is zero. Click “Save savefile” on the main page.
+bcRecEdTitle;Edit transport record
+bcRecEdHeader;Transport record
+bcRecEdFields;Quick fields (written to the matching lines of the raw data below)
+bcRecEdRating;Rating (0-5)
+bcRecEdCargoSat;Cargo damage satisfaction (0-2)
+bcRecEdTimeSat;Time satisfaction (0-2)
+bcRecEdCarSat;Vehicle condition satisfaction (0-2)
+bcRecEdRawCaption;Raw data (the complete text of this record in the save, {0} lines)
+bcRecEdWarning1;The raw data replaces the whole record: field names, indentation and quotes are written back in the save format.
+bcRecEdWarning2;The game does not validate it and a wrong edit can make the save unloadable; afterwards click “Save savefile” on the main page.
+bcRecEdApply;Apply
+bcRecEdCancel;Cancel
+bcRecEdRawInvalid;Invalid raw data
+bcRecEdRawEmpty;The raw data cannot be empty.
+bcDispOrigin;Origin
+bcDispFilter;Filter
+bcDispRefresh;Refresh
+bcDispColCargo;Cargo
+bcDispColFrom;From
+bcDispColTo;To
+bcDispColDistance;Distance
+bcDispColCar;Vehicle
+bcDispColExpires;Expires
+bcDispAddCargo;Add cargo
+bcDispRemoveSelected;Delete selected
+bcDispAllSources;All origins
+bcDispAnomaly;Anomalies
+bcDispNoSave;Load an ATS car save first
+bcDispNoOffers;No car cargo offers in the save
+bcDispNoMatch;No offers match the filter
+bcDispSummary;{0} offers / showing {1} · {2} free slots · {3} expired
+bcDispTipCargo;Cargo: 
+bcDispTipCargoId;Cargo id: 
+bcDispTipJobId;Job id: 
+bcDispTipSource;Origin: 
+bcDispTipTarget;Destination: 
+bcDispTipDistance;Distance: 
+bcDispTipCar;Vehicle: 
+bcDispTipExpires;Expires: 
+bcDispTipUrgent;Urgent: 
+bcYes;Yes
+bcNo;No
+bcDispNoSaveVersion;Load an ATS 1.62 car save first.
+bcDispCaption;Dispatch market
+bcDispNoReference;The save has no car offers to copy from, so no new cargo offer can be generated.
+bcDispWritten;Wrote {0} of {1} cargo offers.
+bcDispFailuresHeader;Failure reasons:
+bcDispResultCaption;Job generation result
+bcDispSelectRow;Select a job in the list first.
+bcDispDeleteConfirm;Delete this job? Its slot becomes free again and the game refills it on the next refresh.
+bcDispExpired;Expired
+bcDispLongTerm;Long-term
+bcDispDaysHoursMins;{0} days {1} h {2} min
+bcDispDaysMins;{0} days {1} min
+bcDispHoursMins;{0} h {1} min
+bcDispHours;{0} h
+bcDispMins;{0} min
+bcDispAddTitle;Add car cargo offers
+bcDispCountry;Country/Region
+bcDispCompany;Company
+bcDispCity;City
+bcDispCargo;Cargo
+bcDispDestination;Destination
+bcDispRandom;Random
+bcDispFilterSource;Filter origin
+bcDispFilterTarget;Filter destination
+bcDispAddToList;Add job to list
+bcDispRandomize;Randomize cargo
+bcDispReuseExpired;Reuse expired offers when no free slot
+bcDispWriteSave;Write to save
+bcDispClearList;Clear list
+bcDispClose;Close
+bcDispAll;All
+bcDispPickRoute;Select the complete origin and destination first.
+bcDispPickCargo;Select a cargo first.
+bcDispCargoIncomplete;The cargo definition is incomplete, select it again.
+bcDispCannotAdd;Cannot add: {0}
+bcDispNoSourceCities;No origin city is available under the current filter. Set “Country/Region” or “Company” back to “All” and then randomize again.
+bcDispAddFirst;Add the job to the list first.
+bcDispNotEnoughSlots;Only {0} free slots are left, which is not enough for {1} jobs. Reduce the number of jobs or tick “Reuse expired offers when no free slot”.
+bcJobEmptyRequest;Empty request
+bcJobNoSource;Origin missing
+bcJobNoTarget;Destination missing
+bcJobSameEnds;Origin and destination must differ
+bcJobNoCargo;Cargo missing
+bcJobNoDefinition;Job definition missing
+bcJobNoCar;Vehicle missing
+bcJobDistance;Distance must be greater than 0
+bcJobSourceNotInSave;Origin is not in the current save: {0}
+bcJobTargetNotInSave;Destination is not in the current save: {0}
+bcJobCarNotInSave;Vehicle is not in the current save: {0}
+bcJobCargoJobNotInSave;Cargo / job pair is not in the current save: {0} + {1}
+bcJobNoFreeSlot;No free slot is available (the game always keeps 1000 offer blocks)
+bcJobReusedExpired;Reused expired slot {0}
+buttonUserCompanyGaragesManage;Manage
+Large;Large
+Miles;Miles
+Kilometers;Kilometers
+Tiny;Tiny
+Small;Small
+Not owned;Not owned

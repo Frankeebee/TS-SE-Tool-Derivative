@@ -45,7 +45,9 @@ namespace TS_SE_Tool
         {
             TssetFoldersExist = true;
 
-            string[] folderPaths = new string[] { "libs", "img", "lang", "updater" };
+            // "updater" is intentionally not required: the custom build has no updater,
+            // and a missing updater folder must not block the tool from starting.
+            string[] folderPaths = new string[] { "libs", "img", "lang" };
 
             foreach (string path in folderPaths)
             {
@@ -239,17 +241,13 @@ namespace TS_SE_Tool
 
             try
             {
-                string[] tempFile = File.ReadAllLines(Directory.GetCurrentDirectory() + @"\lang\Default\" + GameType + "\\driver_names.csv");
-
-                for (int i = 0; i < tempFile.Length; i++)
-                {
-                    string[] tmp = tempFile[i].Split(new char[] { ';' });
-                    DriverNames.Add(tmp[0], tmp[1]);
-                }
+                // 基线在程序集内，lang 下的 CSV 只做覆盖/追加
+                foreach (KeyValuePair<string, string> driverName in DriverNameTable.Build(GameType))
+                    DriverNames.Add(driverName.Key, driverName.Value);
             }
             catch
             {
-                IO_Utilities.LogWriter("driver_names.csv file is missing");
+                IO_Utilities.LogWriter("driver_names table is missing");
             }
         }
 
@@ -1090,9 +1088,8 @@ namespace TS_SE_Tool
 
                 PrintAddedJobs();
 
-                // Serialise first and validate the block structure before touching any file.
-                // A parser that keeps unknown lines used to duplicate the closing brace of a
-                // block, which produced saves the game could not load at all.
+                // Serialise and validate block structure before writing: unknown lines kept by the
+                // parser can duplicate a block's closing brace, which the game cannot load.
                 string saveFileText = SiiNunitData.PrintOut(MainSaveFileInfoData.Version.ClampToUInt32());
 
                 if (!IsStructurallyBalanced(saveFileText))

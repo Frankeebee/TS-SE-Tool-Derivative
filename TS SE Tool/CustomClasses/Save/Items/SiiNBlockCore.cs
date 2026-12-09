@@ -28,13 +28,9 @@ namespace TS_SE_Tool.Save.Items
         /// in-memory model. OriginalBlockMerge gives the final duplicate tag priority.
         /// </summary>
         /// <remarks>
-        /// Every block class marks the two 1.62 adaptations with a bare tag so the pattern
-        /// stays greppable without repeating the explanation in ~100 places:
-        /// <c>[fallback]</c> - the tag is unknown to this class, so the entire original line
-        /// is parked in <see cref="UnidentifiedLines"/> and written back verbatim by PrintOut.
-        /// <c>[fix]</c> - one unparsable attribute no longer aborts the rest of the block
-        /// (upstream used break, which silently dropped every following field).
-        /// The same rules are described once more in SiiNunit.PrintOut.
+        /// 块类用标记区分两种适配：
+        /// <c>[fallback]</c> - 未知属性整行存入 <see cref="UnidentifiedLines"/>，PrintOut 原样写回。
+        /// <c>[fix]</c> - 单个属性解析失败时跳过该行，后续字段继续处理。
         /// </remarks>
         internal void PreserveRawLine(string currentLine)
         {

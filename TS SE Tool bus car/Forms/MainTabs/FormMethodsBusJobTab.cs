@@ -532,10 +532,7 @@ namespace TS_SE_Tool
             list.Columns.Add("€/km", 54, HorizontalAlignment.Right);
             list.Name = tourist ? "listViewBusTouristJobs" : "listViewBusContractJobs";
 
-            // 「路线」列在初次布局时随可见宽度伸缩，使整表宽度等于可见宽度、没有横向
-            // 滚动条（自绘行在横向滚动时会闪烁）。但用户一旦拖动列分隔线调整了列宽，
-            // 就改为用户优先：后续 Resize / 刷新不再覆盖，否则拖好的宽度会被立刻
-            // 重置，使用上表现为「列宽拖不动」。
+            // 「路线」列初次布局随宽度伸缩；用户拖动过列宽后改为用户优先，后续 Resize/刷新不再覆盖。
             if (tourist) busTouristColumnsUserSized = false;
             else busContractColumnsUserSized = false;
 
@@ -618,10 +615,7 @@ namespace TS_SE_Tool
             _page.ResumeLayout();
         }
 
-        /// <summary>
-        /// 让「路线」列撑满剩余宽度：其余六列宽度固定，整表宽度始终等于可见宽度，
-        /// 因此这张表和客车的车库表一样没有横向滚动条。
-        /// </summary>
+        /// <summary>「路线」列撑满剩余宽度，其余六列固定，整表无横向滚动条。</summary>
         private void FitBusJobColumns(ListView _list)
         {
             if (_list == null || _list.IsDisposed || !_list.IsHandleCreated || _list.Columns.Count < 7)

@@ -1,0 +1,874 @@
+﻿[nl-NL]
+buttonAddCustomPath;Toevoegen
+buttonCancel;Annuleren
+buttonCargoMarketRandomizeCargoCity;Willekeurige Vrachtlijst
+buttonCargoMarketRandomizeCargoCompany;Willekeurige Vrachtlijst
+buttonCargoMarketResetCargoCity;Reset Vrachtlijst
+buttonCargoMarketResetCargoCompany;Reset Vrachtlijst
+buttonChooseFolder;Kies map
+buttonConvoyToolsGPSCurrentPositionCopy;Kopieer huidige positie
+buttonConvoyToolsGPSCurrentPositionPaste;Plak huidige positie
+buttonConvoyToolsGPSStoredGPSPathCopy;Kopieer GPS pad
+buttonConvoyToolsGPSStoredGPSPathPaste;Plak GPS pad
+buttonConvoyToolsGPSTruckPositionMultySaveCopy;Kopieer truck positie van meerdere opslagbestanden
+buttonConvoyToolsGPSTruckPositionMultySavePaste;Maak meerdere opslagbestanden met verschillende truck posities
+buttonDBExport;Exporteren
+buttonDBImport;Importeren
+buttonEditCPlist;Wijzig lijst
+buttonExport;Exporteren
+buttonFreightMarketAddJob;Taak toevoegen aan lijst
+buttonFreightMarketClearJobList;Lijst legen
+buttonImport;Importeren
+buttonMainAddCustomFolder;Aangepaste map toevoegen
+buttonMainDecryptSave;Decoderen
+buttonMainLoadSave;Bus-spelbestand laden
+buttonMainWriteSave;Opslaan
+buttonProfilesAndSavesOpenSaveFolder;Map openen
+buttonReplaceColors;↑↑↑ Vervangen ↑↑↑
+buttonSave;Opslaan
+buttonShareTruckTruckDetailsCopy;Busgegevens kopiëren
+buttonShareTruckTruckDetailsPaste;Busgegevens plakken
+buttonShareTruckTruckPaintCopy;Kopieer de verfinstellingen
+buttonShareTruckTruckPaintPaste;Verfinstellingen plakken
+buttonShareTruckWholeTruckCopy;Alle businstellingen kopiëren
+buttonShareTruckWholeTruckPaste;Alle businstellingen plakken
+buttonUserColorsShareColors;Deel kleuren
+buttonUserCompanyCitiesUnVisit;Niet bezoeken
+buttonUserCompanyCitiesVisit;Bezoeken
+buttonUserCompanyGaragesBuy;Koop
+buttonUserCompanyGaragesBuyUpgrade;Kopen en Upgraden
+buttonUserCompanyGaragesManageBeheer
+buttonUserCompanyGaragesSell;Verkoop
+buttonUserTrailerSelectCurrent;Huidige oplegger van de speler
+buttonUserTrailerSwitchCurrent;Instellen als huidige oplegger
+buttonUserTruckSelectCurrent;Huidige bus van de speler
+buttonUserTruckSwitchCurrent;Instellen als huidige bus
+error_could_not_complete_jobs_loop;Kon Jobs loop niet afmaken
+error_could_not_decode_file;Programma kon bestand niet decoderen
+error_could_not_find_file;Programma kon bestand niet vinden
+error_could_not_write_to_file;Programma kon niet naar bestand schrijven
+error_during_importing_db;Fout tijdens importeren van DataBase
+error_exception;Programma Uitzondering
+error_file_not_decoded;Bestand niet gedecodeerd
+error_file_was_modified;Bestand was veranderd door spel
+error_job_parameters_not_filled;Niet alle job parameters zijn ingevuld
+error_save_version_not_detected;Opslagbestandversie niet gevonden
+error_sql_exception;DataBase Uitzondering
+FormAboutBox;Over {0}
+FormAddCustomFolder;Wijzig Aangepaste mappen
+FormColorPicker;Kleurenkiezer
+FormSettings;Instellingen
+FormShareUserColors;Deel Gebruikerskleuren
+groupBoxFolderType;Maptype
+groupBoxImportedColors;Geïmporteerde kleuren
+groupBoxMainProfilesAndSaves;Profielen en Opslagbestanden
+groupBoxProfilePlayerLevel;Spelersniveau
+groupBoxProfileSkill;Vaardigheden
+groupBoxProfileUserColors;Gebruikerskleuren
+groupBoxUserTrailerShareTrailerSettings;Opleggerinstellingen delen
+groupBoxUserTruckShareTruckSettings;Businstellingen delen
+labelCargoMarketCity;Stad
+labelCargoMarketCompany;Bedrijf
+labelCargoMarketSource;Afkomst
+labelCity;Stad
+labelCurrency;Valuta
+labelDistance;Afstand
+labelDownloadDescription;De laatste versie is te krijgen bij
+labelFreightMarketCargo;Vracht
+labelFreightMarketCity;Stad
+labelFreightMarketCompany;Bedrijf
+labelFreightMarketCompanyF;Bedrijf
+labelFreightMarketCountryF;Land
+labelFreightMarketDestination;Bestemming
+labelFreightMarketDistance;Totale afstand:
+labelFreightMarketSource;Afkomst
+labelFreightMarketUrgency;Urgentie
+labelHowtoDescription;Hoe te gebruiken
+labelJobPickupTime;Vracht tijd
+labelLoopEvery;Loop voor elke
+labelnew;nieuw
+labelold;oud
+labelor;of
+labelProfileSkill1;Veeleisende dienstregelingen
+labelProfileSkill2;Premiumdienst
+labelProfileSkill3;Comfortabele rit
+labelProfileSkill4;Favoriet bij passagiers
+labelProfileSkill5;Eco-rijden
+labelSupportedGameVersions;Ondersteunde spelversies
+labelTrailerPartNameBody;Opbouw
+labelTrailerPartNameCargo;Vracht
+labelTrailerPartNameWheels;Wielen
+labelTruckDetailsFuel;Brandstof
+labelTruckPartNameCabin;Cabine
+labelTruckPartNameEngine;Motor
+labelTruckPartNameTransmission;Versnellingsbak
+labelTruckPartNameWheels;Wielen
+labelUserCompanyCompanyName;Bedrijfsnaam
+labelUserCompanyHQcity;HQ Stad
+labelUserCompanyMoneyAccount;Bankrekening
+labelUserCompanyVisitedCities;Bezochte steden
+labelUserTrailerLicensePlate;Kentekenplaat
+labelUserTruckLicensePlate;Kentekenplaat
+labelVersion;Versie {0} (alpha)
+message_database_created;Databasestructuur gemaakt.
+message_database_missing_creating_db;Databasebestand niet aanwezig. Database aanmaken...
+message_database_missing_creating_db_structure;Databasebestand is niet aanwezig. Databasestructuur aanmaken...
+message_decoding_save_file;Opslagbestand decoderen...
+message_exporting_database;DataBase exporteren...
+message_file_saved;Bestand opgeslagen.
+message_importing_database;DataBase importeren...
+message_loading_save_file;Opslagbestand laden...
+message_no_matching_cities;Geen steden gevonden met filterinstellingen.
+message_operation_finished;Taak volbracht.
+message_preparing_data;Data voorbereiden...
+message_saving_file;Bestand opslaan...
+radioButtonProfileFolderType;Profielmap
+radioButtonRootFolderType;Root map
+radioButtonSaveFolderType;Opslagmap
+radioButtonUnknownFolderType;Onbekend
+stringKilometers;km
+stringLarge;Groot
+stringMiles;Mijl
+stringNot owned;Niet in bezit
+stringSmall;Klein
+stringTiny;Minuscuul
+tabPageCargoMarket;Contracttaken
+tabPageCompany;Bedrijf
+tabPageConvoyTools;Konvooihulpmiddelen
+tabPageFreightMarket;Toertaken
+tabPageProfile;Profiel
+toolStripMenuItemAbout;Over
+toolStripMenuItemCreateTrFile;Maak vertaling
+toolStripMenuItemExit;Afsluiten
+toolStripMenuItemLanguage;Taal
+toolStripMenuItemProgram;Programma
+toolStripMenuItemSettings;Instellingen
+tooltipbuttonProfilesAndSavesRefreshAll;Verversen
+stringPlayerLevelNameNewbie;Beginner
+stringPlayerLevelNameEnthusiast;Enthousiasteling
+stringPlayerLevelNameWorkhorse;Ervaren werker
+stringPlayerLevelNameEntrepeneur;Professioneel
+stringPlayerLevelNameMaster;Meester
+stringPlayerLevelNameInstructor;Instructeur
+stringPlayerLevelNameElite;Elite
+stringPlayerLevelNameKingoftheRoad;Koning van de weg
+stringPlayerLevelNameLegend;Legende
+stringPlayerLevelNameDivineChampion;Goddelijke Kampioen
+labelProfileSkill0;Langere diensten
+labelDriverSkill0;ADR
+labelDriverSkill1;Lange afstand
+labelDriverSkill2;Waardevolle vracht
+labelDriverSkill3;Breekbare Vracht
+labelDriverSkill4;Just-In-Time Levering
+labelDriverSkill5;Milieuvriendelijk rijden
+tooltipprofileSkillsPanel0;ADR
+tooltipprofileSkillsPanel1;Lange afstand
+tooltipprofileSkillsPanel2;Waardevolle vracht
+tooltipprofileSkillsPanel3;Breekbare Vracht
+tooltipprofileSkillsPanel4;Just-In-Time Levering
+tooltipprofileSkillsPanel5;Milieuvriendelijk rijden
+tooltipdriverSkillsPanel0;ADR
+tooltipdriverSkillsPanel1;Lange afstand
+tooltipdriverSkillsPanel2;Waardevolle vracht
+tooltipdriverSkillsPanel3;Breekbare Vracht
+tooltipdriverSkillsPanel4;Just-In-Time Levering
+tooltipdriverSkillsPanel5;Milieuvriendelijk rijden
+tooltipbuttonADR0;Explosieven
+tooltipbuttonADR1;Gassen
+tooltipbuttonADR2;Brandbare vloeistoffen
+tooltipbuttonADR3;Brandbare stoffen
+tooltipbuttonADR4;Giftige en besmettelijke stoffen
+tooltipbuttonADR5;Bijtende stoffen
+groupBoxDriverSkill;Vaardigheden
+messageUnderDevelopment;Vanwege wijzigingen in de velden van de nieuwe versie is het momenteel in ontwikkeling
+labelWorkInProgressCargoMarket;In ontwikkeling
+labelWorkInProgressConvoyTools;In ontwikkeling
+bcWorkInProgress;In ontwikkeling
+bcBusNoDrivers;Versie 1.62 busmodus heeft geen Chauffeur-functionaliteit
+bcCarNoDrivers;Versie 1.62 heeft geen Chauffeur-functie in Auto-modus
+bcBusDriversHint;Het busprofiel bevat geen gegevens van werknemer-chauffeurs; de knop Inhuren/Ontslaan is uitgeschakeld en het schrijven van een chauffeur voorkomt alleen dat het spelbestand wordt geladen.
+bcCarDriversHint;Auto Profiel bevat geen chauffeurgegevens van medewerkers; Knop Afsluiten uitgeschakeld, het schrijven van chauffeur zorgt alleen ervoor dat spelbestand niet kan laden.
+bcTabDispatchMarket;Stuur de markt
+bcTabTouristJobs;Toerismemissies
+bcSetCurrentBus;Ingesteld als de huidige bus
+bcTooltipPassengerSatisfaction;Passagierstevredenheid (bewerkt door Interval)
+bcTooltipSetCurrentBus;Stel de geselecteerde bus in als het momenteel rijdende voertuig
+bcCarTooltipCargoDamage;Ladinginformatie / Schadeomvang (Klik om goederen te repareren)
+bcNoBusesSuffix;(Geen bus beschikbaar)
+bcNoSaveLoaded;spelbestand niet geladen
+bcColBus;Bus
+bcColCar;auto
+bcColLicensePlate;Kenteken
+bcColStatus;status
+bcColCity;Stad
+bcColMileage;afstand
+bcOwnedBusesFormat;eigen bus {0} voertuigen
+bcUnknownVehicleType;onherkend voertuigtype
+bcNoOwnedBuses;in het spelbestand geen eigen bus
+bcStateCurrent;actueel rijden
+bcStateNotParked;niet geparkeerd
+bcStateInGarage;geparkeerd in remise
+bcStateInCity;geparkeerd in stad
+bcGarageHintBusLine1;actueel rijden = de bus die momenteel bestuurd wordt; geparkeerd in remise = stad met eigen remise;
+bcGarageHintBusLine2;geparkeerd in stad = de stad heeft geen eigen remise; niet geparkeerd = geen parkeerplaats voor dat voertuig in het spelbestand.
+bcGarageHintCarLine1;actueel rijden = de auto die momenteel bestuurd wordt; geparkeerd in remise = stad met eigen remise;
+bcGarageHintCarLine2;geparkeerd in stad = de stad heeft geen eigen remise; niet geparkeerd = geen parkeerplaats voor dat voertuig in het spelbestand.
+bcLoadBusSave;Bus-spelbestand laden
+bcLoadCarSave;Auto-spelbestand laden
+bcNoLevelSystem;geen niveau-systeem (beoordeling op basis van transportrecord)
+bcErrNoBusSelected;geen geldig bus geselecteerd.
+bcErrQuickJobBus;dit is het voertuig van de huidige busopdracht ([snel]), behoort niet toe aan de speler, kan niet als huidige bus worden ingesteld.
+bcErrNoVehicleSlots;in het spelbestand geen voertuigslot (player_vehicles).
+bcErrNoCurrentSlot;kan het huidige bestuurde voertuigslot niet vinden, rij eerst een keer een bus in het spel.
+bcErrSlotEmpty;het huidige slot heeft geen voertuig, kan de te vervangen bus niet bepalen.
+bcErrAssignFailed;schrijven naar player.assigned_vehicles mislukt.
+bcSatFormTitle;pas passagiers tevredenheid aan (per interval)
+bcSatKindLoading;taaktype: laden…
+bcSatKindNone;taaktype: geen taak
+bcSatKindWithDetail;taaktype: {0} ({1})
+bcSatKindOnly;taaktype: {0}
+bcSatColLeg;interval
+bcSatColRoute;startpunt → eindpunt
+bcSatColStatus;status
+bcSatColPassengers;passagier
+bcSatColSatisfaction;tevredenheid
+bcSatColNote;utitleg
+bcSatChineseCities;toon Chinese stadsnaam (experimenteel)
+bcSatSelectLeg;selecteer een interval uit de lijst
+bcSatFaceGreen;groen gezicht
+bcSatFaceYellow;geel gezicht
+bcSatFaceOrange;oranje gezicht
+bcSatFaceRed;rood gezicht
+bcSatFaceUnitFormat;Singleplayer is {0:0,0}%
+bcSatSumZero;Totaal 0 / 0 mensen
+bcSatPreviewZero;Tevredenheid 0,0%
+bcSatLegendLine1;Intervaltevredenheid = gemiddelde passagierswaarde voor dit segment: het huidige interval omvat passagiers die momenteel in transit zijn, voltooide intervallen omvatten passagiers die in dat segment zijn uitgestapt, en reistaken omvatten alle passagiers.
+bcSatLegendLine2;Groen gezicht→ blij (tevreden), geel gezicht → gemiddeld, oranje gezicht → ontevreden, rood gezicht → boos; Het totaal van alle vier de gezichten moet gelijk zijn aan het aantal mensen in dat bereik, allemaal groen = 100%.
+bcSatBtnAverage;Tegen het huidige tempo
+bcSatBtnVerify;Controleer het aantal mensen
+bcSatBtnAllHappy;Dit gedeelte is helemaal groen (tevreden)
+bcSatBtnAllAngry;Dit gedeelte is helemaal rood (boos)
+bcSatBtnClear;Alle wijzigingen opgeven
+bcSatBtnCancel;Annuleren
+bcSatBtnApply;Toepassingen
+bcSatPosition;Totaal aantal intervallen: {0} segmenten ({1} waypoints) Huidig segment: {2} segment / Totaal {3} segmenten {4} ({5})
+bcSatPositionNoCurrent;Totaal aantal intervallen: {0} segmenten ({1} waypoints) Huidig segment: Geen (taak heeft het eindstation bereikt, nog niet afgerond)
+bcSatTotals;Passagiers in de auto {0} · Huidige intervaltevredenheid {1:0,0}% · Voltooid {2} segment / {3} segment niet gestart
+bcSatPassengerCount;{0} mensen
+bcSatRowDataMissing;Intervalgegevens ontbreken
+bcSatNotStarted;Het is nog niet begonnen
+bcSatRowNoEditablePassengers;Geen bewerkbare passagiers
+bcSatRowEditedSuffix; · Gewijzigd
+bcSatTipStarting;Aanvankelijke tevredenheid:
+bcSatTipRecorded;Scores voor wedstrijdrecordbereik:
+bcSatTipMean;Gemiddelde passagierswaarden voor het interval:
+bcSatTipMeanValue;{0:0.0}%({1} mensen)
+bcSatPassengers;passagier
+bcSatWhoFormat;{0} · {1} {2} mensen
+bcSatEditorTitle;Bewerking: {0} {1}({2})
+bcSatEditorTitleLocked;{0} {1}:{2}{3}, niet bewerkbaar
+bcSatSumFormat;{0} totalen {1} / {2} mensen
+bcSatPreviewFormat;Geschatte tevredenheid {0:0,0}%
+bcSatApplyStaged;Toepassing ({0} segment)
+bcSatNoSave;Spelbestand is nog niet geladen.
+bcSatNoActiveJob;Er zijn momenteel geen lopende bustaken in Spelbestand. (Passagierstevredenheid kan alleen worden bewerkt als de taak in uitvoering is)
+bcSatJobBlockMissing;Blok ({0}) voor de huidige bustaak niet gevonden.
+bcSatNoStops;De huidige bustaak bevat geen sitegegevens.
+bcSatStageBlockMissing;Intervaldatablok niet gevonden
+bcSatUnsupportedKind;Dit taaktype wordt momenteel niet ondersteund voor bewerking
+bcSatNoOnboardCurrent;Er zijn momenteel geen passagiers in dit traject
+bcSatNoAlighting;Er zijn geen passagiers die in dit traject uitstappen
+bcPassengerSourceOnboard;Passagiers in de auto
+bcPassengerSourceAll;Alle passagiers
+bcPassengerSourceAlighted;Passagiers stappen uit op dit traject
+bcPassengerSourceOnboardNoAlight;Passagiers in de bus (geen afzetplekken in dit gedeelte)
+bcSatTitle;Passagierstevredenheid
+bcSatNoJob;Passagierstevredenheid (geen lopende taken)
+bcSatLegOf;Paragraaf {0}/{1}
+bcSatLegTotal;Segmenten {0}
+bcSatLegIndex;Paragraaf {0}
+bcSatStateCompleted;Voltooid
+bcSatStateInProgress;In uitvoering
+bcKindNone;Geen missie
+bcKindQuickJob;Snelle taak
+bcKindQuickJobDetail;Het bedrijf levert bussen
+bcKindCompanyJob;Contracttaken
+bcKindCompanyJobDetail;Gebruik je eigen bus
+bcKindTouristJob;Toerismemissies
+bcKindTouristJobDetail;Retour naar bezienswaardigheden
+bcKindUnknown;Ongeïdentificeerde taak
+bcSatUnknownKindMessage;Onherkend bustaaktype (job_type = {0}). Om het schrijven van spelbestand te voorkomen, wordt bewerken voorlopig niet ondersteund.
+bcSatErrNoEdits;Er hoeven geen intervallen te worden opgeschreven.
+bcSatErrNegativeFaces;De nominale waarde kan niet negatief zijn.
+bcSatErrLegMissing;Segment {0} niet gevonden.
+bcSatErrLegNotEditable;Paragraaf {0} is niet eetbaar: {1}
+bcSatErrFaceTotalMismatch;De vier vlakken in segment {0} kwamen samen uit {1} mensen, maar het aantal passagiers in dat segment was {2} en moest gelijk zijn.
+bcSatErrPassengerBlockMissing;Passagiersblok niet gevonden ({0}).
+bcSatErrWriteFailed;Het is niet gelukt passagierstevredenheid te schrijven ({0}).
+bcSatViewpointSuffix;(Kijkpunt)
+bcSatVerifyNoLegs;Er zijn momenteel geen controle-betrouwbare intervallen.
+bcSatVerifyPass;Verificatie geslaagd: De vier gezichten in sectie {0} kwamen samen op {1} mensen, wat overeenkomt met het aantal passagiers in dit gedeelte ({1} mensen).
+bcSatVerifyMismatch;Mismatch in aantallen: De vier vlakken in segment {0} kwamen samen uit {1} mensen, en het interval had {2} passagiers (verschil van {3}). U kunt op "Herverdelen volgens de huidige verhouding" klikken of handmatig aanpassen voordat u toepast.
+bcSatApplyMismatch;Segment {0} ({1}) heeft in totaal {2} passagiers over de vier zijden, maar het aantal passagiers in dit gedeelte moet gelijk zijn aan {3}.
+bcSatDialogTitle;Redacteur voor passagierstevredenheid
+bcJobEmptySlot;(Lege sleuf)
+bcJobWaypoints;Passpunt
+bcJobClose;Sluit
+bcJobSuccessHeader;Na succesvolle taakgeneratie zijn de volgende velden toegevoegd:
+bcJobFieldType;Type:
+bcJobKindTourist;Reizen
+bcJobKindContract;Contract
+bcJobFieldSource;Startstation:
+bcJobFieldViewpoint;Kijkpunten:
+bcJobFieldWaypoints;Stops:
+bcJobFieldStops;Aantal haltes:
+bcJobFieldDeparture;Vertrek:
+bcJobFieldArrival;Aankomst:
+bcJobFieldReward;Compensatie:
+bcJobFieldVehicle;Bus:
+bcJobFieldTips;Tip:
+bcJobSearchCity;Doorzoek de stad
+bcJobSourceStop;Startstation
+bcJobRefresh;Vernieuwen
+bcJobColType;Type
+bcJobColRoute;Route
+bcJobColStops;Dock
+bcJobColDeparture;Laten we gaan
+bcJobColArrival;Arriveer
+bcJobColReward;Beloning
+bcJobAddTourist;Nieuwe reisopdrachten
+bcJobAddContract;Nieuwe contracttaken
+bcJobRemoveSelected;De selectie verwijderen
+bcJobLoadSaveFirst;Laad eerst bus spelbestand
+bcJobSummary;Totaal {0} vermeldingen {1}
+bcJobSummaryExpired;, waarbij {0} is verlopen
+bcJobExpired;Verlopen
+bcJobDays;{0} dagen
+bcJobHours;{0} uren
+bcJobErrNoSave;Laad eerst de ETS2 1.62 bus spelbestand.
+bcJobErrNoSource;Selecteer eerst uw startstation.
+bcJobErrGenerateFailed;Generatie mislukte:
+bcJobResultTitle;Taak genereert resultaten
+bcJobErrNoSelection;Selecteer eerst een taak uit de lijst.
+bcJobConfirmDelete;Deze quest verwijderen? Deze slot wordt leeg en het spel vult hem weer bij de volgende verversing.
+bcJobDialogTitle;Reis- / contracttaken
+bcJobViewpoint;Uitzichtspunt
+bcJobDestination;Bestemming
+bcJobAdd;Toevoegen
+bcJobRemoveLast;Verwijder het laatste item
+bcJobClear;Leeg
+bcJobLongLife;Langetermijngeldigheid (voorkomt dat het spel ververst)
+bcJobGenerate;Gegenereerd
+bcJobCancel;Annuleren
+bcJobErrDuplicateStop;Deze locatie ligt al aan deze route.
+bcJobErrTooManyStops;Een lijn kan tot {0} bestemmingen hebben (10 haltes inclusief terminals).
+bcJobNoDestination;Bestemming nog niet geselecteerd.
+bcJobEstimatePrefix;Kilometerstand berekenen:
+bcJobEstimateUnknown;({0} segment kan niet worden berekend en wordt als 300 km beschouwd)
+bcJobErrSelectViewpoint;Kies een uitkijkplek.
+bcJobErrAddDestination;Voeg alstublieft ten minste één bestemming toe.
+bcBusLevel0;Busleerling
+bcBusLevel1;Remise-stagiair
+bcBusLevel2;Lijnchauffeur
+bcBusLevel3;Lijnkapitein
+bcBusLevel4;Ervaren chauffeur
+bcBusLevel5;Instructeur-chauffeur
+bcBusLevel6;Remise-elite
+bcBusLevel7;Snelwegmeester
+bcBusLevel8;Legendarische buschauffeur
+bcBusLevel9;Goddelijke buschauffeur
+bcCarQuickJobNotice;Dit is het voertuig dat wordt geleverd door de huidige auto-quest ([Snel]), dat niet aan de speler toebehoort en niet als de huidige automatische quest kan worden ingesteld. Koop deze automatische quest eerst in het spel.
+bcBusQuickJobNotice;Dit voertuig wordt geleverd door de huidige busmissie ([Snel]), is niet eigendom van de speler en kan niet als de huidige bus worden ingesteld. Koop eerst de bus in het spel.
+bcSetCurrentCar;Stel in op de huidige auto
+bcSaveUnidLine1;De opgeslagen versie van dit spelbestand is {0}, die nieuwer is dan de volledig ondersteunde versie van dit programma ({1}), wat datablokkades veroorzaakt die het programma tijdelijk niet kan herkennen.
+bcSaveUnidReason;Reden: De nieuwe versie van het spel voegt de datablokstructuur toe of verandert deze aan, en dit programma heeft nog geen bijbehorende parser.
+bcSaveUnidHandling;Afhandelingsmethode: Deze datablokken worden behouden en teruggeschreven zoals ze zijn, zonder spelbestand te verliezen of te beschadigen; Gerelateerde functies zijn echter tijdelijk niet beschikbaar.
+bcSaveUnidTypesHeader;Ongeïdentificeerd gegevensbloktype:
+bcSaveUnidHelp;Als u een uitzondering tegenkomt, stuur dan de errorlog.log naar de ontwikkelaar <{0}>.
+bcSaveUnidTitle;Niet-herkende datablokken bestaan in spelbestand
+bcSaveStructLine1;Structuurvalidatie vóór het schrijven van het spelbestand mislukt (accolades van blokken komen niet overeen).
+bcSaveStructLine2;Om te voorkomen dat spelbestand beschadigd raakt, is deze opslag afgebroken en is het oorspronkelijke bestand niet gewijzigd.
+bcSaveAborted;Opslaan is afgebroken
+bcRawMinimum;De ruwe data moeten ten minste de eerste rij en het einde van het blok met "}" bevatten.
+bcRawHeaderPrefix;De kopregel moet beginnen met "car_job_log_entry: <naam> {".
+bcRawHeaderEndsWith;De eerste regel van het blok moet eindigen op "{".
+bcRawHeaderMissingName;De kopregel ontbreekt: <name>.
+bcRawNameMustStay;De recordnaam van de eerste rij van het blok moet {0} blijven (momenteel {1}).
+bcRawLastLine;De laatste regel moet "}" zijn.
+bcRawExtraBrace;Ongebalanceerde accolades: er verschijnt een extra "}".
+bcRawMissingBraces;Ongebalanceerde accolades: {0} "}" ontbreken.
+bcSatStateNotStarted;Nog niet begonnen
+buttonAccept;Geaccepteerd
+buttonAddUserColor;Slot
+buttonApply;Toepassingen
+buttonClearColor;Leeg
+buttonCloneProfile;Clone Profiel
+buttonCopy;Replicatie
+buttonDBClear;Leeg
+buttonEdit;Redacteur
+buttonExportSettings;Exporteren
+buttonFreightMarketRandomizeCargo;Willekeurig gegenereerde goederen
+buttonImportSettings;Importeren
+buttonMainCloseSave;Spelbestand ontladen
+buttonMainGameSwitchATS;ATS
+buttonMainGameSwitchETS;ETS2
+buttonMainLoadSaveSteamCloud;Steam Cloud spelbestand uitschakelen
+buttonOK;Bevestig
+buttonPaste;Plakken
+buttonPlayerLevelMaximum;Maximale >>
+buttonPlayerLevelMinimum;<< Minimum
+buttonRenameProfile;Profiel hernoemen
+buttonRestoreProfileBackup;Herstel de Profiel-back-up
+buttonSelectFile;Selecteer bestand......
+buttonUserCompanyDriversFire;Ontslag
+buttonUserCompanyDriversHire;Werkgelegenheid
+buttonUserCompanyGaragesBuyDowngrade;Verlagen
+buttonUserCompanyGaragesUpgrade;Verbeteren
+checkBoxCreateBackup;Genereer.zip back-upbestanden
+checkBoxFreightMarketFilterDestination;Filteren
+checkBoxFreightMarketFilterSource;Filteren
+checkBoxFreightMarketRandomDest;Willekeurig
+checkBoxFullCloning;Complete spelbestand clone
+checkBoxMutiCloning;Meerdere klonen
+checkBoxProfilesAndSavesProfileBackups;Back-up
+contextMenuStripCompanyDriversEdit;Redacteur
+contextMenuStripCompanyDriversFire;Ontslag
+contextMenuStripCompanyDriversHire;Werkgelegenheid
+contextMenuStripFreightMarketJobListDelete;Verwijderen
+contextMenuStripFreightMarketJobListEdit;Redacteur
+dialogCaptionNoBackwardCompatibility;Versie-incompatibiliteit
+dialogCaptionUnsupportedVersion;Ongeteste versie van Spelbestand
+dialogTextNoBackwardCompatibility;spelbestand versie {0} is verouderd. \r\n De huidige versie van het programma kan dit spelbestand niet verwerken. \r\n (Je kunt spelbestand op elk moment handmatig ontsleutelen)
+dialogTextUnsupportedVersion;spelbestand versie {0} is nog niet getest. \r\nJe kunt doorgaan, maar opslaan kan spelbestand beschadigen. \r\nGebruik in dit geval handmatig spelbestand, niet automatisch spelbestand! \r\n \r\n Moet ik dit spelbestand nog steeds proberen te laden?
+FormAIDriverEditor;Chauffeurredacteur
+FormLicensePlateEdit;Kentekenbewerker
+FormProfileEditor;Profielbeheer
+FormProfileEditorRenameCloneCloning;Klonen in uitvoering
+FormProfileEditorRenameCloneRenaming;Hernoeming
+FormProfileEditorSettingsImportExportExporting;Exporteren naar {0}
+FormProfileEditorSettingsImportExportImporting;Importeren vanuit {0}
+FormProgramSettings;Programma-instellingen
+FormVehicleEditor;Voertuigeditor
+groupBoxDataBase;Database
+groupBoxGameType;Spellen
+groupBoxOptions;Opties
+groupBoxProfileUserColorsShort;Gebruikerskleur
+groupBoxSelectFileExporting;Pak als.zip bestanden
+groupBoxSelectFileImporting;Lees uit.zip bestand
+groupBoxTargetProfileExporting;Exporteren naar......
+groupBoxTargetProfileImporting;Van...... Haal
+groupBoxUserTrailerTrailer;Oplegger
+groupBoxUserTrailerTrailerDetails;Gedetailleerde gegevens
+groupBoxUserTruckTruck;Bus
+groupBoxUserTruckTruckDetails;Gedetailleerde gegevens
+labelCheckUpdatesOnStartup;Controleer automatisch op updates bij opstart
+labelCountry;Land
+labelDayShort;D
+labelDriverName;Chauffeurnaam:
+labelFreightMarketFilterMain;Filteren
+labelFreightMarketTrailer;Oplegger
+labelHourShort;h
+labelLicensePlate;Kenteken
+labelNewNameCloning;Profiel Clone Naam:
+labelNewNameRenaming;Nieuwe profielnaam:
+labelOr;— of —
+labelProfileName;Profielnaam:
+labelSettings;Instellingen
+labelShowSplashOnStartup;Toon het welkomstdialoogvenster bij het opstarten
+labelTrailerPartNameChassis;Chassis
+labelTruckPartNameChassis;Chassis
+labelUserCompanyDrivers;Chauffeurs
+labelUserCompanyGarages;Remises
+labelWeight;Gewicht
+stringCargoContainer;(Container)
+stringDriverShort;D
+stringFormAboutBoxtextBoxDescription;(Aangepast op basis van de broncode van de oorspronkelijke auteur) \r\n Oorspronkelijke auteur van dit programma: LIPtoH <{0}> \r\n{1}\r\n\r\n Projecten en bibliotheken die zijn gebruikt om deze tool te maken: \r\n\r\n
+stringKilograms;Kilogrammen
+stringKilometersShort;km
+stringMilesShort;mi
+stringPounds;ponden
+stringTrailerShort;T
+stringVehicleShort;V
+stringQuickJobTruckShort;Q
+stringUsersTruckShort;U
+stringInUse;In gebruik
+stringItemMissing;-- Geen --
+stringBodyType;{0}
+stringAxlesCount;Aantal assen - {0}
+stringChainType;{0}
+tabPageDrivers;Chauffeurs
+tabPageGarages;Remises
+tabPageTrailer;Oplegger
+tabPageTruck;Bus
+tabPageVisitedCities;Bezochte steden
+toolStripMenuItemCheckUpdates;Controleer op updates
+toolStripMenuItemDownload;Downloaden
+toolStripMenuItemHelp;Help
+toolStripMenuItemLocalPDF;PDF-hulpbestanden
+toolStripMenuItemProgramSettings;Programma-instellingen
+toolStripMenuItemTutorial;Gebruik de tutorial
+toolStripMenuItemYouTubeVideo;YouTube-video
+tooltipbuttonPlayerLevelMaximum;Level 100
+tooltipbuttonPlayerLevelMinimum;Niveau 0
+tooltipbuttonProfilesAndSavesEditProfile;Profielmanager
+tooltipbuttonProfilesAndSavesRestoreBackup;Herstellen vanuit back-up
+tooltipbuttonSkill;{0} niveau
+tooltipbuttonTrailerElRepair;Repareer dit onderdeel
+tooltipbuttonTrailerLicensePlateEdit;Kentekenplaten bewerken
+tooltipbuttonTrailerRepair;Repareer de hele oplegger
+tooltipbuttonTruckElRepair;Repareer dit onderdeel
+tooltipbuttonTruckLicensePlateEdit;Kentekenplaten bewerken
+tooltipbuttonTruckReFuel;Geef de bus een duwtje
+tooltipbuttonTruckRepair;Repareer de hele bus
+tooltipbuttonUserCompanyGaragesManage;Beheer
+tooltipcomboBoxPrevProfiles;[L] - Local spelbestand \r\n[S] - Steam (alleen-lezen) \r\n[C] - Custom
+tooltiplabelJobPickupTime;Overgebleven tijd voor goederen om van de markt te verdwijnen \r\n (elk item wordt apart toegevoegd)
+panelShareColorsHelpDragDrop;Gebruik [Sleep en Drop] om geïmporteerde kleuren [afzonderlijk] of [in groepen] naar het palet te verplaatsen.
+buttonUserCompanyGaragesSelectAll;Alles selecteren
+buttonUserCompanyGaragesUnSelectAll;Alle selectie annuleren
+buttonUserCompanyDriversSelectAll;Alles selecteren
+buttonUserCompanyDriversUnSelectAll;Alle selectie annuleren
+buttonUserCompanyCitiesSelectAll;Alles selecteren
+buttonUserCompanyCitiesUnSelectAll;Alle selectie annuleren
+partname_none;Geen
+partname_overweight;Heavy-duty
+ui_ok;Bevestig
+ui_cancel;Annuleren
+ui_save;Opslaan
+ui_apply;Toepassingen
+ui_edit;Redacteur
+ui_delete;Verwijderen
+ui_clear;Wissen
+ui_close;Sluit
+ui_export;Exporteren
+ui_import;Importeren
+ui_prepare;Klaar
+ui_download;Downloaden
+ui_checking_for_updates;Controleren op updates
+ui_select_all;Alles selecteren
+ui_unselect_all;Alle selectie annuleren
+ui_drivers;chauffeur
+ui_garages;remise
+ui_trucks;Vrachtwagen
+ui_trailer;Oplegger
+ui_truck;Vrachtwagen
+ui_company;Bedrijf
+ui_city;Stad
+ui_country;Land
+ui_details;Details
+ui_filter;Filteren
+ui_skills;Vaardigheden
+ui_hire;Werkgelegenheid
+ui_fire;Ontslag
+ui_description;Beschrijving
+ui_version;Versie
+ui_product_name;Productnaam
+ui_copyright;Alle rechten voorbehouden
+ui_supported_game_versions;Ondersteunde spelversies
+ui_aboutbox;Over
+ui_settings;Instellingen
+ui_local_pdf;Lokale PDF
+ui_color_picker;Kleurselectie
+ui_choose_folder;Selecteer de map
+ui_folder_type;Maptype
+ui_unknown;Onbekend
+ui_user_colors;Gebruikerskleur
+ui_license_plate;Kenteken
+ui_expand_help;Hulp uitbreiden
+ui_work_in_progres;In ontwikkeling
+ui_work_in_progress;In ontwikkeling
+ui_saved_items;Opgeslagen item
+ui_items_to_sort;Te sorteren items
+ui_saving_content_after_garages_sell;Remise is content opslaan na verkoop
+ui_slot;Voeg een rij kleuren toe
+ui_add_job_to_list;Taken aan de lijst toevoegen
+ui_randomize_cargo_list;Willekeur de vrachtlijst
+ui_reset_cargo_list;Reset de vrachtlijst
+ui_updater_exe_doesn_t_exist;De updater bestaat niet
+ui_close_application;Sluit het programma
+ui_do_you_really_want_to_close_down_application;Weet je zeker dat je het programma wilt sluiten?
+ui_copy_paint_settings;Kopieer verfinstellingen
+ui_paste_paint_settings;Verfinstellingen plakken
+ui_copy_truck_datails;Vrachtwagendetails kopiëren
+ui_paste_truck_datails;Vrachtwagendetails plakken
+ui_copy_all_truck_settings;Alle vrachtwageninstellingen kopiëren
+ui_paste_all_truck_settings;Plak alle vrachtwageninstellingen
+buttonShareTrailerTrailerDetailsCopy;Kopieer opleggergegevens
+buttonShareTrailerTrailerDetailsPaste;Plak opleggergegevens
+buttonShareTrailerTrailerPaintCopy;Kopieer de verfinstellingen
+buttonShareTrailerTrailerPaintPaste;Verfinstellingen plakken
+buttonShareTrailerWholeTrailerCopy;Alle opleggerinstellingen kopiëren
+buttonShareTrailerWholeTrailerPaste;Alle opleggerinstellingen plakken
+ui_collapse_help;Hulp verbergen
+ui_switching_game;Switch-spellen
+ui_savefile_not_saved_do_you_want_to_discard_changes_and_switch_game_type;Spelbestand is nog niet opgeslagen. Weet je zeker dat je wilt stoppen met aanpassen en van speltype wilt wisselen?
+ui_download_and_update;Download en update
+ui_new_version_click_download;Nieuwe versie {0} is beschikbaar! {1} Klik op "Download" om de update te starten.
+ui_checking_file;Bestand verifiëren...
+ui_hash_not_matching;Checksum-mismatch!
+ui_ready_for_update;Klaar voor updates.
+ui_msg_download_failed;Kan de nieuwe versie niet downloaden; probeer het later opnieuw of download het handmatig.
+ui_cap_download_failed;Download mislukt
+ui_starting_updater;De updater starten
+ui_msg_updater_missing_multiline;Updater.exe niet gevonden. {0}Werk handmatig bij. {0}De nieuwe versie bevindt zich in de map Updater.
+ui_cap_updater_missing;Het updateprogramma bestaat niet en vereist handmatige updates
+ui_updater_missing;Updater.exe bestaat niet
+ui_update_on_exit;U kunt nu uw huidige werk afronden. {0} begint met updaten nadat u het programma heeft verlaten.
+ui_msg_updater_missing;Updater.exe niet gevonden, werk dan handmatig bij. De nieuwe versie bevindt zich in de map Updater.
+ui_cap_file_not_exist;Bestand bestaat niet
+ui_new_version_available;Nieuwe versie {0} beschikbaar!
+ui_latest_version;Je gebruikt de nieuwste versie!
+ui_download_and_repair;Download en reparatie
+ui_hello_developer;Hallo, ontwikkelaar =)
+ui_cannot_check_for_updates;Kan niet controleren op updates!
+ui_downloading;Downloaden...
+ui_checking;Inspecteren 
+ui_lacking_files_getting_link;Uw versie mist belangrijke bestanden! {0} haalt link op 
+ui_getting_restore_link;Links verkrijgen om belangrijke bestanden te repareren
+ui_new_version_available_download;Nieuwe versie {0} beschikbaar! {1} (klik om te downloaden)
+ui_latest_version_repair;Je gebruikt de nieuwste versie! {0} (Klik om te repareren)
+ui_lacking_files_repair;Uw versie mist belangrijke bestanden! {0} (Klik om te repareren)
+ui_no_save_folders;De standaard spelbestand-map voor dit spel - {0} is niet gevonden. {1}Controleer de installatie van het spel, vernieuw de profiellijst na het eenmaal starten van het spel, of voeg een aangepast pad toe.
+ui_make_blank_translation;Genereer een leeg vertaalbestand voor de systeemtaal ({0}).
+ui_restore_backup_msg;Herstellen vanaf een back-up zal het huidige spelbestandbestand overschrijven. {0}Selecteer alstublieft: Ja - Overschrijven | Nee - Bestand wisselen | Annuleren - Herstel opgeven.
+ui_restore_backup_cap;Herstel spelbestand vanuit een back-up
+ui_garage_drivers_trucks_msg;Bewaar je de chauffeur en vrachtwagens in de verkochte Remise?
+ui_garage_drivers_trucks_cap;Let op! Inhoud zal verloren gaan
+ui_no_valid_profiles_msg;Selecteer een andere map
+ui_no_valid_profiles_cap;Geen geldig profiel gevonden
+ui_company_name_empty_msg;De bedrijfsnaam is leeg. {0} moet ten minste één letter bevatten.
+ui_company_name_empty_cap;Bedrijfsnaam
+ui_gps_position_copied;De GPS-locatie van de vrachtwagen is gekopieerd.
+ui_gps_position_inserted;GPS-locatie van de vrachtwagen ingevoegd.
+ui_wrong_truck_gps_data;De gegevens zijn onjuist. Verwacht wordt het GPS-data van vrachtwagens, maar wat daadwerkelijk wordt gelezen is {0}{1}{0}
+ui_decoding_failed;Er traden problemen op tijdens het decoderen.
+ui_gps_path_copied;GPS-padgegevens zijn gekopieerd.
+ui_gps_path_inserted;GPS-padgegevens zijn toegevoegd.
+ui_wrong_gps_path_data;De gegevens zijn onjuist. De verwachte GPS-padgegevens zijn {0}{1}{0}
+ui_paint_copied;Paint-data is gekopieerd.
+ui_paint_inserted;Verfgegevens zijn ingevoegd.
+ui_wrong_paint_data;De data is onjuist. De verwachte paint-data is de data, maar wat daadwerkelijk wordt gelezen is {0}{1}{0}
+ui_missing_manual_msg;Ontbrekende gebruikershandleiding, die via een update kan worden opgelost
+ui_missing_manual_cap;HowTo.pdf niet gevonden
+ui_file_saved_msg;Bestand opgeslagen
+ui_file_saved_cap;Opslaan
+ui_close_app_cap;Sluit het programma
+ui_close_app_unsaved_msg;Er zijn niet-opgeslagen wijzigingen. {0}Weet je zeker dat je het programma wilt sluiten?
+ui_close_app_unsaved_cap;Sla wijzigingen niet op en sluit het programma niet
+ui_unidentified_blocks_msg;Sommige datablokken in spelbestand worden niet herkend, wat het gedrag van het programma kan beïnvloeden. {0} {0}Neem contact op met de ontwikkelaar via e-mail <{1}>. {0} {0} Details zijn te vinden in het error.log-bestand.
+ui_unidentified_blocks_cap;Onherkend datablok bestaat in spelbestand
+checkSCSForumToolStripMenuItem;SCS Forum
+checkTMPForumToolStripMenuItem;TruckersMP Forum
+checkBoxControls;Controle
+checkBoxConfig;Spelverloop
+checkBoxConfigLocal;Audio-instellingen
+checkBoxShifterLayouts;Schakelopstelling
+checkBoxChooseFileOption;Gebruik het bestand
+groupBoxSettings;Instellingen
+groupBoxTargetProfile;Doelprofiel
+labelNewName;Nieuwe naam
+ui_profile_restore_msg;Herstellen vanaf een back-up zal bestaande bestanden overschrijven. {0}Selecteer alstublieft: Ja - Overschrijven | Nee - Bestanden wisselen | Annuleren - Herstel opgeven.
+ui_profile_restore_cap;Herstel het profiel vanuit een back-up
+tooltiplabelHelpText;- Open het spel. \r\n - Selecteer \r\n in het "Hoofdmenu" - "Profiel bewerken" \r\n - Schakel "Gebruik Steam Cloud spelbestand" uit \r\n - "Wijzigingen toepassen". \r\n - "Spel voortzetten" om het spelbestandbestand te verplaatsen.
+stringProfileTruckingSinceFormat;De carrière in een vrachtwagen begon op: {0}
+stringProfileLevelFormat;{0} (Niveau {1})
+stringProfileDistanceFormat;Kilometerstand gereden: {0} kilometer
+stringProfileRoadsExploredFormat;Verkende paden: {0}%
+stringProfileDeliveriesFormat;Voltooide zendingen: {0} keer
+stringProfileGaragesFormat;Remise bezitten: klein {0}, groot {1}
+stringProfileTrucksFormat;Eigendom van vrachtwagens: {0} voertuigen
+stringProfileTrailersFormat;Eigendom van aanhangwagens: {0} voertuigen
+stringProfileGameTimeFormat;Cumulatieve in-game tijd: {0} dagen {1} uur
+stringProfilePlayingTimeFormat;Real playtime: {0} uren {1} minuten
+stringBusAtsUnsupported;Nog niet ondersteund
+buttonSpecialThanks;Speciale dank aan hem
+bcCarRecGroup;Transportrecords
+bcCarLoadSaveTooltip;In versie 1.62 is het Chinese scherm in het spel "auto", en het hulpmiddel gebruikt standaard de spelervriendelijke bijnaam "auto".
+bcCarRecSummaryEmpty;Koeriersbeoordeling -- · In totaal 0 zendingen
+bcCarRecSummaryFormat;Koeriersbeoordeling {0:0.0} / 5.0 (meest recente {1}) · In totaal {2} zendingen
+bcCarRecBonusEmpty;Verwachte omzetgroei --
+bcCarRecColStars;Sterrenbeoordeling
+bcCarRecColJob;Missie
+bcCarRecColDay;D
+bcCarRecColFrom;Van
+bcCarRecColTo;Bestemming
+bcCarRecColDistance;afstand
+bcCarRecColDuration;Tijd
+bcCarRecColIncome;Inkomen
+bcCarRecHintReadOnly;Alleen-lezenmodus: records zijn alleen voor weergave.
+bcCarRecHintEdit;Bewerkingsmodus: dubbelklik op het record om de sterrenbeoordeling of ruwe data te wijzigen.
+bcCarRecSwitchToKm;Schakel kilometers
+bcCarRecSwitchToMiles;Schakel over mijlen
+bcCarRecUnitTooltip1;Schakel alleen de eenheid voor de kolom "Mileage" in deze tabel (miles mi / kilometer km).
+bcCarRecUnitTooltip2;De unitinstellingen zijn onafhankelijk van andere gereedschapspagina's en tonen volgens ATS-gewoonten standaard kilometers.
+bcCarRecEditStart;Probeer te bewerken
+bcCarRecEditExit;Afsluiten van bewerking
+bcCarRecEditTooltip1;Na activatie kunt u dubbelklikken op een record om de sterbeoordeling en tevredenheidsscore te wijzigen, of rechtstreeks de volledige originele gegevens van dat record bewerken.
+bcCarRecEditTooltip2;Het direct veranderen van het spelbestand kan het spelbestand beschadigen, dus ga alsjeblieft eerst terug.
+bcCarRecNoRecords;Nog geen verzendgegevens
+bcCarRecBonusStreak;Opeenvolgende perfecte leveringen (vijf sterren): {0} keer · Totaal van alle pakketten {1} keer
+bcCarRecBonusRating;Huidige basisbonus (laatste {0}-rating): {1: 0.0; -0.0; 0.0}%
+bcCarRecBonusPerfect;Perfect Transport Bonus (5-sterren combo ratio): {0: 0.0; -0.0; 0.0}%
+bcCarRecBonusTotal;Totaal extra beloningen: {0: 0.0; -0.0; 0.0}%
+bcCarRecTipDay;Dag {0} {1}
+bcCarRecTipJob;Taak: {0}{1}
+bcCarRecTipQuickJob;(Snelle Quest)
+bcCarRecTipDistance;Kilometers: {0} (gepland {1})
+bcCarRecTipDuration;Duur: {0} (uren:minuten)
+bcCarRecTipRating;Sterbeoordeling (rating_lvl): {0}/5 · Tevredenheidsschade {1}/2 · Tijd {2}/2 · Autostaat {3}/2
+bcCarRecTipIncome;Omzet: {0} (spelschatting {1})
+bcCarRecTipCargoDamage;Ladingschade: {0:0,0}% (historisch record, kan niet worden gerepareerd)
+bcCarRecTipVehicle;Voertuigen:
+bcCarRecRiskCaption;Risicomelding - Poging tot bewerken
+bcCarRecRiskLine1;"Poging tot bewerken" wijzigt direct de oorspronkelijke velden (car_job_log_entry) in spelbestand zonder spelvalidatie.
+bcCarRecRiskLine2;Na dubbelklikken op het record kun je de sterbeoordeling en drie tevredenheidspunten wijzigen, of direct de volledige originele gegevens van het record bewerken (de daadwerkelijke tekst in spelbestand, inclusief alle velden); De oorspronkelijke gegevens vervangen het volledige segment van het record; wijzig alleen de velden die u kent.
+bcCarRecRiskLine3;Foutcorrectievelden kunnen ervoor zorgen dat spelbestand niet laadt, afwijkingen van transportregistraties of sterbeoordelingsfouten veroorzaken. Als u niet bekend bent met het spelbestand veldensysteem, gebruik dan niet de functie 'bewerken proberen'.
+bcCarRecRiskLine4;Het wordt aanbevolen om eerst spelbestand in de tool te back-uppen; Na het aanbrengen van wijzigingen moet je op "Spelbestand opslaan" klikken in de hoofdinterface.
+bcCarRecRiskQuestion;Weet je zeker dat je de bewerkingsmodus wilt inschakelen?
+bcCarRecRawNotWritten;De ruwe data werd niet teruggeschreven naar spelbestand:
+bcCarRecRawInvalid;Originele gegevens zijn onjuist
+bcCarRecRawMissing;Het oorspronkelijke datablok voor dit transportrecord is niet te vinden in spelbestand en is niet gewijzigd.
+bcCarRecEditCaption;Transportrecords bewerken
+bcCarCargoDamage;Goederen raakten beschadigd
+bcCarRepairCargoTooltip;Reparatie: Verwijder alle schade aan de huidige transporttaak
+bcCarRepairAllTooltip;Repareer deze auto en herstel vrachtschade
+bcCarCurrent;Speler momenteel automatisch
+bcCarSetCurrent;Stel in op de huidige auto
+bcCarSwitchTooltip;Stel de geselecteerde automaat in op het voertuig dat momenteel rijdt
+bcCarQuickJobTooltip;Dit is het voertuig dat door de missie wordt aangeboden ([Snel]), dat niet aan de speler toebehoort en niet als het huidige auto kan worden ingesteld
+bcCarCopyAll;Alle automatische instellingen kopiëren
+bcCarPasteAll;Alle automatische instellingen plakken
+bcCarCopyData;Kopieer automatische gegevens
+bcCarPasteData;Automatisch gegevens plakken
+bcCarShareGroup;Automatische instellingen delen
+bcCarNoSelection;Geen geldig eigen auto-systeem geselecteerd.
+bcCarNoVehicleSlots;in het spelbestand geen voertuigslot (player_vehicles).
+bcCarNoUsableSlot;Als je geen beschikbare voertuigplek kunt vinden, rijd dan eerst één keer in het spel automatisch in de auto.
+bcCarAssignFailed;schrijven naar player.assigned_vehicles mislukt.
+bcCarGarageSummary;Eigen auto {0} voertuigen
+bcCarUnknownModel;onherkend voertuigtype
+bcCarStateCurrent;actueel rijden
+bcCarStateUnparked;niet geparkeerd
+bcCarStateInGarage;geparkeerd in remise
+bcCarStateInCity;geparkeerd in stad
+bcCarNoOwnedCars;Spelbestand heeft geen eigen auto
+bcCarCargoNoJob;Geen transportmissies
+bcCarCargoZero;Vrachtverlies 0%
+bcCarCargoPercent;Vrachtverlies {0:0,0}%
+bcCarRepairNoJob;Er zijn momenteel geen lopende autotransporttaken, dus vracht kan niet worden gerepareerd.
+bcCarRepairCargoCaption;en gerepareerde goederen
+bcCarCargoDetailJob;Missie: {0}
+bcCarCargoDetailDistance;Geplande kilometers: {0} Gereden door: {1}
+bcCargoDlgTitle;Ladinginformatie
+bcCargoDlgCargo;Goederen: {0}
+bcCargoDlgRoute;Route: {0}
+bcCargoDlgDamageCaption;Graad van ladingschade
+bcCargoDlgNoJob;Er zijn momenteel geen lopende autotransportopdrachten.
+bcCargoDlgClose;Sluit
+bcCargoDlgRepair;Reparatiegoederen (geen ladingschade)
+bcCargoDlgDamageNone;Ladingschade: --
+bcCargoDlgDamageZero;Ladingsschade 0% (goederen intact)
+bcCargoDlgDamagePercent;Vrachtverlies {0:0,0}%
+bcCargoDlgNoJobNoChange;Geen lopende transporttaken gevonden, geen aanpassingen aangebracht.
+bcCargoDlgRepaired;De goederen zijn gerepareerd en de schade is tot nul gekomen. Keer terug naar de hoofdinterface en klik op "Spelbestand opslaan".
+bcRecEdTitle;Transportrecords bewerken
+bcRecEdHeader;Transportrecords
+bcRecEdFields;Snelveld (schrijf de bijbehorende rij uit de originele gegevens hieronder)
+bcRecEdRating;Sterrenbeoordeling (0-5)
+bcRecEdCargoSat;Tevredenheid over ladingschade (0-2)
+bcRecEdTimeSat;Tijdtevredenheid (0-2)
+bcRecEdCarSat;Tevredenheid over voertuigconditie (0-2)
+bcRecEdRawCaption;Ruwe data (de volledige tekst van dit record in spelbestand, met {0}-regels)
+bcRecEdWarning1;De oorspronkelijke data zal het volledige recordsegment vervangen: veldnamen, insprukjes en aanhalingstekens worden allemaal teruggeschreven in spelbestandformaat.
+bcRecEdWarning2;Het spel verifieert geen gegevens en het corrigeren van fouten kan ervoor zorgen dat spelbestand niet laadt; Na het aanvragen moet je op "Spelbestand opslaan" klikken op de hoofdinterface.
+bcRecEdApply;Toepassingen
+bcRecEdCancel;Annuleren
+bcRecEdRawInvalid;Originele gegevens zijn onjuist
+bcRecEdRawEmpty;Ruwe data kunnen niet leeg zijn.
+bcDispOrigin;Startpunt
+bcDispFilter;Filteren
+bcDispRefresh;Vernieuwen
+bcDispColCargo;Goederen
+bcDispColFrom;Startpunt
+bcDispColTo;Het eindpunt
+bcDispColDistance;afstand
+bcDispColCar;Voertuigen
+bcDispColExpires;Verlopen
+bcDispAddCargo;Nieuwe goederen toevoegen
+bcDispRemoveSelected;De selectie verwijderen
+bcDispAllSources;Alle startpunten
+bcDispAnomaly;Uitzonderingsveld
+bcDispNoSave;Laad eerst ATS auto spelbestand
+bcDispNoOffers;Er zijn geen autoladingtaken in het spelbestand
+bcDispNoMatch;Geen enkele ladingtaak voldoet aan de screeningscriteria
+bcDispSummary;Totaal {0} / Toont {1} · Lege plek {2} · Verlopen {3}
+bcDispTipCargo;Goederen:
+bcDispTipCargoId;Ladingtype-ID:
+bcDispTipJobId;Taak-ID:
+bcDispTipSource;Beginpunt:
+bcDispTipTarget;Finishlijn:
+bcDispTipDistance;Kilometersverbruik:
+bcDispTipCar;Voertuigen:
+bcDispTipExpires;Vervaldatum:
+bcDispTipUrgent;Spoedbezorging:
+bcYes;Ja
+bcNo;Nee
+bcDispNoSaveVersion;Laad eerst ATS 1.62 auto spelbestand.
+bcDispCaption;Stuur de markt
+bcDispNoReference;Er zijn geen automatische offertes om naar te verwijzen in spelbestand, dus nieuwe ladingtaken kunnen niet worden gegenereerd.
+bcDispWritten;Met succes geschreven {0} / {1} vrachttaken.
+bcDispFailuresHeader;Reden voor falen:
+bcDispResultCaption;Taak genereert resultaten
+bcDispSelectRow;Selecteer eerst een taak uit de lijst.
+bcDispDeleteConfirm;Deze quest verwijderen? De slot wordt teruggezet naar een lege plek en het spel vult die weer bij de volgende verversing.
+bcDispExpired;Verlopen
+bcDispLongTerm;Langetermijn
+bcDispDaysHoursMins;{0} dagen, {1} uren, {2} minuten
+bcDispDaysMins;{0} dagen {1} minuten
+bcDispHoursMins;{0} uren {1} minuten
+bcDispHours;{0} uren
+bcDispMins;{0} punten
+bcDispAddTitle;Automatische vrachttaken toegevoegd
+bcDispCountry;Land/regio
+bcDispCompany;Bedrijf
+bcDispCity;Stad
+bcDispCargo;Goederen
+bcDispDestination;Het eindpunt
+bcDispRandom;Willekeurig
+bcDispFilterSource;Filter het startpunt
+bcDispFilterTarget;Filter-eindpunten
+bcDispAddToList;Taken aan de lijst toevoegen
+bcDispRandomize;Willekeurig gegenereerde goederen
+bcDispReuseExpired;Hergebruik verlopen taken wanneer er geen lege slots meer zijn
+bcDispWriteSave;Schrijf naar spelbestand
+bcDispClearList;Maak de lijst leeg
+bcDispClose;Sluit
+bcDispAll;Allemaal
+bcDispPickRoute;Selecteer eerst de volledige begin- en eindpunten.
+bcDispPickCargo;Selecteer eerst uw goederen.
+bcDispCargoIncomplete;Vrachtdefinities zijn onvolledig; selecteer opnieuw de selectie.
+bcDispCannotAdd;Kan niet toevoegen: {0}
+bcDispNoSourceCities;Er zijn geen startsteden beschikbaar onder de huidige filteromstandigheden. Verander "Land/Regio" of "Bedrijf" terug naar "Alle" voordat je het systeem willekeurig genereert.
+bcDispAddFirst;Voeg eerst taken toe aan de lijst.
+bcDispNotEnoughSlots;Momenteel zijn er alleen {0} lege slots, wat niet voldoende is om naar {1}-taken te schrijven. Verminder het aantal taken of vink "Verlopen taken hergebruiken wanneer er geen lege slots zijn."
+bcJobEmptyRequest;Leeg verzoek
+bcJobNoSource;Gebrek aan een beginpunt
+bcJobNoTarget;Ontbrekend eindpunt
+bcJobSameEnds;De begin- en eindpunten kunnen niet hetzelfde zijn
+bcJobNoCargo;Vermiste goederen
+bcJobNoDefinition;Taakdefinitie ontbreekt
+bcJobNoCar;Vermiste voertuigen
+bcJobDistance;Kilometerstand moet groter zijn dan 0
+bcJobSourceNotInSave;Het startpunt staat niet in het huidige spelbestand: {0}
+bcJobTargetNotInSave;Het eindpunt staat niet in het huidige spelbestand: {0}
+bcJobCarNotInSave;Voertuig staat niet in de huidige spelbestand: {0}
+bcJobCargoJobNotInSave;Lading/taakcombinatie staat niet in het huidige spelbestand: {0} {1}
+bcJobNoFreeSlot;Geen beschikbare slots (het spel behoudt 1000 quote-blokken tegen een vaste prijs)
+bcJobReusedExpired;Hergebruik verlopen slot {0}
+buttonUserCompanyGaragesManage;Beheer
+Large;Groot
+Miles;mi
+Kilometers;km
+Tiny;Miniatuur
+Small;Klein
+Not owned;Niet gekocht

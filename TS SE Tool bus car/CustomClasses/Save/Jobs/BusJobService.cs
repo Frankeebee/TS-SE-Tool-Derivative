@@ -342,8 +342,8 @@ namespace TS_SE_Tool.Save.Jobs
                 string sourceCity = CityOfCompanyBlock(pair.Key);
                 if (sourceCity.Length == 0) continue;
 
-                // target is "<company>.<city>" (e.g. "brawen.lamia") - the city is the
-                // last segment. Passing the whole string used to create unusable keys.
+                // target is "<company>.<city>" (e.g. "brawen.lamia"); only the last segment
+                // (the city) is a usable key.
                 string targetBlock = Line_offer_Data.Unquote(truckOffer.target.ToString());
                 int lastDot = targetBlock.LastIndexOf('.');
 

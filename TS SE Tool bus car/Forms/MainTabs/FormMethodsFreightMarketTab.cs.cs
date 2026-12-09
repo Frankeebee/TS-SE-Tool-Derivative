@@ -1043,10 +1043,9 @@ namespace TS_SE_Tool
             dc = new DataColumn("CargoType", typeof(int));
             combDT.Columns.Add(dc);
 
-            // [fix] units_count is carried as SaveNumber (arbitrary-precision). A column typed
-            //       int would be fed a SaveNumber and DataColumn.set_Item would throw
-            //       InvalidCastException ("...not IConvertible... Int32") on add. SaveNumber
-            //       stores the value as-is: no conversion, no overflow.
+            // units_count is carried as SaveNumber (arbitrary-precision); an int column would be
+            // fed a SaveNumber and throw InvalidCastException on add. SaveNumber stores the value
+            // as-is: no conversion, no overflow.
             dc = new DataColumn("UnitsCount", typeof(SaveNumber));
             combDT.Columns.Add(dc);
 

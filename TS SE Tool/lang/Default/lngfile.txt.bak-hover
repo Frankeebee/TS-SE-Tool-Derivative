@@ -1,0 +1,442 @@
+﻿[Default]
+buttonAccept;Accept
+buttonAddCustomPath;Add
+buttonAddUserColor;+ slot
+buttonApply;Apply
+buttonCancel;Cancel
+buttonCargoMarketRandomizeCargoCity;Randomize Cargo list
+buttonCargoMarketRandomizeCargoCompany;Randomize Cargo list
+buttonCargoMarketResetCargoCity;Reset Cargo list
+buttonCargoMarketResetCargoCompany;Reset Cargo list
+buttonChooseFolder;Choose folder
+buttonClearColor;Clear
+buttonCloneProfile;Clone profile
+buttonConvoyToolsGPSCurrentPositionCopy;Copy current position
+buttonConvoyToolsGPSCurrentPositionPaste;Paste current position
+buttonConvoyToolsGPSStoredGPSPathCopy;Copy GPS path
+buttonConvoyToolsGPSStoredGPSPathPaste;Paste GPS path
+buttonConvoyToolsGPSTruckPositionMultySaveCopy;Copy truck position from multiple saves
+buttonConvoyToolsGPSTruckPositionMultySavePaste;Create multiple saves with different truck positions
+buttonCopy;Copy
+buttonDBClear;Clear
+buttonDBExport;Export
+buttonDBImport;Import
+buttonEdit;Edit
+buttonEditCPlist;Edit list
+buttonExport;Export
+buttonExportSettings;Export
+buttonFreightMarketAddJob;Add Job to list
+buttonFreightMarketClearJobList;Clear list
+buttonFreightMarketRandomizeCargo;Random
+buttonImport;Import
+buttonImportSettings;Import
+buttonMainAddCustomFolder;Add Custom Folder
+buttonMainCloseSave;Unload
+buttonMainDecryptSave;Decrypt
+buttonMainGameSwitchATS;ATS
+buttonMainGameSwitchETS;ETS2
+buttonMainLoadSave;Load
+buttonMainLoadSaveSteamCloud;Disable Steam Cloud
+buttonMainWriteSave;Save
+buttonOK;OK
+buttonPaste;Paste
+buttonPlayerLevelMaximum;MAX >>
+buttonPlayerLevelMinimum;<< MIN
+buttonProfilesAndSavesOpenSaveFolder;Open Folder
+buttonRenameProfile;Rename profile
+buttonReplaceColors;↑↑↑ Replace ↑↑↑
+buttonRestoreProfileBackup;Restore profile Backup
+buttonSave;Save
+buttonSelectFile;Select file ...
+buttonShareTruckTruckDetailsCopy;Copy Truck Datails
+buttonShareTruckTruckDetailsPaste;Paste Truck Datails
+buttonShareTruckTruckPaintCopy;Copy Paint Settings
+buttonShareTruckTruckPaintPaste;Paste Paint Settings
+buttonShareTruckWholeTruckCopy;Copy All Truck Settings
+buttonShareTruckWholeTruckPaste;Paste All Truck Settings
+buttonUserColorsShareColors;Share colors
+buttonUserCompanyCitiesUnVisit;Unvisit
+buttonUserCompanyCitiesVisit;Visit
+buttonUserCompanyDriversFire;Fire
+buttonUserCompanyDriversHire;Hire
+buttonUserCompanyGaragesBuy;Buy
+buttonUserCompanyGaragesBuyDowngrade;Downgrade
+buttonUserCompanyGaragesBuyUpgrade;Buy and Upgrade
+buttonUserCompanyGaragesSell;Sell
+buttonUserCompanyGaragesUpgrade;Upgrade
+buttonUserTrailerSelectCurrent;Select Current Trailer
+buttonUserTrailerSwitchCurrent;Set as Current Trailer
+buttonUserTruckSelectCurrent;Current
+buttonUserTruckSwitchCurrent;Switch current Truck to this Truck
+checkBoxCreateBackup;Make backup .zip file
+checkBoxFreightMarketFilterDestination;Filter
+checkBoxFreightMarketFilterSource;Filter
+checkBoxFreightMarketRandomDest;RND
+checkBoxFullCloning;Full save cloning
+checkBoxMutiCloning;Multiple clones
+checkBoxProfilesAndSavesProfileBackups;Backups
+contextMenuStripCompanyDriversEdit;Edit
+contextMenuStripCompanyDriversFire;Fire
+contextMenuStripCompanyDriversHire;Hire
+contextMenuStripFreightMarketJobListDelete;Delete
+contextMenuStripFreightMarketJobListEdit;Edit
+dialogCaptionNoBackwardCompatibility;No Backward Compatibility
+dialogCaptionUnsupportedVersion;Untested savefile version
+dialogTextNoBackwardCompatibility;Savefile version {0} is too OLD.\r\nThis version of the program is not able to work with it.\r\n(You can decrypt save file and manually edit it at any time)
+dialogTextUnsupportedVersion;Savefile version {0} was NOT TESTED.\r\nYou can proceed, but it can DAMAGE savefile AFTER SAVING.\r\nPlease use MANUAL SAVES instead of autosaves in this case!\r\n\r\nDo you want to try and LOAD THIS savefile?
+error_could_not_complete_jobs_loop;Could not complete jobs loop
+error_could_not_decode_file;Program was unable to decode file
+error_could_not_find_file;Program was unable to find file
+error_could_not_write_to_file;Program was unable to write to file
+error_during_importing_db;Error during importing DataBase
+error_exception;Program exception
+error_file_not_decoded;File not decoded
+error_file_was_modified;File was modified by the game
+error_job_parameters_not_filled;Not all job parameters are filled
+error_save_version_not_detected;Save file version was not detected
+error_sql_exception;DataBase exception
+FormAboutBox;About {0}
+FormAddCustomFolder;Edit Custom folders
+FormAIDriverEditor;Driver editor
+FormColorPicker;Colour picker
+FormLicensePlateEdit;License Plate Editor
+FormProfileEditor;Profile manager
+FormProfileEditorRenameCloneCloning;Cloning
+FormProfileEditorRenameCloneRenaming;Renaming
+FormProfileEditorSettingsImportExportExporting;Exporting from {0}
+FormProfileEditorSettingsImportExportImporting;Importing to {0}
+FormProgramSettings;Program Settings
+FormSettings;Settings
+FormShareUserColors;Share User colors
+FormVehicleEditor;Vehicle Editor
+groupBoxDataBase;Database
+groupBoxDriverSkill;Skills
+groupBoxFolderType;Folder type
+groupBoxGameType;Game
+groupBoxImportedColors;Imported colors
+groupBoxMainProfilesAndSaves;Profiles And Saves
+groupBoxOptions;Options
+groupBoxProfilePlayerLevel;Player level
+groupBoxProfileSkill;Skills
+groupBoxProfileUserColors;User colors
+groupBoxProfileUserColorsShort;User colors
+groupBoxSelectFileExporting;Pack into .zip file
+groupBoxSelectFileImporting;Form .zip file
+groupBoxTargetProfileExporting;Put into ...
+groupBoxTargetProfileImporting;Grab from ...
+groupBoxUserTrailerShareTrailerSettings;Share Trailer Settings
+groupBoxUserTrailerTrailer;Trailer
+groupBoxUserTrailerTrailerDetails;Details
+groupBoxUserTruckShareTruckSettings;Share Truck Settings
+groupBoxUserTruckTruck;Truck
+groupBoxUserTruckTruckDetails;Details
+labelCargoMarketCity;City
+labelCargoMarketCompany;Company
+labelCargoMarketSource;Source
+labelCheckUpdatesOnStartup;Check updates on startup
+labelCity;city
+labelCountry;Country
+labelCurrency;Currency
+labelDayShort;D
+labelDistance;Distance
+labelDownloadDescription;You can download latest version from
+labelDriverName;Driver name:
+labelFreightMarketCargo;Cargo
+labelFreightMarketCity;City
+labelFreightMarketCompany;Company
+labelFreightMarketCompanyF;Company
+labelFreightMarketCountryF;Country
+labelFreightMarketDestination;Destination
+labelFreightMarketDistance;Total path length:
+labelFreightMarketFilterMain;Filter
+labelFreightMarketSource;Source
+labelFreightMarketTrailer;Trailer
+labelFreightMarketUrgency;Urgency
+labelHourShort;h
+labelHowtoDescription;How to use it
+labelJobPickupTime;Cargo relevance time
+labelLicensePlate;License plate
+labelLoopEvery;Loop every
+labelnew;new
+labelNewNameCloning;Name(s) for cloned profile(s):
+labelNewNameRenaming;New profile name:
+labelold;old
+labelOr;- OR -
+labelor;or
+labelProfileName;Profile name:
+labelProfileSkill0;ADR
+labelProfileSkill1;Long Distance
+labelProfileSkill2;High Value Cargo
+labelProfileSkill3;Fragile Cargo
+labelProfileSkill4;Just-In-Time Delivery
+labelProfileSkill5;Ecodriving
+labelSettings;Settings
+labelShowSplashOnStartup;Show splash screen on startup
+labelSupportedGameVersions;Supported game versions
+labelTrailerPartNameBody;Body
+labelTrailerPartNameCargo;Cargo
+labelTrailerPartNameChassis;Chassis
+labelTrailerPartNameWheels;Wheels
+labelTruckDetailsFuel;Fuel
+labelTruckPartNameCabin;Cabin
+labelTruckPartNameChassis;Chassis
+labelTruckPartNameEngine;Engine
+labelTruckPartNameTransmission;Transmission
+labelTruckPartNameWheels;Wheels
+labelUserCompanyCompanyName;Company name
+labelUserCompanyDrivers;Drivers
+labelUserCompanyGarages;Garages
+labelUserCompanyHQcity;HQ city
+labelUserCompanyMoneyAccount;Account money
+labelUserCompanyVisitedCities;Visited cities
+labelUserTrailerLicensePlate;Licence plate
+labelUserTruckLicensePlate;Licence plate
+labelVersion;Version {0} (alpha)
+labelWeight;Weight
+message_database_created;Database structure created.
+message_database_missing_creating_db;Database file is missing. Creating Database...
+message_database_missing_creating_db_structure;Database file is missing. Creating Database structure...
+message_decoding_save_file;Decoding save file...
+message_exporting_database;Exporting DataBase...
+message_file_saved;File saved.
+message_importing_database;Importing DataBase...
+message_loading_save_file;Loading save file...
+message_no_matching_cities;No Cities matching filter settings.
+message_operation_finished;Task complete.
+message_preparing_data;Preparing data...
+message_saving_file;Saving file...
+radioButtonProfileFolderType;Profile folder
+radioButtonRootFolderType;Root folder
+radioButtonSaveFolderType;Save folder
+radioButtonUnknownFolderType;Unknown
+stringCargoContainer;(Container)
+stringDriverShort;D
+stringFormAboutBoxtextBoxDescription;This program created by\r\nLIPtoH <{0}>\r\n{1}\r\n\r\nTools and projects used to create this tool:\r\n\r\n
+stringKilograms;Kilograms
+stringKilometers;Kilometers
+stringKilometersShort;km
+stringLarge;Large
+stringMiles;Miles
+stringMilesShort;mi
+stringNot owned;Not owned
+stringPounds;Pounds
+stringSmall;Small
+stringTiny;Tiny
+stringTrailerShort;T
+stringVehicleShort;V
+stringQuickJobTruckShort;Q
+stringUsersTruckShort;U
+stringInUse;In use
+stringItemMissing;-- NONE --
+stringBodyType;{0}
+stringAxlesCount;Axles - {0}
+stringChainType;{0}
+tabPageCargoMarket;Cargo Market
+tabPageCompany;Company
+tabPageConvoyTools;Convoy Tools
+tabPageDrivers;Drivers
+tabPageFreightMarket;Freight Market
+tabPageGarages;Garages
+tabPageProfile;Profile
+tabPageTrailer;Trailer
+tabPageTruck;Truck
+tabPageVisitedCities;Visited cities
+toolStripMenuItemAbout;About
+toolStripMenuItemCheckUpdates;Check for updates
+toolStripMenuItemCreateTrFile;Make translation
+toolStripMenuItemDownload;Download
+toolStripMenuItemExit;Exit
+toolStripMenuItemHelp;Help
+toolStripMenuItemLanguage;Language
+toolStripMenuItemLocalPDF;Local PDF file
+toolStripMenuItemProgram;Program
+toolStripMenuItemProgramSettings;Program settings
+toolStripMenuItemSettings;Settings
+toolStripMenuItemTutorial;How to use it
+toolStripMenuItemYouTubeVideo;YouTube Video
+tooltipbuttonADR0;Explosives
+tooltipbuttonADR1;Gases
+tooltipbuttonADR2;Flammable liquids
+tooltipbuttonADR3;Flammable solids
+tooltipbuttonADR4;Toxic and infectious substances
+tooltipbuttonADR5;Corrosive substances
+tooltipbuttonPlayerLevelMaximum;150 level
+tooltipbuttonPlayerLevelMinimum;0 level
+tooltipbuttonProfilesAndSavesEditProfile;Profile manager
+tooltipbuttonProfilesAndSavesRefreshAll;Refresh
+tooltipbuttonProfilesAndSavesRestoreBackup;Restore from Backup
+tooltipbuttonSkill;{0} level
+tooltipbuttonTrailerElRepair;Repair this part
+tooltipbuttonTrailerLicensePlateEdit;Edit License plate
+tooltipbuttonTrailerRepair;Repair whole trailer
+tooltipbuttonTruckElRepair;Repair this part
+tooltipbuttonTruckLicensePlateEdit;Edit License plate
+tooltipbuttonTruckReFuel;Refuel truck
+tooltipbuttonTruckRepair;Repair whole truck
+tooltipbuttonUserCompanyGaragesManage;Manage
+tooltipcomboBoxPrevProfiles;[L] - Local saves\r\n[S] - Steam (only load)\r\n[C] - Custom
+tooltiplabelJobPickupTime;How much time till cargo will disapeare from market\r\n(adds for every cargo)
+tooltipprofileSkillsPanel0;ADR
+tooltipprofileSkillsPanel1;Long Distance
+tooltipprofileSkillsPanel2;High Value Cargo
+tooltipprofileSkillsPanel3;Fragile Cargo
+tooltipprofileSkillsPanel4;Just-In-Time Delivery
+tooltipprofileSkillsPanel5;Ecodriving
+panelShareColorsHelpDragDrop;Use [Drag & Drop] to move imported colors [One by one] or as a [Group] into the palette.
+buttonUserCompanyGaragesSelectAll;Select All
+buttonUserCompanyGaragesUnSelectAll;Unselect All
+buttonUserCompanyDriversSelectAll;Select All
+buttonUserCompanyDriversUnSelectAll;Unselect All
+buttonUserCompanyCitiesSelectAll;Select All
+buttonUserCompanyCitiesUnSelectAll;Unselect All
+partname_none;None
+partname_overweight;Overweight
+ui_ok;OK
+ui_cancel;Cancel
+ui_save;Save
+ui_apply;Apply
+ui_edit;Edit
+ui_delete;Delete
+ui_clear;Clear
+ui_close;Close
+ui_export;Export
+ui_import;Import
+ui_prepare;Prepare
+ui_download;Download
+ui_checking_for_updates;Checking for updates
+ui_select_all;Select All
+ui_unselect_all;Unselect All
+ui_drivers;Drivers
+ui_garages;Garages
+ui_trucks;Trucks
+ui_trailer;Trailer
+ui_truck;Truck
+ui_company;Company
+ui_city;City
+ui_country;Country
+ui_details;Details
+ui_filter;Filter
+ui_skills;Skills
+ui_hire;Hire
+ui_fire;Fire
+ui_description;Description
+ui_version;Version
+ui_product_name;Product Name
+ui_copyright;Copyright
+ui_supported_game_versions;Supported game versions
+ui_aboutbox;AboutBox
+ui_settings;Settings
+ui_local_pdf;Local PDF
+ui_color_picker;Color Picker
+ui_choose_folder;Choose folder
+ui_folder_type;Folder type
+ui_unknown;Unknown
+ui_user_colors;User colors
+ui_license_plate;License plate
+ui_expand_help;Expand help
+ui_work_in_progres;Work In Progres
+ui_work_in_progress;Work In Progress
+ui_saved_items;Saved items
+ui_items_to_sort;Items to sort
+ui_saving_content_after_garages_sell;Saving content after Garages Sell
+ui_slot;+ slot
+ui_add_job_to_list;Add Job to list
+ui_randomize_cargo_list;Randomize Cargo list
+ui_reset_cargo_list;Reset Cargo list
+ui_updater_exe_doesn_t_exist;Updater.exe doesn't exist
+ui_close_application;Close Application
+ui_do_you_really_want_to_close_down_application;Do you really want to close down application?
+ui_copy_paint_settings;Copy Paint Settings
+ui_paste_paint_settings;Paste Paint Settings
+ui_copy_truck_datails;Copy Truck Datails
+ui_paste_truck_datails;Paste Truck Datails
+ui_copy_all_truck_settings;Copy All Truck Settings
+ui_paste_all_truck_settings;Paste All Truck Settings
+buttonShareTrailerTrailerDetailsCopy;Copy Trailer Datails
+buttonShareTrailerTrailerDetailsPaste;Paste Trailer Datails
+buttonShareTrailerTrailerPaintCopy;Copy Paint Settings
+buttonShareTrailerTrailerPaintPaste;Paste Paint Settings
+buttonShareTrailerWholeTrailerCopy;Copy All Trailer Settings
+buttonShareTrailerWholeTrailerPaste;Paste All Trailer Settings
+ui_collapse_help;Collapse help
+ui_switching_game;Switching game
+ui_savefile_not_saved_do_you_want_to_discard_changes_and_switch_game_type;Savefile not saved. Do you want to discard changes and switch game type?
+ui_download_and_update;Download && Update
+ui_new_version_click_download;New version {0} available!{1}Click on Download to update.
+ui_checking_file;Checking file...
+ui_hash_not_matching;Hash not matching!
+ui_ready_for_update;Ready for update.
+ui_msg_download_failed;Unable to download new version. Try later or download new version manually.
+ui_cap_download_failed;Download failed
+ui_starting_updater;Starting Updater
+ui_msg_updater_missing_multiline;Unable to find Updater.exe.{0}Please update manually.{0}New version located in Updater folder.
+ui_cap_updater_missing;Updater not exist. Manual update
+ui_updater_missing;Updater.exe doesn't exist
+ui_update_on_exit;You can now finish your work.{0}Update will start on exit.
+ui_msg_updater_missing;Unable to find Updater.exe. Please update manually. New version located in Updater folder.
+ui_cap_file_not_exist;File not exist
+ui_new_version_available;New version {0} available!
+ui_latest_version;You are using latest version!
+ui_download_and_repair;Download && Repair
+ui_hello_developer;Hello developer =)
+ui_cannot_check_for_updates;Cannot check for updates!
+ui_downloading;Downloading...
+ui_checking;Checking 
+ui_lacking_files_getting_link;Your version lacking important files!{0}Getting link 
+ui_getting_restore_link;Getting a link to restore important files
+ui_new_version_available_download;New version {0} available!{1}(Download)
+ui_latest_version_repair;You are using latest version!{0}(Repair)
+ui_lacking_files_repair;Your version lacking important files!{0}(Repair)
+ui_no_save_folders;Standart Save folders does not exist for this game - {0}.{1}{2}{1}Check game installation, Start game and Refresh profiles list or Add Custom paths.
+ui_make_blank_translation;Make Blank translation for system language ({0})
+ui_restore_backup_msg;Restoring from backup file will overwrite existing save file.{0}Select: Yes - Overwrite | No - Swap files | Cancel - Abort restoring.
+ui_restore_backup_cap;Restoring Save file from Backup
+ui_garage_drivers_trucks_msg;Do you want to save Drivers and Trucks from sold garages?
+ui_garage_drivers_trucks_cap;Attention! Loosing content
+ui_no_valid_profiles_msg;Please select another folder
+ui_no_valid_profiles_cap;No valid profiles found
+ui_company_name_empty_msg;Company name is empty.{0}It must contain at least 1 letter. 
+ui_company_name_empty_cap;Company name
+ui_gps_position_copied;Truck GPS position has been copied.
+ui_gps_position_inserted;Truck GPS position has been inserted.
+ui_wrong_truck_gps_data;Wrong data. Expected Truck GPS data but{0}{1}{0}was found.
+ui_decoding_failed;Something gone wrong with decoding.
+ui_gps_path_copied;GPS Path data has been copied.
+ui_gps_path_inserted;GPS Path data has been inserted.
+ui_wrong_gps_path_data;Wrong data. Expected GPS Path data but{0}{1}{0}was found.
+ui_paint_copied;Paint data has been copied.
+ui_paint_inserted;Paint data  has been inserted.
+ui_wrong_paint_data;Wrong data. Expected Paint data but{0}{1}{0}was found.
+ui_missing_manual_msg;Missing manual. Try to repair via update
+ui_missing_manual_cap;HowTo.pdf not found
+ui_file_saved_msg;File saved
+ui_file_saved_cap;Saving
+ui_close_app_cap;Close Application
+ui_close_app_unsaved_msg;You have unsaved changes.{0}Do you really want to close down application?
+ui_close_app_unsaved_cap;Close Application without saving changes
+ui_unidentified_blocks_msg;Some of the blocks in save file was not recognized and it may affect Program behavior.{0}{0}Please contact Developer via e-mail <{1}>{0}{0}Information can be found in error.log file.
+ui_unidentified_blocks_cap;Unidentified blocks in save file
+labelDriverSkill0;ADR
+labelDriverSkill1;Long Distance
+labelDriverSkill2;High Value Cargo
+labelDriverSkill3;Fragile Cargo
+labelDriverSkill4;Just-In-Time Delivery
+labelDriverSkill5;Ecodriving
+tooltipdriverSkillsPanel0;ADR
+tooltipdriverSkillsPanel1;Long Distance
+tooltipdriverSkillsPanel2;High Value Cargo
+tooltipdriverSkillsPanel3;Fragile Cargo
+tooltipdriverSkillsPanel4;Just-In-Time Delivery
+tooltipdriverSkillsPanel5;Ecodriving
+checkSCSForumToolStripMenuItem;Check SCS Forum
+checkTMPForumToolStripMenuItem;Check TMP Forum
+checkBoxControls;Controls
+checkBoxConfig;Gameplay
+checkBoxConfigLocal;Audio settings
+checkBoxShifterLayouts;Shifter layouts
+checkBoxChooseFileOption;Use file
+groupBoxSettings;Settings
+groupBoxTargetProfile;Target profile
+labelNewName;New Name
+ui_profile_restore_msg;Restoring from backup file will overwrite existing file.{0}Select: Yes - Overwrite | No - Swap files | Cancel - Abort restoring.
+ui_profile_restore_cap;Restoring Profile from Backup

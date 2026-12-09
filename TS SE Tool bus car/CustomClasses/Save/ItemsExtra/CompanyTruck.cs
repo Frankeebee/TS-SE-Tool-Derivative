@@ -38,19 +38,15 @@ namespace TS_SE_Tool
         {
             if (Object.ReferenceEquals(obj1, null) || Object.ReferenceEquals(obj2, null))
                 return false;
-            //if (ReferenceEquals(null, obj2)) return false;  // 旧实现，保留参考，勿执行
 
             if (ReferenceEquals(obj1, obj2)) return true;
 
-            //if (obj1.GetType() != obj2.GetType()) return false;  // 旧实现，保留参考，勿执行
 
             return Equals2(obj1, obj2);
         }
 
         public bool Equals2(CompanyTruck Cargo1, CompanyTruck Cargo2)
         {
-            //if (Cargo1 == null || Cargo2 == null) return false;  // 旧实现，保留参考，勿执行
-            //else 
             if (Cargo1 == null && Cargo2 == null) return true;
 
             return Cargo1.TruckName == Cargo2.TruckName && Cargo1.Type == Cargo2.Type;

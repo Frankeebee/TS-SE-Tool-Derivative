@@ -1141,8 +1141,7 @@ namespace TS_SE_Tool
             return result;
         }
 
-        // Set once the driver name table has been re-read from the language folder (see
-        // EnsureDriverNamesLoaded). Stored in a field so the file is read at most once per session.
+// Filled once per session (see EnsureDriverNamesLoaded).
         private bool driverNamesFileChecked = false;
 
         private string GetAssignedSlotKey()
@@ -1385,9 +1384,8 @@ namespace TS_SE_Tool
             return driver;
         }
 
-        /// <summary>
-        /// Display name of a driver - the very same text the truck list shows (see
-        /// FillUserCompanyTrucksList). When this build has no name for the link, the link itself is used as the placeholder
+/// <summary>
+        /// Driver display name, same text as the truck list; falls back to the raw ref.
         /// </summary>
         private string GetDriverDisplayName(string _driverRef)
         {
@@ -1423,17 +1421,14 @@ namespace TS_SE_Tool
             }
             catch
             {
-                // Returning null lets the caller show the raw driver ref instead of a name, which
-                // is what happens anyway when the name table has no entry for the driver.
+// Null means "not found"; the caller shows the raw ref.
             }
 
             return null;
         }
 
-        /// <summary>
-        /// The name table is read from the language folder at startup. Reading it here as well
-        /// keeps the names working when the process was started with another working directory
-        /// (or when the table was only partly loaded).
+/// <summary>
+        /// Fills the driver name table for entries that are still missing.
         /// </summary>
         private void EnsureDriverNamesLoaded()
         {
@@ -1447,40 +1442,16 @@ namespace TS_SE_Tool
                 if (DriverNames == null)
                     DriverNames = new Dictionary<string, string>();
 
-                string[] folders = new string[]
+                // 只补未装载的条目，不覆盖已加载的值
+                foreach (KeyValuePair<string, string> driverName in DriverNameTable.Build(GameType))
                 {
-                    AppDomain.CurrentDomain.BaseDirectory,
-                    System.IO.Path.GetDirectoryName(typeof(FormMain).Assembly.Location),
-                    Application.StartupPath
-                };
-
-                foreach (string folder in folders)
-                {
-                    if (string.IsNullOrEmpty(folder))
-                        continue;
-
-                    string path = System.IO.Path.Combine(folder, "lang", "Default", GameType, "driver_names.csv");
-
-                    if (!System.IO.File.Exists(path))
-                        continue;
-
-                    foreach (string line in System.IO.File.ReadAllLines(path))
-                    {
-                        string[] parts = line.Split(';');
-
-                        if (parts.Length < 2 || parts[0].Trim().Length == 0 || DriverNames.ContainsKey(parts[0]))
-                            continue;
-
-                        DriverNames.Add(parts[0], parts[1]);
-                    }
-
-                    break;
+                    if (!DriverNames.ContainsKey(driverName.Key))
+                        DriverNames.Add(driverName.Key, driverName.Value);
                 }
             }
             catch
             {
-                // Reading driver_names.csv is best effort: a missing or locked file just leaves the
-                // table as it is, and LookupDriverName falls back to the raw ref.
+// Best effort: on failure the table stays as is and LookupDriverName returns the raw ref.
             }
         }
 
@@ -2156,9 +2127,7 @@ namespace TS_SE_Tool
                 }
             }
 
-            // Parked slots that carry an owned truck without a city are leftovers of an earlier
-            // assignment (a real parking record always has its city). They would make a truck
-            // look like it is used twice, so they are released.
+            // 无城市的已拥有车辆停车槽为无效残留，释放以避免车辆被判定为重复使用。
             foreach (KeyValuePair<string, Save.Items.Player_Vehicles> slot in slots)
                 if (parkedSlots.Contains(slot.Key) && IsOwnedTruck(slot.Value.vehicle)
                     && !IsRealRef(slot.Value.stored_vehicle_city))
@@ -2440,7 +2409,7 @@ namespace TS_SE_Tool
                         + "No: {0} will have no truck available\r\n"
                         + "Cancel: cancel the operation and keep everything unchanged"), driverName),
                     TruckSwitchText("truckSetCurrentSwapCaption", "Swap trucks?"),
-                    // 新增「取消」选项：可以中途取消调换，存档保持原样。
+                    // 可中途取消调换，存档保持原样。
                     MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
 
                 if (driverAnswer == DialogResult.Yes)

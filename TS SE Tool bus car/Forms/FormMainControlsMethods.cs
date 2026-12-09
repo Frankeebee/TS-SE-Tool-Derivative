@@ -1,4 +1,4 @@
-/*
+﻿/*
    Copyright 2016-2022 LIPtoH <liptoh.codebase@gmail.com>
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -564,7 +564,6 @@ namespace TS_SE_Tool
 
                 try
                 {
-                    //string SteamInstallPath = Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath", null).ToString();  // 旧实现（WOW6432Node 探测路径），保留参考，勿执行
                     string SteamInstallPath = Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Valve\Steam", "InstallPath", null).ToString();
 
                     if (SteamInstallPath == null)

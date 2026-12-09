@@ -1008,9 +1008,7 @@ namespace TS_SE_Tool.Save.Items
                 returnSB.AppendLine(SiiNitems[item].PrintOut(_version, item));
             }
 
-            // [fix] NamelessControlList holds every block id, so the two passes below used to
-            // re-emit the whole save a second time (2x file size, duplicate nameless ids).
-            // Track what has already been serialised and only write genuinely missing blocks.
+            // 记录已序列化的块，避免 NamelessControlList 中的块重复写出。
             HashSet<string> writtenBlocks = CollectWrittenBlockIds(returnSB);
 
             //=== Unidentified blocks

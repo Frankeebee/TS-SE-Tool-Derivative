@@ -921,10 +921,8 @@ namespace TS_SE_Tool
                 {
                     JobAdded job = cmp.Value.ElementAt(i);
 
-                    // [fix] the old code indexed company.job_offer[i] blindly. In a live 1.62
-                    // savefile 84 companies own exactly one slot and 76 own none, so planning a
-                    // second job for such a company threw IndexOutOfRangeException here and the
-                    // whole save was lost. Fall back to a grown slot instead.
+                    // company.job_offer can have fewer slots than planned jobs (1.62 saves hold companies
+                    // with 0 or 1 slot), so grow the list instead of indexing blindly.
                     string jobId = null;
 
                     if (i < siiCompany.job_offer.Count)
@@ -2404,9 +2402,6 @@ namespace TS_SE_Tool
             tDBconnection.Close();
         }
 
-        // 说明：本方法内多处 // 开头的行（如 "//command.Connection.Open();"、"//SqlCeCommand command = ..."、
-        // "//updatecommandText = ..."）是早期 SqlCe 实现的残留，仅作参考保留、不参与执行；
-        // 紧邻其下未注释的语句才是当前生效的实现。
         private void ExtDataInsertDataIntoDatabase(string _dbname, string _targetTable, object _data)
         {
             switch (_targetTable)
@@ -2442,7 +2437,6 @@ namespace TS_SE_Tool
                                                 "VALUES('" +
                                                 tempBody + "');";
 
-                            //SqlCeCommand command = DBconnection.CreateCommand();
                             try
                             {
                                 command.CommandText = updatecommandText;
@@ -2475,11 +2469,9 @@ namespace TS_SE_Tool
                                                 valuable + ", " +
                                                 overweight + ");";
 
-                            //SqlCeCommand command = DBconnection.CreateCommand();
                             try
                             {
                                 command.CommandText = updatecommandText;
-                                //command.Connection.Open();
                                 command.ExecuteNonQuery();
                             }
                             catch (SqlCeException sqlexception)
@@ -2492,7 +2484,6 @@ namespace TS_SE_Tool
                                 updatecommandText = "SELECT ID_bodytype FROM [BodyTypesTable] WHERE BodyTypeName = '" + body_types + "' ";
                                 command.CommandText = updatecommandText;
 
-                                //command.Connection.Open();
                                 SqlCeDataReader readerDef = command.ExecuteReader();
 
                                 int BodyTypeID = -1;
@@ -2501,7 +2492,6 @@ namespace TS_SE_Tool
                                 {
                                     BodyTypeID = SaveNumber.Parse(readerDef["ID_bodytype"].ToString()).ClampToInt32();
                                 }
-                                //command.Connection.Close();
 
                                 updatecommandText = "INSERT INTO [BodyTypesToCargoTable] (CargoID, BodyTypeID) " +
                                                 "VALUES(" +
@@ -2511,7 +2501,6 @@ namespace TS_SE_Tool
                                 try
                                 {
                                     command.CommandText = updatecommandText;
-                                    //command.Connection.Open();
                                     command.ExecuteNonQuery();
                                 }
                                 catch (SqlCeException sqlexception)
@@ -2555,20 +2544,16 @@ namespace TS_SE_Tool
 
                         tempCompanies = tempCompanies.Distinct().ToList();
 
-                        //updatecommandText = "INSERT INTO [AllCargoesTable] (CargoName) ";
                         updatecommandText = "INSERT INTO [AllCargoesTable] (CargoName) VALUES(@inputText)";
                         command.CommandText = updatecommandText;
                         command.Parameters.Add("@inputText", SqlDbType.NVarChar);
 
                         foreach (string tempCompany in tempCompanies)
                         {
-                            //updatecommandText += "VALUES('" + tempCompany + "') ";
                             try
                             {
                                 command.Parameters[0].Value = tempCompany;
                                 command.ExecuteNonQuery();
-                                //command.CommandText = updatecommandText;
-                                //command.ExecuteNonQuery();
                             }
                             catch (SqlCeException sqlexception)
                             {
@@ -2582,7 +2567,6 @@ namespace TS_SE_Tool
                                                 "VALUES('" +
                                                 tempCompany.CompanyName + "');";
 
-                            //SqlCeCommand command = DBconnection.CreateCommand();
                             try
                             {
                                 command.CommandText = updatecommandText;
@@ -2596,7 +2580,6 @@ namespace TS_SE_Tool
                             updatecommandText = "SELECT ID_company FROM [CompaniesTable] WHERE CompanyName = '" + tempCompany.CompanyName + "' ";
                             command.CommandText = updatecommandText;
 
-                            //command.Connection.Open();
                             SqlCeDataReader readerDef = command.ExecuteReader();
 
                             int CompanyID = -1;
@@ -2611,7 +2594,6 @@ namespace TS_SE_Tool
                                 updatecommandText = "SELECT ID_cargo FROM [AllCargoesTable] WHERE CargoName = '" + tempcargo + "' ";
                                 command.CommandText = updatecommandText;
 
-                                //command.Connection.Open();
                                 int CargoID = -1;
                                 try
                                 {
@@ -2630,7 +2612,6 @@ namespace TS_SE_Tool
                                         try
                                         {
                                             command.CommandText = updatecommandText;
-                                            //command.Connection.Open();
                                             command.ExecuteNonQuery();
                                         }
                                         catch (SqlCeException sqlexception)
@@ -2653,7 +2634,6 @@ namespace TS_SE_Tool
                                 updatecommandText = "SELECT ID_cargo FROM [AllCargoesTable] WHERE CargoName = '" + tempcargo + "' ";
                                 command.CommandText = updatecommandText;
 
-                                //command.Connection.Open();
                                 int CargoID = -1;
                                 try
                                 {
@@ -2672,7 +2652,6 @@ namespace TS_SE_Tool
                                         try
                                         {
                                             command.CommandText = updatecommandText;
-                                            //command.Connection.Open();
                                             command.ExecuteNonQuery();
                                         }
                                         catch (SqlCeException sqlexception)
@@ -2699,7 +2678,6 @@ namespace TS_SE_Tool
             }
         }
 
-        // 说明：下方 "//tempExtCargo.*" 三行是被注释掉的旧解析字段，仅作参考保留、不参与执行。
         private void LoadCachedExternalCargoData(string _dbname)
         {
             SqlCeDataReader reader = null, reader2 = null;
@@ -2735,11 +2713,8 @@ namespace TS_SE_Tool
 
                     tempExtCargo.UnitRewardpPerKM = decimal.Parse(reader["UnitRewardpPerKM"].ToString());
 
-                    //tempExtCargo.Groups.Add(reader["CargoName"].ToString());
 
-                    //tempExtCargo.MaxDistance = SaveNumber.Parse(reader["CargoName"].ToString()).ClampToInt32();
 
-                    //tempExtCargo.Volume = decimal.Parse(reader["CargoName"].ToString());
 
                     tempExtCargo.Valuable = bool.Parse(reader["Valuable"].ToString());
 

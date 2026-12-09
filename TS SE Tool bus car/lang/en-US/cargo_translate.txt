@@ -1,0 +1,77 @@
+[en-US]
+bdoc;Business Documents
+pdoc;Personal Documents
+ldoc;Legal Documents
+mach_parts;Spare Machine Parts
+f_mach_parts;Spare Machine Parts
+v_mach_parts;Spare Machine Parts
+job_tools;Job Site Tools
+soil_smpl;Agricultural Samples
+f_soil_smpl;Agricultural Samples
+prod_smpl;Product Samples
+f_prod_smpl;Product Samples
+v_prod_smpl;Product Samples
+seedlings;Plant Seedlings
+f_seedlings;Plant Seedlings
+ret_package;Return Package
+customs_docs;Customs Documents
+diplo_pouch;Diplomatic Pouch
+miss_conn;Missed Connection Parcel
+v_miss_conn;Missed Connection Parcel
+redir_parc;Redirected Parcel
+f_redir_parc;Redirected Parcel
+vehregpap;Vehicle Registration Papers
+auct_docs;Livestock Auction Documents
+repl_keys;Replacement Keys
+manifests;Freight Manifests
+payroll;Payroll Envelopes
+expcustoms;Export Customs Declarations
+rail_waybill;Rail Waybills
+healthcert;Livestock Health Certificates
+dealerdocs;Dealer Trade Documents
+ore_smpl;Ore & Mineral Samples
+f_ore_smpl;Ore & Mineral Samples
+drillcores;Drill Core Samples
+f_drillcores;Drill Core Samples
+chem_smpl;Chemical Samples
+f_chem_smpl;Chemical Samples
+v_chem_smpl;Chemical Samples
+gridrelays;Grid Relay Components
+f_gridrelays;Grid Relay Components
+smallparts;Truck Small Parts
+v_smallparts;Truck Small Parts
+pack_proto;Packaging Prototypes
+f_pack_proto;Packaging Prototypes
+outb_parts;Outboard Engine Parts
+f_outb_parts;Outboard Engine Parts
+boatregpap;Boat Registration Papers
+fill_restock;Fill-In Restock
+lostwallet;Lost Wallet
+reg_trophy;Regatta Trophy
+repl_prop;Replacement Propeller
+f_repl_prop;Replacement Propeller
+yacht_brok;Yacht Brokerage Papers
+tract_diag;Tractor Diagnostic Module
+f_tract_diag;Tractor Diagnostic Module
+subst_keys;Substation Access Keys
+crew_docs;Flight Crew Documents
+mis_delivery;Misrouted Supplier Delivery
+xfer_seals;Intermodal Transfer Seals
+crew_supply;Crew Supplies & Snacks
+tourist_maps;Tourist Maps Resupply
+fish_finder;Fish Finder Unit
+v_payroll;Payroll Envelopes
+v_expcustoms;Export Customs Declarations
+v_healthcert;Livestock Health Certificates
+v_dealerdocs;Dealer Trade Documents
+v_boatregpap;Boat Registration Papers
+v_lostwallet;Lost Wallet
+v_yacht_brok;Yacht Brokerage Papers
+v_tract_diag;Tractor Diagnostic Module
+v_subst_keys;Substation Access Keys
+v_xfer_seals;Intermodal Transfer Seals
+unid_ship;Unidentified Shipment
+f_unid_ship;Unidentified Shipment
+und_consign;Undisclosed Consignment
+conf_deliv;Confidential Delivery
+v_conf_deliv;Confidential Delivery

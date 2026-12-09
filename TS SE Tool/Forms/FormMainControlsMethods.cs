@@ -145,11 +145,7 @@ namespace TS_SE_Tool
         }
 
         //Downloads
-        // [custom build] 现阶段暂时隐藏下载入口：Help -> Download 子菜单已从设计器移除
-        // （其下载源提供的是原版 0.3.11.0，会覆盖本定制版）。
-        // 注意：下面 3 个处理器目前没有任何 += 绑定，是死代码（C# 不会对未使用的 private
-        // 方法报警告）。它们仅作为恢复下载入口时的参考实现保留，恢复时必须回到
-        // FormMain.Designer.cs 重新绑定事件，光留着方法不会生效。
+        // 下载入口未绑定事件；处理器为预留实现，启用需在 FormMain.Designer.cs 绑定。
         private void checkGitHubRelesesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Process.Start(Utilities.Web_Utilities.External.linkGithubReleases);
@@ -497,10 +493,9 @@ namespace TS_SE_Tool
         /// 保存前强制校验技能菜单是否解锁；未解锁且等级大于 0 时执行一次解锁。
         /// </summary>
         /// <remarks>
-        /// 本段注释保留中文，避免翻译造成误会。
-        /// 解决方案来自哔哩哔哩UP主：I64I，原视频 BV号：1ezVEeKE9D。
-        /// 存档里残留 screen.skills 时，游戏认为技能界面已经打开过，改高的等级不会发放技能点。
-        /// 等级为 0 时不做任何解锁操作；已解锁（无残留）时也不重复处理。
+        /// 方案来源：哔哩哔哩 UP 主 I64I，视频 BV1ezVEeKE9D。
+        /// 存档残留 screen.skills 时游戏不会发放技能点；未解锁且等级大于 0 时执行一次解锁。
+        /// 等级为 0 或已解锁时不处理。
         /*
         1. 打开存档文件找到代码screen.skills
         2. 删除这一行screen_access_list[?]: "screen.skills"

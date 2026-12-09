@@ -45,7 +45,8 @@ namespace TS_SE_Tool
             }
             else
             {
-                if(File.Exists(Directory.GetCurrentDirectory() + @"\lang\" + culture.Name + @"\lngfile.txt"))
+                if(File.Exists(Directory.GetCurrentDirectory() + @"\lang\" + culture.Name + @"\lngfile.txt")
+                    || PlainTXTResourceReader.EmbeddedLanguageExists(culture.Name))
                 {
                     rs = new PlainTXTResourceSet(culture);
                     MyResourceSets.Add(culture.Name, rs);

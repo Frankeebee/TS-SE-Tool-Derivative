@@ -259,3 +259,7 @@ paket-files/
 # Python Tools for Visual Studio (PTVS)
 __pycache__/
 *.pyc
+# NuGet 还原目录
+packages/
+# 本地发布目录（exe 产物）
+TS-SE-Tool-release/

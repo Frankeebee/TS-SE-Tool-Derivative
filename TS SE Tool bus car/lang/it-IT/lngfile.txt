@@ -1,0 +1,873 @@
+[it-IT]
+buttonAddCustomPath;Aggiungi
+buttonCancel;Cancella
+buttonCargoMarketRandomizeCargoCity;Elenco casuale citta' dei trasporti
+buttonCargoMarketRandomizeCargoCompany;Elenco casuale compagnie di trasporti
+buttonCargoMarketResetCargoCity;Resetta elenco trasporti
+buttonCargoMarketResetCargoCompany;Resetta elenco compagnie di trasporto
+buttonChooseFolder;Scegli cartella
+buttonClearColor;Pulisci
+buttonConvoyToolsGPSCurrentPositionCopy;Copia posizione attuale
+buttonConvoyToolsGPSCurrentPositionPaste;Incolla posizione attuale
+buttonConvoyToolsGPSStoredGPSPathCopy;Copia percorso GPS
+buttonConvoyToolsGPSStoredGPSPathPaste;Incolla percorso GPS
+buttonConvoyToolsGPSTruckPositionMultySaveCopy;Copia posizione camion da piu' salvataggi
+buttonConvoyToolsGPSTruckPositionMultySavePaste;Crea piu' salvataggi da con differenti posizioni del camion
+buttonDBClear;Pulisci
+buttonDBExport;Esporta
+buttonDBImport;Importa
+buttonEditCPlist;Modifica elenco
+buttonExport;Esporta
+buttonFreightMarketAddJob;Aggiungi lavoro all'elenco
+buttonFreightMarketClearJobList;Pulisci elenco
+buttonFreightMarketRandomizeCargo;Casuale
+buttonImport;Importa
+buttonMainAddCustomFolder;Aggiungi cartella personalizzata
+buttonMainDecryptSave;Decripta
+buttonMainLoadSave;Carica salvataggio autobus
+buttonMainWriteSave;Salva
+buttonProfilesAndSavesOpenSaveFolder;Apri cartella
+buttonReplaceColors;↑↑↑ Sostituisci ↑↑↑
+buttonSave;Salva
+buttonShareTruckTruckDetailsCopy;Copia dati dell'autobus
+buttonShareTruckTruckDetailsPaste;Incolla dati dell'autobus
+buttonShareTruckTruckPaintCopy;Copia le impostazioni della vernice
+buttonShareTruckTruckPaintPaste;Incolla le impostazioni della vernice
+buttonShareTruckWholeTruckCopy;Copia tutte le impostazioni dell'autobus
+buttonShareTruckWholeTruckPaste;Incolla tutte le impostazioni dell'autobus
+buttonUserColorsShareColors;Condividi colori
+buttonUserCompanyCitiesUnVisit;Non visitato
+buttonUserCompanyCitiesVisit;Visita
+buttonUserCompanyGaragesBuy;Acquista
+buttonUserCompanyGaragesBuyDowngrade;Retrocedi
+buttonUserCompanyGaragesBuyUpgrade;Acquista e aggiorna
+buttonUserCompanyGaragesManage;Gestisci
+buttonUserCompanyGaragesSell;Vendi
+buttonUserCompanyGaragesUpgrade;Aggiorna
+buttonUserTrailerSelectCurrent;Rimorchio attuale del giocatore
+buttonUserTrailerSwitchCurrent;Imposta come rimorchio attuale
+buttonUserTruckSelectCurrent;Autobus attuale del giocatore
+buttonUserTruckSwitchCurrent;Imposta come autobus attuale
+checkBoxFreightMarketFilterDestination;Filtra
+checkBoxFreightMarketFilterSource;Filtra
+error_could_not_complete_jobs_loop;Impossibile completare il ciclo dei lavori
+error_could_not_decode_file;Impossibile decodificare il file
+error_could_not_find_file;Impossibile trovare il file
+error_could_not_write_to_file;Impossibile scrivere il file
+error_during_importing_db;Errore durante l'importazione dell'archivio
+error_exception;Eccezione del programma
+error_file_not_decoded;File non decodificato
+error_file_was_modified;Il file è stato modificato dal gioco
+error_job_parameters_not_filled;Non tutti i parametri del lavoro sono riempiti
+error_save_version_not_detected;Versione del file di salvataggio non rilevata
+error_sql_exception;Eccezione dell'archivio
+FormAboutBox;Riguardo {0}
+FormAddCustomFolder;Modifica cartelle personali
+FormColorPicker;Cattura colore
+FormSettings;Impostazioni
+FormShareUserColors;Condividi colori utente
+groupBoxDataBase;Archivio
+groupBoxFolderType;Tipo cartella
+groupBoxGameType;Gioco
+groupBoxImportedColors;Colori importati
+groupBoxMainProfilesAndSaves;Profili e salvataggi
+groupBoxProfilePlayerLevel;Livello giocatore
+groupBoxProfileSkill;Abilità
+groupBoxProfileUserColors;Colori utente
+groupBoxUserTrailerShareTrailerSettings;Condividi impostazioni rimorchio
+groupBoxUserTrailerTrailer;Rimorchio
+groupBoxUserTrailerTrailerDetails;Dettagli
+groupBoxUserTruckShareTruckSettings;Condividi impostazioni dell'autobus
+groupBoxUserTruckTruck;Autobus
+groupBoxUserTruckTruckDetails;Dettagli
+Kilometers;Chilometri
+labelCargoMarketCity;Citta'
+labelCargoMarketCompany;Compagnia
+labelCargoMarketSource;Origine
+labelCity;Citta'
+labelCurrency;Moneta
+labelDistance;Distanza
+labelDownloadDescription;Puoi scaricare l'ultima versione da
+labelFreightMarketCargo;Carico
+labelFreightMarketCity;Citta'
+labelFreightMarketCompany;Compagnia
+labelFreightMarketCompanyF;Compagnia
+labelFreightMarketCountryF;Paese
+labelFreightMarketDestination;Destinazione
+labelFreightMarketDistance;Lunghezza totale percorso:
+labelFreightMarketFilterMain;Filtro
+labelFreightMarketSource;Origine
+labelFreightMarketUrgency;Urgencza
+labelHowtoDescription;Come fare
+labelJobPickupTime;Tempo rilevanza carico
+labelLoopEvery;Cicla ogni
+labelnew;nuovo
+labelold;vecchio
+labelor;o
+labelProfileSkill1;Orari impegnativi
+labelProfileSkill2;Servizio premium
+labelProfileSkill3;Viaggio confortevole
+labelProfileSkill4;Autista preferito
+labelProfileSkill5;Guida economica
+labelSupportedGameVersions;Versioni del gioco supportate
+labelTrailerPartNameBody;Corpo
+labelTrailerPartNameCargo;Carico
+labelTrailerPartNameChassis;Telaio
+labelTrailerPartNameWheels;Ruote
+labelTruckDetailsFuel;Carburante
+labelTruckPartNameCabin;Cabina
+labelTruckPartNameChassis;Telaio
+labelTruckPartNameEngine;Motore
+labelTruckPartNameTransmission;Trasmissione
+labelTruckPartNameWheels;Ruote
+labelUserCompanyCompanyName;Nome Compagnia
+labelUserCompanyHQcity;Citta' HQ
+labelUserCompanyMoneyAccount;Quantità denaro
+labelUserCompanyVisitedCities;Citta' visitate
+labelUserTrailerLicensePlate;Targa
+labelUserTruckLicensePlate;Targa
+labelVersion;Versione {0} (alpha)
+Large;Grande
+message_database_created;Struttura archivio creata.
+message_database_missing_creating_db;File del database mancante. Creazione del database...
+message_database_missing_creating_db_structure;File archivo mancante. Creando la struttura dell'archivio...
+message_decoding_save_file;Decodificando file salvataggio...
+message_exporting_database;Esportando l'archivio...
+message_file_saved;File salvato.
+message_importing_database;Importando l'archivio...
+message_loading_save_file;Caricando file salvataggio...
+message_no_matching_cities;Nessuna citta' corrisponde ai criteri del filtro.
+message_operation_finished;Lavoro completo.
+message_preparing_data;Preparando i dati...
+message_saving_file;Salvando il file...
+Miles;Miglia
+Not owned;Non posseduti
+radioButtonProfileFolderType;Cartella profili
+radioButtonRootFolderType;Cartella principale
+radioButtonSaveFolderType;Cartella salvataggi
+radioButtonUnknownFolderType;Sconosciuto
+Small;Piccolo
+tabPageCargoMarket;Lavori contrattuali
+tabPageCompany;Compagnia
+tabPageConvoyTools;Strumenti convoglio
+tabPageFreightMarket;Lavori turistici
+tabPageProfile;Profilo
+tabPageTrailer;Rimorchio
+tabPageTruck;Autobus
+Tiny;Minuscolo
+toolStripMenuItemAbout;Riguardo
+toolStripMenuItemCreateTrFile;Traduci
+toolStripMenuItemDownload;Scarica
+toolStripMenuItemExit;Esci
+toolStripMenuItemHelp;Aiuto
+toolStripMenuItemLanguage;Lingua
+toolStripMenuItemProgram;Programma
+toolStripMenuItemSettings;Impostazioni
+tooltipbuttonProfilesAndSavesRefreshAll;Ricarica
+stringPlayerLevelNameNewbie;Novellino
+stringPlayerLevelNameEnthusiast;Amatore
+stringPlayerLevelNameWorkhorse;Operaio specializzato
+stringPlayerLevelNameEntrepeneur;Professionista
+stringPlayerLevelNameMaster;Esperto
+stringPlayerLevelNameInstructor;Istruttore
+stringPlayerLevelNameElite;Élite
+stringPlayerLevelNameKingoftheRoad;Re della strada
+stringPlayerLevelNameLegend;Leggenda
+stringPlayerLevelNameDivineChampion;Campione divino
+labelProfileSkill0;Turni più lunghi
+labelDriverSkill0;ADR
+labelDriverSkill1;Lungo raggio
+labelDriverSkill2;Merci di alto valore
+labelDriverSkill3;Carichi fragili
+labelDriverSkill4;Consegne puntuali
+labelDriverSkill5;Guida efficiente
+tooltipprofileSkillsPanel0;ADR
+tooltipprofileSkillsPanel1;Lungo raggio
+tooltipprofileSkillsPanel2;Merci di alto valore
+tooltipprofileSkillsPanel3;Carichi fragili
+tooltipprofileSkillsPanel4;Consegne puntuali
+tooltipprofileSkillsPanel5;Guida efficiente
+tooltipdriverSkillsPanel0;ADR
+tooltipdriverSkillsPanel1;Lungo raggio
+tooltipdriverSkillsPanel2;Merci di alto valore
+tooltipdriverSkillsPanel3;Carichi fragili
+tooltipdriverSkillsPanel4;Consegne puntuali
+tooltipdriverSkillsPanel5;Guida efficiente
+tooltipbuttonADR0;Esplosivi
+tooltipbuttonADR1;Gas
+tooltipbuttonADR2;Liquidi infiammabili
+tooltipbuttonADR3;Solidi infiammabili
+tooltipbuttonADR4;Sostanze tossiche e infettive
+tooltipbuttonADR5;Sostanze corrosive
+groupBoxDriverSkill;Abilità
+messageUnderDevelopment;A causa dei cambiamenti nei campi della nuova versione, è attualmente in fase di sviluppo
+labelWorkInProgressCargoMarket;In fase di sviluppo
+labelWorkInProgressConvoyTools;In fase di sviluppo
+bcWorkInProgress;In fase di sviluppo
+bcBusNoDrivers;La modalità Autobus della versione 1.62 non offre funzionalità autista
+bcCarNoDrivers;La modalità auto versione 1.62 non offre funzionalità autista
+bcBusDriversHint;Il profilo dell'autobus non contiene dati sui conducenti dipendenti; i pulsanti Assumi/Licenzia sono disabilitati e scrivere un conducente impedirebbe solo il caricamento del salvataggio.
+bcCarDriversHint;Auto Profilo non ha dati di autista dei dipendenti; Il pulsante Hi're/Discut disabilitato, scrivere 'autista' impedisce solo il caricamento di salvatagg.
+bcTabDispatchMarket;Spedire il mercato
+bcTabTouristJobs;Missioni turistiche
+bcSetCurrentBus;Impostato sull'attuale autobus
+bcTooltipPassengerSatisfaction;Soddisfazione dei passeggeri (Modificato per intervallo)
+bcTooltipSetCurrentBus;Imposta l'autobus selezionato come veicolo attualmente in guida
+bcCarTooltipCargoDamage;Informazioni sul carico / Portata del danno (clicca per riparare le merci)
+bcNoBusesSuffix;(Autobus non disponibile)
+bcNoSaveLoaded;Salvataggio non caricato
+bcColBus;Autobus
+bcColCar;auto
+bcColLicensePlate;Targa
+bcColStatus;Stato
+bcColCity;Città
+bcColMileage;Chilometraggio
+bcOwnedBusesFormat;Possiede veicoli per autobus {0}
+bcUnknownVehicleType;Modello di veicolo non identificato
+bcNoOwnedBuses;Salvataggio non ha un proprio Autobus
+bcStateCurrent;Guida attuale
+bcStateNotParked;Non parcheggiato
+bcStateInGarage;Ormeggiato al deposito
+bcStateInCity;Parcheggio in città
+bcGarageHintBusLine1;Attualmente in guida = l'autobus attualmente in funzione; Ormeggiato al deposito = la città dove il veicolo è parcheggiato ha un proprio deposito;
+bcGarageHintBusLine2;Città parcheggiata = La città non dispone di un proprio deposito; Non parcheggiato = Non c'è posto auto per l'auto a Salvataggio.
+bcGarageHintCarLine1;Attualmente in guida = l'auto attualmente in guidanza; Attraccato al deposito = La città dove è parcheggiato il parcheggio ha un proprio deposito;
+bcGarageHintCarLine2;Città parcheggiata = La città non dispone di un proprio deposito; Non parcheggiato = Non c'è posto auto per l'auto a Salvataggio.
+bcLoadBusSave;Carica autobus salvataggio
+bcLoadCarSave;Carica auto salvataggio
+bcNoLevelSystem;Nessun meccanismo di classificazione (basato sulla valutazione dei record di trasporto)
+bcErrNoBusSelected;Nessun autobus valido selezionato.
+bcErrQuickJobBus;Questo è il veicolo fornito dall'attuale bus quest ([veloce]), che non appartiene al giocatore e non può essere impostato come autobus attuale.
+bcErrNoVehicleSlots;All'interno di Salvataggio non ci sono slot per veicoli (player_vehicles).
+bcErrNoCurrentSlot;Se non riesci a trovare lo slot per il tuo veicolo attuale, guida prima l'autobus nel gioco.
+bcErrSlotEmpty;Non ci sono veicoli nello slot attuale, quindi è impossibile determinare quale autobus sostituire.
+bcErrAssignFailed;Write player.assigned_vehicles falliti.
+bcSatFormTitle;Modifica sulla soddisfazione dei passeggeri (per autonomia)
+bcSatKindLoading;Tipo di compito: Lettura...
+bcSatKindNone;Tipo di attività: Nessuna attività
+bcSatKindWithDetail;Tipo di attività: {0}({1})
+bcSatKindOnly;Tipo di attività: {0}
+bcSatColLeg;Intervallo
+bcSatColRoute;Inizio → fine
+bcSatColStatus;Stato
+bcSatColPassengers;Passeggeri
+bcSatColSatisfaction;Soddisfazione
+bcSatColNote;Spiegazione
+bcSatChineseCities;Mostra i nomi delle città cinesi (sperimentale)
+bcSatSelectLeg;Seleziona un intervallo dall'elenco
+bcSatFaceGreen;Faccia verde
+bcSatFaceYellow;Yellow faced
+bcSatFaceOrange;Volto arancione
+bcSatFaceRed;Arrossamento
+bcSatFaceUnitFormat;Il modo giocatore singolo è {0:0.0}%
+bcSatSumZero;Totale 0 / 0 persone
+bcSatPreviewZero;Soddisfazione 0,0%
+bcSatLegendLine1;Soddisfazione intervallare = valore medio dei passeggeri per questo segmento: l'intervallo corrente include i passeggeri attualmente in transito, gli intervalli completati includono i passeggeri scesi in quel segmento, e le attività di viaggio includono tutti i passeggeri.
+bcSatLegendLine2;Volto verde→ felice (soddisfatto), volto giallo → media, volto arancione → insoddisfatto, volto rosso → arrabbiato; Il totale di tutti e quattro i volti deve essere uguale al numero di persone in quell'intervallo, tutto verde = 100%.
+bcSatBtnAverage;Al ritmo attuale
+bcSatBtnVerify;Verifica il numero di persone
+bcSatBtnAllHappy;Questa sezione è tutta verde (soddisfatto)
+bcSatBtnAllAngry;Questa sezione è tutta rossa (arrabbiata)
+bcSatBtnClear;Abbandonare tutte le modifiche
+bcSatBtnCancel;Annulla
+bcSatBtnApply;Applicazioni
+bcSatPosition;Numero totale di intervalli: {0} segmenti ({1} punti di passaggio) Segmento corrente: {2} segmento / Totale {3} segmenti {4} ({5})
+bcSatPositionNoCurrent;Numero totale di intervalli: {0} segmenti ({1} punti di passaggio) Segmento corrente: Nessuno (il compito ha raggiunto la stazione finale, non ancora definito)
+bcSatTotals;Passeggeri nell'auto {0} · Soddisfazione dell'intervallo corrente {1:0.0}% · Segmento completato {2} / {3} segmento non avviato
+bcSatPassengerCount;{0} persone
+bcSatRowDataMissing;I dati di intervallo mancano
+bcSatNotStarted;Non è ancora iniziato
+bcSatRowNoEditablePassengers;Nessun passeggero modificabile
+bcSatRowEditedSuffix; · Modificato
+bcSatTipStarting;Soddisfazione iniziale:
+bcSatTipRecorded;Record di punteggi per intervallo di partita:
+bcSatTipMean;Valori medi dei passeggeri per l'intervallo:
+bcSatTipMeanValue;{0:0.0}%({1} people)
+bcSatPassengers;Passeggeri
+bcSatWhoFormat;{0} · {1} {2} persone
+bcSatEditorTitle;Modifica: {0} {1}({2})
+bcSatEditorTitleLocked;{0} {1}:{2}{3}, non modificabile
+bcSatSumFormat;{0} totals {1} / {2} people
+bcSatPreviewFormat;Soddisfazione stimata {0:0,0}%
+bcSatApplyStaged;Application ({0} segment)
+bcSatNoSave;Salvataggio non si è ancora caricato.
+bcSatNoActiveJob;Attualmente non ci sono compiti Autobus in corso a Salvataggio. (La soddisfazione dei passeggeri può essere modificata solo se l'attività è in corso)
+bcSatJobBlockMissing;Blocco ({0}) per l'attività attuale di autobus non trovata.
+bcSatNoStops;L'attuale compito sull'autobus non ha dati sul sito.
+bcSatStageBlockMissing;Blocco dati di intervallo non trovato
+bcSatUnsupportedKind;Questo tipo di attività non è attualmente supportato per la modifica
+bcSatNoOnboardCurrent;Attualmente non ci sono passeggeri nel tratto
+bcSatNoAlighting;Non ci sono passeggeri che scedono in questa sezione
+bcPassengerSourceOnboard;Passeggeri nell'auto
+bcPassengerSourceAll;Tutti i passeggeri
+bcPassengerSourceAlighted;I passeggeri scendono su questa sezione
+bcPassengerSourceOnboardNoAlight;Passeggeri sull'autobus (nessun punto di consegna in questa sezione)
+bcSatTitle;Soddisfazione dei passeggeri
+bcSatNoJob;Soddisfazione dei passeggeri (nessun compito in corso)
+bcSatLegOf;Paragrafo {0}/{1}
+bcSatLegTotal;Segments {0}
+bcSatLegIndex;Paragrafo {0}
+bcSatStateCompleted;Completato
+bcSatStateInProgress;In corso
+bcKindNone;Nessuna missione
+bcKindQuickJob;Compito rapido
+bcKindQuickJobDetail;L'azienda fornisce Autobus
+bcKindCompanyJob;Compiti contrattuali
+bcKindCompanyJobDetail;Usa il tuo autobus
+bcKindTouristJob;Missioni turistiche
+bcKindTouristJobDetail;Andata e ritorno alle attrazioni
+bcKindUnknown;Compito non identificato
+bcSatUnknownKindMessage;Tipo di attività autobus non riconosciuto (job_type = {0}), la modifica non è supportata per evitare di scrivere male il salvataggio.
+bcSatErrNoEdits;Non è necessario scrivere intervalli.
+bcSatErrNegativeFaces;Il valore nominale non può essere negativo.
+bcSatErrLegMissing;Segmento {0} non trovato.
+bcSatErrLegNotEditable;Il paragrafo {0} non è commestibile: {1}
+bcSatErrFaceTotalMismatch;I quattro volti nel segmento {0} equivalevano al totale {1} persone, ma il numero di passeggeri in quel segmento era {2} e doveva essere uguale.
+bcSatErrPassengerBlockMissing;Blocco passeggeri non trovato ({0}).
+bcSatErrWriteFailed;Non è stato scritto soddisfazione passeggeri ({0}).
+bcSatViewpointSuffix;(Punto panoramico)
+bcSatVerifyNoLegs;Attualmente non esistono intervalli affidabili per il controllo.
+bcSatVerifyPass;Verifica superata: I quattro volti nella sezione {0} ammontavano al totale di {1} persone, corrispondendo al numero di passeggeri in questa sezione ({1} persone).
+bcSatVerifyMismatch;Disallineamento numerico: I quattro volti nel segmento {0} totalizzavano {1} persone, e l'intervallo aveva {2} passeggeri (differenza di {3}). Puoi cliccare su "Ridistribuisci in base al rapporto corrente" oppure regolare manualmente prima di applicare.
+bcSatApplyMismatch;Il segmento {0} ({1}) ha un totale di {2} passeggeri distribuiti sulle quattro facce, ma il numero di passeggeri in questa sezione deve essere pari a {3}.
+bcSatDialogTitle;Editor per la soddisfazione dei passeggeri
+bcJobEmptySlot;(Slot vuoto)
+bcJobWaypoints;Punto di passaggio
+bcJobClose;Chiudi
+bcJobSuccessHeader;Generazione delle attività con successo, sono stati aggiunti i seguenti campi:
+bcJobFieldType;Tipo:
+bcJobKindTourist;Viaggi
+bcJobKindContract;Contratto
+bcJobFieldSource;Stazione di partenza:
+bcJobFieldViewpoint;Punti d'osservazione:
+bcJobFieldWaypoints;Stop:
+bcJobFieldStops;Numero di fermate:
+bcJobFieldDeparture;Partenza:
+bcJobFieldArrival;Arrivo:
+bcJobFieldReward;Compensazione:
+bcJobFieldVehicle;Autobus:
+bcJobFieldTips;Suggerimento:
+bcJobSearchCity;Perquisisci la città
+bcJobSourceStop;Stazione di partenza
+bcJobRefresh;Aggiorna
+bcJobColType;Tipo
+bcJobColRoute;Percorso
+bcJobColStops;Dock
+bcJobColDeparture;Andiamo
+bcJobColArrival;Arriva
+bcJobColReward;Ricompensa
+bcJobAddTourist;Nuovi compiti di viaggio
+bcJobAddContract;Nuovi compiti contrattuali
+bcJobRemoveSelected;Elimina la selezione
+bcJobLoadSaveFirst;Per favore, carica prima l'autobus salvataggio
+bcJobSummary;Totale {0} delle voci {1}
+bcJobSummaryExpired;, dove {0} è scaduto
+bcJobExpired;Scaduto
+bcJobDays;{0} giorni
+bcJobHours;{0} ore
+bcJobErrNoSave;Si prega di caricare prima l'autobus salvataggio ETS2 1.62.
+bcJobErrNoSource;Seleziona prima la tua stazione di partenza.
+bcJobErrGenerateFailed;Generazione fallita:
+bcJobResultTitle;L'attività genera risultati
+bcJobErrNoSelection;Seleziona prima un'attività dall'elenco.
+bcJobConfirmDelete;Eliminare questa missione? Questo slot si riempirà e il gioco lo riempirà al prossimo aggiornamento.
+bcJobDialogTitle;Compiti di viaggio / contratto
+bcJobViewpoint;Punto di vista
+bcJobDestination;Destinazione
+bcJobAdd;Aggiungi
+bcJobRemoveLast;Rimuovi l'ultimo elemento
+bcJobClear;Vuoto
+bcJobLongLife;Validità a lungo termine (impedisce di essere aggiornato dal gioco)
+bcJobGenerate;Generato
+bcJobCancel;Annulla
+bcJobErrDuplicateStop;Questa posizione si trova già su questa strada.
+bcJobErrTooManyStops;Una linea può avere fino a {0} destinazioni (incluso il terminal, per un totale di 10 fermate).
+bcJobNoDestination;Destinazione non ancora selezionata.
+bcJobEstimatePrefix;Calcolo del chilometraggio:
+bcJobEstimateUnknown;({0} segmento non può essere calcolato e sarà considerato come 300 km)
+bcJobErrSelectViewpoint;Scegli un luogo di osservazione.
+bcJobErrAddDestination;Per favore aggiungi almeno una destinazione.
+bcBusLevel0;Cadetto al volante
+bcBusLevel1;Apprendista del deposito
+bcBusLevel2;Autista di linea
+bcBusLevel3;Capitano delle tratte
+bcBusLevel4;Veterano della flotta
+bcBusLevel5;Autista istruttore
+bcBusLevel6;Élite del deposito
+bcBusLevel7;Maestro delle autostrade
+bcBusLevel8;Autista leggendario
+bcBusLevel9;Autista divino
+bcCarQuickJobNotice;Questo è il veicolo fornito dalla missione auto corrente ([Veloce]), non appartiene al giocatore e non può essere impostato come auto corrente. Per favore, acquista prima questa auto nel gioco.
+bcBusQuickJobNotice;Questo è il veicolo fornito dalla missione dell'autobus attuale ([Veloce]), non di proprietà del giocatore e non può essere impostato come autobus attuale. Acquista prima questo autobus nel gioco.
+bcSetCurrentCar;Imposta sull'auto corrente
+bcSaveUnidLine1;La versione salvataggio salvataggio è {0}, più recente della versione completamente supportata di questo programma ({1}), il che genera blocchi dati che il programma temporaneamente non riesce a riconoscere.
+bcSaveUnidReason;Motivo: La nuova versione del gioco aggiunge o modifica la struttura dei blocchi dati, e questo programma non ha ancora un parser corrispondente.
+bcSaveUnidHandling;Elaborazione: Questi blocchi dati vengono conservati e riscritti così come sono, senza perdere o corrompere il salvataggio; Tuttavia, le funzioni correlate sono temporaneamente non disponibili.
+bcSaveUnidTypesHeader;Tipo di blocco dati non identificato:
+bcSaveUnidHelp;Se incontri un'eccezione, invia il errorlog.log allo sviluppatore <{0}>.
+bcSaveUnidTitle;C'è un blocco dati non riconosciuto in Salvataggio
+bcSaveStructLine1;Il salvataggio non ha superato la validazione della struttura prima della scrittura (parentesi graffe del blocco non bilanciate).
+bcSaveStructLine2;Per evitare che Salvataggio venga corrotto, questo salvataggio è stato sospeso e il file originale non è stato modificato.
+bcSaveAborted;Il salvataggio è stato interrotto
+bcRawMinimum;I dati grezzi devono contenere almeno la prima riga e la fine del blocco con "}".
+bcRawHeaderPrefix;La riga dell'intestazione deve iniziare con "car_job_log_entry: <name> {".
+bcRawHeaderEndsWith;La prima riga del blocco deve terminare con "{".
+bcRawHeaderMissingName;La riga dell'intestazione manca: <name>.
+bcRawNameMustStay;Il nome del record della prima riga del blocco deve rimanere {0} (attualmente {1}).
+bcRawLastLine;L'ultima riga deve essere "}".
+bcRawExtraBrace;Parentesi graffe non bilanciate: compare un "}" extra.
+bcRawMissingBraces;Parentesi graffe non bilanciate: mancano {0} "}".
+bcSatStateNotStarted;Non ancora iniziato
+buttonAccept;Accettato
+buttonAddUserColor;Slot
+buttonApply;Applicazioni
+buttonCloneProfile;Clona il profilo
+buttonCopy;Replicazione
+buttonEdit;Editor
+buttonExportSettings;Esportazione
+buttonImportSettings;Importazione
+buttonMainCloseSave;Scarica salvataggio
+buttonMainGameSwitchATS;ATS
+buttonMainGameSwitchETS;ETS2
+buttonMainLoadSaveSteamCloud;Disabilita Steam Cloud Salvataggio
+buttonOK;Conferma
+buttonPaste;Incolla
+buttonPlayerLevelMaximum;Massima >>
+buttonPlayerLevelMinimum;<< Minimo
+buttonRenameProfile;Rinomina profilo
+buttonRestoreProfileBackup;Ripristina il backup Profilo
+buttonSelectFile;Seleziona...... file
+buttonUserCompanyDriversFire;Licenziamento
+buttonUserCompanyDriversHire;Occupazione
+checkBoxCreateBackup;Genera.zip file di backup
+checkBoxFreightMarketRandomDest;Casuale
+checkBoxFullCloning;Clone completo di Salvataggio
+checkBoxMutiCloning;Cloni multipli
+checkBoxProfilesAndSavesProfileBackups;Backup
+contextMenuStripCompanyDriversEdit;Editor
+contextMenuStripCompanyDriversFire;Licenziamento
+contextMenuStripCompanyDriversHire;Occupazione
+contextMenuStripFreightMarketJobListDelete;Elimina
+contextMenuStripFreightMarketJobListEdit;Editor
+dialogCaptionNoBackwardCompatibility;Incompatibilità di versione
+dialogCaptionUnsupportedVersion;Versione Salvataggio non testata
+dialogTextNoBackwardCompatibility;La versione di Salvataggio {0} è obsoleta. \r\n La versione attuale del programma non può gestire questo salvataggio. \r\n (Puoi decriptare salvataggio e modificarlo manualmente in qualsiasi momento)
+dialogTextUnsupportedVersion;La versione del salvataggio {0} non è stata testata. \r\nPuoi continuare, ma salvare potrebbe danneggiare il salvataggio. \r\nIn questo caso, usa il salvataggio manuale, non il salvataggio automatico! \r\n \r\n Devo comunque provare a caricare questo salvataggio?
+FormAIDriverEditor;autista editor
+FormLicensePlateEdit;Editor di targhe
+FormProfileEditor;Gestione del profilo
+FormProfileEditorRenameCloneCloning;Clonazione in corso
+FormProfileEditorRenameCloneRenaming;Rinominazione
+FormProfileEditorSettingsImportExportExporting;Esportazione verso {0}
+FormProfileEditorSettingsImportExportImporting;Importazione da {0}
+FormProgramSettings;Impostazioni del programma
+FormVehicleEditor;Editor veicoli
+groupBoxOptions;Opzioni
+groupBoxProfileUserColorsShort;Colore utente
+groupBoxSelectFileExporting;Impachettare come file.zip
+groupBoxSelectFileImporting;Lettura da.zip file
+groupBoxTargetProfileExporting;Esporta su......
+groupBoxTargetProfileImporting;Da...... Ottieni
+labelCheckUpdatesOnStartup;Verifica automaticamente gli aggiornamenti all'avvio
+labelCountry;Paese
+labelDayShort;D
+labelDriverName;Nome autista:
+labelFreightMarketTrailer;Rimorchio
+labelHourShort;h
+labelLicensePlate;Targa
+labelNewNameCloning;Nome del profilo clonato:
+labelNewNameRenaming;Nuovo nome del profilo:
+labelOr;— oppure —
+labelProfileName;Nome del profilo:
+labelSettings;Impostazioni
+labelShowSplashOnStartup;Visualizza la finestra di dialogo di benvenuto all'avvio
+labelUserCompanyDrivers;Autisti
+labelUserCompanyGarages;Depositi
+labelWeight;Peso
+stringCargoContainer;(Contenitore)
+stringDriverShort;D
+stringFormAboutBoxtextBoxDescription;(Modificato in base al codice sorgente dell'autore originale) \r\n Autore originale di questo programma: LIPtoH <{0}> \r\n{1}\r\n\r\n Progetti e librerie utilizzati per creare questo strumento: \r\n\r\n
+stringKilograms;Chilogrammi
+stringKilometers;km
+stringKilometersShort;km
+stringLarge;Grande
+stringMiles;mi
+stringMilesShort;mi
+stringNot owned;Non di proprietà
+stringPounds;sterline
+stringSmall;Piccolo
+stringTiny;Miniatura
+stringTrailerShort;T
+stringVehicleShort;V
+stringQuickJobTruckShort;Q
+stringUsersTruckShort;U
+stringInUse;In uso
+stringItemMissing;-- Nessuno --
+stringBodyType;{0}
+stringAxlesCount;Numero di assi - {0}
+stringChainType;{0}
+tabPageDrivers;Autisti
+tabPageGarages;Depositi
+tabPageVisitedCities;Città visitate
+toolStripMenuItemCheckUpdates;Controlla gli aggiornamenti
+toolStripMenuItemLocalPDF;File di aiuto PDF
+toolStripMenuItemProgramSettings;Impostazioni del programma
+toolStripMenuItemTutorial;Usa il tutorial
+toolStripMenuItemYouTubeVideo;Video su YouTube
+tooltipbuttonPlayerLevelMaximum;Livello 100
+tooltipbuttonPlayerLevelMinimum;Livello 0
+tooltipbuttonProfilesAndSavesEditProfile;Profilo Manager
+tooltipbuttonProfilesAndSavesRestoreBackup;Ripristinare dal backup
+tooltipbuttonSkill;livello {0}
+tooltipbuttonTrailerElRepair;Ripara questo pezzo
+tooltipbuttonTrailerLicensePlateEdit;Modifica le targhe
+tooltipbuttonTrailerRepair;Riparare l'intero rimorchio
+tooltipbuttonTruckElRepair;Ripara questo pezzo
+tooltipbuttonTruckLicensePlateEdit;Modifica le targhe
+tooltipbuttonTruckReFuel;Riforni l'autobus
+tooltipbuttonTruckRepair;Riparare l'intero autobus
+tooltipbuttonUserCompanyGaragesManage;Gestione
+tooltipcomboBoxPrevProfiles;[L] - Salvataggio locale \r\n[S] - Steam (sola lettura) \r\n[C] - Personalizzato
+tooltiplabelJobPickupTime;Tempo rimanente affinché le merci scompaiano dal mercato \r\n (ogni articolo viene aggiunto separatamente)
+panelShareColorsHelpDragDrop;Usa [Trascina e rilascia] per spostare i colori importati [singolarmente] o [in gruppi] nella palette.
+buttonUserCompanyGaragesSelectAll;Seleziona tutto
+buttonUserCompanyGaragesUnSelectAll;Annulla tutte le selezioni
+buttonUserCompanyDriversSelectAll;Seleziona tutto
+buttonUserCompanyDriversUnSelectAll;Annulla tutte le selezioni
+buttonUserCompanyCitiesSelectAll;Seleziona tutto
+buttonUserCompanyCitiesUnSelectAll;Annulla tutte le selezioni
+partname_none;Nessuno
+partname_overweight;Heavy-duty
+ui_ok;Conferma
+ui_cancel;Annulla
+ui_save;Salva
+ui_apply;Applicazioni
+ui_edit;Editor
+ui_delete;Elimina
+ui_clear;Cancella
+ui_close;Chiudi
+ui_export;Esportazione
+ui_import;Importazione
+ui_prepare;Pronto
+ui_download;Scarica
+ui_checking_for_updates;Verifica degli aggiornamenti
+ui_select_all;Seleziona tutto
+ui_unselect_all;Annulla tutte le selezioni
+ui_drivers;autista
+ui_garages;deposito
+ui_trucks;Camion
+ui_trailer;Rimorchio
+ui_truck;Camion
+ui_company;Azienda
+ui_city;Città
+ui_country;Paese
+ui_details;Dettagli
+ui_filter;Filtraggio
+ui_skills;Competenze
+ui_hire;Occupazione
+ui_fire;Licenziamento
+ui_description;Descrizione
+ui_version;Versione
+ui_product_name;Nome del prodotto
+ui_copyright;Tutti i diritti riservati
+ui_supported_game_versions;Versioni di gioco supportate
+ui_aboutbox;Informazioni
+ui_settings;Impostazioni
+ui_local_pdf;PDF locale
+ui_color_picker;Selettore di colore
+ui_choose_folder;Seleziona la cartella
+ui_folder_type;Tipo di cartella
+ui_unknown;Sconosciuto
+ui_user_colors;Colore utente
+ui_license_plate;Targa
+ui_expand_help;Espandi Aiuto
+ui_work_in_progres;In fase di sviluppo
+ui_work_in_progress;In fase di sviluppo
+ui_saved_items;Elemento salvato
+ui_items_to_sort;Elementi da ordinare
+ui_saving_content_after_garages_sell;deposito sta salvando contenuti dopo la vendita
+ui_slot;Aggiungi una riga di colori
+ui_add_job_to_list;Aggiungi attività all'elenco
+ui_randomize_cargo_list;Randomizza la lista dei carichi
+ui_reset_cargo_list;Reimposta l'elenco dei carichi
+ui_updater_exe_doesn_t_exist;L'updater non esiste
+ui_close_application;Chiudi il programma
+ui_do_you_really_want_to_close_down_application;Sei sicuro di voler chiudere il programma?
+ui_copy_paint_settings;Copia le impostazioni della vernice
+ui_paste_paint_settings;Incolla le impostazioni della vernice
+ui_copy_truck_datails;Copia i dettagli del camion
+ui_paste_truck_datails;Dettagli del camion incolle
+ui_copy_all_truck_settings;Copia tutte le impostazioni del camion
+ui_paste_all_truck_settings;Incolla tutte le impostazioni del camion
+buttonShareTrailerTrailerDetailsCopy;Copia dati del rimorchio
+buttonShareTrailerTrailerDetailsPaste;Incolla i dati del rimorchio
+buttonShareTrailerTrailerPaintCopy;Copia le impostazioni della vernice
+buttonShareTrailerTrailerPaintPaste;Incolla le impostazioni della vernice
+buttonShareTrailerWholeTrailerCopy;Copia tutte le impostazioni del rimorchio
+buttonShareTrailerWholeTrailerPaste;Incolla tutte le impostazioni del rimorchio
+ui_collapse_help;Nascondere aiuto
+ui_switching_game;Giochi Switch
+ui_savefile_not_saved_do_you_want_to_discard_changes_and_switch_game_type;Salvataggio non è ancora stato salvato, sei sicuro di voler rinunciare a modificare e cambiare tipo di gioco?
+ui_download_and_update;Scarica e aggiorna
+ui_new_version_click_download;La nuova versione {0} è disponibile! {1} Clicca su "Scarica" per avviare l'aggiornamento.
+ui_checking_file;Verificando il file...
+ui_hash_not_matching;Discrepanza di checksum!
+ui_ready_for_update;Pronto agli aggiornamenti.
+ui_msg_download_failed;Impossibile scaricare la nuova versione; riprova più tardi o scarica manualmente.
+ui_cap_download_failed;Download non riuscito
+ui_starting_updater;Avvio dell'aggiornatore
+ui_msg_updater_missing_multiline;Updater.exe non trovato. {0}Aggiorna manualmente. {0}La nuova versione si trova nella cartella Updater.
+ui_cap_updater_missing;Il programma di aggiornamento non esiste e richiede aggiornamenti manuali
+ui_updater_missing;Updater.exe non esiste
+ui_update_on_exit;Ora puoi completare il tuo lavoro attuale. {0} inizierà ad aggiornare dopo l'uscita dal programma.
+ui_msg_updater_missing;Updater.exe non trovato, aggiorna manualmente. La nuova versione si trova nella cartella Updater.
+ui_cap_file_not_exist;Il file non esiste
+ui_new_version_available;Nuova versione {0} disponibile!
+ui_latest_version;Stai usando l'ultima versione!
+ui_download_and_repair;Scarica e ripara
+ui_hello_developer;Ciao, sviluppatore =)
+ui_cannot_check_for_updates;Impossibile controllare gli aggiornamenti!
+ui_downloading;Download...
+ui_checking;Ispezione 
+ui_lacking_files_getting_link;La tua versione manca di file importanti! {0} sta recuperando il link 
+ui_getting_restore_link;Ottenere link per riparare file importanti
+ui_new_version_available_download;Nuova versione {0} disponibile! {1} (clicca per scaricare)
+ui_latest_version_repair;Stai usando l'ultima versione! {0} (Clicca per riparare)
+ui_lacking_files_repair;La tua versione manca di file importanti! {0} (Clicca per riparare)
+ui_no_save_folders;La cartella salvataggio standard per questo gioco - {0} non è stata trovata. {1} Controlla l'installazione del gioco, aggiorna l'elenco dei profili dopo l'avvio del gioco o aggiungi un percorso personalizzato.
+ui_make_blank_translation;Genera un file di traduzione vuoto per la lingua di sistema ({0}).
+ui_restore_backup_msg;Il ripristino dal backup sovrascriverà il file salvataggio corrente. {0}Seleziona: Sì - Sovrascrivi | No - Sostituisci file | Annulla - Abbandona il ripristino.
+ui_restore_backup_cap;Ripristina Salvataggio dal backup
+ui_garage_drivers_trucks_msg;Gli autisti e i camion nel deposito venduto sono conservati?
+ui_garage_drivers_trucks_cap;Attenzione! Il contenuto andrà perduto
+ui_no_valid_profiles_msg;Seleziona una cartella diversa
+ui_no_valid_profiles_cap;Nessun profilo valido trovato
+ui_company_name_empty_msg;Il nome dell'azienda è vuoto. {0} deve contenere almeno una lettera.
+ui_company_name_empty_cap;Nome dell'azienda
+ui_gps_position_copied;La posizione GPS del camion è stata copiata.
+ui_gps_position_inserted;Inserita posizione GPS del camion.
+ui_wrong_truck_gps_data;I dati sono errati. Previsto è il dato GPS dei camion, ma ciò che viene effettivamente letto è {0}{1}{0}
+ui_decoding_failed;Sono comparsi problemi durante la decodifica.
+ui_gps_path_copied;I dati del percorso GPS sono stati copiati.
+ui_gps_path_inserted;Sono stati inseriti i dati del percorso GPS.
+ui_wrong_gps_path_data;I dati sono errati. I dati attesi sul percorso GPS sono {0}{1}{0}
+ui_paint_copied;I dati della vernice sono stati copiati.
+ui_paint_inserted;I dati della pittura sono stati inseriti.
+ui_wrong_paint_data;I dati sono scorretti. I dati di colore attesi sono i dati, ma ciò che viene effettivamente letto è {0}{1}{0}
+ui_missing_manual_msg;Manuale utente mancante, che può essere risolto tramite un aggiornamento
+ui_missing_manual_cap;HowTo.pdf non trovato
+ui_file_saved_msg;File salvato
+ui_file_saved_cap;Salva
+ui_close_app_cap;Chiudi il programma
+ui_close_app_unsaved_msg;Ci sono modifiche non salvate. {0}Sei sicuro di voler chiudere il programma?
+ui_close_app_unsaved_cap;Non salvare le modifiche e chiudere il programma
+ui_unidentified_blocks_msg;Alcuni blocchi dati in Salvataggio non sono riconosciuti, il che può influire sul comportamento del programma. {0} {0}Si prega di contattare lo sviluppatore via email <{1}>. {0} {0} I dettagli si trovano nel file error.log.
+ui_unidentified_blocks_cap;Esiste un blocco dati non riconosciuto in Salvataggio
+checkSCSForumToolStripMenuItem;SCS Forum
+checkTMPForumToolStripMenuItem;TruckersMP Forum
+checkBoxControls;Controllo
+checkBoxConfig;Giocabilità
+checkBoxConfigLocal;Impostazioni audio
+checkBoxShifterLayouts;Disposizione del cambio
+checkBoxChooseFileOption;Usa il file
+groupBoxSettings;Impostazioni
+groupBoxTargetProfile;Profilo target
+labelNewName;Nuovo nome
+ui_profile_restore_msg;Il ripristino dal backup sovrascriverà i file esistenti. {0}Seleziona: Sì - Sovrascrivi | No - Scambia file | Annulla - Abbandoni il ripristino.
+ui_profile_restore_cap;Ripristina il profilo dal backup
+tooltiplabelHelpText;- Apri il gioco. \r\n - Seleziona \r\n nel "Menu principale" - "Modifica profilo" \r\n - Disattiva "Usa salvataggio di Steam Cloud" \r\n - Modifiche a "Applica". \r\n - "Continua gioco" per spostare il file salvagaggio.
+stringProfileTruckingSinceFormat;La carriera da camion iniziò a: {0}
+stringProfileLevelFormat;{0} (Livello {1})
+stringProfileDistanceFormat;Chilometraggio percorso: {0} chilometri
+stringProfileRoadsExploredFormat;Percorsi esplorati: {0}%
+stringProfileDeliveriesFormat;Spedizioni completate: {0} volte
+stringProfileGaragesFormat;Possiede deposito: piccolo {0}, grande {1}
+stringProfileTrucksFormat;Camion di proprietà: veicoli {0}
+stringProfileTrailersFormat;Rimorchi di proprietà: veicoli {0}
+stringProfileGameTimeFormat;Tempo cumulativo in gioco: {0} giorni {1} ore
+stringProfilePlayingTimeFormat;Tempo di gioco reale: {0} ore {1} minuti
+stringBusAtsUnsupported;Non supportato ancora
+buttonSpecialThanks;Un ringraziamento speciale a lui
+bcCarRecGroup;Record di trasporto
+bcCarLoadSaveTooltip;Nella versione 1.62, il display cinese in-game è "auto" e lo strumento usa di default il soprannome adatto ai giocatori "auto".
+bcCarRecSummaryEmpty;Valutazione del corriere -- · Un totale di 0 spedizioni
+bcCarRecSummaryFormat;Valutazione del corriere {0:0.0} / 5.0 (l'ultima {1}) · Un totale di spedizioni {2}
+bcCarRecBonusEmpty;Crescita prevista dei ricavi --
+bcCarRecColStars;Valutazione a stelle
+bcCarRecColJob;Missione
+bcCarRecColDay;D
+bcCarRecColFrom;Da
+bcCarRecColTo;Destinazione
+bcCarRecColDistance;Chilometraggio
+bcCarRecColDuration;Tempo
+bcCarRecColIncome;Reddito
+bcCarRecHintReadOnly;Modalità di sola lettura: i record sono destinati solo alla visualizzazione.
+bcCarRecHintEdit;Modalità modifica: fai doppio clic sul record per modificare la valutazione a stelle o i dati grezzi.
+bcCarRecSwitchToKm;Chilometri di commutazione
+bcCarRecSwitchToMiles;Cambia miglia
+bcCarRecUnitTooltip1;Cambia solo l'unità per la colonna "Migliagema" in questa tabella (miglia / chilometro-km).
+bcCarRecUnitTooltip2;Le impostazioni delle unità sono indipendenti dalle altre pagine degli strumenti e mostrano di default le miglia secondo le dogane ATS.
+bcCarRecEditStart;Prova a modificare
+bcCarRecEditExit;Esci dalla modifica
+bcCarRecEditTooltip1;Dopo l'attivazione, puoi fare doppio clic su un record per modificare la valutazione a stelle e il punteggio di soddisfazione, oppure modificare direttamente l'intero dato originale di quel record.
+bcCarRecEditTooltip2;Cambiare direttamente il campo del salvataget rischia di danneggiare il salvataggio, quindi per favore torna indietro prima.
+bcCarRecNoRecords;Nessun registro di spedizione ancora
+bcCarRecBonusStreak;Spedizioni perfette consecutive (cinque stelle): {0} volte · Totale di tutti i pacchi {1} volte
+bcCarRecBonusRating;Bonus base di valutazione attuale (ultimo {0}): {1: 0,0; -0.0; 0.0}%
+bcCarRecBonusPerfect;Bonus Trasporto Perfetto (rapporto combo a 5 stelle): {0: 0,0; -0.0; 0.0}%
+bcCarRecBonusTotal;Ricompense aggiuntive totali: {0: 0,0; -0.0; 0.0}%
+bcCarRecTipDay;Day {0} {1}
+bcCarRecTipJob;Task: {0}{1}
+bcCarRecTipQuickJob;(Quick Quest)
+bcCarRecTipDistance;Chilometraggio: {0} (previsto {1})
+bcCarRecTipDuration;Durata: {0} (ore:minuti)
+bcCarRecTipRating;Valutazione a stelle (rating_lvl): {0}/5 · Danno di soddisfazione {1}/2 · Tempo {2}/2 · Condizioni dell'auto {3}/2
+bcCarRecTipIncome;Ricavi: {0} (stima del gioco {1})
+bcCarRecTipCargoDamage;Danni al carico: {0:0,0}% (record storico, non può essere riparato)
+bcCarRecTipVehicle;Veicoli:
+bcCarRecRiskCaption;Avviso di rischio - Tentativo di modifica
+bcCarRecRiskLine1;"Tenta di modificare" modificherà direttamente i campi originali (car_job_log_entry) in Salvataggio senza validazione del gioco.
+bcCarRecRiskLine2;Fare doppio clic sul record ti permette di modificare la valutazione a stelle e tre punti di soddisfazione, oppure modificare direttamente l'intero dato originale (testo effettivo in salvataggio, inclusi tutti i campi); I dati originali sostituiranno l'intero segmento del record; modifica solo i campi che conosci.
+bcCarRecRiskLine3;I campi di correzione degli errori possono causare il mancato caricamento di salvagesto, anomalie nei record di trasporto o errori nelle statistiche stelle. Se non conosci il sistema dei campi del gioco salvatagio, non utilizzare la funzione di prova modifica.
+bcCarRecRiskLine4;Si consiglia prima di eseguire il backup di Salvataggio nello strumento; Dopo aver applicato modifiche, devi cliccare su "Salva salvataggio" nell'interfaccia principale.
+bcCarRecRiskQuestion;Sei sicuro di voler abilitare la modalità modifica?
+bcCarRecRawNotWritten;I dati originali non furono risposti a Salvataggio:
+bcCarRecRawInvalid;I dati originali sono errati
+bcCarRecRawMissing;Il blocco dati originale per questo record di trasporto non è stato trovato in Salvataggio e non è stato modificato.
+bcCarRecEditCaption;Modifica i record di trasporto
+bcCarCargoDamage;Le merci sono state danneggiate
+bcCarRepairCargoTooltip;Riparazione: Rimuovi tutti i danni all'attività di trasporto in corso
+bcCarRepairAllTooltip;Riparate questa auto e riparate i danni al carico
+bcCarCurrent;Giocatore attualmente automatico
+bcCarSetCurrent;Imposta sull'auto corrente
+bcCarSwitchTooltip;Imposta l'auto selezionato sul veicolo attualmente in guida
+bcCarQuickJobTooltip;Questo è il veicolo fornito dalla missione ([Veloce]), che non appartiene al giocatore e non può essere impostato come auto corrente
+bcCarCopyAll;Copia tutte le impostazioni automatiche
+bcCarPasteAll;Incolla tutte le impostazioni automatiche
+bcCarCopyData;Copia dati automatici
+bcCarPasteData;Incolla dati automatici
+bcCarShareGroup;Condividi impostazioni automatiche
+bcCarNoSelection;Nessun auto di proprietà valido selezionato.
+bcCarNoVehicleSlots;All'interno di Salvataggio non ci sono slot per veicoli (player_vehicles).
+bcCarNoUsableSlot;Se non riesci a trovare uno slot per veicolo disponibile, guida prima in auto una volta nel gioco.
+bcCarAssignFailed;Write player.assigned_vehicles falliti.
+bcCarGarageSummary;Possiedi veicoli auto {0}
+bcCarUnknownModel;Modello di veicolo non identificato
+bcCarStateCurrent;Guida attuale
+bcCarStateUnparked;Non parcheggiato
+bcCarStateInGarage;Ormeggiato al deposito
+bcCarStateInCity;Parcheggio in città
+bcCarNoOwnedCars;Salvataggio non ha una propria auto
+bcCarCargoNoJob;Nessuna missione di trasporto
+bcCarCargoZero;Perdita di carichi 0%
+bcCarCargoPercent;Perdita di carico {0:0,0}%
+bcCarRepairNoJob;Attualmente non sono in corso compiti di trasporto auto, quindi il carico non può essere riparato.
+bcCarRepairCargoCaption;e merci riparate
+bcCarCargoDetailJob;Missione: {0}
+bcCarCargoDetailDistance;Chilometraggio previsto: {0} Guidato: {1}
+bcCargoDlgTitle;Informazioni sul carico
+bcCargoDlgCargo;Merci: {0}
+bcCargoDlgRoute;Percorso: {0}
+bcCargoDlgDamageCaption;Grado di danno al carico
+bcCargoDlgNoJob;Attualmente non ci sono compiti di trasporto auto in corso.
+bcCargoDlgClose;Chiudi
+bcCargoDlgRepair;Riparare merci (zero danni al carico)
+bcCargoDlgDamageNone;Danni al carico: --
+bcCargoDlgDamageZero;Danni al carico 0% (merci intatte)
+bcCargoDlgDamagePercent;Perdita di carico {0:0,0}%
+bcCargoDlgNoJobNoChange;Nessun compito di trasporto in corso trovato, nessuna modifica effettuata.
+bcCargoDlgRepaired;La merce è stata riparata e i danni sono stati azzerati. Torna all'interfaccia principale e clicca su "Salva salvataggio".
+bcRecEdTitle;Modifica i record di trasporto
+bcRecEdHeader;Record di trasporto
+bcRecEdFields;Campo rapido (scrivi la riga corrispondente dai dati originali qui sotto)
+bcRecEdRating;Valutazione a stelle (0-5)
+bcRecEdCargoSat;Soddisfazione dei danni al carico (0-2)
+bcRecEdTimeSat;Soddisfazione temporale (0-2)
+bcRecEdCarSat;Soddisfazione delle condizioni del veicolo (0-2)
+bcRecEdRawCaption;Dati grezzi (il testo completo registrato in salvataggio, con {0} linee)
+bcRecEdWarning1;I dati originali sostituiscono l'intero segmento del registro: nomi dei campi, rientri e virgolette vengono tutti scritti in formato salvatagio.
+bcRecEdWarning2;Il gioco non verifica e correggere errori può causare il mancato caricamento di salvazzaggio; Dopo l'applicazione, è necessario anche cliccare su "Salva salvagaggio" nell'interfaccia principale.
+bcRecEdApply;Applicazioni
+bcRecEdCancel;Annulla
+bcRecEdRawInvalid;I dati originali sono errati
+bcRecEdRawEmpty;I dati grezzi non possono essere vuoti.
+bcDispOrigin;Punto di partenza
+bcDispFilter;Filtraggio
+bcDispRefresh;Aggiorna
+bcDispColCargo;Merci
+bcDispColFrom;Punto di partenza
+bcDispColTo;L'endpoint
+bcDispColDistance;Chilometraggio
+bcDispColCar;Veicoli
+bcDispColExpires;Scaduto
+bcDispAddCargo;Aggiungi nuovi beni
+bcDispRemoveSelected;Elimina la selezione
+bcDispAllSources;Tutti i punti di partenza
+bcDispAnomaly;Campo eccezione
+bcDispNoSave;Per favore, carica prima ATS auto salvataggio
+bcDispNoOffers;Nessuna offerta di trasporto auto nel salvataggio
+bcDispNoMatch;Nessun compito di carico soddisfa i criteri di selezione
+bcDispSummary;Totale {0} / Mostra {1} · Slot vuoto {2} · Scaduto {3}
+bcDispTipCargo;Merci:
+bcDispTipCargoId;ID Tipo di Carico:
+bcDispTipJobId;ID attività:
+bcDispTipSource;Punto di partenza:
+bcDispTipTarget;Traguardo:
+bcDispTipDistance;Chilometraje:
+bcDispTipCar;Veicoli:
+bcDispTipExpires;Data di scadenza:
+bcDispTipUrgent;Consegna urgente:
+bcYes;Sì
+bcNo;No
+bcDispNoSaveVersion;Carichi prima ATS 1.62 auto salvataggio.
+bcDispCaption;Spedire il mercato
+bcDispNoReference;Non ci sono preventivi automatici a Salvataggio da consultare, quindi non si possono generare nuovi compiti di carico.
+bcDispWritten;Compiti di carico scritti con successo {0} / {1}.
+bcDispFailuresHeader;Motivo del fallimento:
+bcDispResultCaption;L'attività genera risultati
+bcDispSelectRow;Seleziona prima un'attività dall'elenco.
+bcDispDeleteConfirm;Eliminare questa missione? Lo slot tornerà a uno slot vuoto e il gioco lo riempirà al prossimo aggiornamento.
+bcDispExpired;Scaduto
+bcDispLongTerm;A lungo termine
+bcDispDaysHoursMins;{0} giorni, {1} ore, {2} minuti
+bcDispDaysMins;{0} giorni {1} minuti
+bcDispHoursMins;{0} ore {1} minuti
+bcDispHours;{0} ore
+bcDispMins;{0} punti
+bcDispAddTitle;Aggiunti compiti di carico automatico
+bcDispCountry;Paese/regione
+bcDispCompany;Azienda
+bcDispCity;Città
+bcDispCargo;Merci
+bcDispDestination;L'endpoint
+bcDispRandom;Casuale
+bcDispFilterSource;Filtra il punto di partenza
+bcDispFilterTarget;Filtra endpoint
+bcDispAddToList;Aggiungi attività all'elenco
+bcDispRandomize;Beni generati casualmente
+bcDispReuseExpired;Riutilizzare attività scadute quando non ci sono slot vuoti
+bcDispWriteSave;Scrivi a Salvataggio
+bcDispClearList;Cancella l'elenco
+bcDispClose;Chiudi
+bcDispAll;Tutti
+bcDispPickRoute;Seleziona prima i punti completi di inizio e fine.
+bcDispPickCargo;Seleziona prima i tuoi prodotti.
+bcDispCargoIncomplete;Le definizioni del carico sono incomplete; seleziona nuovamente.
+bcDispCannotAdd;Impossibile aggiungere: {0}
+bcDispNoSourceCities;Non sono disponibili città iniziali nelle condizioni di filtro attuali. Ricambia "Paese/Regione" o "Azienda" in "Tutti" prima di generare casualmente il sistema.
+bcDispAddFirst;Per favore, aggiungi prima le attività all'elenco.
+bcDispNotEnoughSlots;Attualmente ci sono solo {0} slot vuoti, il che è insufficiente per scrivere in attività {1}. Si prega di ridurre il numero di attività o selezionare "Riutilizza attività scadute quando non ci sono slot vuoti."
+bcJobEmptyRequest;Richiesta vuota
+bcJobNoSource;Mancanza di un punto di partenza
+bcJobNoTarget;Endpoint mancante
+bcJobSameEnds;I punti di inizio e di fine non possono essere gli stessi
+bcJobNoCargo;Merci mancanti
+bcJobNoDefinition;Definizione dell'attività mancante
+bcJobNoCar;Veicoli scomparsi
+bcJobDistance;Il chilometraggio deve essere superiore a 0
+bcJobSourceNotInSave;Il punto di partenza non è nell'attuale salvataggio: {0}
+bcJobTargetNotInSave;L'endpoint non si trova nel salvataggio corrente: {0}
+bcJobCarNotInSave;Veicolo non nel salvataggio attuale: {0}
+bcJobCargoJobNotInSave;Le combinazioni merci/compiti non sono presenti nell'attuale salvataggo: {0} {1}
+bcJobNoFreeSlot;Nessun slot disponibile (il gioco mantiene 1000 blocchi di quotazioni a tariffa fissa)
+bcJobReusedExpired;Riutilizzare lo slot scaduto {0}

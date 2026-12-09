@@ -47,10 +47,7 @@ namespace TS_SE_Tool
         private Label labelBusGarageHint;
         private Font busGarageCurrentFont;
 
-        // Drivers-page notice in bus mode. The "1.62…暂无" wording is deliberate: the game has
-        // no employee-driver feature for buses / cars yet, so the page is a placeholder for a
-        // feature that does not exist, NOT a permanently removed one. A future game version
-        // that adds drivers would replace this page (see ApplyDriversPlaceholderTexts).
+        // 客车/小车没有雇员司机功能，该页是占位提示，不是被移除的页面。
         private const string BusNoDriversText = "Hired drivers are not available in 1.62 bus mode";
 
         /// <summary>
@@ -187,10 +184,9 @@ namespace TS_SE_Tool
             if (tabPageGarages == null || tabControlCompanyBottomData.SelectedTab != tabPageGarages)
                 return;
 
-            // The 车库 page is one flat vehicle list in both game modes, but the rows come
-            // from different player collections: ATS cars -> player.cars + player_vehicles,
-            // ETS2 buses -> player.buses. Dispatching on the mode is what keeps the car
-            // build from rendering the bus list (the old code always filled buses).
+            // The 车库 page is one flat vehicle list in both game modes, but the rows come from
+            // different player collections: ATS cars -> player.cars + player_vehicles, ETS2 buses
+            // -> player.buses. Dispatch on the mode so each build fills only its own list.
             if (IsCarMode)
                 FillCarGaragesList();
             else
@@ -261,53 +257,11 @@ namespace TS_SE_Tool
                 }
                 else if (!carMode && !present)
                 {
-                    // Appends after 旅游任务 (trailer/convoy tabs are already gone), which is the
-                    // original order 旅游任务 → 合约任务.
+                    // 追加到旅游任务之后，得到 旅游任务 → 合约任务 的顺序。
                     tabControlMain.TabPages.Add(tabPageCargoMarket);
                     tabPageCargoMarket.ImageIndex = ImageIndexBusCargoMarket;
                 }
             }
-        }
-
-        // Unused: no caller anywhere in the project. This generic "正在开发中 / Work In Progress"
-        // tab builder is dead code - every tab now has a real page (contract page:
-        // FormMethodsBusJobTab; dispatch market: FormMethodsCarTab). Kept only as a template;
-        // do NOT read its text as the current state of any tab.
-        private void BuildPlaceholderTab(TabPage _page)
-        {
-            if (_page == null)
-                return;
-
-            _page.Controls.Clear();
-
-            TableLayoutPanel layout = new TableLayoutPanel();
-            layout.Dock = DockStyle.Fill;
-            layout.ColumnCount = 1;
-            layout.RowCount = 3;
-            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-
-            Label caption = new Label();
-            caption.Name = "labelBusPlaceholderCaption";
-            caption.Text = GetLocalizedText("bcWorkInProgress", "Work In Progress");
-            caption.Font = CreateBusBoldFont(15F);
-            caption.AutoSize = true;
-            caption.Anchor = AnchorStyles.None;
-            caption.ForeColor = Color.FromKnownColor(KnownColor.ControlDarkDark);
-
-            Label hint = new Label();
-            hint.Name = "labelBusPlaceholderHint";
-            hint.Text = "Work In Progress";
-            hint.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Regular);
-            hint.AutoSize = true;
-            hint.Anchor = AnchorStyles.None;
-            hint.ForeColor = Color.FromKnownColor(KnownColor.GrayText);
-
-            layout.Controls.Add(caption, 0, 1);
-            layout.Controls.Add(hint, 0, 2);
-
-            _page.Controls.Add(layout);
         }
 
         /// <summary>
@@ -583,8 +537,7 @@ namespace TS_SE_Tool
             labelBusGarageSummary.Font = CreateBusBoldFont(9F);
             labelBusGarageSummary.Text = GetLocalizedText("bcNoSaveLoaded", "No save loaded");
 
-            // 客车车库表是所有 Bus/Car 列表的样式基准（见 BusCarTableListView.ApplyBusGarageStyle，
-            // 旅游任务、合约任务、调度市场都直接复用），这里不再单独设置字体、边框或表头。
+            // 客车车库表是全体 Bus/Car 列表的样式基准，其它页直接复用，不再单独设置字体/边框/表头。
             BusCarTableListView garageTable = new BusCarTableListView();
             garageTable.Name = "listViewBusGarage";
             garageTable.Dock = DockStyle.Fill;
@@ -917,9 +870,8 @@ namespace TS_SE_Tool
         ///
         /// The save itself decides: a profile that owns a bus, is running a bus job, or has
         /// player.assigned_vehicles_mode / my_vehicles_mode set to "bus" is a bus profile.
-        /// Owning trucks does NOT make it a truck profile any more - a 1.62 profile keeps the
-        /// trucks it bought before the bus DLC, and the bus pages must not fall back to the
-        /// truck UI (which used to leak truck models into the bus / car pages).
+        /// Owning trucks does not make it a truck profile - a 1.62 profile keeps the trucks it
+        /// bought before the bus DLC - and the bus pages must not fall back to the truck UI.
         /// </summary>
         internal bool IsBusSave()
         {

@@ -48,14 +48,7 @@ namespace TS_SE_Tool
 
         private void LoadSettings()
         {
-            // [custom build] "Check updates on startup" is kept as an option (together with the
-            // download handlers) but the tool no longer performs any online version check - it
-            // never decides whether the current build is the latest one.
-            //
-            // In practice the checkbox has degraded into a second switch for the splash screen:
-            // FormMain_Shown opens the splash when either ShowSplashOnStartup or
-            // CheckUpdatesOnStartup is set, and FormSplash only runs the local integrity check.
-            // The label is left as is on purpose so the existing translations still match.
+            // 两项任一开启即显示启动画面；启动画面只做本地完整性检查。
             //Loading settings Setting checkboxes
             checkBoxShowSplashOnStartup.Checked = Properties.Settings.Default.ShowSplashOnStartup;
             checkBoxCheckUpdatesOnStartup.Checked = Properties.Settings.Default.CheckUpdatesOnStartup;

@@ -1,0 +1,504 @@
+[zh-CN]
+buttonAddCustomPath;添加
+buttonCancel;取消
+buttonCargoMarketRandomizeCargoCity;随机货物列表
+buttonCargoMarketRandomizeCargoCompany;随机货物列表
+buttonCargoMarketResetCargoCity;清空货物列表
+buttonCargoMarketResetCargoCompany;清空货物列表
+buttonChooseFolder;选择文件夹
+buttonClearColor;清空
+buttonConvoyToolsGPSCurrentPositionCopy;复制车辆位置
+buttonConvoyToolsGPSCurrentPositionPaste;粘贴车辆位置
+buttonConvoyToolsGPSStoredGPSPathCopy;复制导航路线
+buttonConvoyToolsGPSStoredGPSPathPaste;粘贴导航路线
+buttonConvoyToolsGPSTruckPositionMultySaveCopy;从多个存档中复制车辆位置
+buttonConvoyToolsGPSTruckPositionMultySavePaste;根据多个车辆位置创建多个存档
+buttonDBClear;清空
+buttonDBExport;导出
+buttonDBImport;导入
+buttonEditCPlist;编辑列表
+buttonExport;导出
+buttonFreightMarketAddJob;添加任务到列表
+buttonFreightMarketClearJobList;清空列表
+buttonFreightMarketRandomizeCargo;随机生成货物
+buttonImport;导入
+buttonMainAddCustomFolder;添加自定义文件夹
+buttonMainDecryptSave;解密
+buttonMainGameSwitchATS;美卡
+buttonMainGameSwitchETS;欧卡2
+buttonMainLoadSave;加载卡车存档
+buttonMainWriteSave;保存
+buttonPlayerLevelMaximum;最大 >>
+buttonPlayerLevelMinimum;<< 最小
+buttonProfilesAndSavesOpenSaveFolder;打开文件夹
+buttonReplaceColors;↑↑↑ 替换 ↑↑↑
+buttonSave;保存
+buttonShareTrailerTrailerDetailsCopy;复制挂车数据
+buttonShareTrailerTrailerDetailsPaste;粘贴挂车数据
+buttonShareTrailerTrailerPaintCopy;复制喷漆设置
+buttonShareTrailerTrailerPaintPaste;粘贴喷漆设置
+buttonShareTrailerWholeTrailerCopy;复制所有挂车设置
+buttonShareTrailerWholeTrailerPaste;粘贴所有挂车设置
+buttonShareTruckTruckDetailsCopy;复制卡车数据
+buttonShareTruckTruckDetailsPaste;粘贴卡车数据
+buttonShareTruckTruckPaintCopy;复制喷漆设置
+buttonShareTruckTruckPaintPaste;粘贴喷漆设置
+buttonShareTruckWholeTruckCopy;复制所有卡车设置
+buttonShareTruckWholeTruckPaste;粘贴所有卡车设置
+buttonUserColorsShareColors;分享颜色
+buttonUserCompanyCitiesUnVisit;取消解锁
+buttonUserCompanyCitiesVisit;解锁
+buttonUserCompanyGaragesBuy;购买
+buttonUserCompanyGaragesBuyDowngrade;降级
+buttonUserCompanyGaragesBuyUpgrade;购买与升级
+buttonUserCompanyGaragesManage;管理
+buttonUserCompanyGaragesSell;出售
+buttonUserCompanyGaragesUpgrade;升级
+buttonUserTrailerSelectCurrent;玩家当前挂车
+buttonUserTrailerSwitchCurrent;将该挂车设为玩家当前挂车
+buttonUserTruckSelectCurrent;玩家当前卡车
+buttonUserTruckSwitchCurrent;将该卡车设为玩家当前卡车
+truckSetCurrentTitle;设为当前卡车
+truckSetCurrentNoSave;尚未加载存档，无法设置当前卡车。
+truckSetCurrentSelectFirst;请先在列表里选择一辆卡车。
+truckSetCurrentQuickJob;这是当前任务提供的车辆（[快速任务]），不属于玩家，无法设为当前卡车。\r\n请先在游戏里买下该卡车。
+truckSetCurrentSwapCaption;调换卡车吗？
+truckSetCurrentSwapText;该卡车已被司机驾驶员 {0} 使用，是否调换卡车？\r\n\r\n是（Yes）：调换卡车（游戏内默认做法）\r\n否（No）：{0} 将无卡车可用\r\n取消（Cancel）：取消操作，不调换卡车
+truckSetCurrentSwapTitle;调换卡车
+truckSetCurrentDone;已把选中的卡车设为玩家当前卡车。\r\n请点击“保存存档”写回文件，再在游戏中读取该存档。
+errorDialogAbort;中止
+errorDialogRetry;重试
+errorDialogIgnore;忽略
+errorDialogOk;确定
+checkBoxFreightMarketFilterDestination;过滤
+checkBoxFreightMarketFilterSource;过滤
+checkBoxFreightMarketRandomDest;随机
+checkBoxProfilesAndSavesProfileBackups;备份
+checkSCSForumToolStripMenuItem;SCS 论坛
+checkTMPForumToolStripMenuItem;TruckersMP 论坛
+error_could_not_complete_jobs_loop;无法完成任务循环
+error_could_not_decode_file;无法解码文件
+error_could_not_find_file;找不到文件
+error_could_not_write_to_file;无法写入文件
+error_during_importing_db;导入数据库时出错
+error_exception;程序异常
+error_file_not_decoded;文件未解码
+error_file_was_modified;文件已被游戏修改
+error_job_parameters_not_filled;请将所有栏位填写完整
+error_save_version_not_detected;未能检测到存档文件的版本号
+error_sql_exception;数据库异常
+FormAboutBox;关于 {0}
+FormAddCustomFolder;自定义目录
+FormColorPicker;颜色拾取器
+FormProgramSettings;程序设置
+FormSettings;设置
+FormShareUserColors;分享预设颜色
+groupBoxDataBase;数据库
+groupBoxFolderType;文件夹类型
+groupBoxGameType;游戏
+groupBoxImportedColors;导入颜色
+groupBoxMainProfilesAndSaves;档案与存档
+groupBoxProfilePlayerLevel;玩家级别
+groupBoxProfileSkill;技能
+groupBoxProfileUserColors;预设颜色
+groupBoxUserTrailerShareTrailerSettings;分享挂车设置
+groupBoxUserTrailerTrailer;挂车
+groupBoxUserTrailerTrailerDetails;详细数据
+groupBoxUserTruckShareTruckSettings;分享卡车设置
+groupBoxUserTruckTruck;卡车
+groupBoxUserTruckTruckDetails;详细数据
+Kilometers;公里
+labelCargoMarketCity;城市
+labelCargoMarketCompany;公司
+labelCargoMarketSource;起点
+labelCheckUpdatesOnStartup;启动时自动检查更新
+labelCity;城市
+labelCurrency;币种
+labelDayShort;天
+labelDistance;距离单位
+labelDownloadDescription;访问以下链接下载最新版本：
+labelFreightMarketCargo;货物
+labelFreightMarketCity;城市
+labelFreightMarketCompany;公司
+labelFreightMarketCompanyF;公司
+labelFreightMarketCountryF;国家或地区
+labelFreightMarketDestination;终点
+labelFreightMarketDistance;路线里程：
+labelFreightMarketFilterMain;过滤
+labelFreightMarketSource;起点
+labelFreightMarketTrailer;挂车
+labelFreightMarketUrgency;加急
+labelHourShort;时
+labelHowtoDescription;使用帮助
+labelJobPickupTime;货物失效时长
+labelLoopEvery;循环
+labelnew;新颜色
+labelold;旧颜色
+labelor;或
+labelProfileSkill0;危险货物
+labelProfileSkill1;长途运输
+labelProfileSkill2;贵重货物
+labelProfileSkill3;易碎货物
+labelProfileSkill4;加急运输
+labelProfileSkill5;环保驾驶
+labelProfileSkill5_ATS;节油驾驶
+labelShowSplashOnStartup;启动时显示欢迎对话框
+labelSupportedGameVersions;支持以下游戏版本
+labelTrailerPartNameBody;车身
+labelTrailerPartNameCargo;货物
+labelTrailerPartNameChassis;底盘
+labelTrailerPartNameWheels;车轮
+labelTruckDetailsFuel;燃料
+labelTruckPartNameCabin;驾驶舱
+labelTruckPartNameChassis;底盘
+labelTruckPartNameEngine;发动机
+labelTruckPartNameTransmission;变速箱
+labelTruckPartNameWheels;车轮
+labelUserCompanyCompanyName;公司名称
+labelUserCompanyGarages;车库
+labelUserCompanyHQcity;总部城市
+labelUserCompanyMoneyAccount;游戏资金
+labelUserCompanyVisitedCities;已访问城市
+labelUserTrailerLicensePlate;车牌
+labelUserTruckLicensePlate;车牌
+Large;大型
+message_database_created;数据库结构已创建
+message_database_missing_creating_db;缺少数据库文件，正在创建数据库…
+message_database_missing_creating_db_structure;缺少数据库文件，正在创建数据库结构…
+message_decoding_save_file;正在解密存档…
+message_exporting_database;正在导出数据库…
+message_file_saved;文件已保存
+message_importing_database;正在导入数据库…
+message_loading_save_file;正在加载存档…
+message_no_matching_cities;没有符合过滤器条件的城市
+message_operation_finished;准备就绪
+message_preparing_data;正在准备数据…
+message_saving_file;正在保存文件…
+Miles;英里
+Not owned;未购买
+radioButtonProfileFolderType;档案目录
+radioButtonRootFolderType;配置文件根目录
+radioButtonSaveFolderType;存档目录
+radioButtonUnknownFolderType;未知目录类型
+Small;小型
+tabPageCargoMarket;货物市场
+tabPageCompany;公司
+tabPageConvoyTools;联运工具
+tabPageFreightMarket;货运市场
+tabPageProfile;档案
+tabPageTrailer;挂车
+tabPageTruck;卡车
+Tiny;微型
+toolStripMenuItemAbout;关于
+toolStripMenuItemCheckUpdates;检查更新
+toolStripMenuItemDownload;下载
+toolStripMenuItemExit;退出
+toolStripMenuItemHelp;帮助
+toolStripMenuItemLanguage;语言
+toolStripMenuItemLocalPDF;PDF 帮助文件
+toolStripMenuItemProgram;程序
+toolStripMenuItemProgramSettings;程序设置
+toolStripMenuItemSettings;设置
+toolStripMenuItemTutorial;使用教程
+toolStripMenuItemYouTubeVideo;YouTube 视频
+tooltipbuttonProfilesAndSavesRefreshAll;刷新
+groupBoxProfileUserColorsShort;用户颜色
+buttonMainCloseSave;卸载存档
+buttonUserCompanyGaragesSelectAll;全选
+buttonUserCompanyGaragesUnSelectAll;取消全选
+buttonUserCompanyDriversSelectAll;全选
+buttonUserCompanyDriversUnSelectAll;取消全选
+buttonUserCompanyCitiesSelectAll;全选
+buttonUserCompanyCitiesUnSelectAll;取消全选
+tabPageGarages;车库
+labelUserCompanyDrivers;司机
+tabPageDrivers;司机
+tabPageVisitedCities;已访问城市
+FormLicensePlateEdit;车牌编辑器
+labelLicensePlate;车牌
+labelCountry;国家
+buttonOK;确定
+labelWeight;重量
+stringKilometers;公里
+stringMiles;英里
+partname_none;无
+partname_overweight;重型
+ui_ok;确定
+ui_cancel;取消
+ui_save;保存
+ui_apply;应用
+ui_edit;编辑
+ui_delete;删除
+ui_clear;清除
+ui_close;关闭
+ui_export;导出
+ui_import;导入
+ui_prepare;准备
+ui_download;下载
+ui_checking_for_updates;正在检查更新
+ui_select_all;全选
+ui_unselect_all;取消全选
+ui_drivers;司机
+ui_garages;车库
+ui_trucks;卡车
+ui_trailer;挂车
+ui_truck;卡车
+ui_company;公司
+ui_city;城市
+ui_country;国家
+ui_details;详情
+ui_filter;筛选
+ui_skills;技能
+ui_hire;雇佣
+ui_fire;解雇
+ui_description;描述
+ui_version;版本
+ui_product_name;产品名称
+ui_copyright;版权所有
+ui_supported_game_versions;支持的游戏版本
+ui_aboutbox;关于
+ui_settings;设置
+ui_local_pdf;本地 PDF
+ui_color_picker;颜色选择器
+ui_choose_folder;选择文件夹
+ui_folder_type;文件夹类型
+ui_unknown;未知
+ui_user_colors;用户颜色
+ui_license_plate;车牌
+ui_expand_help;展开帮助
+ui_saved_items;已保存项目
+ui_items_to_sort;待排序项目
+ui_saving_content_after_garages_sell;车库出售后正在保存内容
+ui_slot;加一排颜色
+ui_add_job_to_list;添加任务到列表
+ui_randomize_cargo_list;随机化货物列表
+ui_reset_cargo_list;重置货物列表
+ui_updater_exe_doesn_t_exist;更新器不存在
+ui_close_application;关闭程序
+ui_do_you_really_want_to_close_down_application;确定要关闭程序吗？
+ui_copy_paint_settings;复制涂装设置
+ui_paste_paint_settings;粘贴涂装设置
+ui_copy_truck_datails;复制卡车详情
+ui_paste_truck_datails;粘贴卡车详情
+ui_copy_all_truck_settings;复制全部卡车设置
+ui_paste_all_truck_settings;粘贴全部卡车设置
+ui_collapse_help;收起帮助
+ui_switching_game;切换游戏
+ui_savefile_not_saved_do_you_want_to_discard_changes_and_switch_game_type;存档尚未保存，确定要放弃修改并切换游戏类型吗？
+ui_download_and_update;下载并更新
+ui_new_version_click_download;新版本 {0} 可用！{1}点击「下载」开始更新。
+ui_checking_file;正在校验文件...
+ui_hash_not_matching;校验值不匹配！
+ui_ready_for_update;已准备好更新。
+ui_msg_download_failed;无法下载新版本，请稍后重试或手动下载。
+ui_cap_download_failed;下载失败
+ui_starting_updater;正在启动更新程序
+ui_msg_updater_missing_multiline;未找到 Updater.exe。{0}请手动更新。{0}新版本位于 Updater 文件夹中。
+ui_cap_updater_missing;更新程序不存在，需手动更新
+ui_updater_missing;Updater.exe 不存在
+ui_update_on_exit;现在可以结束手头工作。{0}退出程序后将开始更新。
+ui_msg_updater_missing;未找到 Updater.exe，请手动更新。新版本位于 Updater 文件夹中。
+ui_cap_file_not_exist;文件不存在
+ui_new_version_available;新版本 {0} 可用！
+ui_latest_version;您使用的已是最新版本！
+ui_download_and_repair;下载并修复
+ui_hello_developer;你好，开发者 =)
+ui_cannot_check_for_updates;无法检查更新！
+ui_downloading;正在下载...
+ui_checking;正在检查 
+ui_lacking_files_getting_link;您的版本缺少重要文件！{0}正在获取链接 
+ui_getting_restore_link;正在获取修复重要文件的链接
+ui_new_version_available_download;新版本 {0} 可用！{1}（点击下载）
+ui_latest_version_repair;您使用的已是最新版本！{0}（点击修复）
+ui_lacking_files_repair;您的版本缺少重要文件！{0}（点击修复）
+ui_no_save_folders;未找到该游戏的标准存档文件夹 - {0}。{1}请检查游戏安装，启动一次游戏后刷新档案列表，或添加自定义路径。
+ui_make_blank_translation;生成系统语言（{0}）的空白翻译文件
+FormVehicleEditor;车辆编辑器
+buttonEdit;编辑
+buttonCopy;复制
+buttonPaste;粘贴
+buttonApply;应用
+ui_restore_backup_msg;从备份还原将覆盖当前存档文件。{0}请选择：是 - 覆盖 | 否 - 交换文件 | 取消 - 放弃还原。
+ui_restore_backup_cap;从备份还原存档
+ui_garage_drivers_trucks_msg;是否保存已售车库中的司机和卡车？
+ui_garage_drivers_trucks_cap;注意！内容将会丢失
+ui_no_valid_profiles_msg;请选择其他文件夹
+ui_no_valid_profiles_cap;未找到有效档案
+ui_company_name_empty_msg;公司名称为空。{0}至少需要包含 1 个字母。
+ui_company_name_empty_cap;公司名称
+ui_gps_position_copied;已复制卡车 GPS 位置。
+ui_gps_position_inserted;已插入卡车 GPS 位置。
+ui_wrong_truck_gps_data;数据不正确。期望的是卡车 GPS 数据，但实际读到的是{0}{1}{0}
+ui_decoding_failed;解码过程中出现问题。
+ui_gps_path_copied;已复制 GPS 路径数据。
+ui_gps_path_inserted;已插入 GPS 路径数据。
+ui_wrong_gps_path_data;数据不正确。期望的是 GPS 路径数据，但实际读到的是{0}{1}{0}
+ui_paint_copied;已复制涂装数据。
+ui_paint_inserted;已插入涂装数据。
+ui_wrong_paint_data;数据不正确。期望的是涂装数据，但实际读到的是{0}{1}{0}
+ui_missing_manual_msg;缺少使用手册，可尝试通过更新修复
+ui_missing_manual_cap;未找到 HowTo.pdf
+ui_file_saved_msg;文件已保存
+ui_file_saved_cap;保存
+ui_close_app_cap;关闭程序
+ui_close_app_unsaved_msg;存在未保存的更改。{0}确定要关闭程序吗？
+ui_close_app_unsaved_cap;不保存更改并关闭程序
+ui_unidentified_blocks_msg;存档中有部分数据块未被识别，可能影响程序行为。{0}{0}请通过电子邮件 <{1}> 联系开发者。{0}{0}详细信息可在 error.log 文件中找到。
+ui_unidentified_blocks_cap;存档中存在未识别数据块
+buttonAddUserColor;+槽位
+labelDriverSkill0;危险品
+labelDriverSkill0_ATS;危险货物
+labelDriverSkill1;长途运输
+labelDriverSkill2;贵重货物
+labelDriverSkill3;易碎货物
+labelDriverSkill4;加急运输
+labelDriverSkill5;经济驾驶
+FormProfileEditor;档案管理
+labelProfileName;档案名称：
+buttonRenameProfile;重命名档案
+buttonCloneProfile;克隆档案
+buttonRestoreProfileBackup;还原档案备份
+labelSettings;设置
+buttonExportSettings;导出
+buttonImportSettings;导入
+FormProfileEditorRenameCloneRenaming;正在重命名
+FormProfileEditorRenameCloneCloning;正在克隆
+FormProfileEditorSettingsImportExportExporting;正在导出到 {0}
+FormProfileEditorSettingsImportExportImporting;正在从 {0} 导入
+FormAIDriverEditor;司机编辑器
+labelDriverName;司机名称：
+groupBoxDriverSkill;技能
+buttonUserCompanyDriversHire;雇佣
+buttonUserCompanyDriversFire;解雇
+contextMenuStripCompanyDriversEdit;编辑
+contextMenuStripCompanyDriversHire;雇佣
+contextMenuStripCompanyDriversFire;解雇
+tooltipprofileSkillsPanel0;危险货物
+tooltipprofileSkillsPanel1;长途运输
+tooltipprofileSkillsPanel2;贵重货物
+tooltipprofileSkillsPanel3;易碎货物
+tooltipprofileSkillsPanel4;加急运输
+tooltipprofileSkillsPanel5;环保驾驶
+tooltipprofileSkillsPanel5_ATS;节油驾驶
+tooltipdriverSkillsPanel0;危险品
+tooltipdriverSkillsPanel0_ATS;危险货物
+tooltipdriverSkillsPanel1;长途运输
+tooltipdriverSkillsPanel2;贵重货物
+tooltipdriverSkillsPanel3;易碎货物
+tooltipdriverSkillsPanel4;加急运输
+tooltipdriverSkillsPanel5;经济驾驶
+tooltipbuttonADR0;爆炸品
+tooltipbuttonADR1;气体
+tooltipbuttonADR2;易燃液体
+tooltipbuttonADR3;易燃固体
+tooltipbuttonADR4;有毒和感染性物质
+tooltipbuttonADR5;腐蚀性物质
+checkBoxControls;控制
+checkBoxConfig;游戏性
+checkBoxConfigLocal;音频设置
+checkBoxShifterLayouts;换挡布局
+checkBoxChooseFileOption;使用文件
+groupBoxSettings;设置
+groupBoxTargetProfile;目标档案
+labelNewName;新名称
+ui_profile_restore_msg;从备份还原将覆盖现有文件。{0}请选择：是 - 覆盖 | 否 - 交换文件 | 取消 - 放弃还原。
+ui_profile_restore_cap;从备份还原档案
+buttonAccept;接受
+groupBoxOptions;选项
+groupBoxSelectFileExporting;打包为 .zip 文件
+groupBoxSelectFileImporting;从 .zip 文件读取
+groupBoxTargetProfileExporting;导出到……
+groupBoxTargetProfileImporting;从……获取
+labelNewNameCloning;克隆档案名称：
+labelNewNameRenaming;新档案名称：
+labelOr;— 或 —
+buttonSelectFile;选择文件……
+checkBoxFullCloning;完整存档克隆
+checkBoxMutiCloning;多重克隆
+checkBoxCreateBackup;生成 .zip 备份文件
+labelVersion;版本 {0}（alpha）
+buttonMainLoadSaveSteamCloud;禁用 Steam 云存档
+contextMenuStripFreightMarketJobListDelete;删除
+contextMenuStripFreightMarketJobListEdit;编辑
+dialogCaptionNoBackwardCompatibility;版本不兼容
+dialogCaptionUnsupportedVersion;未经测试的存档版本
+dialogTextNoBackwardCompatibility;存档版本 {0} 过旧。\r\n当前版本的程序无法处理该存档。\r\n（你可以随时解密存档并手动编辑）
+dialogTextUnsupportedVersion;存档版本 {0} 尚未经过测试。\r\n你可以继续，但保存后可能损坏存档。\r\n这种情况下请使用手动存档，不要使用自动存档！\r\n\r\n是否仍要尝试加载此存档？
+stringCargoContainer;（集装箱）
+stringDriverShort;司
+stringFormAboutBoxtextBoxDescription;（在原作者的源代码基础上进行了修改）\r\n本程序原作者：LIPtoH  https://github.com/LIPtoH/TS-SE-Tool\r\n当前版本作者：Frankeebee  https://github.com/Frankeebee/TS-SE-Tool\r\n\r\n制作本工具所使用的项目与库：\r\n\r\n
+stringKilograms;公斤
+stringKilometersShort;公里
+stringLarge;大型
+stringMilesShort;英里
+stringNot owned;未拥有
+stringPounds;磅
+stringSmall;小型
+stringTiny;微型
+stringTrailerShort;挂
+stringVehicleShort;车
+stringQuickJobTruckShort;快
+stringUsersTruckShort;自
+stringInUse;使用中
+stringItemMissing;-- 无 --
+stringBodyType;{0}
+stringAxlesCount;轴数 - {0}
+stringChainType;{0}
+toolStripMenuItemCreateTrFile;生成翻译文件
+tooltipbuttonPlayerLevelMaximum;150 级
+tooltipbuttonPlayerLevelMinimum;0 级
+tooltipbuttonProfilesAndSavesEditProfile;档案管理器
+tooltipbuttonProfilesAndSavesRestoreBackup;从备份还原
+tooltipbuttonSkill;{0} 级
+tooltipbuttonTrailerElRepair;修理此部件
+tooltipbuttonTrailerLicensePlateEdit;编辑车牌
+tooltipbuttonTrailerRepair;修理整个挂车
+tooltipbuttonTruckElRepair;修理此部件
+tooltipbuttonTruckLicensePlateEdit;编辑车牌
+tooltipbuttonTruckReFuel;给卡车加油
+tooltipbuttonTruckRepair;修理整辆卡车
+tooltipbuttonUserCompanyGaragesManage;管理
+tooltipcomboBoxPrevProfiles;[L] - 本地存档\r\n[S] - Steam（仅可读取）\r\n[C] - 自定义
+tooltiplabelJobPickupTime;货物从市场消失的剩余时间\r\n（每件货物单独累加）
+panelShareColorsHelpDragDrop;使用[拖放]把导入的颜色[逐个]或[成组]移入调色板。
+tooltiplabelHelpText;- 打开游戏。\r\n- 在“主菜单”中选择\r\n- “编辑档案”\r\n- 关闭“使用 Steam 云存档”\r\n- “应用”更改。\r\n- “继续游戏”以移动存档文件。
+stringProfileTruckingSinceFormat;卡车生涯开始于：{0}
+stringProfileLevelFormat;{0}（等级 {1}）
+stringProfileDistanceFormat;已行驶里程：{0} 公里
+stringProfileRoadsExploredFormat;已探索道路：{0}%
+stringProfileDeliveriesFormat;已完成货运：{0} 次
+stringProfileGaragesFormat;拥有车库：小型 {0}，大型 {1}
+stringProfileTrucksFormat;拥有卡车：{0} 辆
+stringProfileTrailersFormat;拥有挂车：{0} 辆
+stringProfileGameTimeFormat;游戏内累计时长：{0} 天 {1} 小时
+stringProfilePlayingTimeFormat;现实游玩时长：{0} 小时 {1} 分钟
+stringPlayerLevelNameNewbie;新手
+stringPlayerLevelNameEnthusiast;爱好者
+stringPlayerLevelNameWorkhorse;熟练工
+stringPlayerLevelNameEntrepeneur;专业
+stringPlayerLevelNameMaster;大师
+stringPlayerLevelNameInstructor;教练
+stringPlayerLevelNameElite;精英
+stringPlayerLevelNameKingoftheRoad;公路之王
+stringPlayerLevelNameLegend;传奇
+stringPlayerLevelNameDivineChampion;神圣至尊
+messageUnderDevelopment;由于新版本字段变化，正在开发中
+labelWorkInProgressCargoMarket;正在开发中
+labelWorkInProgressConvoyTools;正在开发中
+
+bcThanksTitleBracket;【特别鸣谢】
+bcThanksOrder;（排名不分先后）
+bcThanksUploader;B站UP主：I64I
+bcThanksBV;解决方案视频对应的BV号：BV1ezVEeKE9D
+bcThanksSolution;提供：玩家等级0级时修改等级经验后技能选项灰色点不开的问题的解决方案
+bcThanksOk;确定
+bcThanksTitle;特别鸣谢
+stringViewpointMapCalifornia;加利福尼亚（基础地图）
+stringViewpointMapArizona;亚利桑那（基础地图）
+stringViewpointMapNevada;内华达（基础地图）
+tabPageViewpoints;观光点
+labelUserCompanyViewpoints;观光点
+buttonUserCompanyViewpointsUnlock;解锁
+buttonUserCompanyViewpointsCancel;取消解锁
+buttonUserCompanyViewpointsSelectAll;全选
+buttonUserCompanyViewpointsUnSelectAll;取消全选

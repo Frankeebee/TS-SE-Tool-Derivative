@@ -30,9 +30,8 @@ namespace TS_SE_Tool
         private int[] carDispatchNaturalWidths;
         private bool carDispatchWidthRetryUsed;
 
-        // Typing in 起点 / 筛选 used to rebuild the whole table on every keystroke (~20 ms per
-        // rebuild, twice per key), which made the edit box feel laggy and swallow repeat
-        // backspaces. Keystrokes now only restart this short timer.
+        // Typing in 起点 / 筛选 only restarts this timer: rebuilding the table per keystroke
+        // (~20 ms, twice per key) made the edit box lag and swallow repeat backspaces.
         private System.Windows.Forms.Timer carDispatchRefreshTimer;
 
         // Parsing the 1000 car_offer_data blocks costs ~6 ms; the rows only change when the

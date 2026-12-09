@@ -1,0 +1,873 @@
+﻿[ru-RU]
+buttonAccept;Принять
+buttonAddCustomPath;Добавить
+buttonAddUserColor;+ слот
+buttonApply;Применить
+buttonCancel;Отмена
+buttonCargoMarketRandomizeCargoCity;Сгенерировать список грузов
+buttonCargoMarketRandomizeCargoCompany;Сгенерировать список грузов
+buttonCargoMarketResetCargoCity;Очистить список грузов
+buttonCargoMarketResetCargoCompany;Очистить список грузов
+buttonChooseFolder;Выбрать папку
+buttonClearColor;Очистить
+buttonCloneProfile;Клонировать
+buttonConvoyToolsGPSCurrentPositionCopy;Скопировать положение грузовика
+buttonConvoyToolsGPSCurrentPositionPaste;Установить положение грузовика
+buttonConvoyToolsGPSStoredGPSPathCopy;Скопировать GPS маршрут
+buttonConvoyToolsGPSStoredGPSPathPaste;Задать GPS маршрут
+buttonConvoyToolsGPSTruckPositionMultySaveCopy;Скопировать положение грузовика из нескольких сохранений
+buttonConvoyToolsGPSTruckPositionMultySavePaste;Создать сохранения с разными положения грузовика
+buttonCopy;Копировать
+buttonDBClear;Очистить
+buttonDBExport;Экспортировать
+buttonDBImport;Импортировать
+buttonEdit;Изменить
+buttonEditCPlist;Редактировать список
+buttonExport;Экспортировать
+buttonExportSettings;Экспорт
+buttonFreightMarketAddJob;Добавить груз в список
+buttonFreightMarketClearJobList;Очистить список грузов
+buttonFreightMarketRandomizeCargo;Случайный
+buttonImport;Импортировать
+buttonImportSettings;Импорт
+buttonMainAddCustomFolder;Добавить папку
+buttonMainCloseSave;Выгрузить сохранение
+buttonMainDecryptSave;Расшифровать
+buttonMainLoadSave;Загрузить сохранение автобуса
+buttonMainLoadSaveSteamCloud;Отключите Steam Cloud
+buttonMainWriteSave;Сохранить
+buttonPaste;Вставить
+buttonPlayerLevelMaximum;Макс. >>
+buttonPlayerLevelMinimum;<< Мин.
+buttonProfilesAndSavesOpenSaveFolder;Открыть папку
+buttonRenameProfile;Переименовать
+buttonReplaceColors;↑↑↑ Заменить ↑↑↑
+buttonRestoreProfileBackup;Восстановить профиль из Бекапа
+buttonSave;Сохранить
+buttonSelectFile;Выбрать файл ...
+buttonShareTruckTruckDetailsCopy;Копировать данные автобуса
+buttonShareTruckTruckDetailsPaste;Вставить данные автобуса
+buttonShareTruckTruckPaintCopy;Копировать настройки кисти
+buttonShareTruckTruckPaintPaste;Вставить настройки краски
+buttonShareTruckWholeTruckCopy;Копировать все настройки автобуса
+buttonShareTruckWholeTruckPaste;Вставить все настройки автобуса
+buttonUserColorsShareColors;Поделиться
+buttonUserCompanyCitiesUnVisit;Забыть
+buttonUserCompanyCitiesVisit;Посетить
+buttonUserCompanyDriversFire;Уволить
+buttonUserCompanyDriversHire;Нанять
+buttonUserCompanyGaragesBuy;Купить
+buttonUserCompanyGaragesBuyDowngrade;Уменьшить
+buttonUserCompanyGaragesBuyUpgrade;Купить и улучшить
+buttonUserCompanyGaragesSell;Продать
+buttonUserCompanyGaragesUpgrade;Расширить
+buttonUserTrailerSelectCurrent;Текущий прицеп игрока
+buttonUserTrailerSwitchCurrent;Сменить текущий прицеп на выбранный
+buttonUserTruckSelectCurrent;Текущий автобус игрока
+buttonUserTruckSwitchCurrent;Сделать текущим автобусом
+checkBoxCreateBackup;Создать резервную копию в файле .zip
+checkBoxFreightMarketFilterDestination;Фильтровать
+checkBoxFreightMarketFilterSource;Фильтровать
+checkBoxFreightMarketRandomDest;Случайные
+checkBoxFullCloning;Полное клонирование
+checkBoxMutiCloning;Несколько копий
+checkBoxProfilesAndSavesProfileBackups;Бэкапы
+contextMenuStripCompanyDriversEdit;Управление
+contextMenuStripCompanyDriversFire;Уволить
+contextMenuStripCompanyDriversHire;Нанять
+contextMenuStripFreightMarketJobListDelete;Удалить
+contextMenuStripFreightMarketJobListEdit;Изменить
+dialogCaptionNoBackwardCompatibility;Без обратной совместимости
+dialogCaptionUnsupportedVersion;Непроверенная версия сохранения
+dialogTextUnsupportedVersion;Версия файла сохранения {0} НЕ ПРОВЕРЯЛАСЬ на совместимость.\r\nВы можете продолжить, но программа может ПОВРЕДИТЬ файл сохранения ПОСЛЕ СОХРАНЕНИЯ.\r\nПожалуйста используйте РУЧНЫЕ СОХРАНЕНИЯ вместо автоматических в таком случае!\r\n\r\nВы хотите продолжить и попробовать ЗАГРУЗИТЬ ЭТОТ файл сохранения?\r\n(Вы можете расшифровать файл сохранения и вручную внести изменения)
+error_could_not_complete_jobs_loop;Невозможно закольцевать маршрут
+error_could_not_decode_file;Программа не смогла декодировать файл
+error_could_not_find_file;Программа не смогла найти файл
+error_could_not_write_to_file;Программа не смогла записать данные в файл
+error_during_importing_db;Ошибка при импорте Базы данных
+error_exception;Ошибка в программе
+error_file_not_decoded;Файл не декодирован
+error_file_was_modified;Файл был изменён другой программой
+error_job_parameters_not_filled;Заполнены не все поля груза
+error_save_version_not_detected;Версия Файла Сохранения не была определена
+error_sql_exception;Ошибка Базы данных
+FormAboutBox;О {0}
+FormAddCustomFolder;Редактирование нестандартных путей сохранения
+FormAIDriverEditor;Настройка водителя
+FormColorPicker;Палитра цветов
+FormLicensePlateEdit;Редактор Номерного знака
+FormProfileEditor;Управление профилем
+FormProfileEditorRenameCloneCloning;Клонирование
+FormProfileEditorRenameCloneRenaming;Переименование
+FormProfileEditorSettingsImportExportExporting;Экспорт из {0}
+FormProfileEditorSettingsImportExportImporting;Импорт в {0}
+FormProgramSettings;Настройки программы
+FormSettings;Настройки
+FormShareUserColors;Обмен пользовательскими цветами
+FormVehicleEditor;Редактор транспорта
+groupBoxDataBase;База данных
+groupBoxDriverSkill;Навыки
+groupBoxFolderType;Тип папки
+groupBoxGameType;Игра
+groupBoxImportedColors;Импортированные цвета
+groupBoxMainProfilesAndSaves;Профили и Сохранения
+groupBoxOptions;Настройки
+groupBoxProfilePlayerLevel;Уровень игрока
+groupBoxProfileSkill;Навыки
+groupBoxProfileUserColors;Пользовательские цвета
+groupBoxProfileUserColorsShort;Польз. цвета
+groupBoxSelectFileExporting;В .zip файл
+groupBoxSelectFileImporting;Из .zip файла
+groupBoxTargetProfileExporting;Перенести в ...
+groupBoxTargetProfileImporting;Взять из ...
+groupBoxUserTrailerShareTrailerSettings;Поделиться настройками прицепа
+groupBoxUserTrailerTrailer;Прицеп
+groupBoxUserTrailerTrailerDetails;Детали
+groupBoxUserTruckShareTruckSettings;Поделиться настройками автобуса
+groupBoxUserTruckTruck;Автобус
+groupBoxUserTruckTruckDetails;Детали
+labelCargoMarketCity;Город
+labelCargoMarketCompany;Компания
+labelCargoMarketSource;Источник
+labelCheckUpdatesOnStartup;Проверять наличие Обновлений при запуске
+labelCity;город
+labelCountry;Страна
+labelCurrency;Валюта
+labelDayShort;Д
+labelDistance;Расстояние
+labelDownloadDescription;Вы можете найти последнюю версию на
+labelDriverName;Имя:
+labelFreightMarketCargo;Груз
+labelFreightMarketCity;Город
+labelFreightMarketCompany;Компания
+labelFreightMarketCompanyF;Компания
+labelFreightMarketCountryF;Страна
+labelFreightMarketDestination;Назначение
+labelFreightMarketDistance;Общая протяжённость:
+labelFreightMarketFilterMain;Фильтр
+labelFreightMarketSource;Источник
+labelFreightMarketTrailer;Прицеп
+labelFreightMarketUrgency;Срочность
+labelHourShort;ч
+labelHowtoDescription;Как пользоваться программой
+labelJobPickupTime;Период актуальности груза
+labelLicensePlate;Номерной знак
+labelLoopEvery;Возвращаться каждый
+labelnew;новый
+labelNewNameCloning;Имена для новых профилей:
+labelNewNameRenaming;Новое имя профиля:
+labelold;предыдущий
+labelOr;- ИЛИ -
+labelor;или
+labelProfileName;Название профиля:
+labelProfileSkill1;Требовательные расписания
+labelProfileSkill2;Премиум-обслуживание
+labelProfileSkill3;Мягкая поездка
+labelProfileSkill4;Любимчик пассажиров
+labelProfileSkill5;Эко-вождение
+labelSettings;Настройки
+labelShowSplashOnStartup;Показывать Заставку при запуске
+labelSupportedGameVersions;Поддерживаемые версии игры
+labelTrailerPartNameBody;Кузов
+labelTrailerPartNameCargo;Груз
+labelTrailerPartNameChassis;Шасси
+labelTrailerPartNameWheels;Колёса
+labelTruckDetailsFuel;Топливо
+labelTruckPartNameCabin;Кабина
+labelTruckPartNameChassis;Шасси
+labelTruckPartNameEngine;Двигатель
+labelTruckPartNameTransmission;Трансмиссия
+labelTruckPartNameWheels;Колёса
+labelUserCompanyCompanyName;Название компании
+labelUserCompanyDrivers;Водители
+labelUserCompanyGarages;Гаражи
+labelUserCompanyHQcity;Штаб-квартира
+labelUserCompanyMoneyAccount;Средства на счету
+labelUserCompanyVisitedCities;Посещённые города
+labelUserTrailerLicensePlate;Номерной знак
+labelUserTruckLicensePlate;Номерной знак
+labelVersion;Версия {0} (альфа)
+labelWeight;Вес
+message_database_created;Структура Базы данных создана.
+message_database_missing_creating_db;Файл базы данных не найден. Создание Базы данных...
+message_database_missing_creating_db_structure;Файл базы данных не найден. Создание структуры Базы данных...
+message_decoding_save_file;Декодирование файла сохранения...
+message_exporting_database;Экспорт Базы данных...
+message_file_saved;Файл сохранён.
+message_importing_database;Импорт Базы данных...
+message_loading_save_file;Загрузка файла сохранения...
+message_no_matching_cities;Нет элементов, подходящих под фильтр.
+message_operation_finished;Задача завершена.
+message_preparing_data;Подготовка данных...
+message_saving_file;Сохранение файла...
+radioButtonProfileFolderType;Папка профиля
+radioButtonRootFolderType;Корневая папка
+radioButtonSaveFolderType;Папка сохранения
+radioButtonUnknownFolderType;Нераспознанный
+stringCargoContainer;(Контейнер)
+stringDriverShort;В
+stringFormAboutBoxtextBoxDescription;Программа создана\r\nLIPtoH <{0}>\r\n{1}\r\n\r\nИнструменты и проекты использованные для создания утилиты:\r\n\r\n
+stringKilograms;Килограммы
+stringKilometers;Километры
+stringKilometersShort;км
+stringLarge;Большой
+stringMiles;Мили
+stringMilesShort;мл
+stringNot owned;Не куплен
+stringPounds;Фунты
+stringSmall;Небольшой
+stringTiny;Крошечный
+stringTrailerShort;П
+stringVehicleShort;Г
+stringQuickJobTruckShort;А
+stringUsersTruckShort;К
+stringInUse;Использует
+stringItemMissing;-- Ни одного --
+stringBodyType;{0}
+stringAxlesCount;Оси - {0}
+stringChainType;{0}
+tabPageCargoMarket;Контрактные задачи
+tabPageCompany;Компания
+tabPageConvoyTools;Инструменты конвоя
+tabPageDrivers;Водители
+tabPageFreightMarket;Туристические задания
+tabPageGarages;Гаражи
+tabPageProfile;Профиль
+tabPageTrailer;Прицеп
+tabPageTruck;Автобус
+tabPageVisitedCities;Посещённые города
+toolStripMenuItemAbout;О программе
+toolStripMenuItemCheckUpdates;Проверить наличие обновлений
+toolStripMenuItemCreateTrFile;Сохранить Файл для перевода
+toolStripMenuItemDownload;Скачать
+toolStripMenuItemExit;Выход
+toolStripMenuItemHelp;Помощь
+toolStripMenuItemLanguage;Перевод
+toolStripMenuItemLocalPDF;Локальный PDF файл
+toolStripMenuItemProgram;Программа
+toolStripMenuItemProgramSettings;Настройки программы
+toolStripMenuItemSettings;Настройки
+toolStripMenuItemTutorial;Как этим пользоваться...
+toolStripMenuItemYouTubeVideo;Видео на YouTube
+tooltipbuttonADR0;Взрывчатые материалы
+tooltipbuttonADR1;Газы
+tooltipbuttonADR2;Легковоспламеняющиеся жидкости
+tooltipbuttonADR3;Легковоспламеняющиеся твердые грузы и вещества
+tooltipbuttonADR4;Токсичные и инфекционные вещества
+tooltipbuttonADR5;Едкие и коррозионные вещества
+tooltipbuttonPlayerLevelMaximum;100 уровень
+tooltipbuttonPlayerLevelMinimum;0 уровень
+tooltipbuttonProfilesAndSavesEditProfile;Управление профилем
+tooltipbuttonProfilesAndSavesRefreshAll;Обновить
+tooltipbuttonProfilesAndSavesRestoreBackup;Восстановить из бэкапа
+tooltipbuttonSkill;{0} уровень
+tooltipbuttonTrailerElRepair;Ремонт этой части
+tooltipbuttonTrailerLicensePlateEdit;Изменить номерной знак
+tooltipbuttonTrailerRepair;Ремонт всего трейлера
+tooltipbuttonTruckElRepair;Ремонт этой части
+tooltipbuttonTruckLicensePlateEdit;Изменить номерной знак
+tooltipbuttonTruckReFuel;Заправить автобус
+tooltipbuttonTruckRepair;Отремонтировать весь автобус
+tooltipbuttonUserCompanyGaragesManage;Управление
+tooltipcomboBoxPrevProfiles;[L] - Локальные сохранения\r\n[S] - Steam (только загрузка)\r\n[C] - Пользовательские
+tooltiplabelJobPickupTime;То, сколько времени груз будет виден в заказах\r\n(Добавляется для каждого груза)
+tooltipprofileSkillsPanel1;Дальние дистанции
+tooltipprofileSkillsPanel2;Дорогостоящий груз
+tooltipprofileSkillsPanel3;Хрупкий груз
+tooltipprofileSkillsPanel4;Срочные заказы
+tooltipprofileSkillsPanel5;Эко-вождение
+panelShareColorsHelpDragDrop;Используя [Перетаскивание] перемещайте плашки [По одной] или [Группой] на палитру.
+buttonUserCompanyGaragesSelectAll;Выбрать все
+buttonUserCompanyGaragesUnSelectAll;Снять выбор
+buttonUserCompanyDriversSelectAll;Выбрать все
+buttonUserCompanyDriversUnSelectAll;Снять выбор
+buttonUserCompanyCitiesSelectAll;Выбрать все
+buttonUserCompanyCitiesUnSelectAll;Снять выбор
+stringPlayerLevelNameNewbie;Новичок
+stringPlayerLevelNameEnthusiast;Энтузиаст
+stringPlayerLevelNameWorkhorse;Опытный водитель
+stringPlayerLevelNameEntrepeneur;Профессионал
+stringPlayerLevelNameMaster;Мастер
+stringPlayerLevelNameInstructor;Инструктор
+stringPlayerLevelNameElite;Элита
+stringPlayerLevelNameKingoftheRoad;Король дорог
+stringPlayerLevelNameLegend;Легенда
+stringPlayerLevelNameDivineChampion;Чемпион
+labelProfileSkill0;Длительные поездки
+labelDriverSkill0;Опасный груз (ADR)
+labelDriverSkill1;Дальние дистанции
+labelDriverSkill2;Дорогостоящий груз
+labelDriverSkill3;Хрупкий груз
+labelDriverSkill4;Срочные заказы
+labelDriverSkill5;Эко-вождение
+tooltipprofileSkillsPanel0;Опасный груз (ADR)
+tooltipdriverSkillsPanel0;Опасный груз (ADR)
+tooltipdriverSkillsPanel1;Дальние дистанции
+tooltipdriverSkillsPanel2;Дорогостоящий груз
+tooltipdriverSkillsPanel3;Хрупкий груз
+tooltipdriverSkillsPanel4;Срочные заказы
+tooltipdriverSkillsPanel5;Эко-вождение
+messageUnderDevelopment;Из-за изменений в полях новой версии она в настоящее время находится в разработке
+labelWorkInProgressCargoMarket;В стадии разработки
+labelWorkInProgressConvoyTools;В стадии разработки
+bcWorkInProgress;В стадии разработки
+bcBusNoDrivers;В режиме автобуса версии 1.62 пока нет функций водителей
+bcCarNoDrivers;Версия 1.62 режима Квартира в настоящее время отсутствует функция Режим
+bcBusDriversHint;Профиль автобуса не содержит данных о нанятых водителях; кнопки «Нанять/Уволить» отключены, а запись водителя только помешает загрузке сохранения.
+bcCarDriversHint;Данные сотрудников недоступны; Кнопка Найм/Уволить отключена, и запись на сервер лишь помешает загрузке данных.
+bcTabDispatchMarket;Отправьте рынок
+bcTabTouristJobs;Туристические задачи
+bcSetCurrentBus;Установить текущий автобус
+bcTooltipPassengerSatisfaction;Удовлетворённость пассажиров (редактирование по участкам)
+bcTooltipSetCurrentBus;Установите выбранный самолёт как текущий управляемый автомобиль
+bcCarTooltipCargoDamage;Информация о грузе / степень повреждений (нажмите, чтобы отремонтировать товары)
+bcNoBusesSuffix;(Автобуса нет)
+bcNoSaveLoaded;Документ не загружен
+bcColBus;Автобус
+bcColCar;автомобиль
+bcColLicensePlate;Номерной знак
+bcColStatus;Статус
+bcColCity;Город
+bcColMileage;Пробег
+bcOwnedBusesFormat;Владеет транспортными средствами {0}
+bcUnknownVehicleType;Неопознанная модель транспортного средства
+bcNoOwnedBuses;В здании нет встроенной квартиры
+bcStateCurrent;Современное движение
+bcStateNotParked;Не припарковано
+bcStateInGarage;Пришвартовано в автопарке
+bcStateInCity;Парковка в городе
+bcGarageHintBusLine1;В настоящее время за рулём = Автобус за рулём; Остановка на автопарке = Город, где стоит парковка, имеет собственный автопарк;
+bcGarageHintBusLine2;Парковка в городе = в городе нет собственного парковочного места; Непаркованная = в городе нет парковочного места для автомобиля.
+bcGarageHintCarLine1;В настоящее время за рулём = автомобиль в настоящее время за рулём; Пришвартовано в автопарке = Город, где стоит парковка, имеет собственный автопарк;
+bcGarageHintCarLine2;Парковка в городе = в городе нет собственного парковочного места; Непаркованная = в городе нет парковочного места для автомобиля.
+bcLoadBusSave;Загрузить сохранение автобуса
+bcLoadCarSave;Загрузить сохранение автомобиля
+bcNoLevelSystem;Механизм оценки отсутствует (на основе рейтинга транспортных записей)
+bcErrNoBusSelected;Нет выбранного допустимого варианта.
+bcErrQuickJobBus;Это транспортное средство, предоставленное текущей задачей автобуса ([Быстро]), оно не принадлежит игроку и не может быть установлено как текущий автобус.
+bcErrNoVehicleSlots;В сохранении нет слотов для транспортных средств (player_vehicles).
+bcErrNoCurrentSlot;Если вы не можете найти слот для своего текущего автомобиля, пожалуйста, сначала прокатитесь на нём в игре.
+bcErrSlotEmpty;В настоящее время в слоте нет транспортных средств, поэтому невозможно определить, какой самолёт заменить.
+bcErrAssignFailed;Не удалось записать player.assigned_vehicles.
+bcSatFormTitle;Редактирование удовлетворенности пассажиров (по дальности)
+bcSatKindLoading;Тип задачи: Чтение...
+bcSatKindNone;Тип задачи: Нет задачи
+bcSatKindWithDetail;Тип задачи: {0}({1})
+bcSatKindOnly;Тип задачи: {0}
+bcSatColLeg;Интервал
+bcSatColRoute;Начало → Конец
+bcSatColStatus;Статус
+bcSatColPassengers;Пассажиры
+bcSatColSatisfaction;Удовлетворение
+bcSatColNote;Объяснение
+bcSatChineseCities;Отображение названий китайских городов (экспериментально)
+bcSatSelectLeg;Пожалуйста, выберите диапазон из списка
+bcSatFaceGreen;Зелёное лицо
+bcSatFaceYellow;Желтолицый
+bcSatFaceOrange;Оранжевое лицо
+bcSatFaceRed;Румянец
+bcSatFaceUnitFormat;Одиночная игра — {0:0,0}%
+bcSatSumZero;Всего 0 / 0 человек
+bcSatPreviewZero;Удовлетворенность 0,0%
+bcSatLegendLine1;Интервальная удовлетворённость = средняя стоимость пассажиров для этого сегмента: текущий интервал включает пассажиров, находящихся в транзите, пройденных интервалов — пассажиров, высадившихся в этом сегменте, а задачи путешествия охватывают всех пассажиров.
+bcSatLegendLine2;Зелёное лицо→ счастливое (довольное), жёлтое лицо → среднее, оранжевое лицо → недовольное, красное → злые; Общее число всех четырёх лиц должно соответствовать числу людей в этом диапазоне, все зелёные = 100%.
+bcSatBtnAverage;По текущему курсу
+bcSatBtnVerify;Проверьте количество людей
+bcSatBtnAllHappy;Этот раздел полностью зелёный (удовлетворён)
+bcSatBtnAllAngry;Эта часть вся красная (злая)
+bcSatBtnClear;Отказаться от всех модификаций
+bcSatBtnCancel;Отмена
+bcSatBtnApply;Применение
+bcSatPosition;Общее количество интервалов: {0} сегментов ({1} точки маршрута) Текущий сегмент: {2} сегмент / Всего {3} сегментов {4} ({5})
+bcSatPositionNoCurrent;Общее количество интервалов: {0} сегментов ({1} точки маршрута) Текущий сегмент: нет (задача достигла финальной станции, ещё не решена)
+bcSatTotals;Пассажиры в вагоне {0} · Текущий интервал удовлетворённости {1:0,0}% · Завершённый сегмент {2} / {3} не запущен
+bcSatPassengerCount;{0} люди
+bcSatRowDataMissing;Отсутствуют интервальные данные
+bcSatNotStarted;Он ещё не начался
+bcSatRowNoEditablePassengers;Без редактируемых пассажиров
+bcSatRowEditedSuffix; · Модифицировано
+bcSatTipStarting;Первоначальное удовлетворение:
+bcSatTipRecorded;Рекордные очки по диапазону игры:
+bcSatTipMean;Средние значения пассажиров за интервал:
+bcSatTipMeanValue;{0:0.0}%({1} людей)
+bcSatPassengers;Пассажиры
+bcSatWhoFormat;{0} · {1} {2} люди
+bcSatEditorTitle;Редактирование: {0} {1}({2})
+bcSatEditorTitleLocked;{0} {1}:{2}{3}, не редактируется
+bcSatSumFormat;{0} всего {1} / {2} людей
+bcSatPreviewFormat;Оценочная удовлетворённость {0:0,0}%
+bcSatApplyStaged;Применение (сегмент {0})
+bcSatNoSave;Фотографии ещё не были загружены.
+bcSatNoActiveJob;В текущем сохранении нет активной задачи автобуса. (Редактировать удовлетворённость пассажиров можно только во время выполнения задачи)
+bcSatJobBlockMissing;Блок ({0}) текущей задачи автобуса не найден.
+bcSatNoStops;Текущая задача автобуса не содержит данных об остановках.
+bcSatStageBlockMissing;Блок интервальных данных не найден
+bcSatUnsupportedKind;Этот тип задачи в настоящее время не поддерживается для редактирования
+bcSatNoOnboardCurrent;В настоящее время на участке пассажиров нет
+bcSatNoAlighting;В этом участке пассажиров не высаживаются
+bcPassengerSourceOnboard;Пассажиры в вагоне
+bcPassengerSourceAll;Все пассажиры
+bcPassengerSourceAlighted;Пассажиры выходят на этом участке
+bcPassengerSourceOnboardNoAlight;Пассажиры в автобусе (в этом разделе высадки нет)
+bcSatTitle;Удовлетворенность пассажиров
+bcSatNoJob;Удовлетворенность пассажиров (без текущих задач)
+bcSatLegOf;Параграф {0}/{1}
+bcSatLegTotal;Сегменты {0}
+bcSatLegIndex;Параграф {0}
+bcSatStateCompleted;Завершено
+bcSatStateInProgress;В процессе
+bcKindNone;Нет задачи
+bcKindQuickJob;Быстрая задача
+bcKindQuickJobDetail;Компания предоставляет автобус
+bcKindCompanyJob;Контрактные задачи
+bcKindCompanyJobDetail;Пользуйтесь собственным автобусом
+bcKindTouristJob;Туристические задачи
+bcKindTouristJobDetail;Поездка туда и обратно до достопримечательностей
+bcKindUnknown;Неопознанная задача
+bcSatUnknownKindMessage;Нераспознанный тип задачи Автобус (job_type = {0}), редактирование не поддерживается, чтобы избежать плохого сохранения.
+bcSatErrNoEdits;Интервалы записывать не требуется.
+bcSatErrNegativeFaces;Номинал не может быть отрицательным.
+bcSatErrLegMissing;Сегмент {0} не найден.
+bcSatErrLegNotEditable;Абзац {0} не съедобен: {1}
+bcSatErrFaceTotalMismatch;Четыре лица в сегменте {0} составляли {1} людей, но количество пассажиров в этом сегменте было {2} и должно быть равным.
+bcSatErrPassengerBlockMissing;Пассажирский блок не найден ({0}).
+bcSatErrWriteFailed;Не удалось записать удовлетворённость пассажиров ({0}).
+bcSatViewpointSuffix;(Место для просмотра)
+bcSatVerifyNoLegs;В настоящее время проверенных интервалов нет.
+bcSatVerifyPass;Проверка прошла: четыре лица в секции {0} составили {1} людей, совпадая с числом пассажиров в этом секторе ({1} человек).
+bcSatVerifyMismatch;Несоответствие в числах: четыре лица в сегменте {0} составляли {1} человек, а интервал включал {2} пассажиров (разница {3}). Вы можете нажать «Перераспределить по текущему соотношению» или вручную скорректировать перед подачей заявки.
+bcSatApplyMismatch;Сегмент {0} ({1}) имеет всего {2} пассажиров по четырём сторонам, но количество пассажиров в этом участке должно быть равно {3}.
+bcSatDialogTitle;Редактор удовлетворенности пассажиров
+bcJobEmptySlot;(Пустое место)
+bcJobWaypoints;Проходной пункт
+bcJobClose;Закрыть
+bcJobSuccessHeader;Успешная генерация задачи, добавлены следующие поля:
+bcJobFieldType;Тип:
+bcJobKindTourist;Путешествия
+bcJobKindContract;Контракт
+bcJobFieldSource;Стартовая станция:
+bcJobFieldViewpoint;Точки просмотра:
+bcJobFieldWaypoints;Остановки:
+bcJobFieldStops;Количество остановок:
+bcJobFieldDeparture;Отправление:
+bcJobFieldArrival;Прибытие:
+bcJobFieldReward;Компенсация:
+bcJobFieldVehicle;автобус ：
+bcJobFieldTips;Совет:
+bcJobSearchCity;Обыск города
+bcJobSourceStop;Стартовая станция
+bcJobRefresh;Обновить
+bcJobColType;Тип
+bcJobColRoute;Маршрут
+bcJobColStops;Причал
+bcJobColDeparture;Пойдём
+bcJobColArrival;Приезжай
+bcJobColReward;Вознаграждение
+bcJobAddTourist;Новые задачи для путешествий
+bcJobAddContract;Новые задачи по контракту
+bcJobRemoveSelected;Удалить выделение
+bcJobLoadSaveFirst;Сначала загрузите сохранение автобуса
+bcJobSummary;Всего {0} записей {1}
+bcJobSummaryExpired;, где {0} истёк
+bcJobExpired;Срок действия истек.
+bcJobDays;{0} дней
+bcJobHours;{0} часов
+bcJobErrNoSave;Пожалуйста, сначала загрузите ETS2 1.62 с сохрановым номером.
+bcJobErrNoSource;Пожалуйста, сначала выберите стартовую станцию.
+bcJobErrGenerateFailed;Генерация не удалась:
+bcJobResultTitle;Задача генерирует результаты
+bcJobErrNoSelection;Пожалуйста, сначала выберите задачу из списка.
+bcJobConfirmDelete;Удалить это задание? Этот слот опустеет, и игра заполнит его при следующем обновлении.
+bcJobDialogTitle;Командировочные / контрактные задачи
+bcJobViewpoint;Смотровая точка
+bcJobDestination;Пункт назначения
+bcJobAdd;Добавить
+bcJobRemoveLast;Удалить последний элемент
+bcJobClear;Пусто
+bcJobLongLife;Долгосрочная степень действия (предотвращает обновление игры)
+bcJobGenerate;Генерировано
+bcJobCancel;Отмена
+bcJobErrDuplicateStop;Это место уже находится на этом маршруте.
+bcJobErrTooManyStops;Один рейс может иметь до {0} пунктов назначения (10 остановок, включая терминал).
+bcJobNoDestination;Пункт назначения ещё не выбран.
+bcJobEstimatePrefix;Расчёт пробега:
+bcJobEstimateUnknown;({0} сегмент не может быть вычислен и будет считаться 300 км)
+bcJobErrSelectViewpoint;Пожалуйста, выберите место для просмотра.
+bcJobErrAddDestination;Пожалуйста, добавьте хотя бы одно направление.
+bcBusLevel0;Автобусный кадет
+bcBusLevel1;Ученик при автопарке
+bcBusLevel2;Перевозчик
+bcBusLevel3;Капитан
+bcBusLevel4;Ветеран автопарка
+bcBusLevel5;Водитель-инструктор
+bcBusLevel6;Элита автопарка
+bcBusLevel7;Хозяин шоссе
+bcBusLevel8;Автобусный мастер
+bcBusLevel9;Легендарный шофёр
+bcCarQuickJobNotice;Это транспортное средство, предоставленное текущей задачей автомобиля ([Быстро]), оно не принадлежит игроку и не может быть установлено как текущий автомобиль. Сначала купите этот автомобиль в игре.
+bcBusQuickJobNotice;Это транспортное средство, предоставленное текущей задачей автобуса ([Быстро]), оно не принадлежит игроку и не может быть установлено как текущий автобус. Сначала купите этот автобус в игре.
+bcSetCurrentCar;Установлен на текущий автомобиль
+bcSaveUnidLine1;Сохранённая версия этого документа — {0}, что новее, чем полностью поддерживаемая версия этой программы ({1}), что приводит к появлению блоков данных, которые программа временно не может распознать.
+bcSaveUnidReason;Причина: новая версия игры добавляет или изменяет структуру блоков данных, и в этой программе пока нет соответствующего парсера.
+bcSaveUnidHandling;Обработка: эти блоки данных будут сохранены и записаны как есть, без потери или повреждений; Однако связанные функции временно недоступны.
+bcSaveUnidTypesHeader;Тип неопознанного блока данных:
+bcSaveUnidHelp;Если вы столкнулись с исключением, пожалуйста, отправьте errorlog.log разработчику <{0}>.
+bcSaveUnidTitle;Нераспознанный блок данных в документе
+bcSaveStructLine1;Проверка структуры перед записью не удалась (скобки блоков не совпадали).
+bcSaveStructLine2;Чтобы предотвратить повреждение документа, это сохранение было приостановлено, а исходный файл не изменён.
+bcSaveAborted;Сохранение отменено
+bcRawMinimum;Исходные данные должны содержать как минимум первую строку и конец блока с "}".
+bcRawHeaderPrefix;Строка заголовка должна начинаться с "car_job_log_entry: <name> {".
+bcRawHeaderEndsWith;Первая строка блока должна заканчиваться на «{».
+bcRawHeaderMissingName;Строка заголовка отсутствует: <name>.
+bcRawNameMustStay;Имя записи первой строки блока должно оставаться {0} (в настоящее время {1}).
+bcRawLastLine;Последняя строка должна быть «}».
+bcRawExtraBrace;Скобки не совпадают: появляется дополнительное «}».
+bcRawMissingBraces;Несбалансированные скобки: отсутствует {0} "}".
+bcSatStateNotStarted;Ещё не начало
+buttonMainGameSwitchATS;ATS
+buttonMainGameSwitchETS;ETS2
+buttonOK;Подтвердить
+dialogTextNoBackwardCompatibility;Версия {0} слишком старая. \r\n Текущая версия программы не справляется с этим контрактом. \r\n (Вы можете расшифровать и вручную редактировать код в любое время)
+partname_none;Нет
+partname_overweight;Прочные
+ui_ok;Подтвердить
+ui_cancel;Отмена
+ui_save;Сохранить
+ui_apply;Применение
+ui_edit;Редактор
+ui_delete;Удалить
+ui_clear;Очистить
+ui_close;Закрыть
+ui_export;Экспорт
+ui_import;Импорт
+ui_prepare;Готов
+ui_download;Скачать
+ui_checking_for_updates;Проверка обновлений
+ui_select_all;Выберите все
+ui_unselect_all;Отменить все выборы
+ui_drivers;водитель
+ui_garages;автопарк
+ui_trucks;Грузовик
+ui_trailer;Прицеп
+ui_truck;Грузовик
+ui_company;Компания
+ui_city;Город
+ui_country;Страна
+ui_details;Подробности
+ui_filter;Фильтрация
+ui_skills;Навыки
+ui_hire;Занятость
+ui_fire;Увольнение
+ui_description;Описание
+ui_version;Версия
+ui_product_name;Название продукта
+ui_copyright;Все права защищены
+ui_supported_game_versions;Поддерживаемые версии игр
+ui_aboutbox;О компании
+ui_settings;Настройки
+ui_local_pdf;Локальный PDF
+ui_color_picker;Выбор цвета
+ui_choose_folder;Выберите папку
+ui_folder_type;Тип папки
+ui_unknown;Неизвестно
+ui_user_colors;Пользовательский цвет
+ui_license_plate;Номерной знак
+ui_expand_help;Развернуть справку
+ui_work_in_progres;В стадии разработки
+ui_work_in_progress;В стадии разработки
+ui_saved_items;Сохранённый элемент
+ui_items_to_sort;Элементы для сортировки
+ui_saving_content_after_garages_sell;После продажи Аватопарка содержимое сохраняется
+ui_slot;Добавить ряд цветов
+ui_add_job_to_list;Добавить задачи в список
+ui_randomize_cargo_list;Рандомизировать список грузов
+ui_reset_cargo_list;Сбросить список грузов
+ui_updater_exe_doesn_t_exist;Обновление не существует
+ui_close_application;Закрыть программу
+ui_do_you_really_want_to_close_down_application;Вы уверены, что хотите закрыть программу?
+ui_copy_paint_settings;Копировать настройки кисти
+ui_paste_paint_settings;Вставить настройки краски
+ui_copy_truck_datails;Копировать данные грузовика
+ui_paste_truck_datails;Вставить данные грузовика
+ui_copy_all_truck_settings;Скопировать все настройки грузовика
+ui_paste_all_truck_settings;Вставить все настройки грузовика
+buttonShareTrailerTrailerDetailsCopy;Копировать данные прицепа
+buttonShareTrailerTrailerDetailsPaste;Вставить данные прицепа
+buttonShareTrailerTrailerPaintCopy;Копировать настройки кисти
+buttonShareTrailerTrailerPaintPaste;Вставить настройки краски
+buttonShareTrailerWholeTrailerCopy;Скопировать все настройки прицепа
+buttonShareTrailerWholeTrailerPaste;Вставить все настройки прицепа
+ui_collapse_help;Свернуть справку
+ui_switching_game;Переключение игры
+ui_savefile_not_saved_do_you_want_to_discard_changes_and_switch_game_type;Файл сохранения не был сохранён. Вы хотите отбросить изменения и изменить тип игры?
+ui_download_and_update;Загрузить и обновить
+ui_new_version_click_download;Доступна новая версия {0}!{1}Нажмите на Загрузить, чтобы обновить.
+ui_checking_file;Проверка файла...
+ui_hash_not_matching;Хэш не совпадает!
+ui_ready_for_update;Готово к обновлению.
+ui_msg_download_failed;Невозможно скачать новую версию. Попробуйте позже или загрузите новую версию вручную.
+ui_cap_download_failed;Загрузка не удалась
+ui_starting_updater;Запуск обновления
+ui_msg_updater_missing_multiline;Невозможно найти Updater.exe.{0}Пожалуйста, обновите вручную.{0}Новая версия находится в папке Updater.
+ui_cap_updater_missing;Обновлятор не существует. Ручное обновление
+ui_updater_missing;Updater.exe не существует
+ui_update_on_exit;Теперь вы можете закончить свою работу.{0}Обновление начнется при выходе.
+ui_msg_updater_missing;Не удается найти Updater.exe. Пожалуйста, обновите вручную. Новая версия находится в папке Updater.
+ui_cap_file_not_exist;Файл не существует
+ui_new_version_available;Новая версия {0} доступна!
+ui_latest_version;Вы используете последнюю версию!
+ui_download_and_repair;Скачать и восстановить
+ui_hello_developer;Привет, разработчик =)
+ui_cannot_check_for_updates;Невозможно проверить обновления!
+ui_downloading;Загрузка...
+ui_checking;Проверка 
+ui_lacking_files_getting_link;В вашей версии отсутствуют важные файлы!{0}Получение ссылки 
+ui_getting_restore_link;Получение ссылки для восстановления важных файлов
+ui_new_version_available_download;Доступна новая версия {0}!{1}(Скачать)
+ui_latest_version_repair;Вы используете последнюю версию!{0}(Ремонт)
+ui_lacking_files_repair;В вашей версии отсутствуют важные файлы!{0}(Восстановить)
+ui_no_save_folders;Стандартная папка для этой игры не была найдена — {0}. {1} Пожалуйста, проверьте установку игры, обновите список после запуска или добавьте пользовательский путь.
+ui_make_blank_translation;Сгенерируйте пустой файл перевода для системного языка ({0}).
+ui_restore_backup_msg;Восстановление из резервной копии перезапишет текущий файл сохранения. {0}Выберите: Да — Перезаписать | Нет — Обменять файлы | Отмена — Отменить восстановление.
+ui_restore_backup_cap;Восстановление из резервной копии в исходный источник
+ui_garage_drivers_trucks_msg;Сохранились ли водыты и грузовики в проданном Автопалке?
+ui_garage_drivers_trucks_cap;Внимание! Контент будет потерян
+ui_no_valid_profiles_msg;Пожалуйста, выберите другую папку
+ui_no_valid_profiles_cap;Обоснованных предложений не найдено
+ui_company_name_empty_msg;Название компании пусто. {0} должно содержать хотя бы одну букву.
+ui_company_name_empty_cap;Название компании
+ui_gps_position_copied;GPS-местоположение грузовика скопировано.
+ui_gps_position_inserted;GPS-местоположение грузовика введено.
+ui_wrong_truck_gps_data;Данные неверны. Ожидаются данные GPS грузовиков, но на самом деле читаются {0}{1}{0}
+ui_decoding_failed;Проблемы возникли во время расшифровки.
+ui_gps_path_copied;Данные GPS-пути скопированы.
+ui_gps_path_inserted;Данные GPS-пути были вставлены.
+ui_wrong_gps_path_data;Данные неверны. Ожидаемые данные GPS-пути — {0}{1}{0}
+ui_paint_copied;Данные о краске скопированы.
+ui_paint_inserted;Данные о раскраске были вставлены.
+ui_wrong_paint_data;Данные неверны. Ожидаемые данные для рисования — это данные, но на самом деле читается {0}{1}{0}
+ui_missing_manual_msg;Отсутствует руководство пользователя, которое можно исправить с помощью обновления
+ui_missing_manual_cap;HowTo.pdf не найдено
+ui_file_saved_msg;Файл сохранён
+ui_file_saved_cap;Сохранить
+ui_close_app_cap;Закрыть программу
+ui_close_app_unsaved_msg;Есть несохраненные изменения. {0}Вы уверены, что хотите закрыть программу?
+ui_close_app_unsaved_cap;Не сохраняйте изменения и закрывайте программу
+ui_unidentified_blocks_msg;Некоторые блоки данных в данных не были распознаны, что могло влиять на поведение программ. {0} {0}Пожалуйста, свяжитесь с разработчиком по электронной почте <{1}>. {0} {0} Подробности можно найти в файле error.log.
+ui_unidentified_blocks_cap;В сохранении есть нераспознанные блоки данных
+checkSCSForumToolStripMenuItem;Форум SCS
+checkTMPForumToolStripMenuItem;Форум TruckersMP
+checkBoxControls;Управление
+checkBoxConfig;Игровой процесс
+checkBoxConfigLocal;Настройки звука
+checkBoxShifterLayouts;Схема переключения передач
+checkBoxChooseFileOption;Используйте файл
+groupBoxSettings;Настройки
+groupBoxTargetProfile;Цель для профилья
+labelNewName;Новое название
+ui_profile_restore_msg;Восстановление из резервной копии перезапишет существующие файлы. {0}Пожалуйста, выберите: Да - Перезаписать | Нет - Обменять файлы | Отмена - Отказаться от восстановления.
+ui_profile_restore_cap;Восстановление из резервной копии на фото
+tooltiplabelHelpText;- Откройте игру. \r\n - Выберите \r\n в "Главном меню" - "Редактировать файл "\r\n - Выключить" с помощью Steam Cloud "\r\n - "Применить" изменение. \r\n - "Продолжить игру" для перемещения файла.
+stringProfileTruckingSinceFormat;Карьера на грузовике началась на: {0}
+stringProfileLevelFormat;{0} (Уровень {1})
+stringProfileDistanceFormat;Пробег: {0} километров
+stringProfileRoadsExploredFormat;Изученные пути: {0}%
+stringProfileDeliveriesFormat;Завершённые поставки: {0} раз
+stringProfileGaragesFormat;Наличие автопарка: маленький {0}, большой {1}
+stringProfileTrucksFormat;Собственные грузовики: {0} транспортные средства
+stringProfileTrailersFormat;Собственные прицепы: {0} транспортные средства
+stringProfileGameTimeFormat;Совокупное время в игре: {0} дней {1} часов
+stringProfilePlayingTimeFormat;Реальное время игры: {0} часы {1} минут
+stringBusAtsUnsupported;Пока не поддерживается
+buttonSpecialThanks;Особая благодарность ему
+bcCarRecGroup;Транспортные записи
+bcCarLoadSaveTooltip;В версии 1.62 внутриигровой китайский дисплей — «автомобиль», а инструмент по умолчанию использует прозвище игрока «автомобиль».
+bcCarRecSummaryEmpty;Рейтинг курьера -- · Всего 0 отправлений
+bcCarRecSummaryFormat;Рейтинг курьеров {0:0.0} / 5.0 (последние {1}) · Всего {2} отправлений
+bcCarRecBonusEmpty;Ожидаемый рост выручки —
+bcCarRecColStars;Рейтинг звёзд
+bcCarRecColJob;Миссия
+bcCarRecColDay;Рай
+bcCarRecColFrom;От
+bcCarRecColTo;Пункт назначения
+bcCarRecColDistance;Пробег
+bcCarRecColDuration;Время
+bcCarRecColIncome;Доход
+bcCarRecHintReadOnly;Режим только для чтения: записи доступны только для просмотра.
+bcCarRecHintEdit;Режим редактирования: дважды щёлкните по записи, чтобы изменить рейтинг звёзд или исходные данные.
+bcCarRecSwitchToKm;Переключение километров
+bcCarRecSwitchToMiles;Переключение миль
+bcCarRecUnitTooltip1;В этой таблице переключитесь только на единицу для столбца «Пробег» (миль/километр км).
+bcCarRecUnitTooltip2;Настройки единицы независимы от других страниц инструментов и по умолчанию отображают километры согласно обычным стандартам ATS.
+bcCarRecEditStart;Попробуйте редактировать
+bcCarRecEditExit;Редактирование выхода
+bcCarRecEditTooltip1;После активации вы можете дважды щёлкнуть по записи, чтобы изменить рейтинг звёздочек и рейтинг удовлетворения, либо напрямую отредактировать полные исходные данные этой записи.
+bcCarRecEditTooltip2;Прямое изменение поля сохранения рискует навредить сохранению, поэтому, пожалуйста, сначала сделайте резервную копию.
+bcCarRecNoRecords;Пока нет записей о доставке
+bcCarRecBonusStreak;Последовательные идеальные отправки (пять звезд): {0} раз · Всего всех посылок {1} раз
+bcCarRecBonusRating;Текущий базовый бонус рейтинга (последний {0} рейтинг): {1: 0.0; -0.0; 0.0}%
+bcCarRecBonusPerfect;Бонус за идеальный транспорт (5-звёздочный комбо): {0:0.0; -0.0; 0.0}%
+bcCarRecBonusTotal;Общее количество дополнительных наград: {0: 0.0; -0.0; 0.0}%
+bcCarRecTipDay;День {0} {1}
+bcCarRecTipJob;Задача: {0}{1}
+bcCarRecTipQuickJob;(Быстрая задача)
+bcCarRecTipDistance;Пробег: {0} (планируемый {1})
+bcCarRecTipDuration;Продолжительность: {0} (часы:минуты)
+bcCarRecTipRating;Рейтинг звезд (rating_lvl): {0}/5 · Ущерб от удовлетворения {1}/2 · Время {2}/2 · Состояние автомобиля {3}/2
+bcCarRecTipIncome;Доход: {0} (оценка игры {1})
+bcCarRecTipCargoDamage;Повреждения груза: {0:0,0}% (исторический показатель, не подлежат ремонту)
+bcCarRecTipVehicle;Транспортные средства:
+bcCarRecRiskCaption;Уведомление о риске — попытка редактирования
+bcCarRecRiskLine1;«Попробуйте редактировать» напрямую изменят исходные поля (car_job_log_entry) в сохранении без проверки игры.
+bcCarRecRiskLine2;Двойной щелчок по записи позволяет изменить рейтинг звезд и три балла удовлетворения или напрямую отредактировать полные исходные данные (фактический текст в сохранении, включая все поля); Исходные данные заменят весь сегмент записи; пожалуйста, изменяйте только те поля, которые вам знакомы.
+bcCarRecRiskLine3;Поля исправления ошибок могут привести к сбою загрузки игры, аномалиям переносной записи или ошибкам рейтинга звёзд. Если вы не знакомы с системой игровых полей, пожалуйста, не используйте функцию попытки редактирования.
+bcCarRecRiskLine4;Рекомендуется сначала сделать резервную копию охранения в инструменте; После внесения изменений нажмите «Сохранить сохранение» в главном интерфейсе.
+bcCarRecRiskQuestion;Вы уверены, что хотите включить режим редактирования?
+bcCarRecRawNotWritten;Исходные данные не вернулись к исходному числу:
+bcCarRecRawInvalid;Исходные данные неверны
+bcCarRecRawMissing;Исходный блок данных для этой транспортной записи не найден в сохранении и не был изменён.
+bcCarRecEditCaption;Редактирование транспортных записей
+bcCarCargoDamage;Товары были повреждены
+bcCarRepairCargoTooltip;Ремонт: Очистить все повреждения текущей транспортной задачи
+bcCarRepairAllTooltip;Отремонтировать этот автомобиль и повреждения груза
+bcCarCurrent;Игроки в настоящее время выступают в лиге
+bcCarSetCurrent;Установлен на текущий автомобиль
+bcCarSwitchTooltip;Установите выбранный самолёт как текущее управляемое транспортное средство
+bcCarQuickJobTooltip;Это транспортное средство, предоставленное задачей ([Быстро]), оно не принадлежит игроку и не может быть установлено как текущий автомобиль.
+bcCarCopyAll;Скопировать все настройки автомобиля
+bcCarPasteAll;Вставьте все настройки в браузер
+bcCarCopyData;Скопировать данные с самолёта
+bcCarPasteData;Вставьте данные на сервер
+bcCarShareGroup;Поделиться настройками автомобиля
+bcCarNoSelection;Не выбрана действительная встроенная опция.
+bcCarNoVehicleSlots;В сохранении нет слотов для транспортных средств (player_vehicles).
+bcCarNoUsableSlot;Если вы не можете найти свободный слот для транспорта, пожалуйста, сначала проедите автомбобыль один раз в игре.
+bcCarAssignFailed;Не удалось записать player.assigned_vehicles.
+bcCarGarageSummary;Владеет транспортными средствами {0}
+bcCarUnknownModel;Неопознанная модель транспортного средства
+bcCarStateCurrent;Современное движение
+bcCarStateUnparked;Не припарковано
+bcCarStateInGarage;Пришвартовано в автопарке
+bcCarStateInCity;Парковка в городе
+bcCarNoOwnedCars;В Сохранение нет собственного Авамбобыля.
+bcCarCargoNoJob;Нет транспортных задач
+bcCarCargoZero;Потеря груза 0%
+bcCarCargoPercent;Потеря груза {0:0,0}%
+bcCarRepairNoJob;В настоящее время нет активной транспортной задачи автомобиля, невозможно отремонтировать груз.
+bcCarRepairCargoCaption;и отремонтированные товары
+bcCarCargoDetailJob;Миссия: {0}
+bcCarCargoDetailDistance;Запланированный пробег: {0} Проезжен: {1}
+bcCargoDlgTitle;Информация о грузах
+bcCargoDlgCargo;Товары: {0}
+bcCargoDlgRoute;Маршрут: {0}
+bcCargoDlgDamageCaption;Степень повреждения груза
+bcCargoDlgNoJob;В настоящее время для «Аватомбобыля» нет текущих транспортных миссий.
+bcCargoDlgClose;Закрыть
+bcCargoDlgRepair;Ремонтные товары (без повреждений груза)
+bcCargoDlgDamageNone;Повреждения груза: --
+bcCargoDlgDamageZero;Ущерб грузу 0% (товар цел)
+bcCargoDlgDamagePercent;Потеря груза {0:0,0}%
+bcCargoDlgNoJobNoChange;Никаких текущих транспортных задач не обнаружено, изменений не было.
+bcCargoDlgRepaired;Товар был отремонтирован, ущерб нулевый. Пожалуйста, вернитесь в главный интерфейс и нажмите «Сохранить сохранение».
+bcRecEdTitle;Редактирование транспортных записей
+bcRecEdHeader;Транспортные записи
+bcRecEdFields;Быстрое поле (запишите соответствующую строку из исходных данных ниже)
+bcRecEdRating;Рейтинг звезд (0-5)
+bcRecEdCargoSat;Удовлетворение повреждений груза (0-2)
+bcRecEdTimeSat;Удовлетворенность временем (0-2)
+bcRecEdCarSat;Удовлетворённость состояния транспортного средства (0-2)
+bcRecEdRawCaption;Исходные данные (полный текст, записанный в сохранении, с строками {0})
+bcRecEdWarning1;Исходные данные заменяют весь сегмент записи: имена полей, отступы и кавычки записываются в формате сохранения.
+bcRecEdWarning2;Игра не проверяет данные, а исправление ошибок может привести к сбою загрузки; После установки приложения нужно нажать «Сохранить сохранение» в главном интерфейсе.
+bcRecEdApply;Применение
+bcRecEdCancel;Отмена
+bcRecEdRawInvalid;Исходные данные неверны
+bcRecEdRawEmpty;Исходные данные не могут быть пустыми.
+bcDispOrigin;Отправная точка
+bcDispFilter;Фильтрация
+bcDispRefresh;Обновить
+bcDispColCargo;Товары
+bcDispColFrom;Отправная точка
+bcDispColTo;Конечная точка
+bcDispColDistance;Пробег
+bcDispColCar;Транспортные средства
+bcDispColExpires;Срок действия истек.
+bcDispAddCargo;Добавляйте новые товары
+bcDispRemoveSelected;Удалить выделение
+bcDispAllSources;Все стартовые точки
+bcDispAnomaly;Поле исключения
+bcDispNoSave;Сначала загрузите сохранение автомобиля ATS
+bcDispNoOffers;В сохранении нет предложений о перевозке грузов на автомобиле
+bcDispNoMatch;Ни одна грузовая задача не соответствует критериям скрининга
+bcDispSummary;Итого {0} / Показано {1} · Пустое место {2} · Истекло {3}
+bcDispTipCargo;Товары:
+bcDispTipCargoId;Идентификатор типа груза:
+bcDispTipJobId;ID задачи:
+bcDispTipSource;Отправная точка:
+bcDispTipTarget;Финишная черта:
+bcDispTipDistance;Пробег:
+bcDispTipCar;Транспортные средства:
+bcDispTipExpires;Срок годности:
+bcDispTipUrgent;Срочная доставка:
+bcYes;Да
+bcNo;Нет
+bcDispNoSaveVersion;Пожалуйста, сначала загрузите знак ATS 1.62 автомобиль.
+bcDispCaption;Отправьте рынок
+bcDispNoReference;В сохранении нет предложений автомобиля для справки, невозможно создать новую грузовую задачу.
+bcDispWritten;Успешно написал задачи по грузу {0} / {1}.
+bcDispFailuresHeader;Причина неудачи:
+bcDispResultCaption;Задача генерирует результаты
+bcDispSelectRow;Пожалуйста, сначала выберите задачу из списка.
+bcDispDeleteConfirm;Удалить эту задачу? Слот вернётся в пустое состояние, и игра заполнит его при следующем обновлении.
+bcDispExpired;Срок действия истек.
+bcDispLongTerm;Долгосрочная перспектива
+bcDispDaysHoursMins;{0} дней, {1} часов, {2} минут
+bcDispDaysMins;{0} дней {1} минут
+bcDispHoursMins;{0} часы {1} минут
+bcDispHours;{0} часов
+bcDispMins;{0} очков
+bcDispAddTitle;Добавлены задачи перевозки груза на автомобиле
+bcDispCountry;Страна/регион
+bcDispCompany;Компания
+bcDispCity;Город
+bcDispCargo;Товары
+bcDispDestination;Конечная точка
+bcDispRandom;Случайно
+bcDispFilterSource;Отфильтруйте исходную точку
+bcDispFilterTarget;Фильтруйте конечные точки
+bcDispAddToList;Добавить задачи в список
+bcDispRandomize;Случайно сгенерированные товары
+bcDispReuseExpired;Повторное использование просроченных задач, когда свободных слотов нет
+bcDispWriteSave;Вписано в охранение
+bcDispClearList;Очистить список
+bcDispClose;Закрыть
+bcDispAll;Все они
+bcDispPickRoute;Пожалуйста, сначала выберите полные начальные и конечные точки.
+bcDispPickCargo;Пожалуйста, сначала выберите ваши товары.
+bcDispCargoIncomplete;Определения груза неполны; пожалуйста, выберите ещё раз.
+bcDispCannotAdd;Не может добавить: {0}
+bcDispNoSourceCities;При текущих условиях фильтрации стартовые города недоступны. Пожалуйста, измените «Страна/Регион» или «Компания» обратно на «Все» перед случайной генерацией системы.
+bcDispAddFirst;Пожалуйста, сначала добавьте задачи в список.
+bcDispNotEnoughSlots;В настоящее время доступно только {0} свободных слотов, чего недостаточно для записи {1} заданий. Пожалуйста, уменьшите количество заданий или отметьте «Повторно использовать просроченные задания при отсутствии свободных слотов».
+bcJobEmptyRequest;Пустой запрос
+bcJobNoSource;Отсутствует начальная точка
+bcJobNoTarget;Отсутствует конечная точка
+bcJobSameEnds;Начальная и конечная точки не могут быть одинаковыми
+bcJobNoCargo;Отсутствует груз
+bcJobNoDefinition;Отсутствует определение задания
+bcJobNoCar;Отсутствует транспортное средство
+bcJobDistance;Пробег должен быть больше 0
+bcJobSourceNotInSave;Начальная точка отсутствует в текущем сохранении: {0}
+bcJobTargetNotInSave;Конечная точка отсутствует в текущем сохранении: {0}
+bcJobCarNotInSave;Транспортное средство отсутствует в текущем сохранении: {0}
+bcJobCargoJobNotInSave;Комбинация груза/задания отсутствует в текущем сохранении: {0} {1}
+bcJobNoFreeSlot;Нет доступных свободных слотов (игра резервирует 1000 блоков заявок)
+bcJobReusedExpired;Повторное использование просроченного слота {0}
+buttonUserCompanyGaragesManage;Управление
+Large;Крупный
+Miles;Миль
+Kilometers;Километр
+Tiny;Мини
+Small;Малый
+Not owned;Не приобретено

@@ -344,7 +344,7 @@ namespace TS_SE_Tool
             grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 88F));   // counter
             grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));   // one-passenger hint
 
-            // Every face row is exactly the same height, so the red row can no longer grow.
+            // All face rows share one height, so the red row cannot grow.
             for (int r = 0; r < 4; r++)
                 grid.RowStyles.Add(new RowStyle(SizeType.Absolute, RowHeight));
 

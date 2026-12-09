@@ -1,0 +1,138 @@
+﻿DLC,DLC名称,州/地区,观景点ID,UID(十进制),UID(十六进制),中文名,英文名,备注
+base,Base (Europe),基础地图,album.viewpoints.beantwerp,7080460805552078848,0x6242D996B9020000,安特卫普,Antwerp,
+base,Base (Europe),基础地图,album.viewpoints.nlbrouwersda,6987344674969157633,0x60F808F61AC10001,布劳沃斯大坝,Brouwersdam,
+base,Base (Europe),基础地图,album.viewpoints.nleindhoven,6982132197147541505,0x60E5843D89CC0001,埃因霍温,Eindhoven,
+base,Base (Europe),基础地图,album.viewpoints.nldevlieter,6738829563901509633,0x5D8521C8D6400001,德弗利特,De Vlieter,
+base,Base (Europe),基础地图,album.viewpoints.nlgroningen,6722320670890000385,0x5D4A7B08A6AA0001,格罗宁根,Groningen,
+base,Base (Europe),基础地图,album.viewpoints.deberlin,6320591246171701248,0x57B740401E820000,柏林市中心,Berlin City Centre,
+base,Base (Europe),基础地图,album.viewpoints.dedresden,6319095687950761988,0x57B1F00C56020004,德累斯顿市中心,Dresden City Centre,
+base,Base (Europe),基础地图,album.viewpoints.beardennes,6309948004261953536,0x5791704741380000,阿登地区拉罗什,La Roche-en-Ardenne,
+base,Base (Europe),基础地图,album.viewpoints.luluxembourg,6290930182330057944,0x574DDFAB889104D8,卢森堡,Luxembourg,
+base,Base (Europe),基础地图,album.viewpoints.dekassel,6172025571200073728,0x55A7708E64020000,卡塞尔市中心,Kassel City Centre,
+base,Base (Europe),基础地图,album.viewpoints.deduisburg,5943648697765199882,0x527C14FFF402000A,杜伊斯堡市中心,Duisburg City Centre,
+base,Base (Europe),基础地图,album.viewpoints.chbernold,5852875880858255361,0x5139979A91020001,伯尔尼老城,Bern Old Town,
+base,Base (Europe),基础地图,album.viewpoints.chviamala,5738409690823524353,0x4FA2ED35DD320001,维亚马拉峡谷,Viamala,
+base,Base (Europe),基础地图,album.viewpoints.chfurka,5736679922868944897,0x4F9CC7FEE0B80001,富尔卡山口,Furka Pass,
+base,Base (Europe),基础地图,album.viewpoints.chgeneve,5638809239478594538,0x4E411320AB4FEBEA,日内瓦,Geneva,
+base,Base (Europe),基础地图,album.viewpoints.chzurichw,5638809238241233575,0x4E411320618F4AA7,苏黎世西区,Zürich West,
+base,Base (Europe),基础地图,album.viewpoints.derostock,5593211256069816320,0x4D9F1400D7C20000,罗斯托克市中心,Rostock City Centre,
+base,Base (Europe),基础地图,album.viewpoints.denurnberg,5405972431282896897,0x4B05DF48C02C0001,纽伦堡市中心,Nuremberg City Centre,
+base,Base (Europe),基础地图,album.viewpoints.defrankfurt,5394115468862816257,0x4ADBBF708F020001,法兰克福天际线,Frankfurt Skyline,
+base,Base (Europe),基础地图,album.viewpoints.dehannover,5361587001319620609,0x4A682EF886020001,汉诺威水泥厂,Hanover Cement Factory,
+base,Base (Europe),基础地图,album.viewpoints.deettal,5357052683637358592,0x4A5813086B420000,埃塔尔修道院,Ettal Abbey,
+base,Base (Europe),基础地图,album.viewpoints.destuttgart,5318142807726039110,0x49CDD6B4F74F2046,斯图加特市中心,Stuttgart City Centre,
+base,Base (Europe),基础地图,album.viewpoints.atbrenner,4895421970903400448,0x43F0085871570000,布伦纳山口,Brenner pass,
+base,Base (Europe),基础地图,album.viewpoints.atworthersee,4891005111701536769,0x43E0573C45970001,沃尔特湖,Wörthersee,
+base,Base (Europe),基础地图,album.viewpoints.atlavantv,4886222943276171265,0x43CF59E0EB570001,拉万特高架桥,Lavant Viaduct,
+base,Base (Europe),基础地图,album.viewpoints.atschonbrunn,4820880169022586881,0x42E734F8BB510001,美泉宫,Schönbrunn,
+base,Base (Europe),基础地图,album.viewpoints.atgrossglock,4809608955226462123,0x42BF29DCC4CF97AB,大格洛克纳山,Grossglockner,
+eut2_north,Scandinavia,斯堪的纳维亚,album.viewpoints.scaarhus,6593079903798099969,0x5B7F533DA9A70001,奥胡斯,Aarhus,
+eut2_north,Scandinavia,斯堪的纳维亚,album.viewpoints.sccopenhagen,6515992584584036353,0x5A6D74BB83360001,哥本哈根,Copenhagen,
+eut2_north,Scandinavia,斯堪的纳维亚,album.viewpoints.scoddesund,6473290393762332673,0x59D5BF50F0270001,奥泽松大桥,Oddesund Bridge,
+eut2_north,Scandinavia,斯堪的纳维亚,album.viewpoints.scmabodalen,5215662343598833665,0x4861C1448A970001,莫伯达伦峡谷,Måbødalen Valley,
+eut2_north,Scandinavia,斯堪的纳维亚,album.viewpoints.sckalmar,5211486551826432001,0x4852EB6841570001,卡尔马,Kalmar,
+eut2_north,Scandinavia,斯堪的纳维亚,album.viewpoints.scstockholm,5209930555601649665,0x484D643CA7170001,斯德哥尔摩,Stockholm,
+eut2_fr,Vive la France !,法兰西万岁！,album.viewpoints.frserre,4624973241324601344,0x402F34A8A8D70000,塞尔蓬松湖,Lake Serre-Ponçon,
+eut2_fr,Vive la France !,法兰西万岁！,album.viewpoints.frpeyrat,4613417100392202240,0x40062668ED970000,佩拉堡,Peyrat-le-Château,
+eut2_fr,Vive la France !,法兰西万岁！,album.viewpoints.frcivauxpp,4613216026351828992,0x40056F88BAD70000,锡沃核电站,Civaux Nuclear Power Plant,
+eut2_fr,Vive la France !,法兰西万岁！,album.viewpoints.frrousse,4607433127283326977,0x3FF0E4049E170001,利勒鲁斯,L'Île-Rousse,
+eut2_fr,Vive la France !,法兰西万岁！,album.viewpoints.frusse,4607201644417318912,0x3FF0117C50170000,于塞城堡,Castle Ussé,
+eut2_fr,Vive la France !,法兰西万岁！,album.viewpoints.frbrest,4607077812926873600,0x3FEFA0DC8C170000,布雷斯特码头,Marina of Brest,
+eut2_fr,Vive la France !,法兰西万岁！,album.viewpoints.frlacq,4605900096890404864,0x3FEB71BC2A170000,拉克工业区,Industrial Area of Lacq,
+eut2_fr,Vive la France !,法兰西万岁！,album.viewpoints.frmarseille,4605704111794880512,0x3FEABF7CD4170000,马赛港,Port of Marseille,
+eut2_it,Italia,意大利,album.viewpoints.itsangiovann,4626608216054628352,0x403503A8E0D70000,圣乔瓦尼镇,Villa San Giovanni,
+eut2_it,Italia,意大利,album.viewpoints.itetna,4625176359165427712,0x402FED64B7970000,埃特纳火山,Mount Etna,
+eut2_it,Italia,意大利,album.viewpoints.itcarraraqr,4605648501158117376,0x3FEA8CE8F7D70000,卡拉拉大理石采石场,Carrara Marble Quarry,
+eut2_it,Italia,意大利,album.viewpoints.itneapol,4604539831737319424,0x3FE69C94C0D70000,那不勒斯港,Port of Naples,
+eut2_it,Italia,意大利,album.viewpoints.itbari,4604358068620689408,0x3FE5F744BAD70000,巴里港,Port of Bari,
+eut2_it,Italia,意大利,album.viewpoints.ittaranto,4585240412319842304,0x3FA20BDC82170000,塔兰托市,City of Taranto,
+eut2_it,Italia,意大利,album.viewpoints.itsassari,4585085688366956544,0x3FA17F2407D70000,萨萨里 - 伯利恒圣玛丽教堂,Sassari - Church of Saint Mary of Bethlem,
+eut2_balt,Beyond the Baltic Sea,波罗的海的彼岸,album.viewpoints.baltconvent,4648913166377877504,0x408441E4D1970000,叶利扎罗夫修道院,Yelizarov Convent,
+eut2_balt,Beyond the Baltic Sea,波罗的海的彼岸,album.viewpoints.baltvalmiera,4644423497346908161,0x40744E9049D70001,瓦尔米耶拉奥林匹克中心,Valmiera Olympic Centre,
+eut2_balt,Beyond the Baltic Sea,波罗的海的彼岸,album.viewpoints.baltlouise,4644229793625604096,0x40739E6420570000,路易丝王后桥,The Queen Louise Bridge,
+eut2_balt,Beyond the Baltic Sea,波罗的海的彼岸,album.viewpoints.balttallinn,4639983668505280513,0x4064889014DF0001,塔林港,Port of Tallinn,
+eut2_balt,Beyond the Baltic Sea,波罗的海的彼岸,album.viewpoints.baltrigapp,4639700426959028225,0x406386F4C51F0001,里加水力发电厂,Riga Hydroelectric Power Plant,
+eut2_balt,Beyond the Baltic Sea,波罗的海的彼岸,album.viewpoints.baltventspil,4598182592054362113,0x3FD006B48BC90001,文茨皮尔斯市,Port of Ventspils,
+eut2_balt,Beyond the Baltic Sea,波罗的海的彼岸,album.viewpoints.baltklaipeda,4583667886749843456,0x3F9C75A85E170000,克莱佩达市,City of Klaipėda,
+eut2_balt,Beyond the Baltic Sea,波罗的海的彼岸,album.viewpoints.baltcastles,4583419997830184960,0x3F9B94343B170000,伊万哥罗德要塞和赫尔曼城堡,Ivangorod Fortress and Hermann Castle,
+eut2_balt,Beyond the Baltic Sea,波罗的海的彼岸,album.viewpoints.balthelsinki,4574609939839254528,0x3F7C4780C2170000,赫尔辛基西港,West Harbour of Helsinki,
+eut2_balt,Beyond the Baltic Sea,波罗的海的彼岸,album.viewpoints.baltdaugavpi,4573359448891260928,0x3F77D63025570000,陶格夫匹尔斯市,City of Daugavpils,
+eut2_balkane,Road to the Black Sea,通往黑海之路,album.viewpoints.blkepoianav,4649085085265887232,0x4084DE40CDD70000,波亚纳泰尤卢伊高架桥,Viaduct Poiana Teiului,
+eut2_balkane,Road to the Black Sea,通往黑海之路,album.viewpoints.blkepernik,4627928676575412225,0x4039B49C8D1F0001,佩尔尼克钢铁厂,Steelworks of Pernik,
+eut2_balkane,Road to the Black Sea,通往黑海之路,album.viewpoints.blker73,4595402080835403777,0x3FC625D854490001,皮亚特拉-克拉尤卢伊山脉,Piatra Craiului Mountains,
+eut2_balkane,Road to the Black Sea,通往黑海之路,album.viewpoints.blkeburgas,4593637827259858945,0x3FBFE144089F0001,布尔加斯港,Port of Burgas,
+eut2_balkane,Road to the Black Sea,通往黑海之路,album.viewpoints.blkeedirne,4564314371367829504,0x3F57B3BCEC970000,埃迪尔内市,City of Edirne,
+eut2_balkane,Road to the Black Sea,通往黑海之路,album.viewpoints.blkecernavod,4563018455998464000,0x3F53191C1D570000,切尔纳沃德桥,Cernavodă Bridge,
+eut2_balkane,Road to the Black Sea,通往黑海之路,album.viewpoints.blkerovinari,4562812898632990720,0x3F525E280F970000,罗维纳里发电厂,Rovinari Power Station,
+eut2_balkane,Road to the Black Sea,通往黑海之路,album.viewpoints.blkeorsova,4555361767807975424,0x3F37E56479970000,奥尔绍瓦市,City of Orșova,
+eut2_balkane,Road to the Black Sea,通往黑海之路,album.viewpoints.blkeruse,4554006498339389440,0x3F3314C836570000,多瑙桥,Giurgiu-Ruse Bridge,
+eut2_balkane,Road to the Black Sea,通往黑海之路,album.viewpoints.blkeistanbul,4552292017959796736,0x3F2CFD78A4570000,伊斯坦布尔市,City of Istanbul,
+eut2_iberia,Iberia,伊比利亚,album.viewpoints.ibeporto,4326872823996743681,0x3C0C23E89E9E0001,波尔图海港,The Harbour of Porto,
+eut2_iberia,Iberia,伊比利亚,album.viewpoints.ibevalencia,4325890201597968385,0x3C08A63803970001,巴伦西亚港,The Port of Valencia,
+eut2_iberia,Iberia,伊比利亚,album.viewpoints.ibebarcelona,4325886063837380609,0x3C08A2749DD70001,巴塞罗那市,The City of Barcelona,
+eut2_iberia,Iberia,伊比利亚,album.viewpoints.ibezaragoza,4325884690127323137,0x3C08A134C6570001,萨拉戈萨购物中心,The Shopping Centre of Zaragoza,
+eut2_iberia,Iberia,伊比利亚,album.viewpoints.ibesines,4325883745565868033,0x3C08A058DA170001,锡尼什港,The Port of Sines,
+eut2_iberia,Iberia,伊比利亚,album.viewpoints.ibeolhao,4325880684701220865,0x3C089D9030570001,奥良市,The City of Olhão,
+eut2_iberia,Iberia,伊比利亚,album.viewpoints.ibeandasol,4325874895647342593,0x3C08984C51D70001,安达卢西亚槽式太阳能发电厂,The Parabolic Power Plant of Andalusia,
+eut2_iberia,Iberia,伊比利亚,album.viewpoints.ibequarry,4325872420823433217,0x3C08960C1AD70001,三姐夫采石场,Los Tres Cuñados Quarry,
+eut2_iberia,Iberia,伊比利亚,album.viewpoints.ibeejido,4323983495641104384,0x3C01E01470570000,"""埃尔埃希多温室""    #+ BR keeps ""El Ejido"" together on one line, use properly for your language","""Greenhouses of<br>El Ejido""    #+ BR keeps ""El Ejido"" together on one line, use properly for your language",
+eut2_iberia,Iberia,伊比利亚,album.viewpoints.ibegemasolar,4322712974819524608,0x3BFD5C8C42170000,安达卢西亚太阳能发电塔,The Solar Power Tower of Andalusia,
+eut2_iberia,Iberia,伊比利亚,album.viewpoints.ibepuertolla,4316248567285481472,0x3BE6653417570000,普埃尔托利亚诺炼油厂,The Refinery of Puertollano,
+eut2_iberia,Iberia,伊比利亚,album.viewpoints.ibereservoir,4302904945408409600,0x3BB6FD4005570000,卢纳河畔洛斯巴里奥斯水库,Reservoir of Barrios de Luna,
+eut2_iberia,Iberia,伊比利亚,album.viewpoints.ibelisboa,4297270052703895552,0x3BA2F85853570000,4月25日大桥,25 de Abril Bridge,
+eut2_iberia,Iberia,伊比利亚,album.viewpoints.ibeguadiana,4233202316612075521,0x3ABF5B1418060001,瓜迪亚纳国际大桥,Guadiana International Bridge,
+eut2_iberia,Iberia,伊比利亚,album.viewpoints.ibesantander,4228974900642512897,0x3AB056441CD70001,桑坦德渡轮港口,The Ferry Port of Santander,
+eut2_balkanw,West Balkans,西巴尔干,album.viewpoints.blkwgostivar,5714674303582535680,0x4F4E9A0060170000,戈斯蒂瓦尔近郊采石场,Quarry near Gostivar,
+eut2_balkanw,West Balkans,西巴尔干,album.viewpoints.blkwprokuplj,5686455304604549120,0x4EEA58F8AE170000,普罗库普列,Prokuplje,
+eut2_balkanw,West Balkans,西巴尔干,album.viewpoints.blkwljubljan,5686402058225778688,0x4EEA288B4A990000,卢布尔雅那,Ljubljana,
+eut2_balkanw,West Balkans,西巴尔干,album.viewpoints.blkwkoper,5683261107758170113,0x4EDEFFDDC5B80001,科佩尔,Koper,
+eut2_balkanw,West Balkans,西巴尔干,album.viewpoints.blkwsplit,5674506806660038657,0x4EBFE5E036820001,斯普利特,Split,
+eut2_balkanw,West Balkans,西巴尔干,album.viewpoints.blkwrijeka,5674503406346174471,0x4EBFE2C884020007,里耶卡港,Rijeka Port,
+eut2_balkanw,West Balkans,西巴尔干,album.viewpoints.blkwfieroilf,5674501807519432704,0x4EBFE15442820000,费里油田,Fier Oil Fields,
+eut2_balkanw,West Balkans,西巴尔干,album.viewpoints.blkwkovacica,5673255168430833665,0x4EBB73847A780001,科瓦契察风电场,Kovačica Wind Park,
+eut2_balkanw,West Balkans,西巴尔干,album.viewpoints.blkwdubrovni,5672897618993348608,0x4EBA2E5403420000,杜布罗夫尼克,Dubrovnik,
+eut2_balkanw,West Balkans,西巴尔干,album.viewpoints.blkwpristina,5667285918404771840,0x4EA63E8427170000,普里什蒂纳市中心,Center of Pristina,
+eut2_balkanw,West Balkans,西巴尔干,album.viewpoints.blkwsarajevo,5663915744096223233,0x4E9A455C4C990001,萨拉热窝老城,Old Town of Sarajevo,
+eut2_balkanw,West Balkans,西巴尔干,album.viewpoints.blkwbihac,5656566782490771457,0x4E802984D6A30001,比哈奇,Bihać,
+eut2_balkanw,West Balkans,西巴尔干,album.viewpoints.blkwdurdevic,5579709199926362113,0x4D6F1BF46B970001,久尔杰维恰塔拉大桥,Đurđevića Tara Bridge,
+eut2_balkanw,West Balkans,西巴尔干,album.viewpoints.blkwdurres,5352259586727673857,0x4A470BBC94950001,都拉斯码头,Durres Marina,
+eut2_balkanw,West Balkans,西巴尔干,album.viewpoints.blkwtirana,5337536147453560599,0x4A12BCD8BCC6C717,地拉那,Tirana,
+eut2_greece,Greece,希腊,album.viewpoints.grkalabaka,6351526212364992512,0x5825277035990000,卡拉巴卡和迈泰奥拉,Kalabaka and Meteora,
+eut2_greece,Greece,希腊,album.viewpoints.grhotel,6351438061105643520,0x5824D743E5190000,莱斯沃斯度假酒店,Lesbos Hotel Resort,
+eut2_greece,Greece,希腊,album.viewpoints.grcorinth,6351370404188717056,0x582499BB4A990000,柯林斯运河,Corinth Canal,
+eut2_greece,Greece,希腊,album.viewpoints.grpiraeus,6351332661727395840,0x58247767B0990000,雅典比雷埃夫斯港,Piraeus Port of Athens,
+eut2_greece,Greece,希腊,album.viewpoints.grkavala,6348505698297905153,0x581A6C4BF9970001,卡瓦拉码头,Kavala Marina,
+eut2_greece,Greece,希腊,album.viewpoints.grsouda,6343962157494960129,0x580A47F872020001,苏达港,Port of Souda,
+eut2_greece,Greece,希腊,album.viewpoints.grcement,6339977090673672192,0x57FC1F92C5B80000,塞萨洛尼基水泥厂,Thessaloniki Cement Plant,
+eut2_greece,Greece,希腊,album.viewpoints.grbeach,6339575772935749640,0x57FAB293B4820008,法利拉基沙滩,Faliraki Beach,
+eut2_greece,Greece,希腊,album.viewpoints.grpolyfytos,6338058193179508737,0x57F54E58A2380001,波利菲托斯湖大桥,Lake Polyfytos Bridge,
+eut2_greece,Greece,希腊,album.viewpoints.grlixouri,6337960593503813633,0x57F4F59470380001,利克苏里,Lixouri,
+eut2_greece,Greece,希腊,album.viewpoints.grmonastery,6332130975043551233,0x57E03F929EB80001,圣内克塔里奥斯修道院,Monastery of Agios Nectarios,
+eut2_nordic,Nordic Horizons,北欧地平线,album.viewpoints.poctrondheim,6838080605766287360,0x5EE5BE14CC300000,特隆赫姆,Trondheim,本机未见对应 dlc 文件（仅定义）
+eut2_nordic,Nordic Horizons,北欧地平线,album.viewpoints.pockiruna,6829341793253392384,0x5EC6B22D74990000,基律纳矿场,Kiruna Mine,本机未见对应 dlc 文件（仅定义）
+eut2_nordic,Nordic Horizons,北欧地平线,album.viewpoints.pocfarm,6821798302067523585,0x5EABE5698C190001,托赫马耶尔维近郊农场,Farm near Tohmajärvi,本机未见对应 dlc 文件（仅定义）
+eut2_nordic,Nordic Horizons,北欧地平线,album.viewpoints.pocalesund,6808542008057593856,0x5E7CCCE214990000,奥勒松,Ålesund,本机未见对应 dlc 文件（仅定义）
+eut2_nordic,Nordic Horizons,北欧地平线,album.viewpoints.pocsvolvaer,6801404378632683520,0x5E63713F3A300000,斯沃尔韦尔,Svolvær,本机未见对应 dlc 文件（仅定义）
+eut2_nordic,Nordic Horizons,北欧地平线,album.viewpoints.pocheia,6800980974389690368,0x5E61F029BEB00000,海亚休息区,Heia Rest Area,本机未见对应 dlc 文件（仅定义）
+eut2_nordic,Nordic Horizons,北欧地平线,album.viewpoints.pocgavle,6799750965046018048,0x5E5D9179E0B00000,耶夫勒,Gävle,本机未见对应 dlc 文件（仅定义）
+eut2_nordic,Nordic Horizons,北欧地平线,album.viewpoints.pocmuotkatak,6799713489651302401,0x5E5D6F6475190001,莫特卡塔卡,Muotkatakka,本机未见对应 dlc 文件（仅定义）
+eut2_nordic,Nordic Horizons,北欧地平线,album.viewpoints.poclulea,6798388233713483776,0x5E58BA1443B00000,吕勒奥,Lulea,本机未见对应 dlc 文件（仅定义）
+eut2_nordic,Nordic Horizons,北欧地平线,album.viewpoints.pocbjornfjel,6798064169428516865,0x5E5793582B190001,比约恩山海关,Bjørnfjell Customs,本机未见对应 dlc 文件（仅定义）
+eut2_nordic,Nordic Horizons,北欧地平线,album.viewpoints.poclalby,6798021953558937600,0x5E576CF305300000,洛尔比,Lålby,本机未见对应 dlc 文件（仅定义）
+eut2_nordic,Nordic Horizons,北欧地平线,album.viewpoints.pocporsanger,6796693553426726912,0x5E52B4C6C3300000,波尚厄尔峡湾,Fjord Porsanger,本机未见对应 dlc 文件（仅定义）
+eut2_nordic,Nordic Horizons,北欧地平线,album.viewpoints.pocnordkapp,6795075835387248641,0x5E4CF5786E190001,北角,Nordkapp,本机未见对应 dlc 文件（仅定义）
+eut2_nordic,Nordic Horizons,北欧地平线,album.viewpoints.pocviitasaar,6790942893425623040,0x5E3E4694E4990000,维塔萨里,Viitasaari,本机未见对应 dlc 文件（仅定义）
+eut2_nordic,Nordic Horizons,北欧地平线,album.viewpoints.pocsanta,6786433153379139585,0x5E2E40FF37190001,圣诞老人村,Santa Claus Village,本机未见对应 dlc 文件（仅定义）
+eut2_nordic,Nordic Horizons,北欧地平线,album.viewpoints.pocumea,6735695312101900288,0x5D79FF32F9190000,于默奥,Umea,本机未见对应 dlc 文件（仅定义）
+eut2_nordic,Nordic Horizons,北欧地平线,album.viewpoints.pocbodo,6718120608914800641,0x5D3B8F1984990001,博德,Bodo,本机未见对应 dlc 文件（仅定义）
+eut2_iceland,Iceland,冰岛,album.viewpoints.iscanyon,7329650060484476928,0x65B825E557190000,岩柱峡谷,Stuðlagil Canyon,本机未见对应 dlc 文件（仅定义）
+eut2_iceland,Iceland,冰岛,album.viewpoints.isbarthastra,7276329227177164800,0x64FAB6E166B00000,巴鲁阿滨海公路,Barðastrandarvegur,本机未见对应 dlc 文件（仅定义）
+eut2_iceland,Iceland,冰岛,album.viewpoints.isgothafoss,7273317476126949376,0x64F003B577300000,戈扎瀑布,Goðafoss,本机未见对应 dlc 文件（仅定义）
+eut2_iceland,Iceland,冰岛,album.viewpoints.isthingvelli,7262784683223941121,0x64CA983083B60001,辛格韦德利国家公园,Þingvellir National Park,本机未见对应 dlc 文件（仅定义）
+eut2_iceland,Iceland,冰岛,album.viewpoints.isgeyser,7255490703759114240,0x64B0AE5A94B60000,斯特罗屈尔间歇泉,Strokkur Geyser,本机未见对应 dlc 文件（仅定义）
+eut2_iceland,Iceland,冰岛,album.viewpoints.ismetal,7252421773783728128,0x64A5C72DA3B00000,胡萨维克金属加工厂‌,Húsavík Metal Processing Plant,本机未见对应 dlc 文件（仅定义）
+eut2_iceland,Iceland,冰岛,album.viewpoints.islagoon,7244750478497939457,0x648A862D05360001,潟湖水疗,Lagoon Spa,本机未见对应 dlc 文件（仅定义）
+eut2_iceland,Iceland,冰岛,album.viewpoints.isgullfoss,7057931629395247105,0x61F2CF6C23190001,居德瀑布,Gullfoss Waterfall,本机未见对应 dlc 文件（仅定义）
+eut2_iceland,Iceland,冰岛,album.viewpoints.isseljaland,6308584199890206720,0x578C97E7CE190000,塞利亚兰瀑布,Seljalandsfoss Waterfall,本机未见对应 dlc 文件（仅定义）
+eut2_iceland,Iceland,冰岛,album.viewpoints.isjoekul,6281437902315257857,0x572C267DDE2D0001,杰古沙龙冰河湖,Jökulsárlón,本机未见对应 dlc 文件（仅定义）
+eut2_iceland,Iceland,冰岛,album.viewpoints.isselfoss,5943277347361325057,0x527AC34233190001,塞尔福斯,Selfoss,本机未见对应 dlc 文件（仅定义）

@@ -38,14 +38,11 @@ namespace TS_SE_Tool
     }
     internal class TSSET_Help
     {
-        // [testability] when no FormMain is open (headless / automated checks) the parsed
-        // SiiNunit is registered here so PrintOut still gets its written-block bookkeeping.
+        // 无主窗体时在此登记解析结果，供 PrintOut 记录写入块。
         internal static Save.Items.SiiNunit HeadlessData;
 
         internal static void fmRemoveWritenBlock(string _input)
         {
-            // [robustness] Single() throws when no FormMain is open (headless use / tests).
-            // 0.3.11.3 uses FirstOrDefault() with a null check; mirror that here.
             FormMain formMain = Application.OpenForms.OfType<FormMain>().FirstOrDefault();
             if (formMain != null && formMain.SiiNunitData != null)
             {
@@ -182,13 +179,9 @@ namespace TS_SE_Tool
 
                 ProgSettingsV.ProgramVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
 
-                //Upper bound is the highest savefile version the tool knows about.
-                //Any newer version is no longer blocked: it is opened and every
-                //unknown attribute/block is carried over untouched (OriginalBlockMerge).
+                // ETS2、ATS 各自的版本数组，供关于窗口显示。
                 SupportedSavefileVersionETS2 = new int[] { 61, 105 }; //Supported save version
                 SupportedGameVersionETS2 = "1.43.x - 1.62.x"; //Last game version Tested on
-                // ATS shares the same save format versions as ETS2, but keeps its own array so
-                // the About box reports ATS values rather than reusing the ETS2 field.
                 SupportedSavefileVersionATS = new int[] { 61, 105 }; //Supported save version (ATS)
                 SupportedGameVersionATS = "1.43.x - 1.62.x"; //Last game version Tested on
 
@@ -422,6 +415,7 @@ namespace TS_SE_Tool
             extraDrivers = new List<string>();
 
             VisitedCities = new List<VisitedCity>();
+            ViewpointsList = new List<Viewpoint>();
 
             CargoesListDB = new List<Cargo>();
             CitiesListDB = new List<string>();
@@ -496,7 +490,6 @@ namespace TS_SE_Tool
                 //Help - How to
                 toolStripMenuItemTutorial.DropDownItems["toolStripMenuItemLocalPDF"].Image = ProgUIImgsDict["PDF"];
                 toolStripMenuItemTutorial.DropDownItems["toolStripMenuItemYouTubeVideo"].Image = ProgUIImgsDict["YouTube"];
-                // [custom build] Help -> Download submenu removed (its sources serve the stock 0.3.11.0)
 
             //Main controls
             radioButtonMainGameSwitchETS.Image = GameIconeImg[0];
@@ -608,6 +601,7 @@ namespace TS_SE_Tool
             comboBoxUserCompanyHQcity.DataSource = null;
 
             listBoxVisitedCities.Items.Clear();
+            listBoxViewpoints.Items.Clear();
             listBoxGarages.Items.Clear();
             listBoxUserCompanyDrivers.Items.Clear();
 
@@ -615,6 +609,9 @@ namespace TS_SE_Tool
 
             labelUserCompanyVisitedCitiesCurrent.Text = "0";
             labelUserCompanyVisitedCitiesTotal.Text = "0";
+
+            labelUserCompanyViewpointsCurrent.Text = "0";
+            labelUserCompanyViewpointsTotal.Text = "0";
 
             labelUserCompanyGaragesCurrent.Text = "0";
             labelUserCompanyGaragesTotal.Text = "0";
@@ -737,15 +734,11 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// 技能显示文本映射（README 第 5 节）：按"游戏 + 位置(玩家/司机) + 槽位"取对应的文案。
+        /// 技能显示文本映射：按"游戏 + 位置(玩家/司机) + 槽位"取文案。
         /// </summary>
         /// <remarks>
-        /// 本段注释保留中文，避免翻译造成误会。
-        /// 游戏 1.62 里 ETS2/ATS、玩家/司机的技能文案在第 5、6 项用词不同：
-        ///   欧卡2·玩家：环保驾驶 / 危险货物；欧卡2·司机：经济驾驶 / 危险品
-        ///   美卡·玩家：节油驾驶 / 危险货物；美卡·司机：经济驾驶 / 危险货物
-        /// 中文语言文件为美卡专用词提供了 *_ATS 变体键，其它语言没有变体键时保持默认文案。
-        /// 只在当前游戏为 ATS 时覆盖标签和悬浮提示，其余情况沿用通用翻译结果。
+        /// 1.62 中 ETS2/ATS、玩家/司机的第 5、6 项用词不同。中文语言文件提供 *_ATS 变体键；
+        /// 仅 ATS 覆盖标签和提示，变体键缺失时回退通用键。
         /// </remarks>
         /// <param name="_root">包含技能控件的窗体（主窗体或司机编辑器）</param>
         /// <param name="_driver">true = 司机技能面板，false = 玩家技能面板</param>
@@ -764,7 +757,7 @@ namespace TS_SE_Tool
             {
                 try
                 {
-                    // 美卡用 *_ATS 变体键；变体键不存在时回退到通用键。
+                    // ATS 优先用 *_ATS 键，缺失时回退通用键。
                     string labelVariant = labelPrefix + slot + variant;
                     string labelText = ResourceManagerMain.GetString(labelVariant, _ci);
 
@@ -800,8 +793,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// 等级英文旧值 → 现版本游戏文案。只用于显示层：lang 的键名仍按旧值命名，
-        /// 这样已有翻译文件和第三方语言包都不会失效。
+        /// 等级显示文案映射；lang 键名保持旧值不变。
         /// </summary>
         private static readonly Dictionary<string, string> PlayerLevelNameEnglishAliases = new Dictionary<string, string>
         {
@@ -810,7 +802,7 @@ namespace TS_SE_Tool
         };
 
         /// <summary>
-        /// 是否为简体中文界面。任务/车辆类型标签只在简体中文下显示全称，其他语言沿用原仓库的 Q/U。
+        /// 仅简体中文界面显示任务/车辆类型全称，其他语言用 Q/U。
         /// </summary>
         internal bool IsSimplifiedChineseUI()
         {
@@ -830,15 +822,11 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// 玩家等级名称的多语言映射：代码里始终保留英文名称作为键，
-        /// 运行时按当前 UI 语言到 lang 目录取 "stringPlayerLevelName*" 译文。
+        /// 玩家等级名称映射：代码保留英文键，运行时按 UI 语言取 lang 译文。
         /// </summary>
         /// <remarks>
-        /// 键缺失或译文为空时回退英文，所以 lang 文件里没有提供这些键的语言
-        /// 仍然显示英文，不会出现中英混排。
-        /// 英文回退时再按 PlayerLevelNameEnglishAliases 换成游戏现用词，
-        /// lang 键名保持不变，不产生“改键”的连带问题。
-        /// lang 里的键不含空格：King of the Road -> stringPlayerLevelNameKingoftheRoad
+        /// 译文缺失或为空时回退英文；英文回退按 PlayerLevelNameEnglishAliases 映射为现用词。
+        /// lang 键不含空格：King of the Road -> stringPlayerLevelNameKingoftheRoad
         /// </remarks>
         /// <param name="_levelName">等级英文名称，如 "Newbie"、"King of the Road"</param>
         /// <returns>当前 UI 语言下的等级名称</returns>
@@ -847,7 +835,7 @@ namespace TS_SE_Tool
             if (String.IsNullOrEmpty(_levelName))
                 return "";
 
-            // 英文回退值：旧值映射成游戏现版本文案
+            // 英文回退按现版本用词映射
             string englishName = PlayerLevelNameEnglishAliases.ContainsKey(_levelName)
                 ? PlayerLevelNameEnglishAliases[_levelName]
                 : _levelName;
@@ -862,7 +850,7 @@ namespace TS_SE_Tool
                 string translatedName = mainForm.ResourceManagerMain.GetPlainString(
                     "PlayerLevelName" + _levelName.Replace(" ", ""), Thread.CurrentThread.CurrentUICulture);
 
-                // 部分语言（Default/en-US）只是把英文原名原样返回，同样换成游戏现用词
+                // Default/en-US 等原样返回英文时，同样映射为现用词。
                 if (String.IsNullOrEmpty(translatedName) || translatedName == _levelName)
                     return englishName;
 
@@ -1563,7 +1551,8 @@ namespace TS_SE_Tool
 
             //Companies
 
-
+            if (listBoxViewpoints != null && ViewpointsList != null && ViewpointsList.Count > 0)
+                FillViewpoints(listBoxViewpoints.TopIndex);
         }
         //Language End
                 

@@ -126,10 +126,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// The skill grid is laid out with absolute pixel coordinates, while the group box height
-        /// comes from the designer and is rescaled by AutoScaleMode.Font at runtime. The two drift
-        /// apart, which used to clip the last skill row. Size the box from the controls that were
-        /// actually created instead of trusting the designer number.
+        /// 按实际控件位置计算分组框高度，避免缩放后裁切末行。
         /// </summary>
         private void FitProfileSkillGroupBox()
         {

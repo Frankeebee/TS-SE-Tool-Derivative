@@ -1,0 +1,922 @@
+# type;id;en;zh_cn
+cargo;car_cargo.bdoc;Business Documents;商业文件
+cargo;car_cargo.boatregpap;Boat Registration Papers;船舶登记证书
+cargo;car_cargo.chem_smpl;Chemical Samples;化工样品
+cargo;car_cargo.conf_deliv;Confidential Delivery;保密配送
+cargo;car_cargo.crew_docs;Flight Crew Documents;飞行机组文件
+cargo;car_cargo.crew_supply;Crew Supplies & Snacks;团队补给与零食
+cargo;car_cargo.dealerdocs;Dealer Trade Documents;经销商交易文件
+cargo;car_cargo.drillcores;Drill Core Samples;钻芯样品
+cargo;car_cargo.expcustoms;Export Customs Declarations;出口报关单
+cargo;car_cargo.f_chem_smpl;Chemical Samples;化工样品
+cargo;car_cargo.f_drillcores;Drill Core Samples;钻芯样品
+cargo;car_cargo.f_gridrelays;Grid Relay Components;电网继电器元件
+cargo;car_cargo.f_mach_parts;Spare Machine Parts;机械备件
+cargo;car_cargo.f_ore_smpl;Ore & Mineral Samples;矿物样品
+cargo;car_cargo.f_pack_proto;Packaging Prototypes;包装原型
+cargo;car_cargo.f_prod_smpl;Product Samples;产品样品
+cargo;car_cargo.f_redir_parc;Redirected Parcel;转寄包裹
+cargo;car_cargo.f_repl_prop;Replacement Propeller;替换螺旋桨
+cargo;car_cargo.f_seedlings;Plant Seedlings;植物幼苗
+cargo;car_cargo.f_soil_smpl;Agricultural Samples;农业样品
+cargo;car_cargo.f_tract_diag;Tractor Diagnostic Module;拖拉机诊断模块
+cargo;car_cargo.f_unid_ship;Unidentified Shipment;不明货物
+cargo;car_cargo.fish_finder;Fish Finder Unit;探鱼器
+cargo;car_cargo.gridrelays;Grid Relay Components;电网继电器元件
+cargo;car_cargo.healthcert;Livestock Health Certificates;牲畜健康证书
+cargo;car_cargo.job_tools;Job Site Tools;工地工具
+cargo;car_cargo.lostwallet;Lost Wallet;遗落钱包
+cargo;car_cargo.mach_parts;Spare Machine Parts;机械备件
+cargo;car_cargo.manifests;Freight Manifests;货运清单
+cargo;car_cargo.mis_delivery;Misrouted Supplier Delivery;供应商配送路线错误
+cargo;car_cargo.miss_conn;Missed Connection Parcel;收件人错过的包裹
+cargo;car_cargo.ore_smpl;Ore & Mineral Samples;矿物样品
+cargo;car_cargo.outb_parts;Outboard Engine Parts;舷外机零件
+cargo;car_cargo.pack_proto;Packaging Prototypes;包装原型
+cargo;car_cargo.payroll;Payroll Envelopes;工资袋
+cargo;car_cargo.pdoc;Personal Documents;个人文件
+cargo;car_cargo.prod_smpl;Product Samples;产品样品
+cargo;car_cargo.rail_waybill;Rail Waybills;铁路运单
+cargo;car_cargo.redir_parc;Redirected Parcel;转寄包裹
+cargo;car_cargo.repl_prop;Replacement Propeller;替换螺旋桨
+cargo;car_cargo.ret_package;Return Package;退货包裹
+cargo;car_cargo.seedlings;Plant Seedlings;植物幼苗
+cargo;car_cargo.smallparts;Truck Small Parts;卡车小零件
+cargo;car_cargo.soil_smpl;Agricultural Samples;农业样品
+cargo;car_cargo.subst_keys;Substation Access Keys;变电站钥匙
+cargo;car_cargo.tourist_maps;Tourist Maps Resupply;旅游地图补给
+cargo;car_cargo.tract_diag;Tractor Diagnostic Module;拖拉机诊断模块
+cargo;car_cargo.und_consign;Undisclosed Consignment;未公开托运物
+cargo;car_cargo.unid_ship;Unidentified Shipment;不明货物
+cargo;car_cargo.v_expcustoms;Export Customs Declarations;出口报关单
+cargo;car_cargo.xfer_seals;Intermodal Transfer Seals;多式联运转运封条
+cargo;car_cargo.yacht_brok;Yacht Brokerage Papers;游艇经纪文件
+city;aberdeen_sd;Aberdeen;阿伯丁
+city;aberdeen_wa;Aberdeen;阿伯丁
+city;abilene;Abilene;阿比林
+city;alamogordo;Alamogordo;阿拉莫戈多
+city;alamosa;Alamosa;阿拉莫萨
+city;albuquerque;Albuquerque;阿尔伯克基
+city;alexandria;Alexandria;亚历山德里亚
+city;alliance;Alliance;阿莱恩斯
+city;amarillo;Amarillo;阿马里洛
+city;ardmore;Ardmore;阿德莫尔
+city;artesia;Artesia;阿蒂西亚
+city;astoria;Astoria;阿斯托里亚
+city;austin;Austin;奥斯汀
+city;bakersfield;Bakersfield;贝克斯菲尔德
+city;barstow;Barstow;巴斯托
+city;baton_rouge;Baton Rouge;巴吞鲁日
+city;beaumont;Beaumont;博蒙特
+city;bellingham;Bellingham;贝灵汉
+city;bend;Bend;本德
+city;billings;Billings;比灵斯
+city;bloomington;Bloomington;布卢明顿
+city;blythe;Blythe;布莱斯
+city;boise;Boise;博伊西
+city;bozeman;Bozeman;博兹曼
+city;brookings;Brookings;布鲁金斯
+city;brownsville;Brownsville;布朗斯维尔
+city;buffalo;Buffalo;布法罗
+city;burlingto_ia;Burlington;伯灵顿
+city;burlington;Burlington;伯灵顿
+city;burlington_ia;Burlington;伯灵顿
+city;burns;Burns;柏恩斯
+city;butte;Butte;比尤特
+city;camp_verde;Camp Verde;坎普维德
+city;cape_girarde;Cape Girardeau;开普吉拉多
+city;cape_girardeau;Cape Girardeau;开普吉拉多
+city;carlsbad;Carlsbad;卡尔斯巴德
+city;carlsbad_nm;Carlsbad;卡尔斯巴德
+city;carson_city;Carson City;卡森城
+city;casper;Casper;卡斯珀
+city;cedar_city;Cedar City;雪松城
+city;cedar_rapids;Cedar Rapids;锡达拉皮兹
+city;chadron;Chadron;沙德伦
+city;champaign;Champaign;尚佩恩
+city;cheyenne;Cheyenne;夏延
+city;chicago;Chicago;芝加哥
+city;clifton;Clifton;克利夫顿
+city;clinton;Clinton;克林顿
+city;clovis;Clovis;克洛维斯
+city;cody;Cody;科迪
+city;coeur_dalene;Coeur d'Alene;科达伦
+city;colby;Colby;科尔比
+city;colorado_spr;Colorado Springs;科罗拉多斯普林斯
+city;colorado_springs;Colorado Springs;科罗拉多斯普林斯
+city;columbia;Columbia;哥伦比亚
+city;columbus;Columbus;哥伦布
+city;colville;Colville;科尔维尔
+city;coos_bay;Coos Bay;库斯湾
+city;corpus_chris;Corpus Christi;科珀斯克里斯蒂
+city;corpus_christi;Corpus Christi;科珀斯克里斯蒂
+city;council_bluf;Council Bluffs;康瑟尔布拉夫斯
+city;council_bluffs;Council Bluffs;康瑟尔布拉夫斯
+city;dalhart;Dalhart;达尔哈特
+city;dallas;Dallas;达拉斯
+city;davenport;Davenport;达文波特
+city;del_rio;Del Rio;德尔里奥
+city;denver;Denver;丹佛
+city;deridder;DeRidder;德里德
+city;des_moines;Des Moines;得梅因
+city;dodge_city;Dodge City;道奇城
+city;dubuque;Dubuque;迪比克
+city;durango;Durango;杜兰戈
+city;east_st_loui;East St. Louis;东圣路易斯
+city;east_st_louis;East St. Louis;东圣路易斯
+city;effingham;Effingham;埃芬汉
+city;ehrenberg;Ehrenberg;埃伦伯格
+city;el_centro;El Centro;埃尔森特罗
+city;el_dorado;El Dorado;埃尔多拉多
+city;el_paso;El Paso;埃尔帕索
+city;elko;Elko;埃尔科
+city;ely;Ely;伊利
+city;emporia;Emporia;恩波里亚
+city;enid;Enid;伊尼德
+city;eugene;Eugene;尤金
+city;eureka;Eureka;尤里卡
+city;evanston;Evanston;埃文斯顿
+city;everett;Everett;埃弗里特
+city;farmington;Farmington;法明顿
+city;fayetteville;Fayetteville;费耶特维尔
+city;flagstaff;Flagstaff;弗拉格斯塔夫
+city;fort_collins;Fort Collins;科林斯堡
+city;fort_dodge;Fort Dodge;道奇堡
+city;fort_pierre;Fort Pierre;皮尔堡
+city;fort_smith;Fort Smith;史密斯堡
+city;fort_stockto;Fort Stockton;斯托克顿堡
+city;fort_stockton;Fort Stockton;斯托克顿堡
+city;fort_worth;Fort Worth;沃思堡
+city;fresno;Fresno;弗雷斯诺
+city;g_canyon_vlg;Grand Canyon Village;大峡谷村
+city;gallup;Gallup;盖洛普
+city;galveston;Galveston;加尔维斯顿
+city;garden_city;Garden City;加登城
+city;gillette;Gillette;吉列
+city;glasgow_mt;Glasgow;格拉斯哥
+city;glendive;Glendive;格伦代夫
+city;grand_canyon_village;Grand Canyon Village;大峡谷村
+city;grand_coulee;Grand Coulee;大古力
+city;grand_island;Grand Island;格兰德艾兰
+city;grand_juncti;Grand Junction;大章克申
+city;grand_junction;Grand Junction;大章克申
+city;grangeville;Grangeville;格兰杰维尔
+city;great_falls;Great Falls;大瀑布城
+city;guymon;Guymon;盖蒙
+city;harrison;Harrison;哈里森
+city;havre;Havre;哈佛
+city;hays;Hays;海斯
+city;helena;Helena;海伦娜
+city;hilt;Hilt;希尔特
+city;hobbs;Hobbs;霍布斯
+city;holbrook;Holbrook;霍尔布鲁克
+city;hornbrook;Hornbrook;霍恩布鲁克
+city;hot_springs;Hot Springs;温泉城
+city;houma;Houma;霍马
+city;houston;Houston;休斯敦
+city;huntsville;Huntsville;亨茨维尔
+city;huron;Huron;休伦
+city;hutchinson;Hutchinson;哈钦森
+city;idabel;Idabel;艾达贝尔
+city;idaho_falls;Idaho Falls;爱达荷福尔斯
+city;indio;Indio;印地奥
+city;iowa_city;Iowa City;艾奥瓦城
+city;jackpot;Jackpot;杰克波特
+city;jackson;Jackson;杰克逊
+city;jefferson_ci;Jefferson City;杰斐逊城
+city;jefferson_city;Jefferson City;杰斐逊城
+city;jonesboro;Jonesboro;琼斯伯勒
+city;joplin;Joplin;乔普林
+city;junction;Junction;章克申
+city;junction_city;Junction City;章克申城
+city;junction_cty;Junction City;章克申城
+city;kalispell;Kalispell;卡利斯佩尔
+city;kansas_ci_ks;Kansas City;堪萨斯城
+city;kansas_ci_mo;Kansas City;堪萨斯城
+city;kansas_city_ks;Kansas City;堪萨斯城
+city;kansas_city_mo;Kansas City;堪萨斯城
+city;kayenta;Kayenta;凯恩塔
+city;kennewick;Kennewick;肯纳威克
+city;ketchum;Ketchum;凯彻姆
+city;kingman;Kingman;金曼
+city;kirksville;Kirksville;柯克斯维尔
+city;klamath_f;Klamath Falls;克拉马斯福尔斯
+city;klamath_falls;Klamath Falls;克拉马斯福尔斯
+city;lafayette;Lafayette;拉斐特
+city;lake_charles;Lake Charles;莱克查尔斯
+city;lake_havasu;Lake Havasu City;哈瓦苏湖城
+city;lakeview;Lakeview;莱克维尤
+city;lamar;Lamar;拉马尔
+city;laramie;Laramie;拉勒米
+city;laredo;Laredo;拉雷多
+city;las_cruces;Las Cruces;拉斯克鲁塞斯
+city;las_vegas;Las Vegas;拉斯维加斯
+city;laurel;Laurel;劳雷尔
+city;lawton;Lawton;劳顿
+city;lewiston;Lewiston;刘易斯顿
+city;lewistown;Lewistown;刘易斯敦
+city;lincoln;Lincoln;林肯
+city;little_rock;Little Rock;小石城
+city;logan;Logan;洛根
+city;longview;Longview;郎维尤
+city;longview_tx;Longview;郎维尤
+city;los_angeles;Los Angeles;洛杉矶
+city;lubbock;Lubbock;拉伯克
+city;lufkin;Lufkin;拉夫金
+city;marion;Marion;马里恩
+city;marysville;Marysville;马里斯维尔
+city;maryville;Maryville;玛丽维尔
+city;mason_city;Mason City;梅森城
+city;mcalester;McAlester;麦卡莱斯特
+city;mcallen;McAllen;麦卡伦
+city;mccook;McCook;麦库克
+city;medford;Medford;梅德福
+city;miles_city;Miles City;迈尔斯城
+city;missoula;Missoula;米苏拉
+city;mitchell;Mitchell;米切尔
+city;moab;Moab;摩押
+city;mobridge;Mobridge;莫布里奇
+city;modesto;Modesto;莫德斯托
+city;mojave;Mojave;莫哈韦
+city;moline;Moline;莫林
+city;monroe;Monroe;门罗
+city;montrose;Montrose;蒙特罗斯
+city;nampa;Nampa;楠帕
+city;natchitoches;Natchitoches;纳基托什
+city;new_orleans;New Orleans;新奥尔良
+city;newport;Newport;纽波特
+city;nogales;Nogales;诺加莱斯
+city;norfolk;Norfolk;诺福克
+city;north_platte;North Platte;北普拉特
+city;oakdale;Oakdale;奥克代尔
+city;oakland;Oakland;奥克兰
+city;odessa;Odessa;敖德萨
+city;ogden;Ogden;奥格登
+city;oklahoma_cit;Oklahoma City;俄克拉荷马城
+city;oklahoma_city;Oklahoma City;俄克拉荷马城
+city;olympia;Olympia;奥林匹亚
+city;omaha;Omaha;奥马哈
+city;omak;Omak;奥马克
+city;ontario;Ontario;安大略
+city;ottumwa;Ottumwa;奥塔姆瓦
+city;oxnard;Oxnard;奥克斯纳德
+city;page;Page;佩奇
+city;pajarito;Pajarito Rest Area;帕哈里托休息区
+city;pedro;Pedro;
+city;pendleton;Pendleton;彭德尔顿
+city;peoria;Peoria;皮奥里亚
+city;phillipsburg;Phillipsburg;菲利普斯堡
+city;phoenix;Phoenix;凤凰城
+city;pierre;Pierre;皮尔
+city;pine_bluff;Pine Bluff;派恩布拉夫
+city;pioche;Pioche;皮奥奇
+city;pittsburg;Pittsburg;匹兹堡
+city;pocatello;Pocatello;波卡特洛
+city;poplar_bluff;Poplar Bluff;波普勒布拉夫
+city;port_angeles;Port Angeles;安吉利斯港
+city;port_fourcho;Port Fourchon;富尔雄港
+city;port_fourchon;Port Fourchon;富尔雄港
+city;portland;Portland;波特兰
+city;price;Price;普赖斯
+city;primm;Primm;普里姆
+city;provo;Provo;普若佛
+city;pueblo;Pueblo;普韦布洛
+city;quincy;Quincy;昆西
+city;rangely;Rangely;兰芝利
+city;rapid_city;Rapid City;拉皮德城
+city;raton;Raton;拉顿
+city;rawlins;Rawlins;罗林斯
+city;redding;Redding;雷丁
+city;reno;Reno;里诺
+city;riverton;Riverton;里弗顿
+city;rock_springs;Rock Springs;石泉城
+city;rockford;Rockford;罗克福德
+city;rolla;Rolla;罗拉
+city;roswell;Roswell;罗斯韦尔
+city;sacramento;Sacramento;萨克拉门托
+city;salem;Salem;塞勒姆
+city;salina;Salina;盐田
+city;salina_ks;Salina;萨林纳
+city;salmon;Salmon;萨蒙
+city;salt_lake;Salt Lake City;盐湖城
+city;salt_lake_city;Salt Lake City;盐湖城
+city;san_angelo;San Angelo;圣安吉洛
+city;san_antonio;San Antonio;圣安东尼奥
+city;san_diego;San Diego;圣迭戈
+city;san_francisc;San Francisco;旧金山
+city;san_francisco;San Francisco;旧金山
+city;san_jose;San Jose;圣何塞
+city;san_rafael;San Rafael;圣拉菲尔
+city;san_simon;San Simon;圣西蒙
+city;sandpoint;Sandpoint;桑德波因特
+city;santa_cruz;Santa Cruz;圣克鲁斯
+city;santa_fe;Santa Fe;圣菲
+city;santa_maria;Santa Maria;圣玛丽亚
+city;scottsbluff;Scottsbluff;斯科茨布拉夫
+city;seattle;Seattle;西雅图
+city;sheridan;Sheridan;谢里登
+city;show_low;Show Low;肖洛
+city;shreveport;Shreveport;什里夫波特
+city;sidney;Sidney;西德尼
+city;sidney_ne;Sidney;西德尼
+city;sierra_vista;Sierra Vista;谢拉维斯塔
+city;sioux_city;Sioux City;苏城
+city;sioux_falls;Sioux Falls;苏福尔斯
+city;socorro;Socorro;索科罗
+city;spearfish;Spearfish;斯皮尔菲什
+city;spokane;Spokane;斯波坎
+city;springdale;Springdale;斯普林代尔
+city;springfie_il;Springfield;斯普林菲尔德
+city;springfield;Springfield;斯普林菲尔德
+city;springfield_il;Springfield;斯普林菲尔德
+city;st_george;St. George;圣乔治
+city;st_joseph;St. Joseph;圣约瑟夫
+city;st_louis;St. Louis;圣路易斯
+city;steamboat_sp;Steamboat Springs;斯廷博特斯普林斯
+city;steamboat_springs;Steamboat Springs;斯廷博特斯普林斯
+city;sterling;Sterling;斯特林
+city;stockton;Stockton;斯托克顿
+city;tacoma;Tacoma;塔科马
+city;texarkana;Texarkana;特克萨卡纳
+city;texarkana_ar;Texarkana;特克萨卡纳
+city;the_dalles;The Dalles;达尔斯
+city;thompson_f;Thompson Falls;汤普森福尔斯
+city;thompson_falls;Thompson Falls;汤普森福尔斯
+city;tonopah;Tonopah;托诺帕
+city;topeka;Topeka;托皮卡
+city;truckee;Truckee;特拉基
+city;tucson;Tucson;图森
+city;tucumcari;Tucumcari;图克姆卡里
+city;tulsa;Tulsa;塔尔萨
+city;twin_falls;Twin Falls;特温福尔斯
+city;tyler;Tyler;泰勒
+city;ukiah;Ukiah;尤凯亚
+city;valentine;Valentine;瓦伦泰恩
+city;van_horn;Van Horn;范霍恩
+city;vancouver;Vancouver;温哥华
+city;vernal;Vernal;弗纳尔
+city;victoria;Victoria;维多利亚
+city;waco;Waco;韦科
+city;waterloo;Waterloo;滑铁卢
+city;watertown;Watertown;沃特敦
+city;wenatchee;Wenatchee;韦纳奇
+city;wichita;Wichita;威奇托
+city;wichita_fall;Wichita Falls;威奇托福尔斯
+city;wichita_falls;Wichita Falls;威奇托福尔斯
+city;winnemucca;Winnemucca;温尼马卡
+city;winner;Winner;温纳
+city;winslow;Winslow;温斯洛
+city;woodward;Woodward;伍德沃德
+city;yakima;Yakima;亚基马
+city;yankton;Yankton;扬克顿
+city;yuma;Yuma;尤马
+citycountry;aberdeen_sd;south_dakota;
+citycountry;aberdeen_wa;washington;
+citycountry;abilene;texas;
+citycountry;alamogordo;new_mexico;
+citycountry;alamosa;colorado;
+citycountry;albuquerque;new_mexico;
+citycountry;alexandria;louisiana;
+citycountry;alliance;nebraska;
+citycountry;amarillo;texas;
+citycountry;ardmore;oklahoma;
+citycountry;artesia;new_mexico;
+citycountry;astoria;oregon;
+citycountry;austin;texas;
+citycountry;bakersfield;california;
+citycountry;barstow;california;
+citycountry;baton_rouge;louisiana;
+citycountry;beaumont;texas;
+citycountry;bellingham;washington;
+citycountry;bend;oregon;
+citycountry;billings;montana;
+citycountry;bloomington;illinois;
+citycountry;blythe;california;
+citycountry;boise;idaho;
+citycountry;bozeman;montana;
+citycountry;brookings;south_dakota;
+citycountry;brownsville;texas;
+citycountry;buffalo;south_dakota;
+citycountry;burlingto_ia;iowa;
+citycountry;burlington;colorado;
+citycountry;burlington_ia;iowa;
+citycountry;burns;oregon;
+citycountry;butte;montana;
+citycountry;camp_verde;arizona;
+citycountry;cape_girarde;missouri;
+citycountry;cape_girardeau;missouri;
+citycountry;carlsbad;california;
+citycountry;carlsbad_nm;new_mexico;
+citycountry;carson_city;nevada;
+citycountry;casper;wyoming;
+citycountry;cedar_city;utah;
+citycountry;cedar_rapids;iowa;
+citycountry;chadron;nebraska;
+citycountry;champaign;illinois;
+citycountry;cheyenne;wyoming;
+citycountry;chicago;illinois;
+citycountry;clifton;arizona;
+citycountry;clinton;oklahoma;
+citycountry;clovis;new_mexico;
+citycountry;cody;wyoming;
+citycountry;coeur_dalene;idaho;
+citycountry;colby;kansas;
+citycountry;colorado_spr;colorado;
+citycountry;colorado_springs;colorado;
+citycountry;columbia;missouri;
+citycountry;columbus;nebraska;
+citycountry;colville;washington;
+citycountry;coos_bay;oregon;
+citycountry;corpus_chris;texas;
+citycountry;corpus_christi;texas;
+citycountry;council_bluf;iowa;
+citycountry;council_bluffs;iowa;
+citycountry;dalhart;texas;
+citycountry;dallas;texas;
+citycountry;davenport;iowa;
+citycountry;del_rio;texas;
+citycountry;denver;colorado;
+citycountry;deridder;louisiana;
+citycountry;des_moines;iowa;
+citycountry;dodge_city;kansas;
+citycountry;dubuque;iowa;
+citycountry;durango;colorado;
+citycountry;east_st_loui;illinois;
+citycountry;east_st_louis;illinois;
+citycountry;effingham;illinois;
+citycountry;ehrenberg;arizona;
+citycountry;el_centro;california;
+citycountry;el_dorado;arkansas;
+citycountry;el_paso;texas;
+citycountry;elko;nevada;
+citycountry;ely;nevada;
+citycountry;emporia;kansas;
+citycountry;enid;oklahoma;
+citycountry;eugene;oregon;
+citycountry;eureka;california;
+citycountry;evanston;wyoming;
+citycountry;everett;washington;
+citycountry;farmington;new_mexico;
+citycountry;fayetteville;arkansas;
+citycountry;flagstaff;arizona;
+citycountry;fort_collins;colorado;
+citycountry;fort_dodge;iowa;
+citycountry;fort_pierre;south_dakota;
+citycountry;fort_smith;arkansas;
+citycountry;fort_stockto;texas;
+citycountry;fort_stockton;texas;
+citycountry;fort_worth;texas;
+citycountry;fresno;california;
+citycountry;g_canyon_vlg;arizona;
+citycountry;gallup;new_mexico;
+citycountry;galveston;texas;
+citycountry;garden_city;kansas;
+citycountry;gillette;wyoming;
+citycountry;glasgow_mt;montana;
+citycountry;glendive;montana;
+citycountry;grand_canyon_village;arizona;
+citycountry;grand_coulee;washington;
+citycountry;grand_island;nebraska;
+citycountry;grand_juncti;colorado;
+citycountry;grand_junction;colorado;
+citycountry;grangeville;idaho;
+citycountry;great_falls;montana;
+citycountry;guymon;oklahoma;
+citycountry;harrison;arkansas;
+citycountry;havre;montana;
+citycountry;hays;kansas;
+citycountry;helena;montana;
+citycountry;hilt;california;
+citycountry;hobbs;new_mexico;
+citycountry;holbrook;arizona;
+citycountry;hornbrook;california;
+citycountry;hot_springs;arkansas;
+citycountry;houma;louisiana;
+citycountry;houston;texas;
+citycountry;huntsville;texas;
+citycountry;huron;california;
+citycountry;hutchinson;kansas;
+citycountry;idabel;oklahoma;
+citycountry;idaho_falls;idaho;
+citycountry;indio;california;
+citycountry;iowa_city;iowa;
+citycountry;jackpot;nevada;
+citycountry;jackson;wyoming;
+citycountry;jefferson_ci;missouri;
+citycountry;jefferson_city;missouri;
+citycountry;jonesboro;arkansas;
+citycountry;joplin;missouri;
+citycountry;junction;texas;
+citycountry;junction_city;kansas;
+citycountry;junction_cty;kansas;
+citycountry;kalispell;montana;
+citycountry;kansas_ci_ks;kansas;
+citycountry;kansas_ci_mo;missouri;
+citycountry;kansas_city_ks;kansas;
+citycountry;kansas_city_mo;missouri;
+citycountry;kayenta;arizona;
+citycountry;kennewick;washington;
+citycountry;ketchum;idaho;
+citycountry;kingman;arizona;
+citycountry;kirksville;missouri;
+citycountry;klamath_f;oregon;
+citycountry;klamath_falls;oregon;
+citycountry;lafayette;louisiana;
+citycountry;lake_charles;louisiana;
+citycountry;lake_havasu;arizona;
+citycountry;lakeview;oregon;
+citycountry;lamar;colorado;
+citycountry;laramie;wyoming;
+citycountry;laredo;texas;
+citycountry;las_cruces;new_mexico;
+citycountry;las_vegas;nevada;
+citycountry;laurel;montana;
+citycountry;lawton;oklahoma;
+citycountry;lewiston;idaho;
+citycountry;lewistown;montana;
+citycountry;lincoln;nebraska;
+citycountry;little_rock;arkansas;
+citycountry;logan;utah;
+citycountry;longview;washington;
+citycountry;longview_tx;texas;
+citycountry;los_angeles;california;
+citycountry;lubbock;texas;
+citycountry;lufkin;texas;
+citycountry;marion;illinois;
+citycountry;marysville;kansas;
+citycountry;maryville;missouri;
+citycountry;mason_city;iowa;
+citycountry;mcalester;oklahoma;
+citycountry;mcallen;texas;
+citycountry;mccook;nebraska;
+citycountry;medford;oregon;
+citycountry;miles_city;montana;
+citycountry;missoula;montana;
+citycountry;mitchell;south_dakota;
+citycountry;moab;utah;
+citycountry;mobridge;south_dakota;
+citycountry;modesto;california;
+citycountry;mojave;california;
+citycountry;moline;illinois;
+citycountry;monroe;louisiana;
+citycountry;montrose;colorado;
+citycountry;nampa;idaho;
+citycountry;natchitoches;louisiana;
+citycountry;new_orleans;louisiana;
+citycountry;newport;oregon;
+citycountry;nogales;arizona;
+citycountry;norfolk;nebraska;
+citycountry;north_platte;nebraska;
+citycountry;oakdale;california;
+citycountry;oakland;california;
+citycountry;odessa;texas;
+citycountry;ogden;utah;
+citycountry;oklahoma_cit;oklahoma;
+citycountry;oklahoma_city;oklahoma;
+citycountry;olympia;washington;
+citycountry;omaha;nebraska;
+citycountry;omak;washington;
+citycountry;ontario;oregon;
+citycountry;ottumwa;iowa;
+citycountry;oxnard;california;
+citycountry;page;arizona;
+citycountry;pajarito;new_mexico;
+citycountry;pedro;new_mexico;
+citycountry;pendleton;oregon;
+citycountry;peoria;illinois;
+citycountry;phillipsburg;kansas;
+citycountry;phoenix;arizona;
+citycountry;pierre;south_dakota;
+citycountry;pine_bluff;arkansas;
+citycountry;pioche;nevada;
+citycountry;pittsburg;kansas;
+citycountry;pocatello;idaho;
+citycountry;poplar_bluff;missouri;
+citycountry;port_angeles;washington;
+citycountry;port_fourcho;louisiana;
+citycountry;port_fourchon;louisiana;
+citycountry;portland;oregon;
+citycountry;price;utah;
+citycountry;primm;nevada;
+citycountry;provo;utah;
+citycountry;pueblo;colorado;
+citycountry;quincy;illinois;
+citycountry;rangely;colorado;
+citycountry;rapid_city;south_dakota;
+citycountry;raton;new_mexico;
+citycountry;rawlins;wyoming;
+citycountry;redding;california;
+citycountry;reno;nevada;
+citycountry;riverton;wyoming;
+citycountry;rock_springs;wyoming;
+citycountry;rockford;illinois;
+citycountry;rolla;missouri;
+citycountry;roswell;new_mexico;
+citycountry;sacramento;california;
+citycountry;salem;oregon;
+citycountry;salina;utah;
+citycountry;salina_ks;kansas;
+citycountry;salmon;idaho;
+citycountry;salt_lake;utah;
+citycountry;salt_lake_city;utah;
+citycountry;san_angelo;texas;
+citycountry;san_antonio;texas;
+citycountry;san_diego;california;
+citycountry;san_francisc;california;
+citycountry;san_francisco;california;
+citycountry;san_jose;california;
+citycountry;san_rafael;california;
+citycountry;san_simon;arizona;
+citycountry;sandpoint;idaho;
+citycountry;santa_cruz;california;
+citycountry;santa_fe;new_mexico;
+citycountry;santa_maria;california;
+citycountry;scottsbluff;nebraska;
+citycountry;seattle;washington;
+citycountry;sheridan;wyoming;
+citycountry;show_low;arizona;
+citycountry;shreveport;louisiana;
+citycountry;sidney;montana;
+citycountry;sidney_ne;nebraska;
+citycountry;sierra_vista;arizona;
+citycountry;sioux_city;iowa;
+citycountry;sioux_falls;south_dakota;
+citycountry;socorro;new_mexico;
+citycountry;spearfish;south_dakota;
+citycountry;spokane;washington;
+citycountry;springdale;arkansas;
+citycountry;springfie_il;illinois;
+citycountry;springfield;missouri;
+citycountry;springfield_il;illinois;
+citycountry;st_george;utah;
+citycountry;st_joseph;missouri;
+citycountry;st_louis;missouri;
+citycountry;steamboat_sp;colorado;
+citycountry;steamboat_springs;colorado;
+citycountry;sterling;colorado;
+citycountry;stockton;california;
+citycountry;tacoma;washington;
+citycountry;texarkana;texas;
+citycountry;texarkana_ar;arkansas;
+citycountry;the_dalles;oregon;
+citycountry;thompson_f;montana;
+citycountry;thompson_falls;montana;
+citycountry;tonopah;nevada;
+citycountry;topeka;kansas;
+citycountry;truckee;california;
+citycountry;tucson;arizona;
+citycountry;tucumcari;new_mexico;
+citycountry;tulsa;oklahoma;
+citycountry;twin_falls;idaho;
+citycountry;tyler;texas;
+citycountry;ukiah;california;
+citycountry;valentine;nebraska;
+citycountry;van_horn;texas;
+citycountry;vancouver;washington;
+citycountry;vernal;utah;
+citycountry;victoria;texas;
+citycountry;waco;texas;
+citycountry;waterloo;iowa;
+citycountry;watertown;south_dakota;
+citycountry;wenatchee;washington;
+citycountry;wichita;kansas;
+citycountry;wichita_fall;texas;
+citycountry;wichita_falls;texas;
+citycountry;winnemucca;nevada;
+citycountry;winner;south_dakota;
+citycountry;winslow;arizona;
+citycountry;woodward;oklahoma;
+citycountry;yakima;washington;
+citycountry;yankton;south_dakota;
+citycountry;yuma;arizona;
+country;arizona;Arizona;亚利桑那州
+country;arkansas;Arkansas;阿肯色州
+country;california;California;加利福尼亚州
+country;colorado;Colorado;科罗拉多州
+country;idaho;Idaho;爱达荷州
+country;illinois;Illinois;伊利诺伊州
+country;iowa;Iowa;艾奥瓦州
+country;kansas;Kansas;堪萨斯州
+country;louisiana;Louisiana;路易斯安那州
+country;missouri;Missouri;密苏里州
+country;montana;Montana;蒙大拿州
+country;nebraska;Nebraska;内布拉斯加州
+country;nevada;Nevada;内华达州
+country;new_mexico;New Mexico;新墨西哥州
+country;oklahoma;Oklahoma;俄克拉荷马州
+country;oregon;Oregon;俄勒冈州
+country;south_dakota;South Dakota;南达科他州
+country;texas;Texas;得克萨斯州
+country;utah;Utah;犹他州
+country;washington;Washington;华盛顿州
+country;wyoming;Wyoming;怀俄明州
+country;austria;Austria;奥地利
+country;belgium;Belgium;比利时
+country;bulgaria;Bulgaria;保加利亚
+country;croatia;Croatia;克罗地亚
+country;czech;Czech;捷克
+country;denmark;Denmark;丹麦
+country;estonia;Estonia;爱沙尼亚
+country;finland;Finland;芬兰
+country;france;France;法国
+country;germany;Germany;德国
+country;greece;Greece;希腊
+country;hungary;Hungary;匈牙利
+country;iceland;Iceland;冰岛
+country;ireland;Ireland;爱尔兰
+country;italy;Italy;意大利
+country;latvia;Latvia;拉脱维亚
+country;lithuania;Lithuania;立陶宛
+country;luxembourg;Luxembourg;卢森堡
+country;netherlands;Netherlands;荷兰
+country;norway;Norway;挪威
+country;poland;Poland;波兰
+country;portugal;Portugal;葡萄牙
+country;romania;Romania;罗马尼亚
+country;russia;Russia;俄罗斯
+country;slovakia;Slovakia;斯洛伐克
+country;slovenia;Slovenia;斯洛文尼亚
+country;spain;Spain;西班牙
+country;sweden;Sweden;瑞典
+country;switzerland;Switzerland;瑞士
+country;turkey;Turkey;土耳其
+company;18w_trl_svc;18 Wheels;
+company;42p_print;42 Print;
+company;ai_car_pln;AI Automotive;
+company;ai_car_whs;AI Automotive;
+company;ali_car_dlr;Alis Cars;
+company;aml_rail_str;American Lines;
+company;aml_rail_wrk;American Lines;
+company;apa_car_whs;Apade;
+company;aport_abq;ABQ Cargo Center;
+company;aport_cid;Cedar Rapids Airfield;
+company;aport_den;Airport Denver;
+company;aport_dfw;Airport Dallas Fort Worth;
+company;aport_iah;Houston Intercont. Airport;
+company;aport_ict;Wichita Sky Harbor;
+company;aport_lax;Angel City Airport;
+company;aport_lit;Pulaski County Airport;
+company;aport_tul;Tulsa Freight;
+company;aport_ult;Ultimus;
+company;apx_met_scr;Apex Steel;
+company;apx_met_sml;Apex Steel;
+company;apx_met_whs;Apex Steel;
+company;apx_met_wrk;Apex Steel;
+company;aqv_shp_mar;Aqua Vista;
+company;aro_oil_gst;Aron;
+company;asb_gen_pln;Asb Gen Pln;
+company;asu_car_exp;Asuma;
+company;asu_car_pln;Asuma;
+company;ath_trk_dlr;American Truck Haulers;
+company;avs_met_scr;Avalanche Steel;
+company;avs_met_sml;Avalanche Steel;
+company;az_gls_pln;Azure;
+company;bit_rd_grg;Bitumen;
+company;bit_rd_svc;Bitumen;
+company;bit_rd_wrk;Bitumen;
+company;blo_frm_str;Bloomscape;
+company;bm_con_pln;Buildmaster Manufacturing Co.;
+company;bn_farm;Bushnell Farms;
+company;bn_live_auc;Bushnell Farms;
+company;cal_car_pln;Caliber Motors;
+company;cal_farm_alm;Calimondo;
+company;ccw_rd_grg;Central Civil Works;
+company;ch_wd_saw;Chuck & Jack's;
+company;cha_el_mkt;Charged;
+company;chm_che_plns;Chemso Ltd.;
+company;chm_che_plnt;Chemso Ltd.;
+company;cm_brx_pln;Coastline Mining;
+company;cm_min_plnt;Coastline Mining;
+company;cm_min_qry;Coastline Mining;
+company;cm_min_qryp;Coastline Mining;
+company;cm_min_str;Coastline Mining;
+company;dc_car_dlr;Drake Cars;
+company;dg_wd_hrv;Deepgrove;
+company;dg_wd_saw;Deepgrove;
+company;dg_wd_saw1;Deepgrove;
+company;dmc_car_dlr;DeMuro Cars;
+company;dpw_oil_svc;Deep Wells;
+company;dri_oil_gst;Driverse;
+company;dyn_car_pln;Dynamix;
+company;ed_mkt;Eddy's;
+company;eg_che_str;Epro Gas;
+company;ele_epw_sit;Elegrid;
+company;ele_epw_svc;Elegrid;
+company;elm_whs;Elimax;
+company;elv_el_pln;Electravolt Industries;
+company;ent_whs;Enterpriser;
+company;equ_whs;Equos Power Transport;
+company;evg_frm;Evergreen;
+company;fb_farm_mkt;Farmer's Barn;
+company;fb_farm_pln;Farmer's Barn;
+company;ffe_frm_dlr;Field Force Equipment;
+company;flv_food_pln;Flavorfair;
+company;flv_food_str;Flavorfair;
+company;frd_epw_sit;Faraday;
+company;frd_epw_svc;Faraday;
+company;ftf_food_pln;Fish Tail Food;
+company;fus_oil_gst;Fusion;
+company;gal_oil_gst;Gallon Oil;
+company;gal_oil_ref;Gallon Oil;
+company;gal_oil_sit;Gallon Oil;
+company;gal_oil_str;Gallon Oil;
+company;gal_oil_str1;Gallon Oil;
+company;gal_oil_svc;Gallon Oil;
+company;gal_oil_well;Gallon Oil;
+company;garc_train;GARC;
+company;gas_che_str;Gastream;
+company;gld_frm;Golden Meadows;
+company;gld_frm_grg;Golden Meadows;
+company;gm_chs_plnt;Global Mills;
+company;gm_food_plnt;Global Mills;
+company;gm_food_str;Global Mills;
+company;gol_trk_pln;Goliath;
+company;gp_farm;Grand Pastures;
+company;gp_live_auc;Grand Pastures;
+company;gpw_rd_grg;GPW;
+company;grp_oil_gst;GreenPetrol;
+company;gss_air_svc;Global Sky Services;
+company;hau_oil_gst;Haulett;
+company;hf_wd_pln;Heartwood Furniture;
+company;hms_con_svc;HMS Machinery;
+company;jns_rail_str;Johnson and Smith;
+company;kw_trk_dlr;Kenworth;
+company;lsf_crg_fwd;Lonestar Forwarding;
+company;lum_car_dlr;Lumen auto;
+company;mcc_frm_pln;McClane;
+company;mon_farm;Mon Coeur;
+company;mon_food_pln;Mon Coeur;
+company;mr_cot_pln;Mary's Cotton;
+company;mwm_wst_whs;MWM;
+company;naf_oil_gst;NAF;
+company;nls_rd_grg;Nielsen Roads;
+company;nls_rd_svc;Nielsen Roads;
+company;nls_rd_wrk;Nielsen Roads;
+company;nmq_min_pln1;NAMIQ;
+company;nmq_min_plnt;NAMIQ;
+company;nmq_min_qry;NAMIQ;
+company;nmq_min_qrys;NAMIQ;
+company;nmq_min_str;NAMIQ;
+company;nmq_min_svc;NAMIQ;
+company;oak_port;Oakland Shippers;
+company;oh_con_hom;Olthon Homes;
+company;out_car_pln;Outrider;
+company;pcp_car_whs;Precision Car Parts;
+company;pet_oil_well;Petrolucent;
+company;pho_oil_gst;Phoenix;
+company;pic_mkt;Pickit;
+company;pio_car_dlr;Pioneer;
+company;pnp_wd_pln;Page & Price Paper;
+company;pns_con_grg;Plaster & Sons;
+company;pns_con_sit;Plaster & Sons;
+company;pns_con_sit1;Plaster & Sons;
+company;pns_con_sit2;Plaster & Sons;
+company;pns_con_sit3;Plaster & Sons;
+company;pns_con_whs;Plaster & Sons;
+company;port_bea;Beaumont Freight Terminal;
+company;port_bro;Brownsville Port;
+company;port_cor;Corpus Christi Cargo Terminal;
+company;port_gal;Galveston Port;
+company;port_hou;Houston Cargo Terminal;
+company;port_la;LA Seaport;
+company;port_no;Creole Bay Port;
+company;pt_trk_dlr;Peterbilt;
+company;re_train;Rail Export;
+company;rp_port;Rock Port;
+company;sb_whs;Starbridge;
+company;sc_frm;Sunshine Crops;
+company;sc_frm_grg;Sunshine Crops;
+company;sf_port;Port of SF;
+company;sg_whs;SellGoods;
+company;sh_shp_mar;Sea Horizon;
+company;sh_shp_plnt;Sea Horizon;
+company;sht_mkt;Shop Town;
+company;sil_met_pln;Silverline Corp.;
+company;st_met_whs;Steeler;
+company;st_met_wrk;Steeler;
+company;stc_car_pln;Steelion Customs;
+company;swb_sug_plnt;Sweetbeets;
+company;syn_che_plne;Syntetico;
+company;syn_che_plnt;Syntetico;
+company;syn_che_str;Syntetico;
+company;tay_con_sit;Taylor Construction Group;
+company;tay_con_sit2;Taylor Construction Group;
+company;tch_el_pln;Technoma;
+company;ter_met_shp;Tera;
+company;tid_mkt;Tidbit;
+company;trs_whs;Terrastore;
+company;usb_food_pln;US Beverages & Bottling;
+company;ven_whs;Venture;
+company;vor_oil_gst;Vortex;
+company;vor_oil_ref;Vortex;
+company;vor_oil_sit;Vortex;
+company;vor_oil_str;Vortex;
+company;vor_oil_str1;Vortex;
+company;vp_epw_pln;Vitas Power;
+company;vp_epw_sit;Vitas Power;
+company;wal_mkt;Wallbert;
+company;wan_car_dlr;Wanderlust;
+company;wld_frm_str;Waldens;
+company;wp_oil_gst;WP;
+company;ws_trk_dlr;Western Star;
+company;xtm_con_svc;X-Tech Machinery;

@@ -183,9 +183,8 @@ namespace TS_SE_Tool
 
                 ProgSettingsV.ProgramVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
 
-                //Upper bound is the highest savefile version the tool knows about.
-                //Any newer version is no longer blocked: it is opened and every
-                //unknown attribute/block is carried over untouched (OriginalBlockMerge).
+                // Upper bound is the highest savefile version the tool knows about; newer saves are
+                // still opened and their unknown attributes/blocks carried over untouched.
                 SupportedSavefileVersionETS2 = new int[] { 105, 105 }; //Supported save version
                 SupportedGameVersionETS2 = "1.62.x - 1.62.x"; //Last game version Tested on
                 //SupportedSavefileVersionATS;

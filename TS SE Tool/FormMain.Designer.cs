@@ -120,6 +120,19 @@ namespace TS_SE_Tool
             this.labelUserCompanyVisitedCitiesDelimetry = new System.Windows.Forms.Label();
             this.labelUserCompanyVisitedCitiesCurrent = new System.Windows.Forms.Label();
             this.labelUserCompanyVisitedCities = new System.Windows.Forms.Label();
+            this.tabPageViewpoints = new System.Windows.Forms.TabPage();
+            this.tableLayoutPanelCompanyBottomDataViewpoints = new System.Windows.Forms.TableLayoutPanel();
+            this.listBoxViewpoints = new System.Windows.Forms.ListBox();
+            this.tableLayoutPanelViewpoints = new System.Windows.Forms.TableLayoutPanel();
+            this.buttonUserCompanyViewpointsUnlock = new System.Windows.Forms.Button();
+            this.buttonUserCompanyViewpointsCancel = new System.Windows.Forms.Button();
+            this.buttonUserCompanyViewpointsSelectAll = new System.Windows.Forms.Button();
+            this.buttonUserCompanyViewpointsUnSelectAll = new System.Windows.Forms.Button();
+            this.panelViewpoints = new System.Windows.Forms.Panel();
+            this.labelUserCompanyViewpointsTotal = new System.Windows.Forms.Label();
+            this.labelUserCompanyViewpointsDelimetry = new System.Windows.Forms.Label();
+            this.labelUserCompanyViewpointsCurrent = new System.Windows.Forms.Label();
+            this.labelUserCompanyViewpoints = new System.Windows.Forms.Label();
             this.tabPageTruck = new System.Windows.Forms.TabPage();
             this.tableLayoutPanel9 = new System.Windows.Forms.TableLayoutPanel();
             this.groupBoxUserTruckTruck = new System.Windows.Forms.GroupBox();
@@ -270,6 +283,10 @@ namespace TS_SE_Tool
             this.tableLayoutPanelCompanyBottomDataVisitedCities.SuspendLayout();
             this.tableLayoutPanel5.SuspendLayout();
             this.panelVisitedCities.SuspendLayout();
+            this.tabPageViewpoints.SuspendLayout();
+            this.tableLayoutPanelCompanyBottomDataViewpoints.SuspendLayout();
+            this.tableLayoutPanelViewpoints.SuspendLayout();
+            this.panelViewpoints.SuspendLayout();
             this.tabPageTruck.SuspendLayout();
             this.tableLayoutPanel9.SuspendLayout();
             this.groupBoxUserTruckTruck.SuspendLayout();
@@ -858,6 +875,7 @@ namespace TS_SE_Tool
             // 
             this.tabControlCompanyBottomData.Controls.Add(this.tabPageGarages);
             this.tabControlCompanyBottomData.Controls.Add(this.tabPageDrivers);
+            this.tabControlCompanyBottomData.Controls.Add(this.tabPageViewpoints);
             this.tabControlCompanyBottomData.Controls.Add(this.tabPageVisitedCities);
             this.tabControlCompanyBottomData.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabControlCompanyBottomData.Location = new System.Drawing.Point(3, 103);
@@ -1384,6 +1402,173 @@ namespace TS_SE_Tool
             this.labelUserCompanyVisitedCities.Size = new System.Drawing.Size(65, 13);
             this.labelUserCompanyVisitedCities.TabIndex = 20;
             this.labelUserCompanyVisitedCities.Text = "Visited cities";
+            // 
+            // tabPageViewpoints
+            // 
+            this.tabPageViewpoints.Controls.Add(this.tableLayoutPanelCompanyBottomDataViewpoints);
+            this.tabPageViewpoints.Location = new System.Drawing.Point(4, 22);
+            this.tabPageViewpoints.Name = "tabPageViewpoints";
+            this.tabPageViewpoints.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPageViewpoints.Size = new System.Drawing.Size(550, 399);
+            this.tabPageViewpoints.TabIndex = 2;
+            this.tabPageViewpoints.Text = "Viewpoints";
+            this.tabPageViewpoints.UseVisualStyleBackColor = true;
+            // 
+            // tableLayoutPanelCompanyBottomDataViewpoints
+            // 
+            this.tableLayoutPanelCompanyBottomDataViewpoints.ColumnCount = 1;
+            this.tableLayoutPanelCompanyBottomDataViewpoints.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanelCompanyBottomDataViewpoints.Controls.Add(this.listBoxViewpoints, 0, 1);
+            this.tableLayoutPanelCompanyBottomDataViewpoints.Controls.Add(this.tableLayoutPanelViewpoints, 0, 2);
+            this.tableLayoutPanelCompanyBottomDataViewpoints.Controls.Add(this.panelViewpoints, 0, 0);
+            this.tableLayoutPanelCompanyBottomDataViewpoints.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanelCompanyBottomDataViewpoints.Location = new System.Drawing.Point(3, 3);
+            this.tableLayoutPanelCompanyBottomDataViewpoints.Margin = new System.Windows.Forms.Padding(0);
+            this.tableLayoutPanelCompanyBottomDataViewpoints.Name = "tableLayoutPanelCompanyBottomDataViewpoints";
+            this.tableLayoutPanelCompanyBottomDataViewpoints.RowCount = 3;
+            this.tableLayoutPanelCompanyBottomDataViewpoints.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
+            this.tableLayoutPanelCompanyBottomDataViewpoints.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanelCompanyBottomDataViewpoints.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 72F));
+            this.tableLayoutPanelCompanyBottomDataViewpoints.Size = new System.Drawing.Size(544, 393);
+            this.tableLayoutPanelCompanyBottomDataViewpoints.TabIndex = 31;
+            // 
+            // listBoxViewpoints
+            // 
+            this.listBoxViewpoints.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.listBoxViewpoints.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawVariable;
+            this.listBoxViewpoints.Font = new System.Drawing.Font("Microsoft Sans Serif", 2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.listBoxViewpoints.FormattingEnabled = true;
+            this.listBoxViewpoints.ItemHeight = 4;
+            this.listBoxViewpoints.Location = new System.Drawing.Point(3, 43);
+            this.listBoxViewpoints.Name = "listBoxViewpoints";
+            this.listBoxViewpoints.SelectionMode = System.Windows.Forms.SelectionMode.MultiSimple;
+            this.listBoxViewpoints.Size = new System.Drawing.Size(538, 275);
+            this.listBoxViewpoints.TabIndex = 19;
+            this.listBoxViewpoints.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.listBoxViewpoints_DrawItem);
+            this.listBoxViewpoints.MeasureItem += new System.Windows.Forms.MeasureItemEventHandler(this.listBoxViewpoints_MeasureItem);
+            // 
+            // tableLayoutPanelViewpoints
+            // 
+            this.tableLayoutPanelViewpoints.ColumnCount = 3;
+            this.tableLayoutPanelViewpoints.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanelViewpoints.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanelViewpoints.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 90F));
+            this.tableLayoutPanelViewpoints.Controls.Add(this.buttonUserCompanyViewpointsUnlock, 0, 0);
+            this.tableLayoutPanelViewpoints.Controls.Add(this.buttonUserCompanyViewpointsCancel, 1, 0);
+            this.tableLayoutPanelViewpoints.Controls.Add(this.buttonUserCompanyViewpointsSelectAll, 2, 0);
+            this.tableLayoutPanelViewpoints.Controls.Add(this.buttonUserCompanyViewpointsUnSelectAll, 2, 1);
+            this.tableLayoutPanelViewpoints.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanelViewpoints.Location = new System.Drawing.Point(0, 321);
+            this.tableLayoutPanelViewpoints.Margin = new System.Windows.Forms.Padding(0);
+            this.tableLayoutPanelViewpoints.Name = "tableLayoutPanelViewpoints";
+            this.tableLayoutPanelViewpoints.RowCount = 2;
+            this.tableLayoutPanelViewpoints.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanelViewpoints.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanelViewpoints.Size = new System.Drawing.Size(544, 72);
+            this.tableLayoutPanelViewpoints.TabIndex = 21;
+            // 
+            // buttonUserCompanyViewpointsUnlock
+            // 
+            this.buttonUserCompanyViewpointsUnlock.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.buttonUserCompanyViewpointsUnlock.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonUserCompanyViewpointsUnlock.Location = new System.Drawing.Point(3, 3);
+            this.buttonUserCompanyViewpointsUnlock.Name = "buttonUserCompanyViewpointsUnlock";
+            this.tableLayoutPanelViewpoints.SetRowSpan(this.buttonUserCompanyViewpointsUnlock, 2);
+            this.buttonUserCompanyViewpointsUnlock.Size = new System.Drawing.Size(221, 66);
+            this.buttonUserCompanyViewpointsUnlock.TabIndex = 26;
+            this.buttonUserCompanyViewpointsUnlock.Text = "Unlock";
+            this.buttonUserCompanyViewpointsUnlock.UseVisualStyleBackColor = true;
+            this.buttonUserCompanyViewpointsUnlock.Click += new System.EventHandler(this.buttonViewpointsUnlock_Click);
+            // 
+            // buttonUserCompanyViewpointsCancel
+            // 
+            this.buttonUserCompanyViewpointsCancel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.buttonUserCompanyViewpointsCancel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonUserCompanyViewpointsCancel.Location = new System.Drawing.Point(230, 3);
+            this.buttonUserCompanyViewpointsCancel.Name = "buttonUserCompanyViewpointsCancel";
+            this.tableLayoutPanelViewpoints.SetRowSpan(this.buttonUserCompanyViewpointsCancel, 2);
+            this.buttonUserCompanyViewpointsCancel.Size = new System.Drawing.Size(221, 66);
+            this.buttonUserCompanyViewpointsCancel.TabIndex = 27;
+            this.buttonUserCompanyViewpointsCancel.Text = "Cancel unlock";
+            this.buttonUserCompanyViewpointsCancel.UseVisualStyleBackColor = true;
+            this.buttonUserCompanyViewpointsCancel.Click += new System.EventHandler(this.buttonViewpointsCancel_Click);
+            // 
+            // buttonUserCompanyViewpointsSelectAll
+            // 
+            this.buttonUserCompanyViewpointsSelectAll.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.buttonUserCompanyViewpointsSelectAll.Location = new System.Drawing.Point(457, 3);
+            this.buttonUserCompanyViewpointsSelectAll.Name = "buttonUserCompanyViewpointsSelectAll";
+            this.buttonUserCompanyViewpointsSelectAll.Size = new System.Drawing.Size(84, 30);
+            this.buttonUserCompanyViewpointsSelectAll.TabIndex = 28;
+            this.buttonUserCompanyViewpointsSelectAll.Text = "Select All";
+            this.buttonUserCompanyViewpointsSelectAll.UseVisualStyleBackColor = true;
+            this.buttonUserCompanyViewpointsSelectAll.Click += new System.EventHandler(this.buttonUserCompanyViewpointsSelectAll_Click);
+            // 
+            // buttonUserCompanyViewpointsUnSelectAll
+            // 
+            this.buttonUserCompanyViewpointsUnSelectAll.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.buttonUserCompanyViewpointsUnSelectAll.Location = new System.Drawing.Point(457, 39);
+            this.buttonUserCompanyViewpointsUnSelectAll.Name = "buttonUserCompanyViewpointsUnSelectAll";
+            this.buttonUserCompanyViewpointsUnSelectAll.Size = new System.Drawing.Size(84, 30);
+            this.buttonUserCompanyViewpointsUnSelectAll.TabIndex = 29;
+            this.buttonUserCompanyViewpointsUnSelectAll.Text = "Unselect All";
+            this.buttonUserCompanyViewpointsUnSelectAll.UseVisualStyleBackColor = true;
+            this.buttonUserCompanyViewpointsUnSelectAll.Click += new System.EventHandler(this.buttonUserCompanyViewpointsUnSelectAll_Click);
+            // 
+            // panelViewpoints
+            // 
+            this.panelViewpoints.Controls.Add(this.labelUserCompanyViewpointsTotal);
+            this.panelViewpoints.Controls.Add(this.labelUserCompanyViewpointsDelimetry);
+            this.panelViewpoints.Controls.Add(this.labelUserCompanyViewpointsCurrent);
+            this.panelViewpoints.Controls.Add(this.labelUserCompanyViewpoints);
+            this.panelViewpoints.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelViewpoints.Location = new System.Drawing.Point(0, 0);
+            this.panelViewpoints.Margin = new System.Windows.Forms.Padding(0);
+            this.panelViewpoints.Name = "panelViewpoints";
+            this.panelViewpoints.Size = new System.Drawing.Size(544, 40);
+            this.panelViewpoints.TabIndex = 24;
+            // 
+            // labelUserCompanyViewpointsTotal
+            // 
+            this.labelUserCompanyViewpointsTotal.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.labelUserCompanyViewpointsTotal.AutoSize = true;
+            this.labelUserCompanyViewpointsTotal.Location = new System.Drawing.Point(506, 14);
+            this.labelUserCompanyViewpointsTotal.Name = "labelUserCompanyViewpointsTotal";
+            this.labelUserCompanyViewpointsTotal.Size = new System.Drawing.Size(25, 13);
+            this.labelUserCompanyViewpointsTotal.TabIndex = 23;
+            this.labelUserCompanyViewpointsTotal.Text = "000";
+            this.labelUserCompanyViewpointsTotal.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // labelUserCompanyViewpointsDelimetry
+            // 
+            this.labelUserCompanyViewpointsDelimetry.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.labelUserCompanyViewpointsDelimetry.AutoSize = true;
+            this.labelUserCompanyViewpointsDelimetry.Location = new System.Drawing.Point(491, 14);
+            this.labelUserCompanyViewpointsDelimetry.Name = "labelUserCompanyViewpointsDelimetry";
+            this.labelUserCompanyViewpointsDelimetry.Size = new System.Drawing.Size(9, 13);
+            this.labelUserCompanyViewpointsDelimetry.TabIndex = 22;
+            this.labelUserCompanyViewpointsDelimetry.Text = "|";
+            // 
+            // labelUserCompanyViewpointsCurrent
+            // 
+            this.labelUserCompanyViewpointsCurrent.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.labelUserCompanyViewpointsCurrent.Location = new System.Drawing.Point(460, 14);
+            this.labelUserCompanyViewpointsCurrent.Name = "labelUserCompanyViewpointsCurrent";
+            this.labelUserCompanyViewpointsCurrent.Size = new System.Drawing.Size(25, 13);
+            this.labelUserCompanyViewpointsCurrent.TabIndex = 21;
+            this.labelUserCompanyViewpointsCurrent.Text = "000";
+            this.labelUserCompanyViewpointsCurrent.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // labelUserCompanyViewpoints
+            // 
+            this.labelUserCompanyViewpoints.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.labelUserCompanyViewpoints.AutoSize = true;
+            this.labelUserCompanyViewpoints.Location = new System.Drawing.Point(3, 14);
+            this.labelUserCompanyViewpoints.Name = "labelUserCompanyViewpoints";
+            this.labelUserCompanyViewpoints.Size = new System.Drawing.Size(65, 13);
+            this.labelUserCompanyViewpoints.TabIndex = 20;
+            this.labelUserCompanyViewpoints.Text = "Viewpoints";
             // 
             // tabPageTruck
             // 
@@ -2970,6 +3155,11 @@ namespace TS_SE_Tool
             this.tableLayoutPanel5.ResumeLayout(false);
             this.panelVisitedCities.ResumeLayout(false);
             this.panelVisitedCities.PerformLayout();
+            this.tabPageViewpoints.ResumeLayout(false);
+            this.tableLayoutPanelCompanyBottomDataViewpoints.ResumeLayout(false);
+            this.tableLayoutPanelViewpoints.ResumeLayout(false);
+            this.panelViewpoints.ResumeLayout(false);
+            this.panelViewpoints.PerformLayout();
             this.tabPageTruck.ResumeLayout(false);
             this.tableLayoutPanel9.ResumeLayout(false);
             this.groupBoxUserTruckTruck.ResumeLayout(false);
@@ -3073,6 +3263,19 @@ namespace TS_SE_Tool
         private System.Windows.Forms.Label labelPlayerLevelName;
         private System.Windows.Forms.Label labelUserCompanyVisitedCities;
         private System.Windows.Forms.ListBox listBoxVisitedCities;
+        private System.Windows.Forms.TabPage tabPageViewpoints;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanelCompanyBottomDataViewpoints;
+        private System.Windows.Forms.ListBox listBoxViewpoints;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanelViewpoints;
+        private System.Windows.Forms.Button buttonUserCompanyViewpointsUnlock;
+        private System.Windows.Forms.Button buttonUserCompanyViewpointsCancel;
+        private System.Windows.Forms.Button buttonUserCompanyViewpointsSelectAll;
+        private System.Windows.Forms.Button buttonUserCompanyViewpointsUnSelectAll;
+        private System.Windows.Forms.Panel panelViewpoints;
+        private System.Windows.Forms.Label labelUserCompanyViewpointsTotal;
+        private System.Windows.Forms.Label labelUserCompanyViewpointsDelimetry;
+        private System.Windows.Forms.Label labelUserCompanyViewpointsCurrent;
+        private System.Windows.Forms.Label labelUserCompanyViewpoints;
         private System.Windows.Forms.Label labelUserCompanyGarages;
         private System.Windows.Forms.ListBox listBoxGarages;
         private System.Windows.Forms.ToolTip toolTipMain;

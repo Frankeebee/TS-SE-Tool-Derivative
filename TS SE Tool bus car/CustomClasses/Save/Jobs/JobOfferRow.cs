@@ -29,8 +29,8 @@ namespace TS_SE_Tool.Save.Jobs
         /// <summary>Per-leg road distance in km, same length as <see cref="Targets"/>.</summary>
         internal List<long> LegsKm = new List<long>();
 
-        // [fix] long (not int): savefile scalars are arbitrary-precision (SaveNumber); players
-        //       can hand-edit absurd distances/times the game still reads. int would overflow.
+        // long, not int: savefile scalars are arbitrary-precision (SaveNumber) and hand-edited
+        // values can exceed int.
         internal long TotalKm;
         internal long TotalDrivingMinutes;
         internal long TotalFerryMinutes;

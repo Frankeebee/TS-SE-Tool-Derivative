@@ -1,0 +1,882 @@
+﻿[Default]
+a_coruna;A Coruña
+aalborg;Aalborg
+aarhus;Aarhus
+aberdeen;Aberdeen
+aberystwyth;Aberystwyth
+ajaccio;Ajaccio
+akranes;Akranes
+akureyri;Akureyri
+alajarvi;Alajärvi
+alamogordo;Alamogordo
+albacete;Albacete
+alban;Saint-Alban-du-Rhône
+albuquerque;Albuquerque
+alexandroup;Alexandroupoli
+algeciras;Algeciras
+almaraz;Almaraz
+almeria;Almería
+amsterdam;Amsterdam
+ancona;Ancona
+andorra;Andorra la Vella
+antwerp;Antwerp
+arad;Arad
+are;Åre
+arnhem;Arnhem
+artesia;Artesia
+astoria;Astoria
+augustow;Augustów
+aurach;Aurach
+bacau;Bacău
+badajoz;Badajoz
+bado;Bad Oeynhausen
+bailen;Bailén
+bakersfield;Bakersfield
+balti;Bălţi
+balvi;Balvi
+barcelona;Barcelona
+bari;Bari
+barstow;Barstow
+basel;Basel
+bastia;Bastia
+bayonne;Bayonne
+beja;Beja
+belda;Bełda
+belfast;Belfast
+bend;Bend
+beograd;Belgrade
+bergen;Bergen
+berlin;Berlin
+bern;Bern
+bialystok;Białystok
+bilbao;Bilbao
+birmingham;Birmingham
+birsay;Birsay
+bitola;Bitola
+blonduos;Blönduós
+bobolice;Bobolice
+bologna;Bologna
+bolungarvik;Bolungarvík
+bonifacio;Bonifacio
+bonn;Bonn
+bordeaux;Bordeaux
+borgarnes;Borgarnes
+bourges;Bourges
+brasov;Brașov
+bratislava;Bratislava
+bremen;Bremen
+bremerhaven;Bremerhaven
+brest;Brest
+brno;Brno
+broadford;Broadford
+brussel;Brussels
+bucuresti;Bucureşti
+budapest;Budapest
+burg;Burg auf Fehmarn
+burgas;Burgas
+burgos;Burgos
+burns;Burns
+busko;Busko Zdrój
+bydgoszcz;Bydgoszcz
+bystrica;Banská Bystrica
+cagliari;Cagliari
+cairnryan;Cairnryan
+calais;Calais
+calarasi;Călărași
+calvi;Calvi
+cambridge;Cambridge
+camp_verde;Camp Verde
+canfranc;Canfranc-Estación
+canterbury;Canterbury
+cardiff;Cardiff
+carlisle;Carlisle
+carlsbad;Carlsbad
+carlsbad_nm;Carlsbad (NM)
+carson_city;Carson City
+cassino;Cassino
+catania;Catania
+catanzaro;Catanzaro
+cernavoda;Cernavodă
+chelmsford;Chelmsford
+chisinau;Chişinău
+cieszyn;Cieszyn
+ciudad_real;Ciudad Real
+civaux;Civaux
+clermont;Clermont-Ferrand
+clifton;Clifton
+clovis;Clovis
+cluj;Cluj-Napoca
+cluj_napoca;Cluj-Napoca
+coimbra;Coimbra
+constanta;Constanţa
+coos_bay;Coos Bay
+cordoba;Córdoba
+corticadas;Cortiçadas de Lavre
+craiova;Craiova
+croydon;Croydon
+czluchow;Człuchów
+daugavpils;Daugavpils
+debrecen;Debrecen
+dijon;Dijon
+dombas;Dombås
+donostia;San Sebastián
+dortmund;Dortmund
+douglas;Douglas
+dover;Dover
+drammen;Drammen
+dresden;Dresden
+dublin;Dublin
+duisburg;Duisburg
+dumfries;Dumfries
+dusseldorf;Düsseldorf
+dziwnowek;Dziwnówek
+edinburgh;Edinburgh
+edirne;Edirne
+ehrenberg;Ehrenberg
+eindhoven;Eindhoven
+el_centro;El Centro
+el_ejido;El Ejido
+elblag;Elbląg
+elk;Ełk
+elko;Elko
+ely;Ely
+erfurt;Erfurt
+esbjerg;Esbjerg
+eugene;Eugene
+eureka;Eureka
+evie;Evie
+evora;Evora
+farmington;Farmington
+faro;Faro
+felixstowe;Felixstowe
+firenze;Firenze
+fishguard;Fishguard
+flagstaff;Flagstaff
+flensburg;Flensburg
+folkestone;Folkestone
+forst;Forst
+frankfurt;Frankfurt am Main
+fraserburgh;Fraserburgh
+frederikshv;Frederikshavn
+fresno;Fresno
+ftwilliam;Fort William
+furth;Fürth
+g_canyon_vlg;Grand Canyon Village
+galati;Galați
+gallup;Gallup
+galway;Galway
+gavle;Gävle
+gdansk;Gdańsk
+gdynia;Gdynia
+gedser;Gedser
+geisel;Geiselwind
+geneve;Genève
+genova;Genova
+gijon;Gijón
+glasgow;Glasgow
+golfech;Golfech
+gorzow;Geiselwind
+goteborg;Göteborg
+granada;Granada
+graz;Graz
+grimsby;Grimsby
+groedig;Grödig
+groningen;Groningen
+grudziadz;Grudziądz
+grumantbyen;Grumantbyen
+guarda;Guarda
+gusev;Gusev
+gyor;Győr
+hainburg;Hainburg an der Donau
+halle;Halle
+hamar;Hamar
+hamburg;Hamburg
+hammerfest;Hammerfest
+hannover;Hannover
+haparanda;Haparanda
+hawes;Hawes
+heilbronn;Heilbronn
+helsingborg;Helsingborg
+helsinki;Helsinki
+herning;Herning
+hilt;Hilt
+hiorthhamn;Hiorthhamn
+hirtshals;Hirtshals
+hobbs;Hobbs
+hofn;Höfn í Hornafirði
+holbrook;Holbrook
+holmavik;Hólmavík
+holstebro;Holstebro
+holyhead;Holyhead
+honningsvag;Honningsvåg
+hornbrook;Hornbrook
+huelva;Huelva
+huesca;Huesca
+hull;Hull
+hunedoara;Hunedoara
+huron;Huron
+iasi;Iași
+ilowa;Iłowa
+ilza;Iłża
+innsbruck;Innsbruck
+inverness;Inverness
+ioannina;Ioannina
+irun;Irun
+isafjordur;Ísafjörður
+istanbul;İstanbul
+ivalo;Ivalo
+jaca;Jaca
+jackpot;Jackpot
+jekabpils;Jēkabpils
+joensuu;Joensuu
+jonkoping;Jönköping
+jonquera;La Jonquera
+jyvaskyla;Jyväskylä
+kaliningrad;Kaliningrad
+kalix;Kalix
+kalmar;Kalmar
+kandalaksha;Kandalaksha
+kapellskar;Kapellskär
+karlovo;Karlovo
+karlskrona;Karlskrona
+karlstad;Karlstad
+karsamaki;Kärsämäki
+kassel;Kassel
+katowice;Katowice
+kaunas;Kaunas
+kavala;Kavala
+kayenta;Kayenta
+keflavik;Keflavík
+kemi;Kemi
+kemijarvi;Kemijärvi
+kiel;Kiel
+kielce;Kielce
+kingman;Kingman
+kirkenes;Kirkenes
+kirkwall;Kirkwall
+kittila;Kittilä
+klagenfurt;Klagenfurt am Wörthersee
+klaipeda;Klaipėda
+klaksvik;Klaksvík
+klamath_f;Klamath Falls
+kobenhavn;København
+koblenz;Koblenz
+kokkola;Kokkola
+kolding;Kolding
+kolka;Kolka
+koln;Köln
+kosice;Košice
+koszalin;Koszalin
+kotka;Kotka
+kouvola;Kouvola
+kozloduy;Kozloduy
+krafla;Krafla
+kragujevac;Kragujevac
+krakow;Kraków
+kristiansand;Kristiansand
+kristianstad;Kristianstad
+kristiinank;Kristiinankaupunki
+krosno;Krosno
+kunda;Kunda
+kuopio;Kuopio
+lacq;Lacq
+lahti;Lahti
+lakeview;Lakeview
+larnaka;Larnaka
+larne;Larne
+larochelle;La Rochelle
+las_cruces;Las Cruces
+las_vegas;Las Vegas
+laurent;Saint-Laurent
+lefkosia;Nicosia
+lehavre;Le Havre
+leipzig;Leipzig
+lellinge;Lellinge
+lemans;Le Mans
+lemesos;Lemesos
+leon;León
+leskovac;Leskovac
+liege;Liège
+liepaja;Liepāja
+lile_rousse;L'Île-Rousse
+lille;Lille
+lillehammer;Lillehammer
+limerick;Limerick
+limoges;Limoges
+linkoping;Linköping
+linz;Linz
+lisboa;Lisbon
+lisburn;Lisburn
+liverpool;Liverpool
+livorno;Livorno
+ljubljana;Ljubljana
+ljugarn;Ljugarn
+lleida;Lleida
+lodz;Łódź
+london;London
+londonderry;Londonderry
+longyearbyem;Longyearbyen
+longyearbyen;Longyearbyen
+los_angeles;Los Angeles
+loviisa;Loviisa
+lublin;Lublin
+luga;Luga
+luxembourg;Luxembourg
+lyon;Lyon
+madrid;Madrid
+magdeburg;Magdeburg
+mainz;Mainz
+malaga;Málaga
+malmo;Malmö
+manchester;Manchester
+mangalia;Mangalia
+mannheim;Mannheim
+manresa;Manresa
+maribor;Maribor
+mariehamn;Mariehamn
+marseille;Marseille
+mazeikiai;Mažeikiai
+medford;Medford
+mengibar;Mengíbar
+messina;Messina
+metz;Metz
+miedzyzdroje;Międzyzdroje
+mikkeli;Mikkeli
+milano;Milano
+mlada;Mladá Boleslav
+moerdijk;Moerdijk
+montana;Montana
+montpellier;Montpellier
+mragowo;Mrągowo
+mukacheve;Mukachevo
+munchen;München
+murcia;Murcia
+murmansk;Murmansk
+naantali;Naantali
+nantes;Nantes
+napoli;Napoli
+narbonne;Narbonne
+narva;Narva
+navia;Navia
+newcastle;Newcastle-upon-Tyne
+newport;Newport
+nice;Nice
+nikel;Nikel
+nis;Niš
+nogales;Nogales
+novisad;Novi Sad
+nowogard;Nowogard
+nurnberg;Nürnberg
+nynashamn;Nynäshamn
+o_barco;O Barco
+oakdale;Oakdale
+oakland;Oakland
+oban;Oban
+oberhausen;Oberhausen
+obsteig;Obsteig
+odense;Odense
+ohrid;Ohrid
+olbia;Olbia
+olhao;Olhão
+olkiluoto;Olkiluoto
+olomouc;Olomouc
+olsztyn;Olsztyn
+olszyna;Olszyna
+ontario;Ontario
+opole;Opole
+oppdal;Oppdal
+oradea;Oradea
+orebro;Örebro
+orkanger;Orkanger
+orleans;Orléans
+ornskoldsvik;Örnsköldsvik
+osijek;Osijek
+oslo;Oslo
+osnabruck;Osnabrück
+ostersund;Östersund
+ostrava;Ostrava
+ostroleka;Ostrołęka
+ostrowm;Ostrołęka
+otta;Otta
+oulu;Oulu
+oxnard;Oxnard
+padborg;Padborg
+pafos;Pafos
+page;Page
+paldiski;Paldiski
+palermo;Palermo
+paluel;Paluel
+pamplona;Pamplona
+panevezys;Panevėžys
+paris;Paris
+parma;Parma
+parnu;Pärnu
+pau;Pau
+pecs;Pécs
+pendleton;Pendleton
+pernik;Pernik
+perpignan;Perpignan
+perth;Perth
+pescara;Pescara
+petersburg;Saint Petersburg
+phoenix;Phoenix
+piatra;Perth
+pila;Piła
+pioche;Pioche
+pirdop;Pirdop
+pitesti;Pitești
+pleven;Pleven
+ploce;Ploče
+plock;Płock
+plovdiv;Plovdiv
+plymouth;Plymouth
+ponte_de_sor;Ponte de Sor
+pori;Pori
+port_sagunt;Port de Sagunt
+porthmadog;Porthmadog
+portland;Portland
+porto;Porto
+porto_vecchi;Porto-Vecchio
+portree;Portree
+portsmouth;Portsmouth
+poznan;Poznań
+prague;Praha
+prilep;Prilep
+primm;Primm
+przemysl;Przemyśl
+pskov;Pskov
+ptolemaida;Ptolemaida
+puertollano;Puertollano
+radom;Radom
+ramsey;Ramsey
+raton;Raton
+redding;Redding
+reims;Reims
+rennes;Rennes
+reno;Reno
+resita;Reșița
+reutte;Reutte
+reydar;Reyðarfjörður
+reykjavik;Reykjavík
+rezekne;Rēzekne
+riga;Rīga
+rijeka;Rijeka
+roadworks_a7;A7 Roadworks
+roma;Roma
+ronne;Rønne
+roscoff;Roscoff
+rostock;Rostock
+roswell;Roswell
+rotterdam;Rotterdam
+rovaniemi;Rovaniemi
+ruse;Ruse
+rzeszow;Rzeszów
+sacramento;Sacramento
+salamanca;Salamanca
+salem;Salem
+salzburg;Salzburg
+san_diego;San Diego
+san_francisc;San Francisco
+san_rafael;San Rafael
+san_simon;San Simon
+sangerhausen;Sangerhausen
+sangiovanni;Villa San Giovanni
+sanok;Sanok
+santa_cruz;Santa Cruz
+santa_fe;Santa Fe
+santa_maria;Santa Maria
+santander;Santander
+sassari;Sassari
+selfoss;Selfoss
+senj;Senj
+setubal;Setúbal
+sevilla;Seville
+seydis;Seyðisfjörður
+sheffield;Sheffield
+show_low;Show Low
+siauliai;Šiauliai
+sibenik2;Šibenik
+sibenik;Šibenik
+sibiu;Sibiu
+siedlce;Siedlce
+sierra_vista;Sierra Vista
+sines;Sines
+skelleftea;Skellefteå
+skopje;Skopje
+slbrod;Skopje
+sligo;Sligo
+socorro;Socorro
+sodankyla;Sodankylä
+soderhamn;Söderhamn
+sodertalje;Södertälje
+sofia;Sofia
+soria;Soria
+sosnovy_bor;Sosnovy Bor
+southampton;Southampton
+split;Split
+stargard;Stargard
+stavanger;Stavanger
+sthelier;Saint Helier
+stockholm;Stockholm
+stockton;Stockton
+stornoway;Stornoway
+stranraer;Stranraer
+strasbourg;Strasbourg
+strzelcekraj;Strzelce Krajeńskie
+stuttgart;Stuttgart
+subotica;Subotica
+sundsvall;Sundsvall
+suwalki;Suwałki
+suzzara;Suzzara
+svalsateast;Svalbard Eastern Satellite station
+svalsatwest;Svalbard Eastern Satellite station
+swansea;Swansea
+swinoujscie;Świnoujście
+szczecin;Szczecin
+szeged;Szeged
+tallinn;Tallinn
+tampere;Tampere
+tanabru;Tana Bru
+taranto;Taranto
+targu_mures;Târgu Mureș
+tarragona;Tarragona
+tartu;Tartu
+tekirdag;Tekirdağ
+terni;Terni
+teruel;Teruel
+the_dalles;The Dalles
+thessaloniki;Thessaloniki
+thurso;Thurso
+timisoara;Timişoara
+tonopah;Tonopah
+torino;Torino
+tornio;Tornio
+torshavn;Tórshavn
+toulouse;Toulouse
+travemunde;Travemünde
+trelleborg;Trelleborg
+trieste;Trieste
+trinity;Trinity
+trnava;Trnava
+trondheim;Trondheim
+truckee;Truckee
+truckstope45;Haverslev
+tucson;Tucson
+tucumcari;Tucumcari
+turku;Turku
+uelzen;Uelzen
+ukiah;Ukiah
+ukmerge;Ukmergė
+ullapool;Ullapool
+ulm;Ulm
+umea;Umeå
+uppsala;Uppsala
+utena;Utena
+utsjoki;Utsjoki
+uzhhorod;Uzhhorod
+vaasa;Vaasa
+vaduz;Vaduz
+valencia;Valencia
+valladolid;Valladolid
+valmiera;Valmiera
+vandellos;Vandellòs
+vantaa;Vantaa
+varkaus;Varkaus
+varna;Varna
+vasaros;Vásárosnamény
+vasteraas;Västerås
+vaxjo;Växjö
+veli_tarnovo;Veliko Tarnovo
+venezia;Venezia
+ventspils;Ventspils
+verkhnetulom;Verkhnetulomsky
+verona;Verona
+vestmann;Vestmannaeyjar
+viborg;Viborg
+vidin;Vidin
+vigo;Vigo
+viitasaari;Viitasaari
+vik;Vík í Mýrdal
+villarreal;Villarreal
+vilnius;Vilnius
+vinaros;Vinaròs
+visby;Visby
+vranje;Vranje
+vyborg;Vyborg
+walcz;Wałcz
+warszawa;Warszawa
+werlte;Werlte
+wexford;Wexford
+wick;Wick
+wien;Wien
+wiesbaden;Wiesbaden
+winnemucca;Winnemucca
+wroclaw;Wrocław
+ystad;Ystad
+yuma;Yuma
+zadar;Zadar
+zagreb;Zagreb
+zamosc;Zamość
+zaragoza;Zaragoza
+zgierz;Zgierz
+zgorzelec;Zgorzelec
+zrenjanin;Zrenjanin
+zurich;Zürich
+zuta2;Žuta Lokva
+zuta;Žuta Lokva
+zwolle;Zwolle
+argostoli;
+athens;
+banja_luka;
+bihac;
+bijelo_polje;
+chania;
+chios;
+durres;
+fier;
+h_bracken;
+heraklion;
+kalamata;
+karakaj;
+koper;
+lamia;
+larissa;
+mitilini;
+mostar;
+niksic;
+novi_sad;
+novo_mesto;
+patras;
+podgorica;
+pristina;
+rhodes;
+sarajevo;
+tirana;
+trikala;
+tuzla;
+vlore;
+winsen;
+zenica;
+
+blythe;
+indio;
+lake_havasu;
+modesto;
+mojave;
+san_jose;
+winslow;
+aberdeen_sd;Aberdeen
+aberdeen_wa;Aberdeen
+abilene;Abilene
+alamosa;Alamosa
+alexandria;Alexandria
+alliance;Alliance
+amarillo;Amarillo
+ardmore;Ardmore
+austin;Austin
+baton_rouge;Baton Rouge
+beaumont;Beaumont
+bellingham;Bellingham
+billings;Billings
+bloomington;Bloomington
+boise;Boise
+bozeman;Bozeman
+brookings;Brookings
+brownsville;Brownsville
+buffalo;Buffalo
+burlingto_ia;Burlington
+burlington;Burlington
+butte;Butte
+cape_girarde;Cape Girardeau
+casper;Casper
+cedar_city;Cedar City
+cedar_rapids;Cedar Rapids
+chadron;Chadron
+champaign;Champaign
+cheyenne;Cheyenne
+chicago;Chicago
+clinton;Clinton
+cody;Cody
+coeur_dalene;Coeur d'Alene
+colby;Colby
+colorado_spr;Colorado Springs
+columbia;Columbia
+columbus;Columbus
+colville;Colville
+corpus_chris;Corpus Christi
+council_bluf;Council Bluffs
+dalhart;Dalhart
+dallas;Dallas
+davenport;Davenport
+del_rio;Del Rio
+denver;Denver
+deridder;DeRidder
+des_moines;Des Moines
+dodge_city;Dodge City
+dubuque;Dubuque
+durango;Durango
+east_st_loui;East St. Louis
+effingham;Effingham
+el_dorado;El Dorado
+el_paso;El Paso
+emporia;Emporia
+enid;Enid
+evanston;Evanston
+everett;Everett
+fayetteville;Fayetteville
+fort_collins;Fort Collins
+fort_dodge;Fort Dodge
+fort_pierre;Fort Pierre
+fort_smith;Fort Smith
+fort_stockto;Fort Stockton
+fort_worth;Fort Worth
+galveston;Galveston
+garden_city;Garden City
+gdyne;Gdynia
+gillette;Gillette
+glasgow_mt;Glasgow
+glendive;Glendive
+grand_coulee;Grand Coulee
+grand_island;Grand Island
+grand_juncti;Grand Junction
+grangeville;Grangeville
+great_falls;Great Falls
+harrison;Harrison
+harwich;Harwich
+havre;Havre
+hays;Hays
+helena;Helena
+hot_springs;Hot Springs
+houma;Houma
+houston;Houston
+huntsville;Huntsville
+hutchinson;Hutchinson
+idabel;Idabel
+idaho_falls;Idaho Falls
+ijmuiden;IJmuiden
+iowa_city;Iowa City
+jackson;Jackson
+jefferson_ci;Jefferson City
+jonesboro;Jonesboro
+joplin;Joplin
+junction;Junction
+junction_cty;Junction City
+kalispell;Kalispell
+kansas_ci_ks;Kansas City
+kansas_ci_mo;Kansas City
+kennewick;Kennewick
+ketchum;Ketchum
+kirksville;Kirksville
+lafayette;Lafayette
+lake_charles;Lake Charles
+lamar;Lamar
+laramie;Laramie
+laredo;Laredo
+laurel;Laurel
+lawton;Lawton
+lewiston;Lewiston
+lewistown;Lewistown
+lincoln;Lincoln
+little_rock;Little Rock
+logan;Logan
+longview;Longview
+longview_tx;Longview
+lubbock;Lubbock
+lufkin;Lufkin
+marion;Marion
+marysville;Marysville
+maryville;Maryville
+mason_city;Mason City
+mcalester;McAlester
+mcallen;McAllen
+mccook;McCook
+miles_city;Miles City
+missoula;Missoula
+mitchell;Mitchell
+moab;Moab
+mobridge;Mobridge
+moline;Moline
+monroe;Monroe
+montrose;Montrose
+nampa;Nampa
+natchitoches;Natchitoches
+new_orleans;New Orleans
+norfolk;Norfolk
+north_platte;North Platte
+odessa;Odessa
+ogden;Ogden
+oklahoma_cit;Oklahoma City
+olympia;Olympia
+omaha;Omaha
+omak;Omak
+ottumwa;Ottumwa
+pajarito;Pajarito Rest Area
+pedro;Fusion Travel Plaza
+peoria;Peoria
+phillipsburg;Phillipsburg
+pierre;Pierre
+pine_bluff;Pine Bluff
+pittsburg;Pittsburg
+pocatello;Pocatello
+poplar_bluff;Poplar Bluff
+port_angeles;Port Angeles
+port_fourcho;Port Fourchon
+price;Price
+provo;Provo
+pueblo;Pueblo
+quincy;Quincy
+rangely;Rangely
+rapid_city;Rapid City
+rawlins;Rawlins
+riverton;Riverton
+rock_springs;Rock Springs
+rockford;Rockford
+rolla;Rolla
+salina;Salina
+salina_ks;Salina
+salmon;Salmon
+salt_lake;Salt Lake City
+san_angelo;San Angelo
+san_antonio;San Antonio
+sandpoint;Sandpoint
+scottsbluff;Scottsbluff
+seattle;Seattle
+sheridan;Sheridan
+shreveport;Shreveport
+sidney;Sidney
+sidney_ne;Sidney
+sioux_city;Sioux City
+sioux_falls;Sioux Falls
+spearfish;Spearfish
+spokane;Spokane
+springdale;Springdale
+springfie_il;Springfield
+springfield;Springfield
+st_george;St. George
+st_joseph;St. Joseph
+st_louis;St. Louis
+steamboat_sp;Steamboat Springs
+sterling;Sterling
+tacoma;Tacoma
+texarkana;Texarkana
+texarkana_ar;Texarkana
+thompson_f;Thompson Falls
+topeka;Topeka
+tulsa;Tulsa
+twin_falls;Twin Falls
+tyler;Tyler
+valentine;Valentine
+van_horn;Van Horn
+vancouver;Vancouver
+vernal;Vernal
+victoria;Victoria
+waco;Waco
+waterloo;Waterloo
+watertown;Watertown
+wenatchee;Wenatchee
+wichita;Wichita
+wichita_fall;Wichita Falls
+winner;Winner
+woodward;Woodward
+yakima;Yakima
+yankton;Yankton

@@ -635,9 +635,7 @@ namespace TS_SE_Tool
                     }
                     catch
                     {
-                        // A savefile (or a mod) can hold an accessory this build cannot read. Keep the
-                        // row readable instead of letting the exception abort the whole details
-                        // update, which used to leave the part rows empty.
+                        // 无法解析的配件保留可读行，避免异常中断整个详情刷新。
                         pnlText = "none";
                     }
 

@@ -1114,10 +1114,7 @@ namespace TS_SE_Tool
         internal void BuildCarUi()
         {
             BuildCarRecordsPage();
-            // 货损入口是详情区的一个独立按钮（小车模式下复用 cargo.dds 图标）：
-            // 点击后打开 FormCarCargoEditor（货物信息窗口），窗口内有货损进度条和
-            // “修复货物”按钮，修复即把 player_car_job.cargo_damage 清零。
-            // 页面上不再铺一条独立的货损进度条/修复行。
+            // 货损入口是详情区的独立按钮，点击打开 FormCarCargoEditor 修复货损（cargo_damage 归零）。
             ApplyCarModeUi();
         }
 
@@ -1333,11 +1330,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Legacy builder for the old in-details cargo bar / repair row. It is never called: the
-        /// current car UI uses the independent cargo button + FormCarCargoEditor (see BuildCarUi
-        /// and OpenCarCargoDialog). Because it never runs, <c>tableLayoutPanelCarCargo</c> stays
-        /// null and every null guard around it (ApplyCarModeUi / UpdateCarCargoPanel) is a no-op
-        /// kept only for the day this builder is deleted. Retained as dead code for reference.
+        /// 旧版详情区货损条构建器，已不再调用；现行入口是独立货物按钮 + FormCarCargoEditor。
         /// </summary>
         private void BuildCarCargoRow()
         {
@@ -1617,10 +1610,7 @@ namespace TS_SE_Tool
                     ? GetLocalizedText("bcCarShareGroup", "Share car settings")
                     : BusTranslation("groupBoxUserTruckShareTruckSettings", "分享客车设置");
 
-            //--- legacy cargo row (dead): BuildCarCargoRow() is never called, so
-            //    tableLayoutPanelCarCargo stays null and the block below never executes. The
-            //    active cargo entry is the independent button + FormCarCargoEditor (see the
-            //    BuildCarCargoRow summary). Guard kept only for when the legacy row is removed.
+            //--- 旧版货损条已废弃：tableLayoutPanelCarCargo 恒为 null，此块不执行。
             if (tableLayoutPanelCarCargo != null)
             {
                 tableLayoutPanelCarCargo.Visible = carMode;
@@ -3133,8 +3123,7 @@ List<string> lines = RawSiiBlock.GetLines(SiiNunitData, entryRef);
         #region cargo damage
 
         /// <summary>
-        /// 小车页的“乘客满意度”位置改成了货物图标（cargo.dds）；点击后弹出货物信息窗：
-        /// 货物、路线、里程、货损程度，并可直接修复货物（cargo_damage 归零）。
+        /// 小车页的“乘客满意度”位改为货物按钮，点击打开货物信息窗（含修复货损）。
         /// </summary>
         internal void OpenCarCargoDialog()
         {
@@ -3252,19 +3241,9 @@ List<string> lines = RawSiiBlock.GetLines(SiiNunitData, entryRef);
         }
 
         /// <summary>
-        /// ATS 小车模式独有的"修全部"机制（大红色扳手 / 修货按钮共用）：
-        ///
-        ///   大红色扳手 buttonTruckRepair 在卡车和客车里都只是"修车"（清车损 wear 字段）；
-        ///   但 ATS 小车的货物不是挂在车辆上，而是挂在 player_car_job.cargo_damage 上，
-        ///   所以小车模式里这颗扳手被扩展成"修全部"——修车的同时把货损一并清零，
-        ///   悬停文案也随之由"修理整辆客车"改为"修理这辆小车和修理货损"。
-        ///
-        ///   不适用范围：
-        ///     - truck 版本不变：货不在卡车上，扳手只修车；
-        ///     - 客车（ETS2）模式不变：乘客满意度是另一套完全独立的机制，与货损无关。
-        ///
-        /// player_car_job 仍是 Unidentified 块，只按原始行改 cargo_damage 一行，其余字段原样保留。
-        /// 返回 true = 确实改写了 cargo_damage（仅小车模式且存在进行中的运输任务时）。
+        /// ATS 小车模式把大红色扳手扩展为“修全部”：除车损外一并清零 player_car_job.cargo_damage，
+        /// 悬停文案随之改为“修理这辆小车和修理货损”；卡车与客车模式不变。
+        /// 返回 true 表示确实改写了 cargo_damage。
         /// </summary>
         internal bool RepairCarCargoDamage()
         {

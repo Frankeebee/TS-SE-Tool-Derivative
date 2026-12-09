@@ -13,14 +13,8 @@ namespace TS_SE_Tool.Save.Jobs
     /// <summary>
     /// Read + generate service for the truck freight market
     /// (<c>company.job_offer[]</c> -&gt; <c>job_offer_data</c>).
-    ///
-    /// Why this exists: <c>DataManipulation.PrepareCompaniesJobWrite</c> used to index
-    /// <c>company.job_offer[i]</c> without checking how many slots the company actually had.
-    /// A company with a single slot then threw <see cref="IndexOutOfRangeException"/> as soon
-    /// as a second job was planned for it, and the save never reached the disk (84 such
-    /// companies in the 1.62 savefile used for verification). That path now falls back to
-    /// <see cref="EnsureSlot"/>, which grows the array with a freshly allocated block; see the
-    /// <c>[fix]</c> note inside <c>PrepareCompaniesJobWrite</c>.
+    /// Slot access goes through <see cref="EnsureSlot"/>, which grows <c>company.job_offer</c>
+    /// before an index is written.
     /// </summary>
     internal sealed class TruckJobService
     {
