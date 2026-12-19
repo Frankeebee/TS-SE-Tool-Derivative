@@ -21,11 +21,6 @@ using System.Windows.Forms;
 namespace TS_SE_Tool
 {
     /// <summary>
-    /// Credits window opened from the About box. The text is deliberately fixed Chinese: it names
-    /// a specific Bilibili uploader and video that provided the level-0 skill-unlock workaround,
-    /// so translating it would only break the reference.
-    /// The credits live in an auto-scrolling panel: the dialog is taller than the original
-    /// single-screen layout and the content can still be scrolled when it outgrows the panel.
     /// </summary>
     internal class FormSpecialThanks : Form
     {
@@ -66,13 +61,17 @@ namespace TS_SE_Tool
             textContent.LinkClicked += CreditsLinkClicked;
             textContent.MouseClick += CreditsContentMouseClick;
 
-            AppendCreditsLine(textContent, FormMain.GetLocalizedText("bcThanksTitleBracket", "[Special Thanks]"), new Font(this.Font.FontFamily, 13F, FontStyle.Bold));
-            AppendCreditsLine(textContent, FormMain.GetLocalizedText("bcThanksOrder", "(in no particular order)"), this.Font);
-            AppendCreditsLine(textContent, "", this.Font);
-            AppendCreditsLine(textContent, FormMain.GetLocalizedText("bcThanksUploader", "Bilibili uploader: I64I"), this.Font);
-            AppendCreditsLine(textContent, FormMain.GetLocalizedText("bcThanksBV", "BV id of the solution video: BV1ezVEeKE9D"), this.Font);
-            AppendCreditsLine(textContent, CreditsVideoUrl, this.Font);
-            AppendCreditsLine(textContent, FormMain.GetLocalizedText("bcThanksSolution", "Provided the fix for the greyed-out skill options after editing the level XP of a level 0 profile"), this.Font);
+            // CJK bold fonts turn into dense, blurred strokes at UI sizes. Use the regular
+            // Segoe UI / Microsoft YaHei UI face and keep the title larger for emphasis.
+            Font bodyFont = new Font("Segoe UI", 9F, FontStyle.Regular);
+            textContent.Font = bodyFont;
+            AppendCreditsLine(textContent, FormMain.GetLocalizedText("bcThanksTitleBracket", "[Special Thanks]"), new Font("Segoe UI", 14F, FontStyle.Regular));
+            AppendCreditsLine(textContent, FormMain.GetLocalizedText("bcThanksOrder", "(no particular order)"), bodyFont);
+            AppendCreditsLine(textContent, "", bodyFont);
+            AppendCreditsLine(textContent, FormMain.GetLocalizedText("bcThanksUploader", "Bilibili uploader: I64I"), bodyFont);
+            AppendCreditsLine(textContent, FormMain.GetLocalizedText("bcThanksBV", "BV id of the solution video: BV1ezVEeKE9D"), bodyFont);
+            AppendCreditsLine(textContent, CreditsVideoUrl, bodyFont);
+            AppendCreditsLine(textContent, FormMain.GetLocalizedText("bcThanksSolution", "Provided the fix for the greyed-out skill options after editing the level XP of a level 0 profile"), bodyFont);
 
             Button buttonOK = new Button();
             buttonOK.Name = "buttonOK";
@@ -82,6 +81,7 @@ namespace TS_SE_Tool
             buttonOK.Location = new Point(SideMargin + ContentWidth - buttonOK.Width,
                                           WindowHeight - BottomMargin - buttonOK.Height);
             buttonOK.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            buttonOK.Font = bodyFont;
             buttonOK.UseVisualStyleBackColor = true;
 
             this.AcceptButton = buttonOK;

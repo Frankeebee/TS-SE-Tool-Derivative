@@ -871,3 +871,34 @@ bcJobCarNotInSave;Veículo fora do jogo salvo atual: {0}
 bcJobCargoJobNotInSave;A combinação carga / tarefa não está no jogo salvo atual: {0} {1}
 bcJobNoFreeSlot;Sem slots disponíveis (o jogo mantém 1000 blocos de cotação a uma taxa fixa)
 bcJobReusedExpired;Reutilizar slot expirado {0}
+stringSwitchingGameCaption;
+stringSwitchGameUnsavedText;
+stringRestoreSaveBackupCaption;
+stringRestoreSaveBackupText;
+stringRestoreProfileBackupCaption;
+stringRestoreProfileBackupText;
+stringCloseApplicationCaption;
+stringCloseApplicationText;
+stringCloseApplicationUnsavedCaption;
+stringCloseApplicationUnsavedText;
+dialogCaptionDependenciesConflict;
+dialogTextDependenciesConflict;
+stringDependenciesOnlyInDatabase;
+stringDependenciesOnlyInSaveFile;
+errorDialogClose;
+errorDialogCaptionUI;
+errorDialogCaptionNonUI;
+errorDialogMessage;
+errorDialogGithubIssues;
+errorDialogDetails;
+errorDialogFeedbackHint;
+errorDialogFeedback;
+stringCustomPathAdded;
+stringCustomPathCaption;
+stringCustomPathAlreadyAdded;
+stringCustomPathExistCaption;
+stringCustomPathChooseFolder;
+stringCustomPathUnsavedText;
+stringCustomPathUnsavedCaption;
+stringCustomPathColumnPath;
+stringCustomPathColumnDelete;

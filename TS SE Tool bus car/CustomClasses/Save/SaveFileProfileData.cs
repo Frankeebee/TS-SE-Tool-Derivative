@@ -32,7 +32,6 @@ namespace TS_SE_Tool
     {
         internal string  UserProfileNameless    { get; set; } = "";
 
-        //---
         internal bool   GenderMale         { get; set; } = false;
         internal SaveNumber Face                { get; set; } = 0;
         internal string Brand               { get; set; } = "";
@@ -41,36 +40,33 @@ namespace TS_SE_Tool
 
         internal SCS_String CompanyName         { get; set; } = "";
 
-        //---
         internal string MapPath             { get; set; } = "";
 
-        //---
         internal SaveNumber   CachedExperiencePoints  { get; set; } = 0;
         internal SaveNumber   CachedDistance          { get; set; } = 0;
 
-        //---
         #region UserData
 
         internal SaveNumber       UserDataSize            { get; set; } = 0;
 
         internal SaveNumber?  ud0_WoTTime             { get; set; } = null;   //0 WoT profile connection date
-        internal string     ud1_WoTLicensePlate     { get; set; } = "";     //1 WoT licenseplate
-        internal string     ud2_SomeCheckSum        { get; set; } = "";     //2 ???
-        internal SaveNumber?  ud3_WoTConnected        { get; set; } = null;   //3 isWoTConnected?
-        internal decimal      ud4_RoadsExplored       { get; set; } = 0.0M;   //4 Road explored fraction (0.0 to 1.0)
-        internal SaveNumber   ud5_DeliveriesFinished  { get; set; } = 0;      //5 Finished deliveries
-        internal SaveNumber   ud6_OwnedTrucks         { get; set; } = 0;      //6 Owned trucks count
-        internal SaveNumber   ud7_OwnedGaradesSmall   { get; set; } = 0;      //7 Small garages 
-        internal SaveNumber   ud8_OwnedGaradesLarge   { get; set; } = 0;      //8 Large garages
-        internal SaveNumber   ud9_GameTimeSpent       { get; set; } = 0;      //9 Game time spent
-        internal SaveNumber   ud10_RealTimeSpent      { get; set; } = 0;      //10 Real time spent
+        internal string     ud1_WoTLicensePlate     { get; set; } = "";
+        internal string     ud2_SomeCheckSum        { get; set; } = "";
+        internal SaveNumber?  ud3_WoTConnected        { get; set; } = null;
+        internal decimal      ud4_RoadsExplored       { get; set; } = 0.0M;
+        internal SaveNumber   ud5_DeliveriesFinished  { get; set; } = 0;
+        internal SaveNumber   ud6_OwnedTrucks         { get; set; } = 0;
+        internal SaveNumber   ud7_OwnedGaradesSmall   { get; set; } = 0;
+        internal SaveNumber   ud8_OwnedGaradesLarge   { get; set; } = 0;
+        internal SaveNumber   ud9_GameTimeSpent       { get; set; } = 0;
+        internal SaveNumber   ud10_RealTimeSpent      { get; set; } = 0;
         internal string       ud11_CurrentTruck       { get; set; } = "";     //11 Current truck //brand.model
 
         internal List<string> ud12_OwnedTruckList = new List<string>();       //12 Owned trucks //brand.model:count,brand.model:count,...;
-        internal string     ud13_SomeUserData       { get; set; } = "";     //13 ???
-        internal SaveNumber?  ud14_SomeUserData       { get; set; } = null;   //14 ??? //0
-        internal string     ud15_SomeUserData       { get; set; } = "";     //15 ??? //production
-        internal SaveNumber   ud16_OwnedTrailers      { get; set; } = 0;      //16 Owned trailers
+        internal string     ud13_SomeUserData       { get; set; } = "";
+        internal SaveNumber?  ud14_SomeUserData       { get; set; } = null;
+        internal string     ud15_SomeUserData       { get; set; } = "";
+        internal SaveNumber   ud16_OwnedTrailers      { get; set; } = 0;
 
         #region user data backend
 
@@ -247,14 +243,13 @@ namespace TS_SE_Tool
 
         internal SaveNumber   Customization   { get; set; } = 0;      //in bit flag format
 
-        internal List<string>   ActiveMods;                     //Count
+        internal List<string>   ActiveMods;
 
-        internal List<SaveNumber>   CachedStats;                    //cached_stats
+        internal List<SaveNumber>   CachedStats;
 
-        internal List<SaveNumber>   CachedDiscovery;                //cached_discovery
+        internal List<SaveNumber>   CachedDiscovery;
 
-        //End
-        internal SaveNumber   Version         { get; set; } = 0;      //profile data format version
+        internal SaveNumber   Version         { get; set; } = 0;
 
         internal SCS_String OnlineUserName  { get; set; } = "";
 
@@ -265,7 +260,6 @@ namespace TS_SE_Tool
         internal SaveNumber   CreationTime    { get; set; } = 0;
         internal SaveNumber   SaveTime        { get; set; } = 0;
 
-        //====
 
         internal bool isEdited { get; set; } = false;
 
@@ -273,14 +267,44 @@ namespace TS_SE_Tool
 
         Dictionary<int, List<string>> unsortedDataDict = new Dictionary<int, List<string>>();
 
-        //====
         private char[] charsToTrim = new char[] { '"' };
 
-        //
         public object this[string propertyName]
         {
             get { return this.GetType().GetProperty(propertyName, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public).GetValue(this, null); }
             set { this.GetType().GetProperty(propertyName, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public).SetValue(this, value, null); }
+        }
+
+        /// <summary>
+        /// 解析一行 user_data 为索引和值；无前缀的行按当前槽的值处理。
+        /// </summary>
+        private static bool TryParseUserDataLine(string line, out string udNumber, out string udValue)
+        {
+            udNumber = "";
+            udValue = "";
+
+            string text = (line ?? "").Trim();
+            string[] parts = text.Split(new char[] { ':' }, 2);
+
+            if (parts.Length == 2)
+            {
+                string[] tagParts = parts[0].Split(new char[] { '[', ']' }, 3);
+                if (tagParts.Length != 3 ||
+                    !string.Equals(tagParts[0].Trim(), "user_data", StringComparison.Ordinal) ||
+                    !string.IsNullOrWhiteSpace(tagParts[2]))
+                {
+                    // Belongs to the next tag; let the outer loop handle it.
+                    return false;
+                }
+
+                udNumber = tagParts[1].Trim();
+                udValue = parts[1].Trim();
+                return true;
+            }
+
+            // Bare legacy value, e.g. "" or 0.
+            udValue = text;
+            return true;
         }
 
         public void ProcessData(string[] _fileLines)
@@ -392,12 +416,30 @@ namespace TS_SE_Tool
                                 for (int i = 0; i < userDataCapacity; i++)
                                 {
                                     lineNumber++;
-                                    lineParts = _fileLines[lineNumber].Split(new char[] { ':' }, 2);
+                                    if (lineNumber >= _fileLines.Length)
+                                    {
+                                        PreserveRawLine(currentLine);
+                                        break;
+                                    }
 
-                                    string udNumber = lineParts[0].Split(new char[] { '[', ']' }, 3)[1];
-                                    string udValue = lineParts[1].Trim();
+                                    string udNumber = i.ToString(CultureInfo.InvariantCulture);
+                                    string udValue;
+                                    string parsedNumber;
 
-                                    string propertyName = "user_data_" + i.ToString();
+                                    if (!TryParseUserDataLine(_fileLines[lineNumber], out parsedNumber, out udValue))
+                                    {
+                                        // Rewind so the outer loop processes this line as a normal tag.
+                                        lineNumber--;
+                                        break;
+                                    }
+
+                                    if (!string.IsNullOrEmpty(parsedNumber))
+                                        udNumber = parsedNumber;
+
+                                    if (string.IsNullOrEmpty(udValue))
+                                        udValue = "\"\"";
+
+                                    string propertyName = "user_data_" + i.ToString(CultureInfo.InvariantCulture);
 
                                     if (this.GetType().GetProperty(propertyName, BindingFlags.Instance | BindingFlags.NonPublic) != null)
                                         this[propertyName] = udValue;
@@ -543,14 +585,18 @@ namespace TS_SE_Tool
                 sbResult.AppendLine(writeVersionOnline());
             
             writeField("user_data", UserDataSize.ToString());
-                for (int i = 0; i < user_data_array.Length; i++)
+                if (user_data_array != null)
                 {
-                    string propertyName = "user_data_" + i.ToString();
+                    for (int i = 0; i < user_data_array.Length; i++)
+                    {
+                        string propertyName = "user_data_" + i.ToString(CultureInfo.InvariantCulture);
+                        string tag = " user_data[" + i.ToString(CultureInfo.InvariantCulture) + "]: ";
 
-                    if (this.GetType().GetProperty(propertyName, BindingFlags.Instance | BindingFlags.NonPublic) != null)
-                        sbResult.AppendLine(" user_data[" + i.ToString() + "]: " + this[propertyName]);
-                    else
-                        sbResult.AppendLine(user_data_array[i]);
+                        if (this.GetType().GetProperty(propertyName, BindingFlags.Instance | BindingFlags.NonPublic) != null)
+                            sbResult.AppendLine(tag + this[propertyName]);
+                        else
+                            sbResult.AppendLine(tag + (user_data_array[i] ?? "\"\""));
+                    }
                 }
 
             writeField("active_mods", ActiveMods.Capacity.ToString());
@@ -582,7 +628,6 @@ namespace TS_SE_Tool
 
             writeUnsortedLines();
 
-            //===
 
             sbResult.AppendLine("}");
 
@@ -596,7 +641,6 @@ namespace TS_SE_Tool
 
             return sbResult.ToString();
 
-            //=== Help methods
 
             void writeUnsortedLines()
             {
@@ -620,7 +664,7 @@ namespace TS_SE_Tool
             }
         }
 
-        //=== Methods
+        // 等级、等级名称与档案摘要。
         
         public int[] getPlayerLvl()
         {
@@ -691,7 +735,6 @@ namespace TS_SE_Tool
             return sbResult.ToString();
         }
 
-        //===
         public void WriteToStream(StreamWriter _streamWriter)
         {
             _streamWriter.Write(PrintOut());

@@ -41,8 +41,6 @@ namespace TS_SE_Tool.Utilities
     {
         internal static Web_Utilities External = new Web_Utilities();
 
-        // 无在线版本检查；FormSplash.CheckLatestVersion 只做本地完整性检查。
-        // 版本检查 URL 为预留字段，当前无引用。
 
         internal string linkCheckVersion    = "https://rebrand.ly/TS-SET-CheckVersion";
         internal string linkDownloadVersion = "https://rebrand.ly/TS-SET-Download";

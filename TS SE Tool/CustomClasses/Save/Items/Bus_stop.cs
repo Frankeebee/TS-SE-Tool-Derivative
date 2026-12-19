@@ -67,7 +67,6 @@ namespace TS_SE_Tool.Save.Items
                     
                          default:
                              {
-                                 // [fallback]
                                  UnidentifiedLines.Add(currentLine);
                                  break;
                              }

@@ -9,10 +9,7 @@ using TS_SE_Tool.Save.DataFormat;
 namespace TS_SE_Tool.Save.Items
 {
     /// <summary>
-    /// v1.62 coach mode: one finished bus job (quick / tour / contract).
-    /// A real parser is required here - bus_job_log.entries references these blocks,
-    /// and an "unidentified" block would be emitted twice (once through the parent
-    /// reference and once through the unidentified fallback list).
+    /// 一条已完成的客车任务记录（快速/旅游/合约）。
     /// </summary>
     class Bus_job_log_entry : SiiNBlockCore
     {

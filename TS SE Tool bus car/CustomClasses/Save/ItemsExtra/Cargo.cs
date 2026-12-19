@@ -46,7 +46,6 @@ namespace TS_SE_Tool
             TrailerDefList.AddRange(_CargoDefList);
         }
 
-        //===
 
         public virtual object Clone() {
             return new Cargo(this.CargoName, this.TrailerDefList);

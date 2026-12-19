@@ -14,11 +14,7 @@ using TS_SE_Tool.Utilities;
 namespace TS_SE_Tool
 {
     /// <summary>
-    /// ATS 小车「调度市场」页。
-    ///
-    /// The upper part is a truck-freight-market style composer (filter / source /
-    /// destination / cargo + a pending-job list); the lower part is the list of
-    /// offers actually stored in the savefile.
+    /// ATS 小车调度市场页：按起点和文本筛选存档报价，并提供新增、删除入口。
     /// </summary>
     public partial class FormMain
     {
@@ -30,32 +26,21 @@ namespace TS_SE_Tool
         private int[] carDispatchNaturalWidths;
         private bool carDispatchWidthRetryUsed;
 
-        // Typing in 起点 / 筛选 only restarts this timer: rebuilding the table per keystroke
-        // (~20 ms, twice per key) made the edit box lag and swallow repeat backspaces.
+        // 输入只重启刷新定时器，避免每次按键都重建整张表。
         private System.Windows.Forms.Timer carDispatchRefreshTimer;
 
-        // Parsing the 1000 car_offer_data blocks costs ~6 ms; the rows only change when the
-        // save file is (re)loaded or a job is written / deleted.
+        // 缓存解析后的报价；读档或新增、删除报价后使缓存失效。
         private List<CarJobOfferRow> carDispatchRowCache;
 
-        // TextRenderer.MeasureText on every cell is the most expensive part of a refresh; the
-        // measured width of a string never changes while the font stays the same. Created on
-        // first use: the regression harness builds the form without running field initialisers.
         private Dictionary<string, int> carDispatchTextWidths;
 
         /// <summary>
-        /// Sentinel value of the 「异常字段」 entry in the 起点 filter. It is not a savefile
-        /// point: selecting it lists every offer whose <c>cargo</c> is <c>null</c> / empty
-        /// (the Car Jockey 车辆调运 jobs). Those offers have no cargo id at all, so no cargo
-        /// name - Chinese or English - can be shown for them.
+        /// 「异常字段」筛选项：列出 cargo 为空的报价（车辆调运）。
         /// </summary>
         private const string CarDispatchAnomalyFilter = "\u0001anomaly";
 
         private static readonly Color CarDispatchUrgentText = Color.FromArgb(183, 28, 28);
 
-        // ------------------------------------------------------------------
-        // page
-        // ------------------------------------------------------------------
 
         internal void BuildCarDispatchMarketPage()
         {
@@ -141,7 +126,6 @@ namespace TS_SE_Tool
             filterRow.Controls.Add(textBoxCarDispatchFilter);
             filterRow.Controls.Add(refresh);
 
-            // ---- list ----
             // 复用客车的车库样式（同一 9 pt 字体、单线边框、原生表头与列对齐），
             // 只保留这张表自己的内容自适应列宽和整行提示。
             BusCarTableListView list = new BusCarTableListView();
@@ -194,7 +178,7 @@ namespace TS_SE_Tool
             Label summary = new Label();
             summary.AutoSize = true;
             summary.Location = new Point(212, 9);
-            summary.Font = CreateBusBoldFont(9F);
+            summary.Font = CompanyUiFont;
             labelCarDispatchSummary = summary;
 
             actionRow.Controls.Add(add);
@@ -209,9 +193,6 @@ namespace TS_SE_Tool
             page.ResumeLayout();
         }
 
-        // ------------------------------------------------------------------
-        // data
-        // ------------------------------------------------------------------
 
         private CarJobService CarDispatchJobs()
         {
@@ -397,9 +378,6 @@ namespace TS_SE_Tool
             AutoSizeCarDispatchColumns();
         }
 
-        // ------------------------------------------------------------------
-        // table contents (look and painting: BusCarTableListView.ApplyBusGarageStyle)
-        // ------------------------------------------------------------------
 
         private static string BuildCarDispatchTooltip(CarJobOfferRow _row, long _gameTime)
         {
@@ -425,10 +403,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// TextRenderer.MeasureText is by far the slowest part of a refresh and the same cell
-        /// texts repeat on every keystroke, so the result is memoised per string (the font is
-        /// fixed for the lifetime of the page). The column-level fitting is done by the caller
-        /// <see cref="ApplyCarDispatchColumnWidths"/>.
+        /// 按文本缓存宽度；缓存不含字体和测量标志，调用方须保证二者不变。
         /// </summary>
         private int MeasureCarDispatchText(string _text, Font _font, TextFormatFlags _flags)
         {
@@ -508,10 +483,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Fits the measured widths into the visible client area: 里程 / 车辆 / 到期 keep their
-        /// measured width and the remaining space is split evenly between 货物 / 起点 / 终点,
-        /// so the three long bilingual columns always match and the table never scrolls
-        /// horizontally inside the ~570 pt wide dispatch tab.
+        /// 里程/车辆/到期保持测量宽度，其余空间均分给货物/起点/终点。
         /// </summary>
         private void ApplyCarDispatchColumnWidths()
         {
@@ -614,9 +586,6 @@ namespace TS_SE_Tool
             }
         }
 
-        // ------------------------------------------------------------------
-        // actions
-        // ------------------------------------------------------------------
 
         private void AddCarDispatchJob()
         {
@@ -703,9 +672,6 @@ namespace TS_SE_Tool
         }
     }
 
-    // ------------------------------------------------------------------
-    // presentation helpers
-    // ------------------------------------------------------------------
 
     internal static class CarDispatchText
     {
@@ -719,7 +685,7 @@ namespace TS_SE_Tool
             {
                 FormMain form = UpdateStatusBarMessage.MainForm;
                 string language = form != null && form.ProgSettingsV != null
-                    ? form.ProgSettingsV.Language
+                    ? form.ProgSettingsV.EffectiveLanguage
                     : Thread.CurrentThread.CurrentUICulture.Name;
 
                 return (language ?? "").StartsWith("zh", StringComparison.OrdinalIgnoreCase);
@@ -727,8 +693,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Loads lang\Default\car_dispatch_names.txt (type;id;en;zh_cn), an offline
-        /// export of the ATS locale files.
+        /// 加载 ATS 调度市场名称表（type;id;en;zh_cn）。
         /// </summary>
         private static void EnsureNames()
         {
@@ -868,14 +833,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Cargo display name for an id.
-        ///
-        /// Two gaps exist in the source data, both intentional:
-        /// 1. Some <c>car_cargo.*</c> ids have no Chinese name in the ATS locale (and are
-        ///    absent from <c>car_dispatch_names.txt</c>). They are shown with their raw id so
-        ///    the row is never blank.
-        /// 2. Car Jockey (车辆调运) offers store <c>cargo: null</c> - there is no cargo at all,
-        ///    so no name (Chinese or English) exists; the caller falls back to the job id.
+        /// 查询货物英/中名称；都缺失时保留原始 cargo id，车辆调运由任务 id 兜底。
         /// </summary>
         internal static string Cargo(string _cargo)
         {
@@ -894,7 +852,6 @@ namespace TS_SE_Tool
                 zh = Lookup(form == null ? null : form.CargoLngDict, id, "");
             }
 
-            // no localized name for this cargo id: keep the id visible instead of a blank
             if (string.IsNullOrEmpty(en) && string.IsNullOrEmpty(zh))
                 return _cargo;
 
@@ -1085,7 +1042,6 @@ namespace TS_SE_Tool
         }
     }
 
-    /// <summary>One item shown by a <see cref="FuzzyCombo"/>.</summary>
     internal sealed class FuzzyItem
     {
         internal readonly string Value;
@@ -1132,7 +1088,6 @@ namespace TS_SE_Tool
         private string _pendingFilter;
         private int _dropDownItemCount;
 
-        // Same translucent blue the dispatch table paints behind its selected row.
         private static readonly Color HighlightFill = Color.FromArgb(48, 0, 120, 215);
         private static readonly Color HighlightBorder = Color.FromArgb(130, 0, 120, 215);
 
@@ -1206,10 +1161,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Widens the dropdown to fit the longest entry, so bilingual names such as
-        /// 「机械备件（Spare Machine Parts）」 are not cut off in a 180 px box.
-        /// Measuring hundreds of strings is far too slow to do on every keystroke, so this only
-        /// runs when the candidate list changes.
+        /// 按最长条目加宽下拉列表；仅在候选变化时测量。
         /// </summary>
         private void SyncDropDownWidth()
         {
@@ -1288,9 +1240,7 @@ namespace TS_SE_Tool
 
             try
             {
-                // ComboBox looks items up by reference, and the caller passes a freshly built
-                // FuzzyItem, so SelectedItem = _item was silently ignored and the previous
-                // selection (usually index 0) stayed. Resolve the instance by Value instead.
+                // 按 Value 解析选项实例；调用方传入的是新建 FuzzyItem。
                 FuzzyItem match = FindByValue(Items.Cast<FuzzyItem>(), _item.Value);
 
                 if (match == null && FindByValue(_all, _item.Value) != null)
@@ -1325,10 +1275,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Picks one entry of the complete list at random. Setting SelectedIndex straight from
-        /// outside fires TextChanged, whose handler refilters Items and drops the selection
-        /// again (that is why 随机生成货物 looked dead), so the pick is made with _busy set and
-        /// the full list restored first.
+        /// 从完整列表中随机选择一项；选择期间置 _busy 并恢复完整列表。
         /// </summary>
         internal bool SelectRandom(Random _random)
         {
@@ -1419,9 +1366,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// The native popup keeps the height it was opened with, so clearing the text while the
-        /// list is open left a one-row sliver holding hundreds of entries. WinForms only applies
-        /// a new height when the popup opens, so it is reopened when the list grew.
+        /// 下拉列表内容增长时重新打开，以应用新高度。
         /// </summary>
         private void RefreshDropDownHeight()
         {
@@ -1449,8 +1394,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// True when the edit box still shows the entry that is currently selected, i.e. the
-        /// text was written by the combo itself and not typed by the user.
+        /// 判断编辑框文本是否来自当前选中项，而非用户输入。
         /// </summary>
         private bool ShowsCurrentSelection()
         {
@@ -1473,11 +1417,7 @@ namespace TS_SE_Tool
             if (_busy)
                 return;
 
-            // Picking an entry copies its display text into the box. Filtering on that text used
-            // to collapse the list to the single entry that had just been picked, so after the
-            // text was cleared the dropdown still offered only the previous city - the 起点 box
-            // looked stuck. Text that mirrors the current selection therefore leaves the list
-            // untouched; only real typing narrows it.
+            // 选中项的回显文本不触发过滤，只有真实输入才收窄列表。
             if (ShowsCurrentSelection())
                 return;
 
@@ -1541,9 +1481,7 @@ namespace TS_SE_Tool
         {
             base.OnSelectedIndexChanged(e);
 
-            // While the list is open the user is still browsing it (and moving with the arrow
-            // keys fires this for every row); rebuilding Items there would fight the popup.
-            // OnDropDown puts the full list back the next time the box is opened.
+            // 列表展开期间不重建 Items；下次展开时恢复完整列表。
             if (_busy || SelectedIndex < 0 || DroppedDown || Items.Count == _all.Count)
                 return;
 
@@ -1659,18 +1597,13 @@ namespace TS_SE_Tool
         }
     }
 
-    // ------------------------------------------------------------------
-    // truck-style add dialog
-    // ------------------------------------------------------------------
 
     internal sealed class FormCarDispatchAdd : Form
     {
         private readonly CarJobService _service;
         private readonly Dictionary<string, string> _cityCountries = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
-        // CityToCountry.csv is shared with ETS2. Its European codes must never classify an
-        // ATS city (havre, MT was showing up as france), so they are rejected even when the
-        // ATS-derived mapping is missing.
+        // ATS 城市不使用 CityToCountry.csv 的欧洲国家码。
         private static readonly HashSet<string> Ets2CountryCodes =
             new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
@@ -1879,9 +1812,6 @@ namespace TS_SE_Tool
             return box;
         }
 
-        // ------------------------------------------------------------------
-        // filter-driven lists
-        // ------------------------------------------------------------------
 
         private List<string> Points()
         {
@@ -2048,9 +1978,6 @@ namespace TS_SE_Tool
             _cargo.SetItems(items);
         }
 
-        // ------------------------------------------------------------------
-        // pending jobs
-        // ------------------------------------------------------------------
 
         private bool TryBuildRequest(out CarJobRequest _request)
         {

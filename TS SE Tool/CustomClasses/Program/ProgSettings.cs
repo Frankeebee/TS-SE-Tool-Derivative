@@ -1,4 +1,4 @@
-﻿/*
+/*
    Copyright 2016-2020 LIPtoH <liptoh.codebase@gmail.com>
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,6 +38,23 @@ namespace TS_SE_Tool
         public string   ProgPrevVersion { get; set; } = "";
 
         public string   Language        { get; set; } = "Default";
+
+        /// <summary>
+        /// "Default" 使用系统语言（有 lang 包时），否则用英文基础包；Language 保持配置值。
+        /// </summary>
+        public string EffectiveLanguage
+        {
+            get
+            {
+                if (!String.IsNullOrEmpty(Language) && Language != "Default")
+                    return Language;
+
+                string systemLanguage = CultureInfo.InstalledUICulture.Name;
+                string systemLangFile = Path.Combine(Directory.GetCurrentDirectory(), "lang", systemLanguage, "lngfile.txt");
+
+                return File.Exists(systemLangFile) ? systemLanguage : "Default";
+            }
+        }
 
         public bool     ProposeRandom   { get; set; } = false;
 
@@ -80,10 +97,6 @@ namespace TS_SE_Tool
                         case "Language":
                             {
                                 Language = data;
-
-                                if (Language == "Default")
-                                    Thread.CurrentThread.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
-
                                 break;
                             }
 
@@ -197,7 +210,7 @@ namespace TS_SE_Tool
 
         public void WriteConfigToFile()
         {
-            string[] ExcludeList = new string[] { "CustomPaths", "ProgPrevVersion", "LastUpdateCheck" };
+            string[] ExcludeList = new string[] { "CustomPaths", "ProgPrevVersion", "LastUpdateCheck", "EffectiveLanguage" };
 
             try
             {
@@ -211,10 +224,8 @@ namespace TS_SE_Tool
                             writer.WriteLine(property.Name + "=" + property.GetValue(this).ToString());
                     }
 
-                    //LastUpdateCheck
                     writer.WriteLine("LastUpdateCheck=" + LastUpdateCheck.ToFileTimeUtc().ToString());
 
-                    //Write Custom paths
                     string GameType = "";
 
                     foreach (KeyValuePair<string, List<string>> gameCustomPath in CustomPaths)

@@ -161,11 +161,9 @@ namespace TS_SE_Tool
             return (saveFileFormat, fileDataInBytes);
         }
 
-        //SII decrypt
         [DllImport(@"libs/SII_Decrypt.dll", EntryPoint = "GetFileFormat")]
         public static extern Int32 SIIGetFileFormat(string FilePath);
 
-        //unsafe
         [DllImport(@"libs/SII_Decrypt.dll", EntryPoint = "GetMemoryFormat")]
         public static extern unsafe Int32 SIIGetMemoryFormat(byte* InputMS, uint InputMSSize);
 

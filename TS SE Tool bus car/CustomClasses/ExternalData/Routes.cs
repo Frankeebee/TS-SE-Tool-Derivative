@@ -41,13 +41,10 @@ namespace TS_SE_Tool
             }
             else
             {
-                // Same City Company to Company
                 if (_starting_city == _destination_city)
                     return new string[] { _starting_city, _starting_company, _destination_city, _destination_company, "1", "0", "0" };
 
-                // Searching variants
 
-                // City to City both directions
                 List<string[]> CityToCityRouteBiDirectional = RoutesList.FindAll(x => x[0] == _starting_city && x[2] == _destination_city || x[0] == _destination_city && x[2] == _starting_city);
 
                 if (CityToCityRouteBiDirectional.Count > 0)
@@ -60,38 +57,30 @@ namespace TS_SE_Tool
                 }
                 else
                 {
-                    // Search for transit routes
                     List<string[]> FiltereRoutes = new List<string[]>();
 
-                    //---
                     List<string[]> CityToCityRouteSingleEnded1 = RoutesList.FindAll(x => x[0] == _starting_city);
 
                     List<string> CityList1 = GetList(CityToCityRouteSingleEnded1, 2);
                     CityList1.Sort();
-                    //---
                     List<string[]> CityToCityRouteSingleEnded2 = RoutesList.FindAll(x => x[2] == _destination_city);
 
                     List<string> CityList2 = GetList(CityToCityRouteSingleEnded2, 0);
                     CityList2.Sort();
-                    //---
                     List<string[]> CityToCityRouteSingleEnded3 = RoutesList.FindAll(x => x[0] == _destination_city);
 
                     List<string> CityList3 = GetList(CityToCityRouteSingleEnded3, 2);
                     CityList3.Sort();
-                    //---
                     List<string[]> CityToCityRouteSingleEnded4 = RoutesList.FindAll(x => x[2] == _starting_city);
 
                     List<string> CityList4 = GetList(CityToCityRouteSingleEnded4, 0);
                     CityList4.Sort();
-                    //---
 
-                    // Get cities
                     var startToEndTransitCities = CityList1.Intersect(CityList2).ToList();
                     var endToStartTransitCities = CityList3.Intersect(CityList4).ToList();
 
                     List<string[]> SearchResults = new List<string[]>();
 
-                    // Get routes
                     if (startToEndTransitCities.Count > 0)
                     {
                         foreach (string entry in startToEndTransitCities)
@@ -112,7 +101,6 @@ namespace TS_SE_Tool
                         }
                     }
 
-                    // Filter routes
                     SearchResults = SearchResults.OrderBy(x => x[4]).ToList();
 
                     if (SearchResults.Count > 0)
@@ -120,7 +108,6 @@ namespace TS_SE_Tool
                     else
                         return new string[] { _starting_city, _starting_company, _destination_city, _destination_company, "11111", "0", "0" };
 
-                    //===
                     List<string> GetList (List<string[]> _input, byte idx)
                     {
                         List<string> Data = new List<string>();
@@ -135,7 +122,6 @@ namespace TS_SE_Tool
                         return Data;
                     }
 
-                    //===
                     string[] GetRouteWithTransit(string _start, string _end, string _transit)
                     {
                         List<string[]> startToTransit = RoutesList.FindAll(x => x[0] == _start && x[2] == _transit);

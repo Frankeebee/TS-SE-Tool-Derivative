@@ -7,7 +7,7 @@ using System.Text;
 namespace TS_SE_Tool
 {
 /// <summary>
-    /// driver.NNN -> 姓名（driver_names.sii 的 name[NNN]）。
+    /// driver.NNN -> 姓名（driver_names.sii 的 name[NNN]）。内嵌基线可与外部 CSV 合并。
     /// 基线编在程序集内；运行目录有 lang\Default\{游戏}\driver_names.csv 时用它覆盖/追加。
     /// </summary>
     internal static class DriverNameTable
@@ -94,9 +94,6 @@ namespace TS_SE_Tool
             }
         }
 
-        /// <summary>
-        /// 读运行目录的 lang\Default\{游戏}\driver_names.csv；找不到时返回空表。
-        /// </summary>
         private static List<KeyValuePair<string, string>> ReadExternal(string _gameType)
         {
             if (string.IsNullOrEmpty(_gameType))

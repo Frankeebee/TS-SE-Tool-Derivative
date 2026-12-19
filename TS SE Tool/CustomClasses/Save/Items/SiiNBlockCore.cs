@@ -30,7 +30,7 @@ namespace TS_SE_Tool.Save.Items
         /// <remarks>
         /// 块类用标记区分两种适配：
         /// <c>[fallback]</c> - 未知属性整行存入 <see cref="UnidentifiedLines"/>，PrintOut 原样写回。
-        /// <c>[fix]</c> - 单个属性解析失败时跳过该行，后续字段继续处理。
+        /// <c>[fix]</c> - 单个属性解析失败时保留其原始行，并继续处理后续字段。
         /// </remarks>
         internal void PreserveRawLine(string currentLine)
         {

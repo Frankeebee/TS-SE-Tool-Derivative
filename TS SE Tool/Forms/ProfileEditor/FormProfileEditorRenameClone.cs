@@ -58,7 +58,6 @@ namespace TS_SE_Tool
             this.Icon = Properties.Resources.MainIco;
 
             FormMode = _mode;
-            //Translate();
             SetupForm();
         }
 
@@ -73,7 +72,6 @@ namespace TS_SE_Tool
                 buttonAccept.Enabled = false;
         }
 
-        //
         private void TranslateForm()
         {
             MainForm.HelpTranslateFormMethod(this);
@@ -100,7 +98,6 @@ namespace TS_SE_Tool
             MainForm.HelpTranslateControlDiffName(labelNewName, labelNewName.Name + controlsNewNames);
         }
 
-        //
         private void PrepareForm()
         {
             switch (FormMode)
@@ -126,7 +123,6 @@ namespace TS_SE_Tool
             }
         }
 
-        //
         private void CorrectControlsPositions()
         {
             //Group box and label width
@@ -134,7 +130,6 @@ namespace TS_SE_Tool
 
             //Name textbox width
             int tcolwidth = tableLayoutPanelControls.GetColumnWidths()[1];
-            //
             if (tcolwidth - 6 >= textBoxNewNameWidthMin)
                 textBoxNewName.Width = tcolwidth;
             else
@@ -188,7 +183,6 @@ namespace TS_SE_Tool
                 e.Handled = true;
             }
 
-            //charLimit();
 
             // Check for the flag being set in the KeyDown event
             if (aboveLimitLength == true)
@@ -251,7 +245,6 @@ namespace TS_SE_Tool
                 }
             }
 
-            //
             calculateTextBoxNewNameSize();
             if (!indicateCharLimit())
                 apply = false;
@@ -499,7 +492,7 @@ namespace TS_SE_Tool
                                 {
                                     string temppath = Path.Combine(NewFolderPath, Path.GetFileName(file)); //new file path with name
 
-                                    FileInfo tFI = new FileInfo(file);  //fileinfo
+                                    FileInfo tFI = new FileInfo(file);
                                     tFI.CopyTo(temppath, false);        //Copy
                                 }
                                 progress = 3;
@@ -658,7 +651,6 @@ namespace TS_SE_Tool
                     apply = false;
             }
 
-            //===
 
             if (txtLength == 0)
             {

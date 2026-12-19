@@ -1,4 +1,4 @@
-﻿/*
+/*
    Copyright 2016-2022 LIPtoH <liptoh.codebase@gmail.com>
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -54,8 +54,6 @@ namespace TS_SE_Tool
         {
             workerLoadSaveFile.ReportProgress(80);
 
-            //namelessList.Sort();
-            //namelessList = namelessList.Distinct().ToList();
 
             PreparePlayerDictionariesInitial();
             PrepareCitiesInitial();
@@ -64,7 +62,6 @@ namespace TS_SE_Tool
             PrepareGPSInitial();
             PrepareCargoTrailerDefsVariantsLists();
 
-            //ExportnamelessList();
 
             //Exclude company from city if no jobs assigned by game
             foreach (City city in CitiesList)
@@ -74,15 +71,14 @@ namespace TS_SE_Tool
                     city.Visited = true;
             }
 
-            CompaniesList = CompaniesList.Distinct().ToList();//Delete duplicates
-            CargoesList = CargoesList.Distinct().ToList(); //Delete duplicates
+            CompaniesList = CompaniesList.Distinct().ToList();
+            CargoesList = CargoesList.Distinct().ToList();
 
             CompanyTruckComparer companyTruckComparer = new CompanyTruckComparer();
 
-            CompanyTruckList = CompanyTruckList.Distinct(companyTruckComparer).ToList(); //Delete duplicates
-            HeavyCargoList = HeavyCargoList.Distinct().ToList(); //Delete duplicates
+            CompanyTruckList = CompanyTruckList.Distinct(companyTruckComparer).ToList();
+            HeavyCargoList = HeavyCargoList.Distinct().ToList();
 
-            //Set country to city
             foreach (City tempcity in CitiesList)
             {
                 string country = CountryDictionary.GetCountry(tempcity.CityName);
@@ -96,9 +92,8 @@ namespace TS_SE_Tool
 
             CountriesList = CountriesList.Distinct().ToList();
 
-            CountryDictionary.SaveDictionaryFile(); //Save country-city list to file
+            CountryDictionary.SaveDictionaryFile();
 
-            //Filter garages
             foreach (City tempcity in from x in CitiesList where !x.Disabled select x)
             {
                 Garages tmpgrg = GaragesList.Find(x => x.GarageName == tempcity.CityName);
@@ -110,12 +105,10 @@ namespace TS_SE_Tool
 
             PrepareDBdata();
 
-            //Output new data for translation
             SaveCompaniesLng();
             SaveCitiesLng();
             SaveCargoLng();
 
-            //GetCompaniesCargoInOut();
             workerLoadSaveFile.ReportProgress(90);
 
             GetAllDistancesFromDB();
@@ -169,7 +162,6 @@ namespace TS_SE_Tool
 
             GetDataFromDatabase("Dependencies");
 
-            //Check dependencies
             if (DBDependencies.Count == 0)
             {
                 InsertDataIntoDatabase("Dependencies");
@@ -188,7 +180,8 @@ namespace TS_SE_Tool
 
                     if (dbdep.Count > 0)
                     {
-                        dbdepstr += "\r\nDependencies only in Database (" + dbdep.Count.ToString() + ") will be Deleted:\r\n";
+                        string dbdepHeader = HelpTranslateString("DependenciesOnlyInDatabase") ?? "Dependencies only in Database ({0}) will be Deleted:";
+                        dbdepstr += "\r\n" + String.Format(dbdepHeader, dbdep.Count) + "\r\n";
                         int i = 0;
                         foreach (string temp in dbdep)
                         {
@@ -199,7 +192,8 @@ namespace TS_SE_Tool
 
                     if (sfdep.Count > 0)
                     {
-                        sfdepstr += "\r\nDependencies only in Save file (" + sfdep.Count.ToString() + ") will be Added:\r\n";
+                        string sfdepHeader = HelpTranslateString("DependenciesOnlyInSaveFile") ?? "Dependencies only in Save file ({0}) will be Added:";
+                        sfdepstr += "\r\n" + String.Format(sfdepHeader, sfdep.Count) + "\r\n";
                         int i = 0;
                         foreach (string temp in sfdep)
                         {
@@ -208,22 +202,21 @@ namespace TS_SE_Tool
                         }
                     }
 
-                    DialogResult r = UpdateStatusBarMessage.ShowMessageBox(this,
-                        "Save file and Database has different Dependencies due to installed\\deleted mods\\dlc's." + Environment.NewLine +
-                        "This may result in wrong path and cargo data." + Environment.NewLine + Environment.NewLine +
-                        "Do you want to Proceed and Update Dependencies?" + Environment.NewLine +
-                        dbdepstr + Environment.NewLine + sfdepstr, "Dependencies conflict",
+                    string[] depDialog = HelpTranslateDialog("DependenciesConflict");
+                    string depCaption = String.IsNullOrEmpty(depDialog[0]) ? "Dependencies conflict" : depDialog[0];
+                    string depTextTemplate = String.IsNullOrEmpty(depDialog[1]) ? "Save file and Database has different Dependencies due to installed\\deleted mods\\dlc's.{0}This may result in wrong path and cargo data.{0}{0}Do you want to Proceed and Update Dependencies?{0}{0}{1}{0}{2}" : depDialog[1];
+                    string depText = String.Format(depTextTemplate, Environment.NewLine, dbdepstr, sfdepstr);
+
+                    DialogResult r = UpdateStatusBarMessage.ShowMessageBox(this, depText, depCaption,
                         MessageBoxButtons.YesNo);
 
                     if (r == DialogResult.Yes)
                     {
-                        //Update Dependencies
                         InsertDataIntoDatabase("Dependencies");
                         InfoDepContinue = true;
                     }
                     else
                     {
-                        //Stop opening save
                         InfoDepContinue = false;
                     }
                 }
@@ -316,7 +309,6 @@ namespace TS_SE_Tool
             return "<!>Error<!>";
         }
 
-        //Remove broken color sets
         private void PrepareUserColors()
         {
             if (MainSaveFileInfoData.Version < 49)
@@ -324,12 +316,10 @@ namespace TS_SE_Tool
 
             int setcount = SiiNunitData.Economy.user_colors.Count() / 4;
 
-            //iterate through sets
             for (int i = 0; i < setcount; i++)
             {
                 if (SiiNunitData.Economy.user_colors[4 * i].color.A == 0)
                 {
-                    //clear color set
                     for (int j = 1; j < 4; j++)
                     {
                         SiiNunitData.Economy.user_colors[4 * i + j] = new Save.DataFormat.SCS_Color(0, 0, 0, 0);
@@ -354,15 +344,22 @@ namespace TS_SE_Tool
                 if (cityname == null)
                     continue;
 
-                //Add City to List from companies list
+                // x_village 是卡车世界圣诞节活动地图的城市，不属于常驻城市列表。
+                // 只跳过 CitiesList 登记；对应公司仍会加入 CompaniesList。
+                // 这里不修改存档中的 economy.companies 原始记录。
+                if (IsEventMapCity(cityname))
+                {
+                    CompaniesList.Add(companyname);
+                    continue;
+                }
+
                 if (CitiesList.Where(x => x.CityName == cityname).Count() == 0)
                 {
                     CitiesList.Add(new City(cityname));
                 }
 
-                CompaniesList.Add(companyname); //add company to list
+                CompaniesList.Add(companyname);
 
-                //Add Company to City from companies list                            
                 foreach (City tempcity in CitiesList.FindAll(x => x.CityName == cityname))
                 {
                     tempcity.AddCompany(companyname);
@@ -394,11 +391,33 @@ namespace TS_SE_Tool
             }
         }
 
+        /// <summary>
+        /// 城市列表排除活动地图城市（x_village）：按内部 ID 判断，只影响工具列表，不改写存档记录。
+        /// </summary>
+        private static readonly HashSet<string> EventMapCities = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "x_village" // 卡车世界圣诞节活动地图城市，不属于常驻地图。
+        };
+
+        private static bool IsEventMapCity(string cityName)
+        {
+            return !string.IsNullOrEmpty(cityName) && EventMapCities.Contains(cityName);
+        }
+
         private void PrepareVisitedCitiesInitial()
         {
             int cityid = 0;
             foreach (string city in SiiNunitData.Economy.visited_cities)
             {
+                // 不把活动地图城市载入可编辑的已访问城市列表。
+                // 仍递增 cityid，以保持其他城市与 visited_cities_count 的对应关系。
+                // SiiNunitData 中的原始城市及访问次数均不在这里修改。
+                if (IsEventMapCity(city))
+                {
+                    cityid++;
+                    continue;
+                }
+
                 VisitedCities.Add(new VisitedCity(city, SiiNunitData.Economy.visited_cities_count[cityid], true));
                 cityid++;
             }
@@ -413,9 +432,7 @@ namespace TS_SE_Tool
                 UserTruckDictionary[trck].TruckMainData = SiiNunitData.SiiNitems[trck];
             }
 
-            // v1.62 bus mode: the owned vehicles are listed in player.buses and there is
-            // no garage / driver assignment. They feed the same dictionary so the vehicle
-            // page (details, repair, refuel, set as current) works unchanged.
+            // 客车模式：已拥有车辆在 player.buses 中，无车库和司机分配，仍写入同一车辆字典。
             foreach (string bus in SiiNunitData.Player.buses)
             {
                 if (string.IsNullOrEmpty(bus) || bus == "null" || UserTruckDictionary.ContainsKey(bus))
@@ -466,8 +483,7 @@ namespace TS_SE_Tool
                 }
             }
 
-            // v1.62 car (ATS) mode: owned cars plus the car lent by the running car job.
-            // They feed the same dictionary, so repair / refuel / parts details work as-is.
+            // 小车模式：列出已拥有小车和当前任务借车。
             if (IsCarMode)
             {
                 try
@@ -570,8 +586,6 @@ namespace TS_SE_Tool
 
         private void PrepareGPSInitial()
         {
-            //GPS
-            //Online
             foreach (string entry in SiiNunitData.Economy.stored_online_gps_behind_waypoints)
             {
                 GPSbehindOnline.Add(entry, new List<string>());
@@ -582,8 +596,6 @@ namespace TS_SE_Tool
                 GPSaheadOnline.Add(entry, new List<string>());
             }
 
-            //Offline
-            //Normal
             foreach (string entry in SiiNunitData.Economy.stored_gps_behind_waypoints)
             {
                 GPSbehind.Add(entry, new List<string>());
@@ -593,7 +605,6 @@ namespace TS_SE_Tool
             {
                 GPSahead.Add(entry, new List<string>());
             }
-            //Avoid
             foreach (string entry in SiiNunitData.Economy.stored_gps_avoid_waypoints)
             {
                 GPSAvoid.Add(entry, new List<string>());
@@ -604,6 +615,11 @@ namespace TS_SE_Tool
         {
             foreach (City city in CitiesList)
             {
+                // 不根据工具中的城市列表创建或更新活动城市的访问记录。
+                // 存档中是否已有该城市，由游戏存档自身决定。
+                if (IsEventMapCity(city.CityName))
+                    continue;
+
                 VisitedCity temp = VisitedCities.Find(x => x.Name == city.CityName);
 
                 if (temp != null)
@@ -622,6 +638,11 @@ namespace TS_SE_Tool
 
             foreach (VisitedCity vc in VisitedCities)
             {
+                // 即使活动城市出现在中间列表，也不对其存档条目执行增删操作。
+                // 本规则不修改该城市在存档中的访问次数。
+                if (IsEventMapCity(vc.Name))
+                    continue;
+
                 if (vc.Visited)
                 {
                     if (!SiiNunitData.Economy.visited_cities.Contains(vc.Name))
@@ -660,7 +681,6 @@ namespace TS_SE_Tool
                     if (tmpJob_offer_Data.cargo == "null")
                         continue;
 
-                    //===
                     company_truck = tmpJob_offer_Data.company_truck;
 
                     cargo = tmpJob_offer_Data.cargo.Split(new char[] { '.' })[1];
@@ -669,11 +689,9 @@ namespace TS_SE_Tool
 
                     units_count = tmpJob_offer_Data.units_count;
 
-                    //===
 
                     cargotype = 0;
 
-                    //===
 
                     if (company_truck.Contains("\"heavy"))
                     {
@@ -684,16 +702,13 @@ namespace TS_SE_Tool
                         cargotype = 2;
                     }
 
-                    //===
 
                     CompanyTruckList.Add(new CompanyTruck(company_truck, cargotype));
 
-                    //===
 
                     if (!TrailerVariants.Contains(trailervariant))
                         TrailerVariants.Add(trailervariant);
 
-                    //===
 
 
                     Cargo tempCargo = CargoesList.Find(x => x.CargoName == cargo);
@@ -733,14 +748,15 @@ namespace TS_SE_Tool
                             TrailerDefinitionVariants[trailerdefinition].Add(trailervariant);
                         }
                     }
-                    //===
                 }
             }
         }
 
         private void PrepareDBdata()
         {
-            // Get Data From Database
+            // 数据库不可用时整段跳过：参考数据（城市/公司/货物/车辆）退回「仅存档内数据」。
+            if (!HasDatabase)
+                return;
 
             GetDataFromDatabase("CargoesTable");
             GetDataFromDatabase("CitysTable");
@@ -760,10 +776,12 @@ namespace TS_SE_Tool
             DBengine.Shrink();
         }
 
-        //Apply new garage size and Copy extra items to temp Lists
         private void PrepareGarages()
         {
             List<string> extraTrailers = new List<string>();
+
+            if (extraVehicles == null) extraVehicles = new List<string>();
+            if (extraDrivers == null) extraDrivers = new List<string>();
 
             foreach (Garages tempGarage in GaragesList)
             {
@@ -790,12 +808,10 @@ namespace TS_SE_Tool
 
                 if (capacity == 0)
                 {
-                    //Move
                     extraVehicles.AddRange(tempGarage.Vehicles);
                     extraDrivers.AddRange(tempGarage.Drivers);
                     extraTrailers.AddRange(tempGarage.Trailers);
 
-                    //Delete
                     tempGarage.Vehicles.Clear();
                     tempGarage.Drivers.Clear();
                     tempGarage.Trailers.Clear();
@@ -803,33 +819,52 @@ namespace TS_SE_Tool
                 else
                 {
                     int cur = tempGarage.Vehicles.Count;
+                    int driversToMove = tempGarage.Drivers.Count > capacity ? tempGarage.Drivers.Count - capacity : 0;
 
                     if (capacity < cur)
                     {
                         extraVehicles.AddRange(tempGarage.Vehicles.GetRange(capacity, cur - capacity));
-                        extraDrivers.AddRange(tempGarage.Drivers.GetRange(capacity, cur - capacity));
-
                         tempGarage.Vehicles.RemoveRange(capacity, cur - capacity);
-                        tempGarage.Drivers.RemoveRange(capacity, cur - capacity);
+
+                        if (driversToMove > 0)
+                        {
+                            extraDrivers.AddRange(tempGarage.Drivers.GetRange(capacity, driversToMove));
+                            tempGarage.Drivers.RemoveRange(capacity, driversToMove);
+                        }
                     }
-                    else if (capacity > cur)
+                    else
                     {
-                        string rstr = null;
-                        tempGarage.Vehicles.AddRange(Enumerable.Repeat(rstr, capacity - cur));
-                        tempGarage.Drivers.AddRange(Enumerable.Repeat(rstr, capacity - cur));
+                        if (capacity > cur)
+                        {
+                            string rstr = null;
+                            tempGarage.Vehicles.AddRange(Enumerable.Repeat(rstr, capacity - cur));
+                        }
+
+                        if (driversToMove > 0)
+                        {
+                            extraDrivers.AddRange(tempGarage.Drivers.GetRange(capacity, driversToMove));
+                            tempGarage.Drivers.RemoveRange(capacity, driversToMove);
+                        }
+                        else if (capacity > tempGarage.Drivers.Count)
+                        {
+                            string rstr = null;
+                            tempGarage.Drivers.AddRange(Enumerable.Repeat(rstr, capacity - tempGarage.Drivers.Count));
+                        }
                     }
                 }
             }
 
-            //Move extra trailers to HQ garage
             if (extraTrailers.Count > 0)
             {
-                GaragesList[GaragesList.FindIndex(x => x.GarageName == SiiNunitData.Player.hq_city)].Trailers.AddRange(extraTrailers);
+                int hqIndex = GaragesList.FindIndex(x => x.GarageName == SiiNunitData.Player.hq_city);
+                if (hqIndex >= 0)
+                    GaragesList[hqIndex].Trailers.AddRange(extraTrailers);
                 extraTrailers.Clear();
             }
 
-            //Remove empty records from lists
-            int iV = extraDrivers.Count();
+            //Remove paired empty records; limit to the shorter list because
+            //vehicle and driver counts can differ.
+            int iV = Math.Min(extraVehicles.Count, extraDrivers.Count);
 
             for (int i = iV - 1; i >= 0; i--)
             {
@@ -840,14 +875,22 @@ namespace TS_SE_Tool
                 }
             }
 
-            //Unallocated Drivers
-            if (extraDrivers.Count() > 0)
+            if (extraDrivers.Count > 0 &&
+                SiiNunitData.Player.drivers != null &&
+                SiiNunitData.Player.drivers.Count > 0)
             {
-                if (extraDrivers.Contains(SiiNunitData.Player.drivers[0]))
+                string unallocatedDriver = SiiNunitData.Player.drivers[0];
+
+                if (extraDrivers.Contains(unallocatedDriver))
                 {
                     Garages tmpG = new Garages(SiiNunitData.Player.hq_city);
 
                     int hqIdx = GaragesList.IndexOf(tmpG);
+                    if (hqIdx < 0)
+                        hqIdx = GaragesList.FindIndex(x => x.GarageName == SiiNunitData.Player.hq_city);
+                    if (hqIdx < 0)
+                        return;
+
                     int sIdx = 0;
 
                     int DrvIdx, VhcIdx;
@@ -856,7 +899,7 @@ namespace TS_SE_Tool
                     {
                         DrvIdx = GaragesList[hqIdx].Drivers.FindIndex(sIdx, x => x == null);
                         VhcIdx = GaragesList[hqIdx].Vehicles.FindIndex(sIdx, x => x == null);
-                        
+
                         if (DrvIdx > -1 && VhcIdx > -1)
                         {
                             if (DrvIdx == VhcIdx)
@@ -878,16 +921,25 @@ namespace TS_SE_Tool
                         }
                     }
 
-                    extraDrivers.Add(GaragesList[hqIdx].Drivers[DrvIdx]);
-                    extraVehicles.Add(GaragesList[hqIdx].Vehicles[DrvIdx]);
+                    if (DrvIdx >= 0 &&
+                        DrvIdx < GaragesList[hqIdx].Drivers.Count &&
+                        DrvIdx < GaragesList[hqIdx].Vehicles.Count)
+                    {
+                        extraDrivers.Add(GaragesList[hqIdx].Drivers[DrvIdx]);
+                        extraVehicles.Add(GaragesList[hqIdx].Vehicles[DrvIdx]);
 
-                    int tmpIdx = extraDrivers.IndexOf(SiiNunitData.Player.drivers[0]);
+                        int tmpIdx = extraDrivers.IndexOf(unallocatedDriver);
 
-                    GaragesList[hqIdx].Drivers[DrvIdx] = extraDrivers[tmpIdx];
-                    GaragesList[hqIdx].Vehicles[DrvIdx] = extraVehicles[tmpIdx];
+                        if (tmpIdx >= 0)
+                        {
+                            GaragesList[hqIdx].Drivers[DrvIdx] = extraDrivers[tmpIdx];
+                            GaragesList[hqIdx].Vehicles[DrvIdx] = tmpIdx < extraVehicles.Count ? extraVehicles[tmpIdx] : null;
 
-                    extraDrivers.RemoveAt(tmpIdx);
-                    extraVehicles.RemoveAt(tmpIdx);
+                            extraDrivers.RemoveAt(tmpIdx);
+                            if (tmpIdx < extraVehicles.Count)
+                                extraVehicles.RemoveAt(tmpIdx);
+                        }
+                    }
                 }
             }
         }
@@ -971,12 +1023,10 @@ namespace TS_SE_Tool
                     siiJob.trailer_variant = job.TrailerVariant;
                     siiJob.trailer_definition = job.TrailerDefinition;
                     siiJob.units_count = job.UnitsCount;
-                    //siiJob.fill_ratio = 1;
                 }
             }
         }
 
-        //Rearrange extra User Drivers to glogal Driver pool
         private void PrepareDriversTrucksWrite()
         {
             extraDrivers.RemoveAll(x => x == null);
@@ -1083,6 +1133,9 @@ namespace TS_SE_Tool
         //Create DB
         private void CreateDatabase(string fileName)
         {
+            if (!HasDatabase)
+                return;
+
             string connectionString;
 
             if(!Directory.Exists("dbs"))
@@ -1114,6 +1167,9 @@ namespace TS_SE_Tool
         //Create DB structure
         private void CreateDatabaseStructure()
         {
+            if (!HasDatabase)
+                return;
+
             UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "message_database_missing_creating_db_structure");
 
             string sql = "", DBVersion = "";
@@ -1182,6 +1238,9 @@ namespace TS_SE_Tool
         //Update DB version
         private void UpdateDatabaseVersion()
         {
+            if (!HasDatabase)
+                return;
+
             string DBVersion = "", commandText = "";
             string DBVersionNew = "", sql = "";
 
@@ -1268,13 +1327,11 @@ namespace TS_SE_Tool
                     }
             }
 
-            //0.1.6
             label016:
 
             sql = "ALTER TABLE [Dependencies] ALTER COLUMN Dependency NVARCHAR(256) NOT NULL;";
             UpdateDatabase(sql);
 
-            //0.2.0
             label020:
 
             sql = "ALTER TABLE [DatabaseDetails] ALTER COLUMN ProfileName NVARCHAR(128) NOT NULL;";
@@ -1283,12 +1340,10 @@ namespace TS_SE_Tool
             sql = "UPDATE [DatabaseDetails] SET ProfileName = '" + Globals.SelectedProfile + "' " + "WHERE ID_DBline = 1;";
             UpdateDatabase(sql);
 
-            //0.2.6
             label026:
 
             UpdateDatabase("DELETE FROM DatabaseDetails WHERE ID_DBline > 1;");
 
-            //0.2.6.6
             label0266:
 
             sql = "ALTER TABLE DatabaseDetails DROP COLUMN DBVersion;";
@@ -1308,7 +1363,6 @@ namespace TS_SE_Tool
 
             UpdateDatabase(sql.Split(';'));
 
-            //0.3.6.0
             label0360:
             sql = "";
 
@@ -1329,7 +1383,6 @@ namespace TS_SE_Tool
             sql = "UPDATE [DatabaseDetails] SET V1 = '" + splitDBver[0] + "', V2 = '" + splitDBver[1] + "', V3 = '" + splitDBver[2] + "', V4 = '" + splitDBver[3] + "' WHERE ID_DBline = 1;";
             UpdateDatabase(sql);
 
-            //END
             labelskip:;
 
         }
@@ -1337,6 +1390,9 @@ namespace TS_SE_Tool
         //Help function for DB update
         private void UpdateDatabase(string _sql_string)
         {
+            if (!HasDatabase)
+                return;
+
             if (DBconnection.State == ConnectionState.Closed)
                 DBconnection.Open();
             try
@@ -1363,6 +1419,9 @@ namespace TS_SE_Tool
 
         private void UpdateDatabase(string[] _sql_strings)
         {
+            if (!HasDatabase)
+                return;
+
             if (DBconnection.State == ConnectionState.Closed)
                 DBconnection.Open();
 
@@ -1398,9 +1457,14 @@ namespace TS_SE_Tool
         //Load distances from database
         private void GetAllDistancesFromDB()
         {
+            RouteList.ClearList(); //Clears existing list in program
+
+            // 数据库不可用时没有可读取的路径数据，保持空列表即可。
+            if (!HasDatabase)
+                return;
+
             try
             {
-                RouteList.ClearList(); //Clears existing list in program
 
                 DBconnection.Open();
 
@@ -1443,6 +1507,9 @@ namespace TS_SE_Tool
         //Upload to DB
         private void InsertDataIntoDatabase(string _targetTable)
         {
+            if (!HasDatabase)
+                return;
+
             switch (_targetTable)
             {
                 case "Dependencies":
@@ -1562,7 +1629,6 @@ namespace TS_SE_Tool
                             TrailerDefinitionListDiff = TrailerDefinitionListDB;
                         }
 
-                        //---
                         if (TrailerDefinitionListDiff != null && TrailerDefinitionListDiff.Count() > 0)
                         {
                             SQLCommandCMD = "INSERT INTO [TrailerDefinitionTable] (TrailerDefinitionName) ";
@@ -1605,7 +1671,6 @@ namespace TS_SE_Tool
                             TrailerVariantsListDiff = TrailerVariantsListDB;
                         }
 
-                        //---
 
                         if (TrailerVariantsListDiff != null && TrailerVariantsListDiff.Count() > 0)
                         {
@@ -1632,7 +1697,7 @@ namespace TS_SE_Tool
 
                         #region DEFENITION to VARIANT
 
-                        //=== Create tmpTable
+                        // Create tmpTable
                         DataTable tmpTable = new DataTable();
 
                         tmpTable.Columns.Add("TrailerDefinitionName", typeof(string));
@@ -1641,7 +1706,7 @@ namespace TS_SE_Tool
 
                         GetDataFromDatabase("TrailerDefinitionVariants");
 
-                        //=== Populate
+                        // Populate
                         foreach (KeyValuePair<string, List<string>> tempDefVar in TrailerDefinitionVariants)
                         {
                             string _definition = tempDefVar.Key;
@@ -1664,7 +1729,7 @@ namespace TS_SE_Tool
                             }
                         }
 
-                        //=== Bulk upload
+                        // Bulk upload
 
                         using (SqlCeBulkCopy bc = new SqlCeBulkCopy(DBconnection))
                         {
@@ -1675,7 +1740,7 @@ namespace TS_SE_Tool
                         DBconnection.Close();
                         tmpTable.Clear();
 
-                        //=== Select distinct records
+                        // Select distinct records
 
                         UpdateDatabase("INSERT INTO tempTrailerDefinitionVariants (TrailerDefinitionID, TrailerVariantID) " +
                                         "SELECT DISTINCT TrailerDefinitionTable.ID_trailerD AS TrailerDefinitionID, TrailerVariantTable.ID_trailerV AS TrailerVariantID " +
@@ -1683,7 +1748,7 @@ namespace TS_SE_Tool
                                         "INNER JOIN TrailerDefinitionTable ON tempBulkTrailerDefinitionVariants.TrailerDefinitionName = TrailerDefinitionTable.TrailerDefinitionName " +
                                         "INNER JOIN TrailerVariantTable ON tempBulkTrailerDefinitionVariants.TrailerVariantName = TrailerVariantTable.TrailerVariantName");
 
-                        //=== Insert New records
+                        // Insert New records
 
                         UpdateDatabase("INSERT INTO TrailerDefinitionToTrailerVariantTable (TrailerDefinitionID, TrailerVariantID) " +
                                         "SELECT t1.TrailerDefinitionID, t1.TrailerVariantID " +
@@ -1692,7 +1757,7 @@ namespace TS_SE_Tool
                                         "ON t2.TrailerDefinitionID = t1.TrailerDefinitionID and t2.TrailerVariantID = t1.TrailerVariantID " +
                                         "WHERE t2.TrailerDefinitionID IS NULL");
 
-                        //=== Clear tables
+                        // Clear tables
 
                         UpdateDatabase("DELETE FROM [tempBulkTrailerDefinitionVariants]");
                         UpdateDatabase("DELETE FROM [tempTrailerDefinitionVariants]");                        
@@ -1707,17 +1772,16 @@ namespace TS_SE_Tool
                         string updatecommandText = "";
                         bool first = true;
 
-                        //=== Bulk Upload for Cargoes To Trailer Definition
+                        // Bulk Upload for Cargoes To Trailer Definition
                         DataTable BulkDatatabler = new DataTable();
 
                         BulkDatatabler.Columns.Add("CargoName", typeof(string));
                         BulkDatatabler.Columns.Add("TrailerDefinitionName", typeof(string));
                         BulkDatatabler.Columns.Add("CargoType", typeof(int));
-                        //===
 
                         SqlCeCommand command = DBconnection.CreateCommand();
 
-                        //=== Cargo
+                        // Cargo
 
                         List<Cargo> CargoDefVarDiffList = new List<Cargo>();
                         List<Cargo> tmpCargoList = new List<Cargo>();
@@ -1774,10 +1838,10 @@ namespace TS_SE_Tool
 
                         CargoesListDiff = CargoesList.Select(x => x.CargoName).ToList().Except(CargoesListDB.Select(x => x.CargoName)).ToList();
 
-                        //=== CARGO
+                        // CARGO
                         if (CargoesListDiff != null && CargoesListDiff.Count() > 0)
                         {
-                            //=== Add Cargo to Database
+                            // Add Cargo to Database
                             updatecommandText = "INSERT INTO [CargoesTable] (CargoName) ";
                             first = true;
 
@@ -1804,7 +1868,7 @@ namespace TS_SE_Tool
                                     BulkDatatabler.Rows.Add(cargoItem.CargoName, tempDefVar.DefName, tempDefVar.CargoType);
                             }
 
-                            //=== Bulk Add
+                            // Bulk Add
                             using (SqlCeBulkCopy bc = new SqlCeBulkCopy(DBconnection))
                             {
                                 bc.DestinationTableName = "tempBulkCargoesToTrailerDefinitionTable";
@@ -1813,18 +1877,16 @@ namespace TS_SE_Tool
 
                             DBconnection.Close();
                             BulkDatatabler.Clear();
-                            //===
 
-                            //=== Copy Distinct records
+                            // Copy Distinct records
 
                             UpdateDatabase("INSERT INTO tempCargoesToTrailerDefinitionTable (CargoID, TrailerDefinitionID, CargoType) " +
                                             "SELECT DISTINCT CargoesTable.ID_cargo AS CargoID, TrailerDefinitionTable.ID_trailerD AS TrailerDefinitionID, CargoType " +
                                             "FROM tempBulkCargoesToTrailerDefinitionTable " +
                                             "INNER JOIN CargoesTable ON tempBulkCargoesToTrailerDefinitionTable.CargoName = CargoesTable.CargoName " +
                                             "INNER JOIN TrailerDefinitionTable ON tempBulkCargoesToTrailerDefinitionTable.TrailerDefinitionName = TrailerDefinitionTable.TrailerDefinitionName ");
-                            //===
 
-                            //=== Insert New records
+                            // Insert New records
 
                             UpdateDatabase("INSERT INTO [CargoesToTrailerDefinitionTable] (CargoID, TrailerDefinitionID, CargoType) " +
                                             "SELECT t1.CargoID, t1.TrailerDefinitionID, t1.CargoType " +
@@ -1833,7 +1895,7 @@ namespace TS_SE_Tool
                                             "ON t2.CargoID = t1.CargoID and t2.TrailerDefinitionID = t1.TrailerDefinitionID and t2.CargoType = t1.CargoType " +
                                             "WHERE t2.CargoID IS NULL");
 
-                            //=== Clear tables
+                            // Clear tables
 
                             UpdateDatabase("DELETE FROM [tempBulkCargoesToTrailerDefinitionTable]");
                             UpdateDatabase("DELETE FROM [tempCargoesToTrailerDefinitionTable]");
@@ -1980,7 +2042,7 @@ namespace TS_SE_Tool
 
                 case "DistancesTable":
                     { 
-                        //=== Create tmpTable
+                        // Create tmpTable
                         DataTable tmpTable = new DataTable();
 
                         tmpTable.Columns.Add("SourceCity", typeof(string));
@@ -1991,7 +2053,7 @@ namespace TS_SE_Tool
                         tmpTable.Columns.Add("FerryTime", typeof(int));
                         tmpTable.Columns.Add("FerryPrice", typeof(int));
 
-                        //=== Populate
+                        // Populate
 
                         foreach (string companyNameless in SiiNunitData.Economy.companies)
                         {
@@ -2008,11 +2070,16 @@ namespace TS_SE_Tool
                                 string destinationcity = joData.target.Value.Split(new char[] { '.' })[1];
                                 string destinationcompany = joData.target.Value.Split(new char[] { '.' })[0];
 
-                                tmpTable.Rows.Add(sourcecity, sourcecompany, destinationcity, destinationcompany, joData.shortest_distance_km, joData.ferry_time, joData.ferry_price);
+                                // SaveNumber 不能直接写入 Int32 列，DataTable 会抛 InvalidCastException；
+                                // 距离/渡轮时长/渡轮费用在库里是 INT 列，这里先收敛为 int。
+                                tmpTable.Rows.Add(sourcecity, sourcecompany, destinationcity, destinationcompany,
+                                    joData.shortest_distance_km.ClampToInt32(),
+                                    joData.ferry_time.ClampToInt32(),
+                                    joData.ferry_price.ClampToInt32());
                             }
                         }
 
-                        //=== Bulk upload
+                        // Bulk upload
 
                         using (SqlCeBulkCopy bc = new SqlCeBulkCopy(DBconnection))
                         {
@@ -2023,7 +2090,7 @@ namespace TS_SE_Tool
                         DBconnection.Close();
                         tmpTable.Clear();
 
-                        //=== Select distinct records
+                        // Select distinct records
 
                         UpdateDatabase("INSERT INTO tempDistancesTable (SourceCityID, SourceCompanyID, DestinationCityID, DestinationCompanyID, Distance, FerryTime, FerryPrice) " +
                             "SELECT DISTINCT SourceCity.ID_city AS SourceCityID, SourceCompany.ID_company AS SourceCompanyID, DestinationCity.ID_city AS DestinationCityID, DestinationCompany.ID_company AS DestinationCompanyID, Distance, FerryTime, FerryPrice " +
@@ -2097,6 +2164,9 @@ namespace TS_SE_Tool
         //Load from DB
         private void GetDataFromDatabase(string _targetTable)
         {
+            if (!HasDatabase)
+                return;
+
             SqlCeDataReader reader = null;
 
             try
@@ -2313,6 +2383,9 @@ namespace TS_SE_Tool
 
         private void ExtDataCreateDatabase(string _dbname)
         {
+            if (!HasDatabase)
+                return;
+
             string connectionString;
 
             string fileName = _dbname;
@@ -2341,6 +2414,9 @@ namespace TS_SE_Tool
 
         private void ExtDataCreateDatabaseStructure(string _fileName)
         {
+            if (!HasDatabase)
+                return;
+
             SqlCeConnection tDBconnection;
             tDBconnection = new SqlCeConnection("Data Source = " + _fileName + ";");
 
@@ -2404,6 +2480,9 @@ namespace TS_SE_Tool
 
         private void ExtDataInsertDataIntoDatabase(string _dbname, string _targetTable, object _data)
         {
+            if (!HasDatabase)
+                return;
+
             switch (_targetTable)
             {
                 case "CargoesTable":
@@ -2411,7 +2490,7 @@ namespace TS_SE_Tool
                         List<ExtCargo> extCargolist = _data as List<ExtCargo>;
 
                         SqlCeConnection tDBconnection;
-                        string _fileName = _dbname;//Directory.GetCurrentDirectory() + @"\gameref\ETS\cache\" + _dbname + ".sdf";
+                        string _fileName = _dbname;
                         tDBconnection = new SqlCeConnection("Data Source = " + _fileName + ";");
 
                         if (tDBconnection.State == ConnectionState.Closed)
@@ -2522,7 +2601,7 @@ namespace TS_SE_Tool
                         List<ExtCompany> extCompanylist = _data as List<ExtCompany>;
 
                         SqlCeConnection tDBconnection;
-                        string _fileName = _dbname;//Directory.GetCurrentDirectory() + @"\gameref\ETS\cache\" + _dbname + ".sdf";
+                        string _fileName = _dbname;
                         tDBconnection = new SqlCeConnection("Data Source = " + _fileName + ";");
 
                         if (tDBconnection.State == ConnectionState.Closed)
@@ -2680,6 +2759,9 @@ namespace TS_SE_Tool
 
         private void LoadCachedExternalCargoData(string _dbname)
         {
+            if (!HasDatabase)
+                return;
+
             SqlCeDataReader reader = null, reader2 = null;
 
             try

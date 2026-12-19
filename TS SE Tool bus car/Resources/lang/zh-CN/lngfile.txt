@@ -871,3 +871,34 @@ bcJobCargoJobNotInSave;货物 / 任务组合不在当前存档中: {0} + {1}
 bcJobNoFreeSlot;没有可用的空槽位（游戏固定保留 1000 个报价块）
 bcJobReusedExpired;复用已过期槽位 {0}
 stringBusAtsUnsupported;暂不支持
+stringSwitchingGameCaption;切换游戏
+stringSwitchGameUnsavedText;存档尚未保存。{0}确定要放弃修改并切换游戏类型吗？
+stringRestoreSaveBackupCaption;从备份还原存档
+stringRestoreSaveBackupText;从备份还原会覆盖现有存档文件。{0}请选择：是 - 覆盖 | 否 - 交换文件 | 取消 - 放弃还原。
+stringRestoreProfileBackupCaption;从备份还原配置文件
+stringRestoreProfileBackupText;从备份还原会覆盖现有文件。{0}请选择：是 - 覆盖 | 否 - 交换文件 | 取消 - 放弃还原。
+stringCloseApplicationCaption;关闭程序
+stringCloseApplicationText;确定要关闭程序吗？
+stringCloseApplicationUnsavedCaption;不保存更改并关闭程序
+stringCloseApplicationUnsavedText;有未保存的更改。{0}确定要关闭程序吗？
+dialogCaptionDependenciesConflict;依赖关系冲突
+dialogTextDependenciesConflict;存档与数据库中的依赖关系不同，原因可能是安装\删除了模组\dlc。{0}这可能导致路径和货物数据错误。{0}{0}是否继续并更新依赖关系？{0}{0}{1}{0}{2}
+stringDependenciesOnlyInDatabase;仅在数据库中存在的依赖关系（{0}）将被删除：
+stringDependenciesOnlyInSaveFile;仅在存档中存在的依赖关系（{0}）将被添加：
+errorDialogClose;关闭
+errorDialogCaptionUI;Windows Forms 错误
+errorDialogCaptionNonUI;非界面错误
+errorDialogMessage;发生应用程序错误。请通过以下方式反馈：{0}
+errorDialogGithubIssues;GitHub issues
+errorDialogDetails; 或电子邮件{0}相关信息可在 " Errorlog " 文件中找到。
+errorDialogFeedbackHint;点击反馈按钮 打开问题反馈信息预填窗口
+errorDialogFeedback;反馈
+stringCustomPathAdded;路径 {0} 已添加到 {1} 列表
+stringCustomPathCaption;自定义路径
+stringCustomPathAlreadyAdded;路径 {0} 已在 {1} 列表中
+stringCustomPathExistCaption;路径已存在于列表中
+stringCustomPathChooseFolder;选择文件夹...
+stringCustomPathUnsavedText;存在未保存的更改。\r\n确定要在不保存的情况下关闭对话框吗？
+stringCustomPathUnsavedCaption;关闭对话框
+stringCustomPathColumnPath;路径
+stringCustomPathColumnDelete;删除

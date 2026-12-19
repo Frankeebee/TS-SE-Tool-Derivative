@@ -202,7 +202,6 @@ namespace TS_SE_Tool.Utilities
                 return bitmap;
         }
 
-        // Progressbar color gradient
 
         static Bitmap ProgressBarGradient;
 
@@ -237,15 +236,12 @@ namespace TS_SE_Tool.Utilities
             return ProgressBarGradient.GetPixel(Convert.ToInt32((1 - _value) * 99), 0);
         }
 
-        // Get Grayscale
         internal static Bitmap ConvertBitmapToGrayscale(Image _source)
         {
             Bitmap bm = new Bitmap(_source);
 
-            //get a graphics object from the new image
             Graphics g = Graphics.FromImage(bm);
 
-            //create the grayscale ColorMatrix
             ColorMatrix colorMatrix = new ColorMatrix(
                new float[][]
                {
@@ -256,17 +252,12 @@ namespace TS_SE_Tool.Utilities
                  new float[] {0, 0, 0, 0, 1}
                });
 
-            //create some image attributes
             ImageAttributes attributes = new ImageAttributes();
 
-            //set the color matrix attribute
             attributes.SetColorMatrix(colorMatrix);
 
-            //draw the original image on the new image
-            //using the grayscale color matrix
             g.DrawImage(_source, new Rectangle(0, 0, _source.Width, _source.Height), 0, 0, _source.Width, _source.Height, GraphicsUnit.Pixel, attributes);
 
-            //dispose the Graphics object
             g.Dispose();
 
             return bm;

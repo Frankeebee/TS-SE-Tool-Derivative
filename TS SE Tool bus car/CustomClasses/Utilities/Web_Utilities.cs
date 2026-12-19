@@ -51,6 +51,9 @@ namespace TS_SE_Tool.Utilities
         internal string linkHelpDeveloper = "https://www.paypal.me/LIPtoHCode";
         internal string linkMailDeveloper = "liptoh.codebase@gmail.com";
 
+        // Bug reports go to this fork's issue tracker.
+        internal string linkGithubIssues = "https://github.com/Frankeebee/TS-SE-Tool/issues";
+
         internal string linkSCSforum = "https://forum.scssoft.com/viewtopic.php?f=34&t=266092";
         internal string linkTMPforum = "https://forum.truckersmp.com/index.php?/topic/79561-ts-saveeditor-tool";
         internal string linkGithub = "https://github.com/LIPtoH/TS-SE-Tool";
@@ -62,7 +65,6 @@ namespace TS_SE_Tool.Utilities
         private static byte atimerCounter = 0;
         private static string aTimerControlText = "";
 
-        //Check for new version
         internal bool CheckNewVersionTimeElapsed(DateTime _lastTime)
         {
             TimeSpan timeDifference = DateTime.Now.Subtract(_lastTime);
@@ -154,7 +156,6 @@ namespace TS_SE_Tool.Utilities
 
             return betterVersion;
         }
-        //
         private static void SetTimer(Control _control)
         {
             aTimer = new System.Timers.Timer(200);
@@ -197,20 +198,15 @@ namespace TS_SE_Tool.Utilities
         {
             try
             {
-                //Creating the HttpWebRequest
                 HttpWebRequest request = WebRequest.Create(url) as HttpWebRequest;
-                //Setting the Request method HEAD, you can also use GET too.
                 request.Method = "HEAD";
                 request.Timeout = 5000;
-                //Getting the Web Response.
                 HttpWebResponse response = request.GetResponse() as HttpWebResponse;
-                //Returns TRUE if the Status code == 200
                 response.Close();
                 return (response.StatusCode == HttpStatusCode.OK);
             }
             catch
             {
-                //Any exception will returns false.
                 return false;
             }
         }

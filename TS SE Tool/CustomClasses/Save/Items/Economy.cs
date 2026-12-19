@@ -189,11 +189,9 @@ namespace TS_SE_Tool.Save.Items
         internal SaveNumber bus_game_time { get; set; } = 0;
         internal SaveNumber bus_playing_time { get; set; } = 0;
 
-        //v1.49
 
         internal string used_vehicle_assortment { get; set; } = "";
 
-        //v1.49
 
         #endregion
 
@@ -1101,7 +1099,6 @@ namespace TS_SE_Tool.Save.Items
                                 break;
                             }
 
-                        //v1.49
 
                         case "used_vehicle_assortment":
                             {
@@ -1109,11 +1106,9 @@ namespace TS_SE_Tool.Save.Items
                                 break;
                             }
 
-                        //v1.49
 
                         default:
                             {
-                                // [fallback]
                                 UnidentifiedLines.Add(currentLine);
                                 break;
                             }
@@ -1126,7 +1121,6 @@ namespace TS_SE_Tool.Save.Items
                     continue;   // [fix] do not abandon the rest of the block on one bad attribute
                 }
 
-                //Populate helping variables
                 setPlayerSkillsArray();
             }
         }
@@ -1138,10 +1132,8 @@ namespace TS_SE_Tool.Save.Items
 
         internal string PrintOut(uint _version, string _nameless)
         {
-            //get data from helping variables
             getPlayerSkillsFromArray();
 
-            //
             string returnString = "";
 
             StringBuilder returnSB = new StringBuilder();
@@ -1423,7 +1415,6 @@ namespace TS_SE_Tool.Save.Items
             return returnString;
         }
 
-        //Methods Support
         internal void setPlayerSkillsArray()
         {
             _playerSkills = new SaveNumber[6] { adr, long_dist, heavy, fragile, urgent, mechanical};
@@ -1496,13 +1487,7 @@ namespace TS_SE_Tool.Save.Items
 
 internal void setPlayerExp(int _plLvl)
         {
-            // Level N is written as the first XP that belongs to it (level 0 = 0 XP, level 1 =
-            // first step + PlayerLevelEntryOffsetXp). The ladder puts a level's start exactly on
-            // the boundary value, but that value is ambiguous for the game's level counter: a
-            // counter that only advances once XP passes the threshold still reads level N-1 there
-            // and hands out no skill point, which is why a profile edited up from level 0 could
-            // not spend anything. One XP inside the level reads as level N under either rule, and
-            // the editor still shows exactly the level that was requested.
+            // 等级 N 写入该等级的第一点经验，避免等级边界歧义。
             int ladderLen = Globals.PlayerLevelUps.Length;
             int lastStep = Globals.PlayerLevelUps[ladderLen - 1];
 
@@ -1526,7 +1511,6 @@ for (int i = 0; i < _plLvl; i++)
                     experience += lastStep;
             }
 
-// Land one XP inside the level instead of on its boundary (see the note above).
             if (_plLvl > 0)
                 experience += PlayerLevelEntryOffsetXp;
 
@@ -1541,18 +1525,10 @@ for (int i = 0; i < _plLvl; i++)
 
         /// <summary>
         /// 检查技能菜单是否仍处于"已解锁/已访问"状态（存档里还残留 screen.skills）。
-        /// </summary>
         /// <remarks>
-        /// 方案来源：哔哩哔哩 UP 主 I64I，视频 BV1ezVEeKE9D。
-        /// 存档残留 screen.skills 时游戏不会发放技能点；清理后重新结算。
-        /// 保存时仅对未解锁且有残留的存档执行一次清理。
-        /*
-        1. 打开存档文件找到代码screen.skills
-        2. 删除这一行screen_access_list[?]: "screen.skills"
-        3. screen_access_list: 这里的值减去1
-        4. 把 screen_access_list: 下面的中括号按部就班排好序
-        */
+        /// 存档残留 screen.skills 时游戏不会发放技能点；保存时仅对未解锁且有残留的存档清理一次。
         /// </remarks>
+        /// </summary>
         internal bool IsSkillScreenAccessLocked()
         {
             if (screen_access_list != null &&
@@ -1599,31 +1575,16 @@ for (int i = 0; i < _plLvl; i++)
         }
 
         /// <summary>
-        /// Removes the "screen.skills" entry from <see cref="screen_access_list"/>.
+        /// 从 screen_access_list 和 screen_visit_list 移除 screen.skills，使升级后能获得技能点。
         /// </summary>
-        /// <remarks>
-        /// 方案来源：哔哩哔哩 UP 主 I64I，视频 BV1ezVEeKE9D。
-        /// 具体操作（对应附录）：
-        ///   1. 打开存档文件找到代码 screen.skills；
-        ///   2. 删除这一行 screen_access_list[?]: "screen.skills"；
-        ///   3. screen_access_list: 这里的值减去 1；
-        ///   4. 把 screen_access_list: 下面的中括号按部就班排好序。
-        /// 本方法同时处理 screen_visit_list（它不在类型化模型里，走 UnidentifiedLines 原样回写）。
-        /// 数量与下标由 PrintOut 从 List.Count 重新生成，因此删除后自动完成减一与重排。
-        /// </remarks>
         internal int ClearSkillScreenAccess()
         {
             return RemoveScreenEntry(screen_access_list) + RemoveRawScreenEntry("screen_visit_list");
         }
 
         /// <summary>
-        /// Removes the "screen.skills" entry from a list that is not part of the typed model.
+        /// 从未建模的原始列表中移除 screen.skills，并重建数量与连续下标。
         /// </summary>
-        /// <remarks>
-        /// <c>screen_visit_list</c> is parsed into <see cref="SiiNBlockCore.UnidentifiedLines"/> and
-        /// re-emitted verbatim, so its entry has to be filtered there. The header count and the
-        /// <c>[i]</c> indexes are rebuilt so the block stays consistent.
-        /// </remarks>
         private int RemoveRawScreenEntry(string _listName)
         {
             if (UnidentifiedLines == null || UnidentifiedLines.Count == 0)

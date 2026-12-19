@@ -10,7 +10,6 @@ namespace TS_SE_Tool.Save.Items
 {
     internal class Player_Vehicles : SiiNBlockCore
     {
-        //v1.62
 
         #region variables
 
@@ -112,7 +111,6 @@ namespace TS_SE_Tool.Save.Items
 
                         default:
                             {
-                                // [fallback]
                                 UnidentifiedLines.Add(currentLine);
                                 break;
                             }

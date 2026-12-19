@@ -1,4 +1,4 @@
-﻿/*
+/*
    Copyright 2016-2022 LIPtoH <liptoh.codebase@gmail.com>
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -14,15 +14,10 @@
    limitations under the License.
 */
 
-//---------------------------------------------------------------------------
 // Project:           Adobe Color Picker Clone 1
 // Filename:          PsColorPicker.cs
 // Original Author:   Danny Blanchard
 //                    - scrabcakes@gmail.com
-// Updates:
-//  3/28/2005 - Initial Version : Danny Blanchard
-//  July 2010 - Updated by OpenPainter.org
-//---------------------------------------------------------------------------
 
 using System;
 using System.Drawing;
@@ -56,7 +51,6 @@ namespace OpenPainter.ColorPicker
             MainForm.HelpTranslateControl(this);
 
             MainForm.HelpTranslateFormMethod(this);
-            //CorrectControlsPositions();
             this.ResumeLayout();
 
             _rgb = starting_color;
@@ -74,9 +68,6 @@ namespace OpenPainter.ColorPicker
             m_rbtn_Hue.Checked = true;
 		}
 
-		/// <summary>
-		/// Gets or sets the picker's color.
-		/// </summary>
 		public Color PrimaryColor
         {
 			get
@@ -183,18 +174,11 @@ namespace OpenPainter.ColorPicker
 		private Label label1;
 		private Label labelnew;
 		private Label labelold;
-		/// <summary>
-		/// Required designer variable.
-		/// </summary>
 		private System.ComponentModel.Container components = null;
 
 		#endregion
 
 		#region Windows Form Designer generated code
-		/// <summary>
-		/// Required method for Designer support - do not modify
-		/// the contents of this method with the code editor.
-		/// </summary>
 		private void InitializeComponent()
 		{
             OpenPainter.ColorPicker.AdobeColors.HSB hsb1 = new OpenPainter.ColorPicker.AdobeColors.HSB();
@@ -245,9 +229,7 @@ namespace OpenPainter.ColorPicker
             this.panel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             this.SuspendLayout();
-            // 
             // m_cmd_OK
-            // 
             this.m_cmd_OK.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.m_cmd_OK.Dock = System.Windows.Forms.DockStyle.Fill;
             this.m_cmd_OK.Location = new System.Drawing.Point(3, 279);
@@ -256,9 +238,7 @@ namespace OpenPainter.ColorPicker
             this.m_cmd_OK.TabIndex = 4;
             this.m_cmd_OK.Text = "OK";
             this.m_cmd_OK.Click += new System.EventHandler(this.m_cmd_OK_Click);
-            // 
             // buttonCancel
-            // 
             this.buttonCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.buttonCancel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonCancel.Location = new System.Drawing.Point(266, 279);
@@ -267,98 +247,73 @@ namespace OpenPainter.ColorPicker
             this.buttonCancel.TabIndex = 5;
             this.buttonCancel.Text = "Cancel";
             this.buttonCancel.Click += new System.EventHandler(this.m_cmd_Cancel_Click);
-            // 
             // m_txt_Hue
-            // 
             this.m_txt_Hue.Location = new System.Drawing.Point(367, 197);
             this.m_txt_Hue.Name = "m_txt_Hue";
             this.m_txt_Hue.Size = new System.Drawing.Size(33, 20);
             this.m_txt_Hue.TabIndex = 6;
             this.m_txt_Hue.Leave += new System.EventHandler(this.m_txt_Hue_Leave);
-            // 
             // m_txt_Sat
-            // 
             this.m_txt_Sat.Location = new System.Drawing.Point(367, 222);
             this.m_txt_Sat.Name = "m_txt_Sat";
             this.m_txt_Sat.Size = new System.Drawing.Size(33, 20);
             this.m_txt_Sat.TabIndex = 7;
             this.m_txt_Sat.Leave += new System.EventHandler(this.m_txt_Sat_Leave);
-            // 
             // m_txt_Black
-            // 
             this.m_txt_Black.Location = new System.Drawing.Point(367, 247);
             this.m_txt_Black.Name = "m_txt_Black";
             this.m_txt_Black.Size = new System.Drawing.Size(33, 20);
             this.m_txt_Black.TabIndex = 8;
             this.m_txt_Black.Leave += new System.EventHandler(this.m_txt_Black_Leave);
-            // 
             // m_txt_Red
-            // 
             this.m_txt_Red.Location = new System.Drawing.Point(367, 104);
             this.m_txt_Red.Name = "m_txt_Red";
             this.m_txt_Red.Size = new System.Drawing.Size(33, 20);
             this.m_txt_Red.TabIndex = 9;
             this.m_txt_Red.Leave += new System.EventHandler(this.m_txt_Red_Leave);
-            // 
             // m_txt_Green
-            // 
             this.m_txt_Green.Location = new System.Drawing.Point(367, 130);
             this.m_txt_Green.Name = "m_txt_Green";
             this.m_txt_Green.Size = new System.Drawing.Size(33, 20);
             this.m_txt_Green.TabIndex = 10;
             this.m_txt_Green.Leave += new System.EventHandler(this.m_txt_Green_Leave);
-            // 
             // m_txt_Blue
-            // 
             this.m_txt_Blue.Location = new System.Drawing.Point(367, 156);
             this.m_txt_Blue.Name = "m_txt_Blue";
             this.m_txt_Blue.Size = new System.Drawing.Size(33, 20);
             this.m_txt_Blue.TabIndex = 11;
             this.m_txt_Blue.Leave += new System.EventHandler(this.m_txt_Blue_Leave);
-            // 
             // m_txt_Cyan
-            // 
             this.m_txt_Cyan.Location = new System.Drawing.Point(458, 169);
             this.m_txt_Cyan.Name = "m_txt_Cyan";
             this.m_txt_Cyan.Size = new System.Drawing.Size(33, 20);
             this.m_txt_Cyan.TabIndex = 15;
             this.m_txt_Cyan.Leave += new System.EventHandler(this.m_txt_Cyan_Leave);
-            // 
             // m_txt_Magenta
-            // 
             this.m_txt_Magenta.Location = new System.Drawing.Point(458, 195);
             this.m_txt_Magenta.Name = "m_txt_Magenta";
             this.m_txt_Magenta.Size = new System.Drawing.Size(33, 20);
             this.m_txt_Magenta.TabIndex = 16;
             this.m_txt_Magenta.Leave += new System.EventHandler(this.m_txt_Magenta_Leave);
-            // 
             // m_txt_Yellow
-            // 
             this.m_txt_Yellow.Location = new System.Drawing.Point(458, 221);
             this.m_txt_Yellow.Name = "m_txt_Yellow";
             this.m_txt_Yellow.Size = new System.Drawing.Size(33, 20);
             this.m_txt_Yellow.TabIndex = 17;
             this.m_txt_Yellow.Leave += new System.EventHandler(this.m_txt_Yellow_Leave);
-            // 
-            // m_txt_K
-            // 
             this.m_txt_K.Location = new System.Drawing.Point(458, 247);
             this.m_txt_K.Name = "m_txt_K";
             this.m_txt_K.Size = new System.Drawing.Size(33, 20);
             this.m_txt_K.TabIndex = 18;
             this.m_txt_K.Leave += new System.EventHandler(this.m_txt_K_Leave);
-            // 
             // m_txt_Hex
-            // 
             this.m_txt_Hex.Location = new System.Drawing.Point(458, 105);
             this.m_txt_Hex.Name = "m_txt_Hex";
             this.m_txt_Hex.Size = new System.Drawing.Size(57, 20);
             this.m_txt_Hex.TabIndex = 19;
             this.m_txt_Hex.Leave += new System.EventHandler(this.m_txt_Hex_Leave);
             this.m_txt_Hex.Validated += new System.EventHandler(this.m_txt_Hex_Leave);
-            // 
             // m_rbtn_Hue
-            // 
             this.m_rbtn_Hue.AutoSize = true;
             this.m_rbtn_Hue.Location = new System.Drawing.Point(325, 198);
             this.m_rbtn_Hue.Name = "m_rbtn_Hue";
@@ -366,9 +321,7 @@ namespace OpenPainter.ColorPicker
             this.m_rbtn_Hue.TabIndex = 20;
             this.m_rbtn_Hue.Text = "H:";
             this.m_rbtn_Hue.CheckedChanged += new System.EventHandler(this.m_rbtn_Hue_CheckedChanged);
-            // 
             // m_rbtn_Sat
-            // 
             this.m_rbtn_Sat.AutoSize = true;
             this.m_rbtn_Sat.Location = new System.Drawing.Point(326, 224);
             this.m_rbtn_Sat.Name = "m_rbtn_Sat";
@@ -376,9 +329,7 @@ namespace OpenPainter.ColorPicker
             this.m_rbtn_Sat.TabIndex = 21;
             this.m_rbtn_Sat.Text = "S:";
             this.m_rbtn_Sat.CheckedChanged += new System.EventHandler(this.m_rbtn_Sat_CheckedChanged);
-            // 
             // m_rbtn_Black
-            // 
             this.m_rbtn_Black.AutoSize = true;
             this.m_rbtn_Black.Location = new System.Drawing.Point(326, 248);
             this.m_rbtn_Black.Name = "m_rbtn_Black";
@@ -386,9 +337,7 @@ namespace OpenPainter.ColorPicker
             this.m_rbtn_Black.TabIndex = 22;
             this.m_rbtn_Black.Text = "B:";
             this.m_rbtn_Black.CheckedChanged += new System.EventHandler(this.m_rbtn_Black_CheckedChanged);
-            // 
             // m_rbtn_Red
-            // 
             this.m_rbtn_Red.AutoSize = true;
             this.m_rbtn_Red.Location = new System.Drawing.Point(325, 105);
             this.m_rbtn_Red.Name = "m_rbtn_Red";
@@ -396,9 +345,7 @@ namespace OpenPainter.ColorPicker
             this.m_rbtn_Red.TabIndex = 23;
             this.m_rbtn_Red.Text = "R:";
             this.m_rbtn_Red.CheckedChanged += new System.EventHandler(this.m_rbtn_Red_CheckedChanged);
-            // 
             // m_rbtn_Green
-            // 
             this.m_rbtn_Green.AutoSize = true;
             this.m_rbtn_Green.Location = new System.Drawing.Point(325, 131);
             this.m_rbtn_Green.Name = "m_rbtn_Green";
@@ -406,9 +353,7 @@ namespace OpenPainter.ColorPicker
             this.m_rbtn_Green.TabIndex = 24;
             this.m_rbtn_Green.Text = "G:";
             this.m_rbtn_Green.CheckedChanged += new System.EventHandler(this.m_rbtn_Green_CheckedChanged);
-            // 
             // m_rbtn_Blue
-            // 
             this.m_rbtn_Blue.AutoSize = true;
             this.m_rbtn_Blue.Location = new System.Drawing.Point(326, 157);
             this.m_rbtn_Blue.Name = "m_rbtn_Blue";
@@ -416,9 +361,7 @@ namespace OpenPainter.ColorPicker
             this.m_rbtn_Blue.TabIndex = 25;
             this.m_rbtn_Blue.Text = "B:";
             this.m_rbtn_Blue.CheckedChanged += new System.EventHandler(this.m_rbtn_Blue_CheckedChanged);
-            // 
             // m_lbl_HexPound
-            // 
             this.m_lbl_HexPound.Location = new System.Drawing.Point(436, 107);
             this.m_lbl_HexPound.Margin = new System.Windows.Forms.Padding(0);
             this.m_lbl_HexPound.Name = "m_lbl_HexPound";
@@ -426,9 +369,7 @@ namespace OpenPainter.ColorPicker
             this.m_lbl_HexPound.TabIndex = 27;
             this.m_lbl_HexPound.Text = "#";
             this.m_lbl_HexPound.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
             // m_lbl_Cyan
-            // 
             this.m_lbl_Cyan.Location = new System.Drawing.Point(425, 172);
             this.m_lbl_Cyan.Margin = new System.Windows.Forms.Padding(0);
             this.m_lbl_Cyan.Name = "m_lbl_Cyan";
@@ -436,9 +377,7 @@ namespace OpenPainter.ColorPicker
             this.m_lbl_Cyan.TabIndex = 31;
             this.m_lbl_Cyan.Text = "C:";
             this.m_lbl_Cyan.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
             // m_lbl_Magenta
-            // 
             this.m_lbl_Magenta.Location = new System.Drawing.Point(425, 198);
             this.m_lbl_Magenta.Margin = new System.Windows.Forms.Padding(0);
             this.m_lbl_Magenta.Name = "m_lbl_Magenta";
@@ -446,9 +385,7 @@ namespace OpenPainter.ColorPicker
             this.m_lbl_Magenta.TabIndex = 32;
             this.m_lbl_Magenta.Text = "M:";
             this.m_lbl_Magenta.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
             // m_lbl_Yellow
-            // 
             this.m_lbl_Yellow.Location = new System.Drawing.Point(425, 224);
             this.m_lbl_Yellow.Margin = new System.Windows.Forms.Padding(0);
             this.m_lbl_Yellow.Name = "m_lbl_Yellow";
@@ -456,9 +393,6 @@ namespace OpenPainter.ColorPicker
             this.m_lbl_Yellow.TabIndex = 33;
             this.m_lbl_Yellow.Text = "Y:";
             this.m_lbl_Yellow.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
-            // m_lbl_K
-            // 
             this.m_lbl_K.Location = new System.Drawing.Point(425, 250);
             this.m_lbl_K.Margin = new System.Windows.Forms.Padding(0);
             this.m_lbl_K.Name = "m_lbl_K";
@@ -466,9 +400,7 @@ namespace OpenPainter.ColorPicker
             this.m_lbl_K.TabIndex = 34;
             this.m_lbl_K.Text = "K:";
             this.m_lbl_K.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
             // m_lbl_Primary_Color
-            // 
             this.m_lbl_Primary_Color.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.m_lbl_Primary_Color.BackColor = System.Drawing.Color.White;
             this.m_lbl_Primary_Color.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -477,9 +409,7 @@ namespace OpenPainter.ColorPicker
             this.m_lbl_Primary_Color.Size = new System.Drawing.Size(58, 25);
             this.m_lbl_Primary_Color.TabIndex = 36;
             this.m_lbl_Primary_Color.Click += new System.EventHandler(this.m_lbl_Primary_Color_Click);
-            // 
             // m_lbl_Secondary_Color
-            // 
             this.m_lbl_Secondary_Color.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.m_lbl_Secondary_Color.BackColor = System.Drawing.Color.Silver;
             this.m_lbl_Secondary_Color.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -488,9 +418,7 @@ namespace OpenPainter.ColorPicker
             this.m_lbl_Secondary_Color.Size = new System.Drawing.Size(58, 25);
             this.m_lbl_Secondary_Color.TabIndex = 37;
             this.m_lbl_Secondary_Color.Click += new System.EventHandler(this.m_lbl_Secondary_Color_Click);
-            // 
             // m_lbl_Hue_Symbol
-            // 
             this.m_lbl_Hue_Symbol.AutoSize = true;
             this.m_lbl_Hue_Symbol.Location = new System.Drawing.Point(403, 200);
             this.m_lbl_Hue_Symbol.Margin = new System.Windows.Forms.Padding(0);
@@ -498,27 +426,21 @@ namespace OpenPainter.ColorPicker
             this.m_lbl_Hue_Symbol.Size = new System.Drawing.Size(12, 13);
             this.m_lbl_Hue_Symbol.TabIndex = 40;
             this.m_lbl_Hue_Symbol.Text = "°";
-            // 
             // m_lbl_Saturation_Symbol
-            // 
             this.m_lbl_Saturation_Symbol.AutoSize = true;
             this.m_lbl_Saturation_Symbol.Location = new System.Drawing.Point(403, 225);
             this.m_lbl_Saturation_Symbol.Name = "m_lbl_Saturation_Symbol";
             this.m_lbl_Saturation_Symbol.Size = new System.Drawing.Size(18, 13);
             this.m_lbl_Saturation_Symbol.TabIndex = 41;
             this.m_lbl_Saturation_Symbol.Text = "%";
-            // 
             // m_lbl_Black_Symbol
-            // 
             this.m_lbl_Black_Symbol.AutoSize = true;
             this.m_lbl_Black_Symbol.Location = new System.Drawing.Point(403, 250);
             this.m_lbl_Black_Symbol.Name = "m_lbl_Black_Symbol";
             this.m_lbl_Black_Symbol.Size = new System.Drawing.Size(18, 13);
             this.m_lbl_Black_Symbol.TabIndex = 42;
             this.m_lbl_Black_Symbol.Text = "%";
-            // 
             // m_lbl_Cyan_Symbol
-            // 
             this.m_lbl_Cyan_Symbol.AutoSize = true;
             this.m_lbl_Cyan_Symbol.Location = new System.Drawing.Point(494, 172);
             this.m_lbl_Cyan_Symbol.Margin = new System.Windows.Forms.Padding(0);
@@ -526,36 +448,27 @@ namespace OpenPainter.ColorPicker
             this.m_lbl_Cyan_Symbol.Size = new System.Drawing.Size(18, 13);
             this.m_lbl_Cyan_Symbol.TabIndex = 43;
             this.m_lbl_Cyan_Symbol.Text = "%";
-            // 
             // m_lbl_Magenta_Symbol
-            // 
             this.m_lbl_Magenta_Symbol.AutoSize = true;
             this.m_lbl_Magenta_Symbol.Location = new System.Drawing.Point(494, 198);
             this.m_lbl_Magenta_Symbol.Name = "m_lbl_Magenta_Symbol";
             this.m_lbl_Magenta_Symbol.Size = new System.Drawing.Size(18, 13);
             this.m_lbl_Magenta_Symbol.TabIndex = 44;
             this.m_lbl_Magenta_Symbol.Text = "%";
-            // 
             // m_lbl_Yellow_Symbol
-            // 
             this.m_lbl_Yellow_Symbol.AutoSize = true;
             this.m_lbl_Yellow_Symbol.Location = new System.Drawing.Point(494, 224);
             this.m_lbl_Yellow_Symbol.Name = "m_lbl_Yellow_Symbol";
             this.m_lbl_Yellow_Symbol.Size = new System.Drawing.Size(18, 13);
             this.m_lbl_Yellow_Symbol.TabIndex = 45;
             this.m_lbl_Yellow_Symbol.Text = "%";
-            // 
-            // label1
-            // 
             this.label1.AutoSize = true;
             this.label1.Location = new System.Drawing.Point(494, 250);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(18, 13);
             this.label1.TabIndex = 45;
             this.label1.Text = "%";
-            // 
             // labelnew
-            // 
             this.labelnew.Dock = System.Windows.Forms.DockStyle.Top;
             this.labelnew.Location = new System.Drawing.Point(0, 0);
             this.labelnew.Margin = new System.Windows.Forms.Padding(0);
@@ -564,9 +477,7 @@ namespace OpenPainter.ColorPicker
             this.labelnew.TabIndex = 46;
             this.labelnew.Text = "new";
             this.labelnew.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // labelold
-            // 
             this.labelold.AutoSize = true;
             this.labelold.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.labelold.Location = new System.Drawing.Point(0, 65);
@@ -576,9 +487,7 @@ namespace OpenPainter.ColorPicker
             this.labelold.TabIndex = 46;
             this.labelold.Text = "old";
             this.labelold.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // m_ctrl_BigBox
-            // 
             this.m_ctrl_BigBox.BaseColorComponent = OpenPainter.ColorPicker.ColorComponent.Hue;
             hsb1.B = 1D;
             hsb1.H = 0D;
@@ -591,9 +500,7 @@ namespace OpenPainter.ColorPicker
             this.m_ctrl_BigBox.TabIndex = 39;
             this.m_ctrl_BigBox.WebSafeColorsOnly = false;
             this.m_ctrl_BigBox.SelectionChanged += new System.EventHandler(this.m_ctrl_BigBox_SelectionChanged);
-            // 
             // m_ctrl_ThinBox
-            // 
             this.m_ctrl_ThinBox.BaseColorComponent = OpenPainter.ColorPicker.ColorComponent.Hue;
             hsb2.B = 1D;
             hsb2.H = 0D;
@@ -606,18 +513,14 @@ namespace OpenPainter.ColorPicker
             this.m_ctrl_ThinBox.TabIndex = 38;
             this.m_ctrl_ThinBox.WebSafeColorsOnly = false;
             this.m_ctrl_ThinBox.SelectionChanged += new System.EventHandler(this.m_ctrl_ThinBox_SelectionChanged);
-            // 
             // buttonClearColor
-            // 
             this.buttonClearColor.Location = new System.Drawing.Point(439, 12);
             this.buttonClearColor.Name = "buttonClearColor";
             this.buttonClearColor.Size = new System.Drawing.Size(79, 34);
             this.buttonClearColor.TabIndex = 47;
             this.buttonClearColor.Text = "Clear";
             this.buttonClearColor.Click += new System.EventHandler(this.buttonClearColor_Click);
-            // 
             // tableLayoutPanel1
-            // 
             this.tableLayoutPanel1.ColumnCount = 2;
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
@@ -632,9 +535,6 @@ namespace OpenPainter.ColorPicker
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.tableLayoutPanel1.Size = new System.Drawing.Size(527, 306);
             this.tableLayoutPanel1.TabIndex = 48;
-            // 
-            // panel1
-            // 
             this.tableLayoutPanel1.SetColumnSpan(this.panel1, 2);
             this.panel1.Controls.Add(this.buttonApply);
             this.panel1.Controls.Add(this.tableLayoutPanel2);
@@ -676,18 +576,14 @@ namespace OpenPainter.ColorPicker
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(527, 276);
             this.panel1.TabIndex = 6;
-            // 
             // buttonApply
-            // 
             this.buttonApply.Location = new System.Drawing.Point(439, 53);
             this.buttonApply.Name = "buttonApply";
             this.buttonApply.Size = new System.Drawing.Size(79, 23);
             this.buttonApply.TabIndex = 49;
             this.buttonApply.Text = "Apply";
             this.buttonApply.UseVisualStyleBackColor = true;
-            // 
             // tableLayoutPanel2
-            // 
             this.tableLayoutPanel2.ColumnCount = 1;
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel2.Controls.Add(this.labelold, 0, 3);
@@ -704,9 +600,7 @@ namespace OpenPainter.ColorPicker
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 13F));
             this.tableLayoutPanel2.Size = new System.Drawing.Size(116, 78);
             this.tableLayoutPanel2.TabIndex = 48;
-            // 
             // FormColorPicker
-            // 
             this.AcceptButton = this.m_cmd_OK;
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.ClientSize = new System.Drawing.Size(527, 306);

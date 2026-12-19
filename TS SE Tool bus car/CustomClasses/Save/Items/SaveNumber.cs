@@ -5,15 +5,8 @@ using System.Numerics;
 namespace TS_SE_Tool.Save.Items
 {
     /// <summary>
-    /// Exact-width integer value used for savegame scalar fields.
+    /// 存档标量用的任意精度整数，保留原始文本以便原样写回。
     /// </summary>
-    /// <remarks>
-    /// The game and hand-edited saves may contain values outside every CLR fixed-width
-    /// integer type. This type keeps an arbitrary-precision value for calculations and
-    /// also keeps the original lexical form, so an untouched field is always written
-    /// back exactly as it was read. Parsing never throws; non-numeric and "nil" values
-    /// are preserved verbatim and evaluate as zero only when used in arithmetic.
-    /// </remarks>
     public struct SaveNumber : IComparable<SaveNumber>, IComparable, IEquatable<SaveNumber>
     {
         private const int MaxNumericTextLength = 1024;

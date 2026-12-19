@@ -33,6 +33,7 @@ namespace TS_SE_Tool
             _damage = damage < 0 ? 0 : (damage > 1 ? 1 : damage);
 
             BuildUi(_cargo, _route, _detail);
+            UiFonts.Apply(this);
             LoadDamage();
         }
 
@@ -57,21 +58,21 @@ namespace TS_SE_Tool
             root.ColumnCount = 1;
             root.RowCount = 9;
             root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F)); // 货物
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F)); // 路线
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 52F)); // 详情
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 26F)); // 货损程度 caption
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F)); // bar
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 26F)); // percent
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 26F)); // status
-            root.RowStyles.Add(new RowStyle(SizeType.Percent, 100F)); // filler
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F)); // buttons
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 52F));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 26F));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 26F));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 26F));
+            root.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
             Controls.Add(root);
 
             Label header = new Label();
             header.Name = "labelCarCargoHeader";
             header.Dock = DockStyle.Fill;
-            header.Font = new Font("Microsoft YaHei UI", 12F, FontStyle.Bold);
+            header.Font = new Font("Microsoft YaHei UI", 12F, FontStyle.Regular);
             header.Text = string.Format(FormMain.GetLocalizedText("bcCargoDlgCargo", "Cargo: {0}"),
                 string.IsNullOrEmpty(_cargo) ? "--" : _cargo);
             root.Controls.Add(header, 0, 0);
@@ -93,7 +94,7 @@ namespace TS_SE_Tool
             Label damageCaption = new Label();
             damageCaption.Text = FormMain.GetLocalizedText("bcCargoDlgDamageCaption", "Cargo damage");
             damageCaption.Dock = DockStyle.Fill;
-            damageCaption.Font = new Font("Microsoft YaHei UI", 10F, FontStyle.Bold);
+            damageCaption.Font = new Font("Microsoft YaHei UI", 10F, FontStyle.Regular);
             root.Controls.Add(damageCaption, 0, 3);
 
             _damageBar = new Panel();
@@ -207,7 +208,6 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// player_car_job 仍是 Unidentified 块，按原始行定位当前任务。
         /// </summary>
         private List<string> GetCurrentCarJobLines()
         {

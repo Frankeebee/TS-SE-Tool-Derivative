@@ -56,7 +56,6 @@ namespace TS_SE_Tool
 
             labelDriverNameText.Text = driverData.driverNameTranslated;
 
-            //dialog result
             buttonSave.DialogResult = DialogResult.OK;
             buttonCancel.DialogResult = DialogResult.Cancel;
         }

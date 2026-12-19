@@ -7,18 +7,13 @@ using System.Text;
 namespace TS_SE_Tool.Save.Jobs
 {
     /// <summary>
-    /// Allocates fresh <c>_nameless.x.y.z</c> ids for blocks that did not exist when
-    /// the savefile was loaded (new job offers).
-    ///
-    /// The id layout is three groups of hex numbers. <see cref="TS_SE_Tool.FormMain.GetSpareNameless"/>
-    /// does the same for vehicle accessories, but it needs an open window - this
-    /// version works on a plain <see cref="Items.SiiNunit"/> so probes can use it.
+    /// 为加载后新增的块分配 _nameless.x.y.z id。
     /// </summary>
     internal static class JobUidAllocator
     {
         private const string Prefix = "_nameless.";
 
-        /// <summary>Next unused id. Never collides with an id already in the savefile.</summary>
+        /// <summary>从最大 _nameless id 按 _step 递增并跳过已占用项；无有效 id 时从 _nameless.1.0.0 开始。</summary>
         internal static string Next(Items.SiiNunit _sii, int _step = 0x10)
         {
             if (_sii == null) throw new ArgumentNullException("_sii");
@@ -42,7 +37,7 @@ namespace TS_SE_Tool.Save.Jobs
 
             if (highest.Length == 0)
             {
-                // Empty savefile - start from a value far away from the reserved low ids.
+                // 未找到可解析的 _nameless id 时，从 _nameless.1.0.0 开始。
                 return Prefix + "1.0.0";
             }
 
@@ -77,7 +72,6 @@ namespace TS_SE_Tool.Save.Jobs
 
             string candidate = sb.ToString();
 
-            // Extremely unlikely, but never hand out an id that is already taken.
             while (_sii.SiiNitems.ContainsKey(candidate))
             {
                 numbers[numbers.Length - 1] += _step;

@@ -40,7 +40,9 @@ namespace TS_SE_Tool
     {
         private BackgroundWorker generalWorker;
 
-        //Check if tsset folders exist
+        // 存档加载期间捕获到的异常；只在 RunWorkerCompleted 中读取并展示友好提示。
+        private Exception LoadSaveLastError;
+
         private void CheckTssetFoldersExist()
         {
             TssetFoldersExist = true;
@@ -255,7 +257,7 @@ namespace TS_SE_Tool
         {
             string[] imgNames, imgPaths;
 
-            //=== UI images
+            // UI images
 
             imgNames = new string[] { "Language", "github", "SCS", "TMP", "PDF", "YouTube", 
                                         "ProgramSettings", "Settings", "Cross", "Info", "Download",
@@ -281,60 +283,40 @@ namespace TS_SE_Tool
                 ProgUIImgsDict.Add(imgNames[i], tmpArray[i]);
             
 
-            //=== Game Icons
+            // Game Icons
 
             imgPaths = new string[] { @"img\ETS2\game_n.dds", @"img\ATS\game_n.dds" };
             GameIconeImg = Graphics_TSSET.ddsImgLoader(imgPaths, 32, 32).images;
 
-            //=== Main icons
+            // Main icons
 
             imgPaths = new string[] { @"img\UI\unknown.dds" };
             MainIcons = Graphics_TSSET.ddsImgLoader(imgPaths, 95, 95).images;
 
-            //=== Tab page icons
+            // Tab page icons
 
-            // [bus-car] tab tiles. Company / Truck / FreightMarket have a car art and a bus art;
-            // ApplyMainTabLayout switches ImageIndex by game mode. 
-            //   index 1 = 公司   (car)  -> car_comp_man.dds
-            //   index 2 = 小车   (car)  -> car_service.dds
-            //   index 4 = 调度市场(car) -> car_dispatch_market.dds
-            //   index 5 = 合约任务(bus) -> bus_company_job.dds
-            //   index 7 = 旅游任务(bus) -> bus_tourist_job.dds
-            //   index 8 = 公司   (bus)  -> comp_man.dds      (= bus_comp_man.png)
-            //   index 9 = 客车   (bus)  -> truck_service.dds (= bus_service.png)
-            // All tab DDS are 128x64 with both halves filled; the loader takes the right half.
-            // NOTE: index 3 (trailers.dds) is absent from both the source assets and the release
-            // folder, so the loader silently fills a 1x1 bitmap and marks it invalid. It is never
-            // selected in the bus/car build (no trailer tab exists here), so this is harmless.
+            // 主标签图标按游戏模式切换：公司/小车/调度市场用小车图，合约/旅游/公司/客车用客车图。
+            //   1 公司(car) -> car_comp_man.dds   2 小车(car) -> car_service.dds
+            //   4 调度市场(car) -> car_dispatch_market.dds
+            //   5 合约任务(bus) -> bus_company_job.dds   7 旅游任务(bus) -> bus_tourist_job.dds
+            //   8 公司(bus) -> comp_man.dds   9 客车(bus) -> truck_service.dds
+            // 所有标签 DDS 为 128x64，加载时取右半。
             imgPaths = new string[] { @"img\UI\MainTabs\profiles.dds", @"img\UI\MainTabs\car_comp_man.dds", @"img\UI\MainTabs\car_service.dds", @"img\UI\MainTabs\trailers.dds",
                                       @"img\UI\MainTabs\car_dispatch_market.dds", @"img\UI\MainTabs\bus_company_job.dds", @"img\UI\MainTabs\maps.dds",
                                       @"img\UI\MainTabs\bus_tourist_job.dds",
                                       @"img\UI\MainTabs\comp_man.dds", @"img\UI\MainTabs\truck_service.dds" };
             TabpagesImages.Images.AddRange(Graphics_TSSET.ddsImgLoader(imgPaths, 64, 64, 64, 0).images);
 
-            //=== Profile
+            // Profile
 
-            // Bus skill icons, one per row; slot = save field order = in-game UI row:
-            //   0 Longer Duties        -> long_duty.dds
-            //   1 Demanding Timetables -> tight_sched.dds
-            //   2 Premium Service      -> sat_decrease.dds
-            //   3 Cushioned Journey    -> low_accel.dds
-            //   4 Passenger Favourite  -> sat_increase.dds
-            //   5 Ecodriving           -> skill_mechanical.dds
-            // The art comes from the game's material/ui/skills/*.dds. The two satisfaction
-            // textures are named after the effect rather than the GUI skill (slot 2 is the star
-            // medal, slot 4 the cupped-hands heart), so never re-sort them by file name.
-            // Those DDS only carry per-channel coverage; the real colours live in the matching
-            // .mat (ui.sdf.rfx: aux[1] neutral, aux[2] accent) as linear values. The shipped
-            // files are pre-tinted with the sRGB result (#CCCCCC / #E6E6E6 + #FAB003), which is
-            // what makes the panel match the game once a save is loaded.
+            // 客车技能图标，槽位顺序与存档字段和界面行一致：
+            //   0 长途 -> long_duty   1 时效 -> tight_sched   2 优质服务 -> sat_decrease
+            //   3 平稳 -> low_accel   4 乘客之选 -> sat_increase   5 节油 -> skill_mechanical
             imgPaths = new string[] { @"img\UI\Profile\long_duty.dds", @"img\UI\Profile\tight_sched.dds", @"img\UI\Profile\sat_decrease.dds", @"img\UI\Profile\low_accel.dds",
                                       @"img\UI\Profile\sat_increase.dds", @"img\UI\Profile\skill_mechanical.dds" };
             SkillImgS = Graphics_TSSET.ddsImgLoader(imgPaths, 64, 64).images;
 
-            // The same six icons in flat grey, shown while no save is loaded. Desaturating the
-            // coloured set at runtime left a tinted outline, so the grey art ships separately.
-            // Keep both lists in sync: same slots, same file names, only the folder differs.
+            // 无存档时使用的灰色图标，槽位和文件名与彩色图标一致。
             imgPaths = new string[] { @"img\UI\Profile\grey\long_duty.dds", @"img\UI\Profile\grey\tight_sched.dds", @"img\UI\Profile\grey\sat_decrease.dds", @"img\UI\Profile\grey\low_accel.dds",
                                       @"img\UI\Profile\grey\sat_increase.dds", @"img\UI\Profile\grey\skill_mechanical.dds" };
             SkillImgSGrey = Graphics_TSSET.ddsImgLoader(imgPaths, 64, 64).images;
@@ -359,7 +341,7 @@ namespace TS_SE_Tool
                 SkillImgSBG[i] = Graphics_TSSET.ddsImgLoader(new[] { imgPaths[i] }, 46, 46, 9, y).images[0];
             }
 
-            //=== Company
+            // Company
 
             // garages
             imgPaths = new string[] { @"img\UI\Company\Garages\garage_free_ico.dds", @"img\UI\Company\Garages\garage_free_ico.dds", @"img\UI\Company\Garages\garage_small_ico.dds", @"img\UI\Company\Garages\garage_large_ico.dds",
@@ -376,7 +358,7 @@ namespace TS_SE_Tool
             CitiesImg = Graphics_TSSET.ddsImgLoader(imgPaths, 32, 32).images;
 
 
-            //=== Truck & Trailer tab
+            // Truck & Trailer tab
 
             // [car] In ATS mode the powertrain / chassis / tyre part icons still reuse the bus
             // (ETS2) art as placeholders; cargo and cabin have dedicated ATS artwork (loaded
@@ -408,7 +390,7 @@ namespace TS_SE_Tool
             RefuelImg = imgArray[1];
             CustomizeImg = imgArray[2];
 
-            //=== Bus page
+            // Bus page
 
             // Passenger-satisfaction button icon (material/ui/link/job_market_bus.dds).
             // The active tile keeps the game's two-tone look (gray base + orange accent),
@@ -425,7 +407,7 @@ namespace TS_SE_Tool
             CarCargoIcon = Graphics_TSSET.ddsImgLoader(new[] { @"img\ATS\cargo.dds" }, 64, 64).images[0];
             CarCabinIcon = Graphics_TSSET.ddsImgLoader(new[] { @"img\ATS\car_cabin.dds" }, 64, 64).images[0];
 
-            //=== Freight market
+            // Freight market
 
             // urgency
             imgPaths = new string[] { @"img\UI\FreightMarket\JobUrgency\easy.dds", @"img\UI\FreightMarket\JobUrgency\normal.dds", @"img\UI\FreightMarket\JobUrgency\hard.dds" };
@@ -536,7 +518,6 @@ namespace TS_SE_Tool
                 }
             }
         }
-        //
 
         private void ExportFormControlstoLanguageFile()
         {
@@ -645,28 +626,80 @@ namespace TS_SE_Tool
             return _buffer;
         }
 
+        /// <summary>
+        /// 打开（必要时创建）本次存档的 SQLCE 数据库。
+        /// SQLCE 原生组件不可用时直接跳过：DBconnection 保持 null，
+        /// 后续所有数据库步骤由 HasDatabase 拦下，存档读写不受影响。
+        /// 组件缺失时绝不能去构造 SqlCeConnection——构造失败的对象会在终结器里
+        /// 再次抛异常，终结器线程的异常会直接终止进程（0xe0434352 崩溃）。
+        /// </summary>
+        private void TryOpenDatabase()
+        {
+            DatabaseAvailable = false;
+            DBconnection = null;
+
+            if (!SqlCeSupport.IsAvailable)
+            {
+                IO_Utilities.LogWriter("Database disabled: " + SqlCeSupport.UnavailableReason);
+                return;
+            }
+
+            try
+            {
+                string dbPath = "dbs/" + GameType + "." + Path.GetFileName(Globals.SelectedProfilePath) + ".sdf";
+                DBconnection = new SqlCeConnection("Data Source = " + dbPath);
+                DatabaseAvailable = true;
+
+                CreateDatabase(dbPath);
+            }
+            catch (Exception ex)
+            {
+                DatabaseAvailable = false;
+                DBconnection = null;
+
+                IO_Utilities.LogWriter("Database initialization failed, continuing without database: " + ex.Message);
+                IO_Utilities.ErrorLogWriter("Database initialization failed, continuing without database: " + ex.Message +
+                    Environment.NewLine + ex.StackTrace);
+            }
+        }
+
+        /// <summary>
+        /// 存档加载入口。捕获加载链路上的异常，转换为“取消本次加载”，
+        /// 避免 BackgroundWorker 的异常直接进入全局报错弹窗。
+        /// </summary>
         private void LoadSaveFile(object sender, DoWorkEventArgs e)
+        {
+            LoadSaveLastError = null;
+
+            try
+            {
+                LoadSaveFileCore(sender, e);
+            }
+            catch (Exception ex)
+            {
+                // 详细日志与友好弹窗统一在 UI 线程处理。
+                LoadSaveLastError = ex;
+                e.Cancel = true;
+            }
+        }
+
+        private void LoadSaveFileCore(object sender, DoWorkEventArgs e)
         {
             UpdateStatusBarMessage.MainForm = Application.OpenForms.OfType<FormMain>().Single();
 
-            // Status
             UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Info, "message_decoding_save_file");
             IO_Utilities.LogWriter("Working on " + Globals.SelectedSavePath + " save file");
 
-            // Variables
             string SiiProfilePath = Globals.SelectedProfilePath + @"\profile.sii";
             string SiiInfoPath = Globals.SelectedSavePath + @"\info.sii";
             string SiiSavePath = Globals.SelectedSavePath + @"\game.sii";
 
             (bool valid, string[] fileArray) resulCheck;
 
-            if (File.Exists(SiiSavePath))
+if (File.Exists(SiiSavePath))
             {
-                string dbPath = "dbs/" + GameType + "." + Path.GetFileName(Globals.SelectedProfilePath) + ".sdf";
-                DBconnection = new SqlCeConnection("Data Source = " + dbPath);
-
-                CreateDatabase(dbPath);
-            }                
+                TryOpenDatabase();
+            }
             else
             {
                 e.Cancel = true;
@@ -676,7 +709,6 @@ namespace TS_SE_Tool
                 return;
             }
 
-            //=== Profile Info
             resulCheck = preProcessFile(SiiProfilePath, "Profile file");
 
             if (resulCheck.valid)
@@ -697,9 +729,7 @@ namespace TS_SE_Tool
 
                 return;
             }
-            //=== End Profile Info
 
-            //=== Save info
             resulCheck = preProcessFile(SiiInfoPath, "Info file");
 
             if (resulCheck.valid)
@@ -719,17 +749,13 @@ namespace TS_SE_Tool
                 return;
             }
 
-            //=== End Save Info
 
-            //=== Check for Dependencies conflict
             if (!InfoDepContinue)
             {
                 e.Cancel = true;
                 return;
             }
-            //=== End
 
-            //=== Save file
             resulCheck = preProcessFile(SiiSavePath, "Save file");
 
             if (resulCheck.valid)
@@ -749,9 +775,7 @@ namespace TS_SE_Tool
 
                 return;
             }
-            // End Save file
 
-            //===
             (bool valid, string[] fileArray) preProcessFile(string _filePath, string _type)
             {
                 string[] _inputArray;
@@ -772,7 +796,6 @@ namespace TS_SE_Tool
                     return (checkResult, _inputArray);
                 }
             }
-            //===
             string[] decodeFile(string _filePath)
             {
                 string[] fileArray = null;
@@ -806,7 +829,6 @@ namespace TS_SE_Tool
 
                 return fileArray;
             }
-            //===
             bool checkDecodedFile(string[] _input, string _type)
             {
                 if (_input == null || _input[0] != "SiiNunit")
@@ -821,12 +843,10 @@ namespace TS_SE_Tool
                 else
                     return true;
             }
-            //===
         }
 
         private void LoadProfileDataFile(string SiiProfilePath)
         {
-            //Profile Info
             if (!File.Exists(SiiProfilePath))
             {
                 IO_Utilities.LogWriter("File does not exist in " + SiiProfilePath);
@@ -853,7 +873,6 @@ namespace TS_SE_Tool
                     if (decodeAttempt == 5)
                     {
                         IO_Utilities.LogWriter("Could not decrypt after 5 attempts");
-                        //UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_could_not_decode_file");
                     }
                 }
                 catch
@@ -864,7 +883,6 @@ namespace TS_SE_Tool
                 if ((tempProfileFileInMemory == null) || (tempProfileFileInMemory[0] != "SiiNunit"))
                 {
                     IO_Utilities.LogWriter("Wrongly decoded Profile file or wrong file format");
-                    //UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_file_not_decoded");
 
                     tempProfileFileInMemory = null;
 
@@ -874,13 +892,12 @@ namespace TS_SE_Tool
                 }
                 else if (tempProfileFileInMemory != null)
                 {
-                    //UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Clear);
                     MainSaveFileProfileData = new SaveFileProfileData();
                     MainSaveFileProfileData.ProcessData(tempProfileFileInMemory);
                 }
             }
 
-            tempProfileFileInMemory = null; //clearmemory
+            tempProfileFileInMemory = null;
         }
 
         private void worker_ProgressChanged(object sender, ProgressChangedEventArgs e)
@@ -889,9 +906,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// True when the loaded savefile was written by a game version newer than the highest
-        /// one this build fully supports (1.62 => savefile version 105). Only such saves can get
-        /// the "unidentified blocks" prompt; version 105 and older stay quiet.
+        /// 存档版本高于本版本支持范围（1.62 = savefile 105）时返回 true。
         /// </summary>
         private bool IsSavefileNewerThanSupported()
         {
@@ -917,22 +932,112 @@ namespace TS_SE_Tool
             }
         }
 
+        /// <summary>
+        /// 把加载失败的异常转换为一句可读原因。数据库组件问题单独说明，
+        /// 其余情况直接给出异常信息，保证提示与真实原因一致。
+        /// </summary>
+        private static string DescribeLoadFailure(Exception _ex)
+        {
+            if (_ex == null)
+                return GetLocalizedText("loadFailureDialogUnknownReason", "Unknown error");
+
+            if (IsDatabaseFailure(_ex))
+                return GetLocalizedText("loadFailureDialogDatabaseReason", "SQL Server Compact database components are not usable.");
+
+            // 异常信息可能较长，保留足够长度以便定位问题，但不整段塞进对话框。
+            string message = (_ex.Message ?? String.Empty).Trim();
+
+            if (message.Length == 0)
+                return GetLocalizedText("loadFailureDialogUnknownReason", "Unknown error");
+
+            return message.Length <= 300 ? message : message.Substring(0, 300) + "...";
+        }
+
+        /// <summary>异常链里是否包含 SQL Server Compact 相关错误。</summary>
+        private static bool IsDatabaseFailure(Exception _ex)
+        {
+            for (Exception current = _ex; current != null; current = current.InnerException)
+            {
+                if (current is SqlCeException)
+                    return true;
+
+                string message = current.Message ?? String.Empty;
+
+                if (message.IndexOf("SQL Server Compact", StringComparison.OrdinalIgnoreCase) >= 0
+                    || message.IndexOf("native components", StringComparison.OrdinalIgnoreCase) >= 0
+                    || message.IndexOf("SqlServerCe", StringComparison.OrdinalIgnoreCase) >= 0)
+                    return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// 在 UI 线程显示友好提示并回滚本次加载，异常详情只写日志。
+        /// </summary>
+        private void ShowLoadFailureAndCancel(Exception _ex)
+        {
+            if (_ex != null)
+            {
+                IO_Utilities.ErrorLogWriter("Save load guarded failure: " + _ex.Message +
+                    Environment.NewLine + _ex.StackTrace);
+            }
+
+            UpdateStatusBarMessage.MainForm = this;
+
+            string reason = DescribeLoadFailure(_ex);
+
+            string dialogText = String.Format(
+                GetLocalizedText("loadFailureDialogText", "An error occurred while reading the save file. This save load has been cancelled.{0}{0}Error: {1}{2}"),
+                Environment.NewLine,
+                reason,
+                String.Empty);
+            string dialogCaption = GetLocalizedText("loadFailureDialogCaption", "TS SE Tool - Load cancelled");
+
+            UpdateStatusBarMessage.ShowMessageBox(
+                this,
+                dialogText,
+                dialogCaption,
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+
+            SetDefaultValues(false);
+            ClearFormControls(true);
+            ClearJobData();
+            toolStripProgressBarMain.Value = 0;
+
+            ToggleMainControlsAccess(true);
+            ToggleControlsAccess(false);
+
+            LoadSaveLastError = null;
+
+            IO_Utilities.LogWriter("Save load cancelled after guarded failure: " + Globals.SelectedSavePath);
+
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+        }
+
         void worker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
+            Exception loadError = e.Error ?? LoadSaveLastError;
+
+            if (loadError != null)
+            {
+                ShowLoadFailureAndCancel(loadError);
+                return;
+            }
+
             if (e.Cancelled == true)
             {
                 SetDefaultValues(false);
                 ToggleMainControlsAccess(true);
                 ToggleControlsAccess(false);
 
-                //UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Clear);
 
                 return;
             }
 
-            // Prompt only for saves newer than the supported version that also contain blocks this
-            // parser does not know (see IsSavefileNewerThanSupported). CheckSaveInfoData never
-            // prompts itself, so this is the one place a newer save still gets a message.
+            // 仅对高于支持版本且含未知块的存档提示。
             if (IsSavefileNewerThanSupported() && SiiNunitData.UnidentifiedTags.Count > 0)
             {
                 MessageBox.Show(
@@ -960,7 +1065,6 @@ namespace TS_SE_Tool
             SiiNunitData.UnidentifiedBlocks.Sort();
 
             toolStripProgressBarMain.Value = 0;
-            //ClearFormControls(false);
 
             ToggleMainControlsAccess(true);
             ToggleControlsAccess(true);
@@ -969,7 +1073,6 @@ namespace TS_SE_Tool
 
             IO_Utilities.LogWriter("Successfully completed work with " + Globals.SelectedSavePath + " save file");
 
-            //GC
             GC.Collect();
             GC.WaitForPendingFinalizers();
         }
@@ -982,7 +1085,13 @@ namespace TS_SE_Tool
                 ToggleControlsAccess(true);
 
                 IO_Utilities.ErrorLogWriter("Error during Writing save file" + Environment.NewLine + e.Error.Message +  Environment.NewLine + e.Error.StackTrace);
-                MessageBox.Show("Something went wrong during Writing Save file", "Error during Writing save file", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                // 低完整性进程无法写入存档所在的中完整性位置。
+                if (e.Error is UnauthorizedAccessException && IO_Utilities.IsLowIntegrityProcess())
+                    MessageBox.Show("当前程序所在文件夹无法写入文件，请把程序文件夹移动到其他文件夹再尝试使用。",
+                        "无法写入文件", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                else
+                    MessageBox.Show("Something went wrong during Writing Save file", "Error during Writing save file", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
                 return;
             }
@@ -994,7 +1103,6 @@ namespace TS_SE_Tool
             ToggleMainControlsAccess(true);
             ToggleControlsAccess(false);
 
-            //GC
             GC.Collect();
             GC.WaitForPendingFinalizers();
 
@@ -1016,7 +1124,6 @@ namespace TS_SE_Tool
                 CompaniesLngDict.TryGetValue(DestinationCompanyName, out DestinationCompanyName);
 
                 #region WriteLog
-                //Write log
                 string jobdata = "", tempStr = "";
 
                 jobdata += "\r\nLoad of " + tempJobData.Cargo;
@@ -1058,7 +1165,6 @@ namespace TS_SE_Tool
             }
         }
 
-        //button_save_file
         private void NewWrireSaveFile(object sender, DoWorkEventArgs e)
         {
             string ProfileFolderPath = Globals.SelectedProfilePath + "\\profile.sii";
@@ -1074,7 +1180,6 @@ namespace TS_SE_Tool
             }
             else
             {
-                //Prepare
                 PrepareEvents();
 
                 PrepareGarages();
@@ -1109,30 +1214,31 @@ namespace TS_SE_Tool
                     return;
                 }
 
-                //Backup
                 string ProfileFolderPathBackup = Globals.SelectedProfilePath + "\\profile_backup.sii";
                 string SiiInfoPathBackup = Globals.SelectedSavePath + "\\info_backup.sii";
                 string SiiSavePathBackup = Globals.SelectedSavePath + "\\game_backup.sii";
 
-                File.Copy(ProfileFolderPath, ProfileFolderPathBackup, true);
-                File.Copy(SiiInfoPath, SiiInfoPathBackup, true);
-                File.Copy(SiiSavePath, SiiSavePathBackup, true);
+                // 备份失败不影响主文件写入：重试后仍失败只记录警告。
+                bool backupOk = true;
+                backupOk &= TryBackupFile(ProfileFolderPath, ProfileFolderPathBackup);
+                backupOk &= TryBackupFile(SiiInfoPath, SiiInfoPathBackup);
+                backupOk &= TryBackupFile(SiiSavePath, SiiSavePathBackup);
 
-                //Write Profile data
+                if (!backupOk)
+                    IO_Utilities.ErrorLogWriter("Backup copy failed after retries; saving main file anyway.");
+
                 if (MainSaveFileProfileData.isEdited)
                     using (StreamWriter writer = new StreamWriter(ProfileFolderPath, false))
                     {
                         writer.Write(MainSaveFileProfileData.PrintOut());
                     }
 
-                //Write Info data
                 if (MainSaveFileInfoData.isEdited)
                     using (StreamWriter writer = new StreamWriter(SiiInfoPath, false))
                     {
                         writer.Write(MainSaveFileInfoData.PrintOut());
                     }
 
-                //Write Save data
                 using (StreamWriter writer = new StreamWriter(SiiSavePath, false))
                 {
                     writer.Write(saveFileText);
@@ -1143,9 +1249,36 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Cheap structural check for a serialised savegame: every block opens one brace and
-        /// closes one, plus the outer SiiNunit pair. Unequal counts mean the file would be
-        /// rejected by the game.
+        /// Copies a file over its backup, clearing the read-only attribute and
+        /// retrying on transient locks. Returns false after all attempts fail.
+        /// </summary>
+        private static bool TryBackupFile(string _source, string _destination, int _attempts = 3, int _delayMs = 200)
+        {
+            for (int attempt = 1; attempt <= _attempts; attempt++)
+            {
+                try
+                {
+                    if (File.Exists(_destination))
+                        File.SetAttributes(_destination, FileAttributes.Normal);
+
+                    File.Copy(_source, _destination, true);
+                    return true;
+                }
+                catch (Exception ex)
+                {
+                    IO_Utilities.LogWriter("Backup attempt " + attempt + "/" + _attempts + " failed for "
+                        + _destination + ": " + ex.Message);
+
+                    if (attempt < _attempts)
+                        Thread.Sleep(_delayMs);
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// 校验序列化存档的括号配对。
         /// </summary>
         private static bool IsStructurallyBalanced(string _text)
         {
@@ -1189,12 +1322,10 @@ namespace TS_SE_Tool
                     {
                         langTag = File.ReadAllLines(lngfile, Encoding.UTF8)[0].Split(new char[] { '[', ']' })[1];
 
-                        //check
                         Regex rgx = new Regex(@"^[a-zA-Z]{2}-[a-zA-Z]{2}$");
 
                         if (!rgx.IsMatch(langTag))
                             continue;
-                        //
 
                         CultureInfo ci = new CultureInfo(langTag, false);
 
@@ -1234,7 +1365,6 @@ namespace TS_SE_Tool
                 Directory.CreateDirectory(Directory.GetCurrentDirectory() + @"\lang");
             }
 
-            //Button to Make blank folder for current Culture
             ToolStripItem TSitemBlank = new ToolStripMenuItem();
 
             TSitemBlank.Name = "toolStripMenuItemTranslationCreateBlankFolder";
@@ -1243,7 +1373,6 @@ namespace TS_SE_Tool
 
             toolStripMenuItemLanguage.DropDownItems.Insert(0, TSitemBlank);
 
-            //Separator
             toolStripMenuItemLanguage.DropDownItems.Insert(1, new ToolStripSeparator());
         }
 
@@ -1258,7 +1387,6 @@ namespace TS_SE_Tool
             }
         }
 
-        //Caching
         private void CacheGameData()
         {
             generalWorker = new BackgroundWorker();
@@ -1288,7 +1416,6 @@ namespace TS_SE_Tool
                             if (!File.Exists(dbfilepath) || (new FileInfo(dbfilepath).LastWriteTime < new FileInfo(dlcFolder).LastWriteTime))
                             {
                                 string cargoFolder = dlcFolder + @"\def\cargo";
-                                //Scan cargo files
                                 if (Directory.Exists(cargoFolder))
                                 {
                                     if (!File.Exists(dbfilepath))
@@ -1368,10 +1495,8 @@ namespace TS_SE_Tool
                                     ExtDataInsertDataIntoDatabase(dbfilepath, "CargoesTable", tExtCargoList);
                                 }
 
-                                //Companies
 
                                 string gcompanyFolder = dlcFolder + @"\def\company";
-                                //Scan cargo files
                                 if (Directory.Exists(gcompanyFolder))
                                 {
                                     if (!File.Exists(dbfilepath))

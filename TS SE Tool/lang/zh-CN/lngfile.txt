@@ -48,6 +48,14 @@ buttonShareTruckWholeTruckPaste;粘贴所有卡车设置
 buttonUserColorsShareColors;分享颜色
 buttonUserCompanyCitiesUnVisit;取消解锁
 buttonUserCompanyCitiesVisit;解锁
+buttonUserCompanyDealersUnlock;解锁
+buttonUserCompanyDealersLock;取消解锁
+buttonUserCompanyDealersSelectAll;全选
+buttonUserCompanyDealersUnSelectAll;取消全选
+stringDealerUnlocked;已解锁
+stringDealerLocked;未解锁
+labelUserCompanyDealers;卡车经销商
+tabPageDealerCities;卡车经销商
 buttonUserCompanyGaragesBuy;购买
 buttonUserCompanyGaragesBuyDowngrade;降级
 buttonUserCompanyGaragesBuyUpgrade;购买与升级
@@ -63,13 +71,21 @@ truckSetCurrentNoSave;尚未加载存档，无法设置当前卡车。
 truckSetCurrentSelectFirst;请先在列表里选择一辆卡车。
 truckSetCurrentQuickJob;这是当前任务提供的车辆（[快速任务]），不属于玩家，无法设为当前卡车。\r\n请先在游戏里买下该卡车。
 truckSetCurrentSwapCaption;调换卡车吗？
-truckSetCurrentSwapText;该卡车已被司机驾驶员 {0} 使用，是否调换卡车？\r\n\r\n是（Yes）：调换卡车（游戏内默认做法）\r\n否（No）：{0} 将无卡车可用\r\n取消（Cancel）：取消操作，不调换卡车
+truckSetCurrentSwapText;该卡车已被司机 {0} 使用，是否调换卡车？\r\n\r\n是（Yes）：调换卡车（游戏内默认做法）\r\n否（No）：{0} 将无卡车可用\r\n取消（Cancel）：取消操作，不调换卡车
 truckSetCurrentSwapTitle;调换卡车
 truckSetCurrentDone;已把选中的卡车设为玩家当前卡车。\r\n请点击“保存存档”写回文件，再在游戏中读取该存档。
 errorDialogAbort;中止
 errorDialogRetry;重试
 errorDialogIgnore;忽略
 errorDialogOk;确定
+errorDialogClose;关闭
+errorDialogCaptionUI;Windows Forms 错误
+errorDialogCaptionNonUI;非界面错误
+errorDialogMessage;发生应用程序错误。请通过以下方式反馈：{0}
+errorDialogGithubIssues;GitHub issues
+errorDialogDetails; 或电子邮件{0}相关信息可在 " Errorlog " 文件中找到。
+errorDialogFeedbackHint;点击反馈按钮 打开问题反馈信息预填窗口
+errorDialogFeedback;反馈
 checkBoxFreightMarketFilterDestination;过滤
 checkBoxFreightMarketFilterSource;过滤
 checkBoxFreightMarketRandomDest;随机
@@ -111,6 +127,12 @@ Kilometers;公里
 labelCargoMarketCity;城市
 labelCargoMarketCompany;公司
 labelCargoMarketSource;起点
+labelCargoSeedsParams;种子生成参数
+labelCargoSeedsCount;数量 (1-64)
+labelCargoSeedsValid;有效期 分钟 (1-10080)
+labelCargoSeedsSpacing;间隔 分钟 (1-1440)
+buttonCargoMarketOneClick;随机参数
+labelCMTrailerType;挂车类型
 labelCheckUpdatesOnStartup;启动时自动检查更新
 labelCity;城市
 labelCurrency;币种
@@ -502,3 +524,97 @@ buttonUserCompanyViewpointsUnlock;解锁
 buttonUserCompanyViewpointsCancel;取消解锁
 buttonUserCompanyViewpointsSelectAll;全选
 buttonUserCompanyViewpointsUnSelectAll;取消全选
+stringSwitchingGameCaption;切换游戏
+stringSwitchGameUnsavedText;存档尚未保存。{0}确定要放弃修改并切换游戏类型吗？
+stringRestoreSaveBackupCaption;从备份还原存档
+stringRestoreSaveBackupText;从备份还原会覆盖现有存档文件。{0}请选择：是 - 覆盖 | 否 - 交换文件 | 取消 - 放弃还原。
+stringRestoreProfileBackupCaption;从备份还原配置文件
+stringRestoreProfileBackupText;从备份还原会覆盖现有文件。{0}请选择：是 - 覆盖 | 否 - 交换文件 | 取消 - 放弃还原。
+stringCloseApplicationCaption;关闭程序
+stringCloseApplicationText;确定要关闭程序吗？
+stringCloseApplicationUnsavedCaption;不保存更改并关闭程序
+stringCloseApplicationUnsavedText;有未保存的更改。{0}确定要关闭程序吗？
+dialogCaptionDependenciesConflict;依赖关系冲突
+dialogTextDependenciesConflict;存档与数据库中的依赖关系不同，原因可能是安装\删除了模组\dlc。{0}这可能导致路径和货物数据错误。{0}{0}是否继续并更新依赖关系？{0}{0}{1}{0}{2}
+stringDependenciesOnlyInDatabase;仅在数据库中存在的依赖关系（{0}）将被删除：
+stringDependenciesOnlyInSaveFile;仅在存档中存在的依赖关系（{0}）将被添加：
+loadFailureDialogCaption;TS SE Tool - 加载已取消
+loadFailureDialogText;读取存档时发生错误，已取消本次存档加载。{0}{0}错误信息：{1}{2}
+loadFailureDialogModsLabel;存档记录的 Mod：
+loadFailureDialogUnknownReason;未知错误
+loadFailureDialogDatabaseReason;数据库组件（SQL Server Compact）无法使用。
+feedbackWindowTitle;崩溃/异常问题反馈预填内容单
+feedbackTitle;崩溃/异常问题反馈预填内容单
+feedbackSubtitle;填写后点击「下一步」生成可复制的反馈文本
+feedbackToolLabel;崩溃的工具
+feedbackGameLabel;游戏名称
+feedbackGameVersionLabel;游戏版本
+feedbackGameVersionHint;例如 1.62.3.2s
+feedbackGameSelect;请选择
+feedbackSaveGroup;是否愿意提供发生问题的存档，用于提交问题？
+feedbackYes;是
+feedbackNo;否
+feedbackModsGroup;您的存档是否包含模组？（包括但不限于本地模组和 Steam 创意工坊）
+feedbackModsHint;请提供您的模组的详情页和名字。多个请使用序号标注清晰
+feedbackSdkGroup;您的游戏目录是否包含 非官方的高阶SDK插件？
+feedbackSdkHint;请提供SDK插件的名称、来源地址（如Github仓库地址、下载渠道）、插件用途是什么
+feedbackStepsLabel;描述您的复现该问题的步骤
+feedbackNext;下一步
+feedbackClose;关闭
+feedbackResultTitle;可复制的完整反馈内容
+feedbackCopy;复制内容
+feedbackEdit;返回修改
+feedbackAttachmentsHint;本次崩溃已记录错误日志（errorlog.log）请在反馈时候上传附件：1. 您的错误日志 2. 发生问题的存档 （如果您愿意提供的话）
+feedbackSubmitPrefix;提交方式：
+feedbackGithubIssue;GitHub issue
+feedbackCopyMail;复制邮箱地址
+feedbackWarnGame;请选择游戏名称。
+feedbackWarnGameVersion;请填写发生问题的游戏版本。
+feedbackWarnSdk;请选择您的游戏目录是否包含非官方的高阶SDK插件。
+feedbackWarnSdkDetail;请提供SDK插件的名称、来源地址和用途。
+feedbackWarnSave;请选择是否愿意提供发生问题的存档。
+feedbackWarnMods;请选择您的存档是否包含模组。
+feedbackWarnModsDetail;请提供您的模组的详情页和名字。
+feedbackWarnSteps;请描述您的复现该问题的步骤。
+feedbackWarnTitle;请完善信息
+feedbackReportTitle;### 崩溃/异常问题反馈
+feedbackReportTool;- 崩溃的工具：
+feedbackUnknown;（未知）
+feedbackReportGame;- 游戏名称：
+feedbackNotSelected;（未选择）
+feedbackReportGameVersion;- 游戏版本：
+feedbackNotProvided;（未填写）
+feedbackReportSdk;- 游戏目录含非官方高阶SDK插件：
+feedbackReportSdkDetail;- SDK插件名称、来源地址与用途：
+feedbackReportSave;- 是否愿意提供存档：
+feedbackReportMods;- 存档是否包含模组：
+feedbackReportModsDetail;- 模组详情页和名称：
+feedbackReportSteps;- 复现步骤：
+feedbackReportErrorLog;错误日志完整路径：
+feedbackNotSpecified;未选择
+feedbackCopied;已复制
+feedbackSubmitSuffix;（{0}）\r\n或 电子邮件 {1}
+feedbackResultNote;复制后可直接粘贴到 GitHub issue，或作为电子邮件正文发送至 {0}。
+feedbackHintWithSave;别忘了请您在提交 issue 或通过电子邮件（{0}）反馈问题时，带上附件：本次崩溃日志，以及您的存档文件 game.sii 和 info.sii。
+feedbackHintNoSave;别忘了请您在提交 issue 或通过电子邮件（{0}）反馈问题时，带上附件（本次崩溃日志）。
+stringCustomPathAdded;路径 {0} 已添加到 {1} 列表
+stringCustomPathCaption;自定义路径
+stringCustomPathAlreadyAdded;路径 {0} 已在 {1} 列表中
+stringCustomPathExistCaption;路径已存在于列表中
+stringCustomPathChooseFolder;选择文件夹...
+stringCustomPathUnsavedText;存在未保存的更改。\r\n确定要在不保存的情况下关闭对话框吗？
+stringCustomPathUnsavedCaption;关闭对话框
+stringCustomPathColumnPath;路径
+stringCustomPathColumnDelete;删除
+tabPagePhotoPoints;纪念照
+labelUserCompanyPhotoPoints;纪念照
+stringPhotoPointsGameRunningCaption;游戏正在运行
+stringPhotoPointsGameRunningText;未关闭游戏情况下，拍照点的修改可能无法生效，请您完全退出游戏后再试。
+buttonUserCompanyPhotoPointsUnlock;解锁
+buttonUserCompanyPhotoPointsCancel;取消解锁
+buttonUserCompanyPhotoPointsSelectAll;全选
+buttonUserCompanyPhotoPointsUnSelectAll;取消全选
+stringPhotoPointsAlbumInvalidText;无法读取相册文件（album\landmarks.sii），拍照点改动没有写回。请重新打开存档后再试。
+stringPhotoPointsAlbumChangedText;相册文件（album\landmarks.sii）在工具打开后被修改。为避免覆盖新照片，拍照点改动没有写回。请重新打开存档后再试。
+stringPhotoPointsNoImageCaption;解锁拍照点
+stringPhotoPointsNoImageText;以下 {0} 个所选的拍照点在当前档案中没有对应图片：\r\n\r\n{1}\r\n\r\n本工具不会生成图片。继续后仅把这些拍照点写入 album\landmarks.sii 的已拍记录，使画廊纪念照显示为已拍、统计界面计数增加；游戏里这些条目可能显示占位图或黑图。\r\n\r\n你自己拍摄的图片不会被修改或删除。\r\n\r\n是否继续解锁？

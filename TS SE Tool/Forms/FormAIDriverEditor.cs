@@ -59,17 +59,13 @@ namespace TS_SE_Tool
 
             labelDriverNameText.Text = driverData.driverNameTranslated;
 
-            //dialog result
             buttonSave.DialogResult = DialogResult.OK;
             buttonCancel.DialogResult = DialogResult.Cancel;
         }
 
         private void CreateProfilePanelControls()
         {
-            // 技能显示顺序按 README 第 5 节（游戏 1.62）排列：
-            //   长途运输、贵重货物、易碎货物、加急运输、经济/节油驾驶、危险货物。
-            // 数据槽位 0 仍是 ADR（危险货物），但显示时放到最后一行，
-            // 与主窗口的玩家技能面板保持一致：第 i 行画槽位 (i+1)%6。
+            // 技能显示顺序：长途、贵重、易碎、加急、节油、危险品；数据槽 0 为 ADR，显示在最后一行。
             int pSkillsNameHeight = 64, pSkillsNameWidth = 64, pSkillsNameOffset = 5, pSkillsNamelOffset = 12;
 
             for (int i = 0; i < 6; i++)
@@ -106,7 +102,6 @@ namespace TS_SE_Tool
 
                 Ppanel.Parent = groupBoxDriverSkill;
 
-                // ADR 是最后一行，移到 5 个技能行之后
                 Ppanel.Location = new Point(lOffset + (bADRWidth + pOffset) * i, 17 + 14 + (pSkillsNameHeight + pSkillsNameOffset) * 5);
                 Ppanel.Appearance = Appearance.Button;
                 Ppanel.FlatStyle = FlatStyle.Flat;
@@ -138,7 +133,6 @@ namespace TS_SE_Tool
 
                     Ppanel.Parent = groupBoxDriverSkill;
 
-                    // 5 个技能占前 5 行，ADR 占用最后一行
                     Ppanel.Location = new Point(lOffset + (bADRWidth + pOffset) * j, 17 + 14 + (pSkillsNameHeight + pSkillsNameOffset) * i);
                     Ppanel.Appearance = Appearance.Button;
                     Ppanel.FlatStyle = FlatStyle.Flat;

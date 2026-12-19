@@ -33,7 +33,6 @@ namespace TS_SE_Tool
 {
     public partial class FormMain
     {
-        //Freight market tab
         private void FillFormFreightMarketControls()
         {
             FillcomboBoxCargoList();
@@ -129,12 +128,10 @@ namespace TS_SE_Tool
                     // Cargo
                     txtToWrite = Job.Cargo;
 
-                    // name
                     if (CargoLngDict.TryGetValue(Job.Cargo, out string CargoName))                    
                         if (CargoName != null && CargoName != "")                        
                             txtToWrite = CargoName;
 
-                    // weight
                     ExtCargo tempExtCargo = ExtCargoList.Find(i => i.CargoName == Job.Cargo);
                     int cargoMass = 0;
 
@@ -151,7 +148,7 @@ namespace TS_SE_Tool
 
                     dest_rect = new RectangleF(x, y, width, height);
 
-                    e.Graphics.DrawString(txtToWrite, this.Font, brushRowStyle, dest_rect);
+                    e.Graphics.DrawString(txtToWrite, e.Font, brushRowStyle, dest_rect);
 
                     // Distance
                     if (Job.Distance == 11111)                    
@@ -166,13 +163,11 @@ namespace TS_SE_Tool
                     {
                         txtToWrite += " (Ferry ";
 
-                        // Time
                         if (Job.Ferrytime < 60)
                             txtToWrite += Job.Ferrytime.ToString() + "min - ";
                         else
                             txtToWrite += (Job.Ferrytime / 60).ToString() + "h - ";
 
-                        // Currency
                         string currencyText = "";
                         long newValue = ((SaveNumber)Math.Floor(Job.Ferryprice.ClampToDecimal() * (decimal)CurrencyDictConversion[Globals.CurrencyName])).ClampToInt64();
 
@@ -187,7 +182,7 @@ namespace TS_SE_Tool
 
                     dest_rect = new RectangleF(x, y + 14, width, height);
 
-                    e.Graphics.DrawString(txtToWrite, this.Font, brushRowStyle, dest_rect);
+                    e.Graphics.DrawString(txtToWrite, e.Font, brushRowStyle, dest_rect);
 
                     e.DrawFocusRectangle();
                 }
@@ -250,10 +245,9 @@ namespace TS_SE_Tool
 
             int cityNameWidth = 0, countryNameWidth = 0;
 
-            // Extra fonts
-            Font BoldFont = new Font(this.Font, FontStyle.Bold);
+            Font countryFont = e.Font;
 
-            //Country name translated
+            // 国家缩写；目录缺失时取国家标识首字母。
             if (countryName != "")
             {
                 textToWrite = "(";
@@ -265,7 +259,7 @@ namespace TS_SE_Tool
 
                 textToWrite += ")";
 
-                countryNameWidth = Convert.ToInt32(e.Graphics.MeasureString(textToWrite, BoldFont).Width);
+                countryNameWidth = Convert.ToInt32(e.Graphics.MeasureString(textToWrite, countryFont).Width);
 
                 RectangleF countryLayout = _layout_rect;
                 countryLayout.Width = countryNameWidth + 1;
@@ -273,10 +267,10 @@ namespace TS_SE_Tool
                 if (!_left)
                     countryLayout.X = e.Bounds.Right - countryNameWidth - JobsItemMargin * 2;
 
-                e.Graphics.DrawString(textToWrite, BoldFont, _brush, countryLayout, _format);
+                e.Graphics.DrawString(textToWrite, countryFont, _brush, countryLayout, _format);
             }
 
-            //City name translated
+            // 城市译文；缺失时使用原名并追加 -nt。
             CitiesLngDict.TryGetValue(_cityName, out string value);
 
             if (value != null && value != "")
@@ -284,7 +278,7 @@ namespace TS_SE_Tool
             else
                 textToWrite = _cityName + " -nt";
 
-            cityNameWidth = Convert.ToInt32(e.Graphics.MeasureString(textToWrite, this.Font).Width);
+            cityNameWidth = Convert.ToInt32(e.Graphics.MeasureString(textToWrite, e.Font).Width);
 
             RectangleF cityLayout = _layout_rect;
             cityLayout.Width = cityNameWidth + 1;
@@ -294,7 +288,7 @@ namespace TS_SE_Tool
             else
                 cityLayout.X = e.Bounds.Right - countryNameWidth - cityNameWidth - JobsItemMargin * 3;
 
-            e.Graphics.DrawString(textToWrite, this.Font, _brush, cityLayout, _format);
+            e.Graphics.DrawString(textToWrite, e.Font, _brush, cityLayout, _format);
         }
 
         internal List<Image> freightMarketGetCargoTypeIcons(JobAdded _job )
@@ -394,7 +388,6 @@ namespace TS_SE_Tool
             }
 
             combDT.DefaultView.Sort = "CountryName ASC";
-            //All item
             DataTable dt2 = combDT.DefaultView.ToTable();
             DataRow row1 = dt2.NewRow();
             row1[0] = "+all";
@@ -416,7 +409,6 @@ namespace TS_SE_Tool
 
             if (cities.Count > 0)
             {
-                //Unsorted item
                 row1 = dt2.NewRow();
                 row1[0] = "+unsorted";
 
@@ -434,7 +426,6 @@ namespace TS_SE_Tool
                 dt2.Rows.InsertAt(row1, 1);
             }
 
-            //Finish
             comboBoxFreightMarketCountries.ValueMember = "Country";
             comboBoxFreightMarketCountries.DisplayMember = "CountryName";
             comboBoxFreightMarketCountries.DataSource = dt2;
@@ -515,7 +506,6 @@ namespace TS_SE_Tool
             combDT.Columns.Add(dc);
 
 
-            //fill source and destination cities
             foreach (City tempcity in from x in CitiesList where !x.Disabled select x)
             {
                 combDT.Rows.Add(tempcity.CityName, tempcity.CityNameTranslated);
@@ -901,13 +891,6 @@ namespace TS_SE_Tool
                 TypeImgs[indexTypeImgs] = CargoTypeImg[1];
                 indexTypeImgs++;
             }
-            /*
-            if (CargoType == "2")
-            {
-                TypeImgs[indexTypeImgs] = CargoTypeImg[2];
-                indexTypeImgs++;
-            }
-            */
             int xmult = 0, images = 0;
 
             foreach (Image temp in TypeImgs)
@@ -936,7 +919,7 @@ namespace TS_SE_Tool
             float fntsize = 8.25f;
             y = e.Bounds.Top + (e.Bounds.Height - 4 - fntsize) / 2;
             layout_rect = new RectangleF(x, y, width, height);
-            Font textfnt = new Font("Microsoft Sans Serif", fntsize);
+            Font textfnt = new Font("Segoe UI", fntsize);
             e.Graphics.DrawString(txt, textfnt, br, layout_rect);
 
             e.DrawFocusRectangle();
@@ -1023,13 +1006,68 @@ namespace TS_SE_Tool
             y = e.Bounds.Top + (e.Bounds.Height - 4 - fntsize) / 2;
             layout_rect = new RectangleF(x, y, width, height);
 
-            Font textfnt = new Font("Microsoft Sans Serif", fntsize);
+            Font textfnt = new Font("Segoe UI", fntsize);
 
             e.Graphics.DrawString(txt, textfnt, br, layout_rect);
 
             e.DrawFocusRectangle();
         }
         
+        // 货运市场下拉框保持单一可读字号，超长名称省略，下拉列表加宽。
+        private const float FreightMarketComboFontSize = 8.25f;
+
+        private Font CreateFreightMarketComboFont()
+        {
+            return new Font("Segoe UI", FreightMarketComboFontSize, FontStyle.Regular, GraphicsUnit.Point);
+        }
+
+        private void DrawFreightMarketComboText(DrawItemEventArgs e, string _text, int _reservedRight)
+        {
+            int textWidth = e.Bounds.Width - _reservedRight;
+
+            if (textWidth <= 0)
+                return;
+
+            Rectangle textBounds = new Rectangle(e.Bounds.Left, e.Bounds.Top, textWidth, e.Bounds.Height);
+            Color textColor = (e.State & DrawItemState.Selected) == DrawItemState.Selected
+                ? SystemColors.HighlightText
+                : e.ForeColor;
+
+            using (Font textFont = CreateFreightMarketComboFont())
+            {
+                TextRenderer.DrawText(e.Graphics, _text, textFont, textBounds, textColor,
+                    TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine |
+                    TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding);
+            }
+        }
+
+        private void FitFreightMarketComboDropDownWidth(ComboBox _combo)
+        {
+            if (_combo == null || _combo.Items.Count == 0)
+                return;
+
+            int width = _combo.Width;
+
+            using (Font textFont = CreateFreightMarketComboFont())
+            {
+                foreach (object item in _combo.Items)
+                {
+                    string text = _combo.GetItemText(item);
+
+                    if (string.IsNullOrEmpty(text))
+                        continue;
+
+                    Size textSize = TextRenderer.MeasureText(text, textFont, new Size(2000, 100),
+                        TextFormatFlags.NoPadding | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix);
+
+                    width = Math.Max(width, textSize.Width + 80);
+                }
+            }
+
+            int screenLimit = Screen.FromControl(_combo).WorkingArea.Width - 40;
+            _combo.DropDownWidth = Math.Min(width, Math.Min(640, screenLimit));
+        }
+
         //Trailer definition
         public void FillcomboBoxTrailerDefList()
         {
@@ -1043,9 +1081,7 @@ namespace TS_SE_Tool
             dc = new DataColumn("CargoType", typeof(int));
             combDT.Columns.Add(dc);
 
-            // units_count is carried as SaveNumber (arbitrary-precision); an int column would be
-            // fed a SaveNumber and throw InvalidCastException on add. SaveNumber stores the value
-            // as-is: no conversion, no overflow.
+            // units_count 用 SaveNumber 保存，避免任意精度值转换溢出。
             dc = new DataColumn("UnitsCount", typeof(SaveNumber));
             combDT.Columns.Add(dc);
 
@@ -1085,6 +1121,7 @@ namespace TS_SE_Tool
             comboBoxFreightMarketTrailerDef.ValueMember = "Definition";
             comboBoxFreightMarketTrailerDef.DisplayMember = "DefinitionName";
             comboBoxFreightMarketTrailerDef.DataSource = combDT;
+            FitFreightMarketComboDropDownWidth(comboBoxFreightMarketTrailerDef);
 
             comboBoxFreightMarketTrailerDef.SelectedIndex = RandomValue.Next(comboBoxFreightMarketTrailerDef.Items.Count);
         }
@@ -1110,20 +1147,6 @@ namespace TS_SE_Tool
 
             e.DrawBackground();
 
-            Brush br;
-            if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
-                br = SystemBrushes.HighlightText;
-            else
-                br = new SolidBrush(e.ForeColor);
-
-            // Bound box
-            float x = e.Bounds.Left;
-            float y = e.Bounds.Top;
-            float height = e.Bounds.Height;
-
-            RectangleF layout_rect;
-
-            // Text
             string CargoName = ((DataRowView)comboBoxFreightMarketCargoList.SelectedItem)[0].ToString(),
                 DefDN = lst.GetItemText(lst.Items[e.Index]), CargoType = ((DataRowView)lst.Items[e.Index])[2].ToString();
 
@@ -1176,7 +1199,7 @@ namespace TS_SE_Tool
 
             int rightOffset = 24;
 
-            float width = comboBoxFreightMarketTrailerDef.Width - 26 * images - rightOffset;
+            float width = e.Bounds.Width - 26 * images - rightOffset;
 
             for (int i = 0; i < images; i++)
             {
@@ -1193,36 +1216,8 @@ namespace TS_SE_Tool
                 xmult++;
             }
 
-
-            float fntsize = 8.25f;
-            string fontName = "Microsoft Sans Serif";
-            Font textfnt = new Font(fontName, fntsize);
-
-            SizeF stringSize = e.Graphics.MeasureString(txt, textfnt);
-
-            if (stringSize.Width >= width)
-            {
-                while (true)
-                {
-                    fntsize = fntsize - 0.25f;
-                    textfnt = new Font(fontName, fntsize);
-
-                    stringSize = e.Graphics.MeasureString(txt, textfnt);
-
-                    if (stringSize.Width <= width)
-                    {
-                        textfnt = new Font(fontName, fntsize);
-                        break;
-                    }
-                }
-            }
-
-            y = e.Bounds.Top + (e.Bounds.Height - stringSize.Height) / 2;
-
-            layout_rect = new RectangleF(x, y, width, height);
-
-
-            e.Graphics.DrawString(txt, textfnt, br, layout_rect);
+            // Fixed-size text; long names are ellipsized instead of shrinking the font.
+            DrawFreightMarketComboText(e, txt, 26 * images + rightOffset);
 
             e.DrawFocusRectangle();
         }
@@ -1260,6 +1255,7 @@ namespace TS_SE_Tool
             comboBoxFreightMarketTrailerVariant.ValueMember = "Variant";
             comboBoxFreightMarketTrailerVariant.DisplayMember = "VariantName";
             comboBoxFreightMarketTrailerVariant.DataSource = combDT;
+            FitFreightMarketComboDropDownWidth(comboBoxFreightMarketTrailerVariant);
 
             comboBoxFreightMarketTrailerVariant.SelectedIndex = RandomValue.Next(comboBoxFreightMarketTrailerVariant.Items.Count);
         }
@@ -1278,50 +1274,10 @@ namespace TS_SE_Tool
 
             e.DrawBackground();
 
-            Brush br;
-            if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
-                br = SystemBrushes.HighlightText;
-            else
-                br = new SolidBrush(e.ForeColor);
-
-            //Bond box
-            float x = e.Bounds.Left;
-            float y = e.Bounds.Top;
-            float width = e.Bounds.Width - 8;
-            float height = e.Bounds.Height;
-
-            RectangleF layout_rect;
-
-            //Text
             string txt = lst.GetItemText(lst.Items[e.Index]);
 
-            float fntsize = 8.25f;
-            string fontName = "Microsoft Sans Serif";
-            Font textfnt = new Font(fontName, fntsize);
-
-            SizeF stringSize = e.Graphics.MeasureString(txt, textfnt);
-
-            if (stringSize.Width > width)
-            {
-                while(true)
-                {
-                    fntsize = fntsize - 0.25f;
-                    textfnt = new Font(fontName, fntsize);
-                    stringSize = e.Graphics.MeasureString(txt, textfnt);
-
-                    if (stringSize.Width <= width)
-                    {
-                        textfnt = new Font(fontName, fntsize);
-                        break;
-                    }
-                }
-            }
-
-            y = e.Bounds.Top + (e.Bounds.Height - stringSize.Height) / 2;
-
-            layout_rect = new RectangleF(x, y, width, height);
-
-            e.Graphics.DrawString(txt, textfnt, br, layout_rect);
+            // Fixed-size text; long names are ellipsized instead of shrinking the font.
+            DrawFreightMarketComboText(e, txt, 8);
 
             e.DrawFocusRectangle();
         }
@@ -1401,7 +1357,6 @@ namespace TS_SE_Tool
                 UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Clear);
 
                 #region SetupVariables
-                //Getting data from form controls
                 string SourceCity = comboBoxFreightMarketSourceCity.SelectedValue.ToString();
                 string SourceCompany = comboBoxFreightMarketSourceCompany.SelectedValue.ToString();
                 string DestinationCity = comboBoxFreightMarketDestinationCity.SelectedValue.ToString();
@@ -1417,31 +1372,27 @@ namespace TS_SE_Tool
                 string DestinationCompanyName = comboBoxFreightMarketDestinationCompany.Text;
                 string CargoName = comboBoxFreightMarketCargoList.Text;
 
-                //Trying to get route data from database
                 string[] route = RouteList.GetRouteData(SourceCity, SourceCompany, DestinationCity, DestinationCompany);
                 string distance = route[4];
                 string FerryTime = route[5];
                 string FerryPrice = route[6];
 
-                //Setting proper ferry time
+                // 路线数据库以 -1 表示无轮渡，归一化为 0。
                 if (FerryTime == "-1")
                 {
                     FerryTime = "0";
                 }
 
-                //local variables
                 SaveNumber CargoType = -1, UnitsCount = 1;
                 string TruckName = "";
 
-                //Local Trailer Def DT
                 DataTable TrailerDefDTs = ((DataTable)comboBoxFreightMarketTrailerDef.DataSource).DefaultView.ToTable();
                 CargoType = SaveNumber.Parse(TrailerDefDTs.Rows[comboBoxFreightMarketTrailerDef.SelectedIndex]["CargoType"].ToString());
                 UnitsCount = SaveNumber.Parse(TrailerDefDTs.Rows[comboBoxFreightMarketTrailerDef.SelectedIndex]["UnitsCount"].ToString());
-                //Company truck for QJ
                 List<CompanyTruck> CompanyTruckType = CompanyTruckListDB.Where(x => x.Type == CargoType).ToList();
                 TruckName = CompanyTruckType[RandomValue.Next(CompanyTruckType.Count())].TruckName;
 
-                //True Distance
+                // 11111 是不确定路线占位：使用 5 倍时间倍率并以 * 标记。
                 SaveNumber TrueDistance = SaveNumber.Parse(distance) * ProgSettingsV.TimeMultiplier;
                 bool _realDistance = true;
 
@@ -1452,39 +1403,34 @@ namespace TS_SE_Tool
 
                     unCertainRouteLength = "*";
                 }
-                //Time untill job expires
+                // 到期时间 = 当前游戏时间 + 随机偏移 + 已添加任务的取货间隔。
                 SaveNumber ExpirationTime = SiiNunitData.Economy.game_time;
                 ExpirationTime += RandomValue.Next(180, 1800);
                 ExpirationTime += (SaveNumber)JobsAmountAdded * ProgSettingsV.JobPickupTime * 60;
                 #endregion
 
-                //Creating Job data
                 JobAdded tempJobData = new JobAdded(SourceCity, SourceCompany, DestinationCity, DestinationCompany, Cargo, SaveNumber.Parse(Urgency), CargoType,
                     UnitsCount, TrueDistance, SaveNumber.Parse(FerryTime), SaveNumber.Parse(FerryPrice), ExpirationTime, TruckName, TrailerVariant, TrailerDefinition, _realDistance);
 
-                //Settign start point for loopback route
+                // 首个任务记录回环起点。
                 if (JobsAmountAdded == 0)
                 {
                     LoopStartCity = SourceCity;
                     LoopStartCompany = SourceCompany;
                 }
 
-                //Add Job data to program storage
                 string companyNameJob = "company.volatile." + SourceCompany + "." + SourceCity;
 
                 if (!JobEditing)
                 {
-                    //Adding new Job
-                    //Tracking total amount of jobs added
                     JobsAmountAdded++;
 
-                    //Add Job data to Listbox
                     listBoxFreightMarketAddedJobs.Items.Add(tempJobData);
 
                     comboBoxFreightMarketSourceCity.SelectedValue = comboBoxFreightMarketDestinationCity.SelectedValue;
                     comboBoxFreightMarketSourceCompany.SelectedValue = comboBoxFreightMarketDestinationCompany.SelectedValue;
 
-                    //Check and set for loopback route
+                    // 按 LoopEvery 设置回环终点。
                     int looptest;
 
                     if (JobsAmountAdded == 1)
@@ -1511,7 +1457,7 @@ namespace TS_SE_Tool
                 }
                 else
                 {
-                    //Editin Job
+                    // 编辑任务：先移除旧数据，再替换列表行。
                     AddedJobsDictionary[companyNameJob].Remove(FreightMarketJob);
 
                     if (AddedJobsDictionary[companyNameJob].Count == 0)
@@ -1519,21 +1465,18 @@ namespace TS_SE_Tool
 
                     AddedJobsList.Remove(FreightMarketJob);
 
-                    //Add Job data to Listbox
                     listBoxFreightMarketAddedJobs.Items[listBoxFreightMarketAddedJobs.SelectedIndex] = tempJobData;
                     listBoxFreightMarketAddedJobs.Enabled = true;
                 }
 
-                //Adding Job to strucktures
+                // 将任务写入公司字典和总列表。
                 if (AddedJobsDictionary.ContainsKey(companyNameJob))
                     AddedJobsDictionary[companyNameJob].Add(tempJobData);
                 else
                     AddedJobsDictionary.Add(companyNameJob, new List<JobAdded> { tempJobData });
 
-                //Add
                 AddedJobsList.Add(tempJobData);
 
-                //Total distance for Form label
                 RefreshFreightMarketDistance();
             }
         }

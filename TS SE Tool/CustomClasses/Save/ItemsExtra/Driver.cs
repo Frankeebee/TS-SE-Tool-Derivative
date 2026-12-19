@@ -1,4 +1,4 @@
-﻿/*
+/*
    Copyright 2016-2022 LIPtoH <liptoh.codebase@gmail.com>
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -52,11 +52,16 @@ namespace TS_SE_Tool
             {
                 if (this.state == driverState.Player)
                     return Utilities.TextUtilities.FromHexToString(Globals.SelectedProfile);
-                else
-                    if (MainForm.DriverNames.ContainsKey(this.driverNameless))
-                        return MainForm.DriverNames[this.driverNameless].TrimStart(new char[] { '+' });
-                    else
-                        return this.driverNameless;
+
+                // 司机模组防御：名字表可能已被模组改写而工具读不到，
+                // 只暴露存档里的字段名，避免与游戏内姓名混淆。
+                if (DriverModGuard.ForceRawDriverIds)
+                    return this.driverNameless;
+
+                if (MainForm.DriverNames.ContainsKey(this.driverNameless))
+                    return MainForm.DriverNames[this.driverNameless].TrimStart(new char[] { '+' });
+
+                return this.driverNameless;
             }
 
             set

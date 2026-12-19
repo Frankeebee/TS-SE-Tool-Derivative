@@ -46,7 +46,6 @@ namespace TS_SE_Tool.Save.Items
         internal SaveNumber       trip_time_min       { get; set; } = 0;
         internal SCS_Float  trip_time           { get; set; } = 0;
 
-        //v1.49
 
         internal SCS_Float trailer_body_wear_unfixable { get; set; } = 0;
 
@@ -57,7 +56,6 @@ namespace TS_SE_Tool.Save.Items
         internal SaveNumber integrity_odometer { get; set; } = 0;
         internal SCS_Float integrity_odometer_float_part { get; set; } = 0;
 
-        //v1.49
 
         #endregion
 
@@ -184,7 +182,6 @@ namespace TS_SE_Tool.Save.Items
                             wheels_wear.Add(dataLine);
                             break;
 
-                        //v1.49
 
                         case "trailer_body_wear_unfixable":
                             {
@@ -222,7 +219,6 @@ namespace TS_SE_Tool.Save.Items
                                 break;
                             }
 
-                        //v1.49
 
                         default:
                             {

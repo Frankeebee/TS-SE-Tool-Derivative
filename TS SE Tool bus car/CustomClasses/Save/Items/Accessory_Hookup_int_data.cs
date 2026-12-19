@@ -24,16 +24,6 @@ namespace TS_SE_Tool.Save.Items
 
         internal SCS_String name { get; set; } = "";
         internal SCS_String icon { get; set; } = "";
-        /*
-        internal SaveNumber info { get; set; } = 0;
-        internal SaveNumber price { get; set; } = 0;
-        internal SaveNumber unlock { get; set; } = 0;
-        internal List<string> suitable_for { get; set; } = new List<string>();
-        internal List<string> conflict_with { get; set; } = new List<string>();
-        internal List<string> defaults { get; set; } = new List<string>();
-        internal List<string> overrides { get; set; } = new List<string>();
-        internal List<string> require { get; set; } = new List<string>();
-        */
         internal bool original_part { get; set; } = false;
         internal bool sync_over_network { get; set; } = false;
 
@@ -129,85 +119,6 @@ namespace TS_SE_Tool.Save.Items
                                 icon = dataLine;
                                 break;
                             }
-                            /*
-                        case "info":
-                            {
-                                info = SaveNumber.Parse(dataLine);
-                                break;
-                            }
-
-                        case "price":
-                            {
-                                price = SaveNumber.Parse(dataLine);
-                                break;
-                            }
-
-                        case "unlock":
-                            {
-                                unlock = SaveNumber.Parse(dataLine);
-                                break;
-                            }
-
-                        case "suitable_for":
-                            {
-                                suitable_for.Capacity = SaveNumber.ParseCapacity(dataLine, this, currentLine);
-                                break;
-                            }
-
-                        case var s when s.StartsWith("suitable_for["):
-                            {
-                                suitable_for.Add(dataLine);
-                                break;
-                            }
-
-                        case "conflict_with":
-                            {
-                                conflict_with.Capacity = SaveNumber.ParseCapacity(dataLine, this, currentLine);
-                                break;
-                            }
-
-                        case var s when s.StartsWith("conflict_with["):
-                            {
-                                conflict_with.Add(dataLine);
-                                break;
-                            }
-
-                        case "defaults":
-                            {
-                                defaults.Capacity = SaveNumber.ParseCapacity(dataLine, this, currentLine);
-                                break;
-                            }
-
-                        case var s when s.StartsWith("defaults["):
-                            {
-                                defaults.Add(dataLine);
-                                break;
-                            }
-
-                        case "overrides":
-                            {
-                                overrides.Capacity = SaveNumber.ParseCapacity(dataLine, this, currentLine);
-                                break;
-                            }
-
-                        case var s when s.StartsWith("overrides["):
-                            {
-                                overrides.Add(dataLine);
-                                break;
-                            }
-
-                        case "require":
-                            {
-                                require.Capacity = SaveNumber.ParseCapacity(dataLine, this, currentLine);
-                                break;
-                            }
-
-                        case var s when s.StartsWith("require["):
-                            {
-                                require.Add(dataLine);
-                                break;
-                            }
-                            */
                         case "original_part":
                             {
                                 original_part = bool.Parse(dataLine);
@@ -274,31 +185,6 @@ namespace TS_SE_Tool.Save.Items
 
             returnSB.AppendLine(" name: " + name.ToString());
             returnSB.AppendLine(" icon: " + icon.ToString());
-            /*
-            returnSB.AppendLine(" info: " + info.ToString());
-            returnSB.AppendLine(" price: " + price.ToString());
-            returnSB.AppendLine(" unlock: " + unlock.ToString());
-
-            returnSB.AppendLine(" suitable_for: " + suitable_for.Count);
-            for (int i = 0; i < suitable_for.Count; i++)
-                returnSB.AppendLine(" suitable_for[" + i + "]: " + suitable_for[i]);
-
-            returnSB.AppendLine(" conflict_with: " + conflict_with.Count);
-            for (int i = 0; i < conflict_with.Count; i++)
-                returnSB.AppendLine(" conflict_with[" + i + "]: " + conflict_with[i]);
-
-            returnSB.AppendLine(" defaults: " + defaults.Count);
-            for (int i = 0; i < defaults.Count; i++)
-                returnSB.AppendLine(" defaults[" + i + "]: " + defaults[i]);
-
-            returnSB.AppendLine(" overrides: " + overrides.Count);
-            for (int i = 0; i < overrides.Count; i++)
-                returnSB.AppendLine(" overrides[" + i + "]: " + overrides[i]);
-
-            returnSB.AppendLine(" require: " + require.Count);
-            for (int i = 0; i < require.Count; i++)
-                returnSB.AppendLine(" require[" + i + "]: " + require[i]);
-            */
             returnSB.AppendLine(" original_part: " + original_part.ToString().ToLower());
             returnSB.AppendLine(" sync_over_network: " + sync_over_network.ToString().ToLower());
 

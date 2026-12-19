@@ -1,4 +1,4 @@
-﻿/*
+/*
    Copyright 2016-2022 LIPtoH <liptoh.codebase@gmail.com>
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,8 +16,10 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Drawing;
 using System.Globalization;
 using System.Linq;
+using System.Windows.Forms;
 
 using TS_SE_Tool.Save.Items;
 
@@ -26,10 +28,139 @@ namespace TS_SE_Tool
     public partial class FormMain
     {
         //Cargo Market tab
+
+        /// 「随机参数」大按钮。字段声明放在本文件而不是 Designer，
+        /// 避免改动 3400 多行的自动生成代码。
+        private Button buttonCargoMarketOneClick;
+
         private void FillFormCargoOffersControls()
         {
             FillCargoMarketCities();
             FillTrailerTypesCM();
+            SelectCurrentTrailerTypeAsDefault();
+        }
+
+        /// <summary>
+        /// 把当前挂车类型设为货物市场 Trailer Type 的默认筛选值；只影响参考列表，不写存档。
+        /// </summary>
+        private void SelectCurrentTrailerTypeAsDefault()
+        {
+            string bodyType = GetCurrentTrailerBodyType();
+
+            if (string.IsNullOrEmpty(bodyType))
+                return;
+
+            string wanted = NormalizeTrailerType(bodyType);
+
+            if (wanted == "")
+                return;
+
+            DataTable types = comboBoxCMTrailerTypes.DataSource as DataTable;
+
+            if (types == null)
+                return;
+
+            foreach (DataRow row in types.Rows)
+            {
+                string candidate = row["TrailerType"].ToString();
+
+                if (string.Equals(NormalizeTrailerType(candidate), wanted, StringComparison.OrdinalIgnoreCase))
+                {
+                    comboBoxCMTrailerTypes.SelectedValue = candidate;
+                    return;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 当前使用中的挂车的 body_type。
+        /// 优先用 trailer_def 单位里的 body_type（游戏自己写的，权威）；
+        /// 拿不到才退回从定义名推断。
+        /// </summary>
+        private string GetCurrentTrailerBodyType()
+        {
+            if (SiiNunitData == null || SiiNunitData.SiiNitems == null)
+                return "";
+
+            string trailerRef = GetCurrentTrailerRef();
+
+            if (!IsRealRef(trailerRef) || !SiiNunitData.SiiNitems.ContainsKey(trailerRef))
+                return "";
+
+            Save.Items.Trailer trailer = SiiNunitData.SiiNitems[trailerRef] as Save.Items.Trailer;
+
+            if (trailer == null)
+                return "";
+
+            string definition = trailer.trailer_definition;
+
+            if (string.IsNullOrEmpty(definition))
+                return "";
+
+            if (UserTrailerDefDictionary != null && UserTrailerDefDictionary.ContainsKey(definition))
+            {
+                string bodyType = UserTrailerDefDictionary[definition].body_type;
+
+                if (!string.IsNullOrEmpty(bodyType))
+                    return bodyType;
+            }
+
+            // 回退：从定义名本身推断
+            return definition;
+        }
+
+        /// 把类型名归一化，便于宽容比较。
+        private static string NormalizeTrailerType(string _raw)
+        {
+            if (string.IsNullOrEmpty(_raw))
+                return "";
+
+            string text = _raw.Trim().Trim('"').Trim();
+
+            int dot = text.LastIndexOf('.');
+
+            if (dot >= 0 && dot + 1 < text.Length)
+                text = text.Substring(dot + 1);
+
+            return text.Trim();
+        }
+
+        /// <summary>
+        /// 创建货物市场页的代码控件（随机参数按钮）；重复调用直接返回。
+        /// </summary>
+        private void CreateCargoMarketPanelControls()
+        {
+            if (buttonCargoMarketOneClick != null)
+                return;
+
+            Button button = new Button();
+            button.Name = "buttonCargoMarketOneClick";
+            button.Text = "Randomize params";
+            button.Location = new Point(45, 428);
+            button.Size = new Size(480, 62);
+            button.Font = new Font("Segoe UI", 14F, FontStyle.Regular);
+            button.UseVisualStyleBackColor = true;
+            button.Click += new EventHandler(buttonCargoMarketOneClick_Click);
+            tabPageCargoMarket.Controls.Add(button);
+
+            buttonCargoMarketOneClick = button;
+        }
+
+        /// <summary>
+        /// 随机参数：写入一组合理值并生成种子；只改内存。
+        /// </summary>
+        private void buttonCargoMarketOneClick_Click(object sender, EventArgs e)
+        {
+            numericCargoSeedsCount.Value = RandomValue.Next(8, 17);
+            numericCargoSeedsValid.Value = RandomValue.Next(360, 1441);
+            numericCargoSeedsSpacing.Value = RandomValue.Next(30, 181);
+
+            // 选好了公司就只改这一家；没选公司就改整个城市。
+            // 傻瓜按钮不该因为「忘了先选公司」而毫无反应。
+            if (comboBoxCargoMarketSourceCompany.SelectedValue != null)
+                buttonCargoMarketRandomizeCargoCompany_Click(sender, e);
+            else if (comboBoxCargoMarketSourceCity.SelectedValue != null)
+                buttonCargoMarketRandomizeCargoCity_Click(sender, e);
         }
 
         private void FillCargoMarketCities()
@@ -40,15 +171,12 @@ namespace TS_SE_Tool
 
             var keys = new DataColumn[1];
             keys[0] = dc;
-            // Set the PrimaryKeys property to the array.
             combDT.PrimaryKey = keys;
 
             dc = new DataColumn("CityName", typeof(string));
             combDT.Columns.Add(dc);
 
-            //start filling
 
-            //fill source and destination cities
             foreach (City tempcity in from x in CitiesList where !x.Disabled select x)
             {
                 combDT.Rows.Add(tempcity.CityName, tempcity.CityNameTranslated);
@@ -149,33 +277,64 @@ namespace TS_SE_Tool
             }
         }
 
-        private void numericUpDown1_ValueChanged(object sender, EventArgs e)
+        /// <summary>
+        /// 按 TruckCraft 参数生成货物市场种子；随机抖动不保证严格递增。
+        /// </summary>
+        private SaveNumber[] GenerateCargoSeeds(int _count, int _validMinutes, int _spacingMinutes)
         {
-            PrintCargoSeeds();
+            _count = Math.Max(1, Math.Min(64, _count));
+            _validMinutes = Math.Max(1, Math.Min(10080, _validMinutes));
+            _spacingMinutes = Math.Max(1, Math.Min(1440, _spacingMinutes));
+
+            SaveNumber gameTime = SiiNunitData.Economy.game_time;
+            SaveNumber[] seeds = new SaveNumber[_count];
+
+            for (int i = 0; i < _count; i++)
+            {
+                // Next 是左闭右开，+1 才是闭区间 [0, spacing]
+                int jitter = RandomValue.Next(0, _spacingMinutes + 1);
+
+                seeds[i] = gameTime
+                         + _validMinutes
+                         + ((long)i * _spacingMinutes)
+                         + jitter;
+            }
+
+            return seeds;
         }
 
-        private void numericUpDown2_ValueChanged(object sender, EventArgs e)
+        /// 读界面上的三个参数生成种子。
+        private SaveNumber[] GenerateCargoSeedsFromControls()
         {
-            PrintCargoSeeds();
+            return GenerateCargoSeeds(
+                decimal.ToInt32(numericCargoSeedsCount.Value),
+                decimal.ToInt32(numericCargoSeedsValid.Value),
+                decimal.ToInt32(numericCargoSeedsSpacing.Value));
         }
 
         private void PrintCargoSeeds()
         {
             listBoxCargoMarketSourceCargoSeeds.Items.Clear();
 
-            if (comboBoxCargoMarketSourceCity.SelectedValue != null && comboBoxCargoMarketSourceCompany.SelectedValue != null) //&& ExternalCompanies.Count > 0)
+            if (comboBoxCargoMarketSourceCity.SelectedValue != null && comboBoxCargoMarketSourceCompany.SelectedValue != null)
             {
-                foreach (SaveNumber cargoseed in CitiesList.Find(x => x.CityName == comboBoxCargoMarketSourceCity.SelectedValue.ToString()).ReturnCompanies().Find(x => x.CompanyName == comboBoxCargoMarketSourceCompany.SelectedValue.ToString()).CargoSeeds)
-                {
-                    string cargoforseed = "";
-                    SaveNumber timeLeft = cargoseed - SiiNunitData.Economy.game_time;
-                    listBoxCargoMarketSourceCargoSeeds.Items.Add("" + cargoseed.ToString().PadRight(12, ' ') + " | Time left " + (timeLeft / 60).ToString().PadLeft(2) + " h " +
-                        (timeLeft % 60).ToString().PadLeft(2) + " m " + cargoforseed);
-                }
-            }
-            else
-            {
+                City seedCity = CitiesList.Find(x => x.CityName == comboBoxCargoMarketSourceCity.SelectedValue.ToString());
 
+                if (seedCity != null)
+                {
+                    Company seedCompany = seedCity.ReturnCompanies().Find(x => x.CompanyName == comboBoxCargoMarketSourceCompany.SelectedValue.ToString());
+
+                    if (seedCompany != null)
+                    {
+                        foreach (SaveNumber cargoseed in seedCompany.CargoSeeds)
+                        {
+                            SaveNumber timeLeft = cargoseed - SiiNunitData.Economy.game_time;
+
+                            listBoxCargoMarketSourceCargoSeeds.Items.Add("" + cargoseed.ToString().PadRight(12, ' ') + " | Time left " + (timeLeft / 60).ToString().PadLeft(2) + " h " +
+                                (timeLeft % 60).ToString().PadLeft(2) + " m ");
+                        }
+                    }
+                }
             }
         }
 
@@ -184,14 +343,13 @@ namespace TS_SE_Tool
             List<Company> CityCompanies = CitiesList.Find(x => x.CityName == comboBoxCargoMarketSourceCity.SelectedValue.ToString()).ReturnCompanies();
             List<Company> RealCompanies = CityCompanies.FindAll(x => !x.Excluded);
 
-            SaveNumber[] tempseeds = new SaveNumber[10];
+            Company target = RealCompanies.Find(x => x.CompanyName == comboBoxCargoMarketSourceCompany.SelectedValue.ToString());
 
-            for (int i = 0; i < tempseeds.Length; i++)
-            {
-                tempseeds[i] = SiiNunitData.Economy.game_time + RandomValue.Next(180, 1800);
-            }
+            if (target == null)
+                return;
 
-            RealCompanies.Find(x => x.CompanyName == comboBoxCargoMarketSourceCompany.SelectedValue.ToString()).CargoSeeds = tempseeds;
+            target.CargoSeeds = GenerateCargoSeedsFromControls();
+            CargoMarketEdited = true;
 
             PrintCargoSeeds();
         }
@@ -201,7 +359,13 @@ namespace TS_SE_Tool
             List<Company> CityCompanies = CitiesList.Find(x => x.CityName == comboBoxCargoMarketSourceCity.SelectedValue.ToString()).ReturnCompanies();
             List<Company> RealCompanies = CityCompanies.FindAll(x => !x.Excluded);
 
-            RealCompanies.Find(x => x.CompanyName == comboBoxCargoMarketSourceCompany.SelectedValue.ToString()).CargoSeeds = new SaveNumber[0];
+            Company target = RealCompanies.Find(x => x.CompanyName == comboBoxCargoMarketSourceCompany.SelectedValue.ToString());
+
+            if (target == null)
+                return;
+
+            target.CargoSeeds = new SaveNumber[0];
+            CargoMarketEdited = true;
 
             PrintCargoSeeds();
         }
@@ -213,15 +377,11 @@ namespace TS_SE_Tool
 
             foreach (Company company in RealCompanies)
             {
-                SaveNumber[] tempseeds = new SaveNumber[10];
-
-                for (int i = 0; i < tempseeds.Length; i++)
-                {
-                    tempseeds[i] = SiiNunitData.Economy.game_time + RandomValue.Next(180, 1800);
-                }
-
-                company.CargoSeeds = tempseeds;
+                company.CargoSeeds = GenerateCargoSeedsFromControls();
             }
+
+            if (RealCompanies.Count > 0)
+                CargoMarketEdited = true;
 
             PrintCargoSeeds();
         }
@@ -235,6 +395,9 @@ namespace TS_SE_Tool
             {
                 company.CargoSeeds = new SaveNumber[0];
             }
+
+            if (RealCompanies.Count > 0)
+                CargoMarketEdited = true;
 
             PrintCargoSeeds();
         }

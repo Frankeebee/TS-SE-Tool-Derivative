@@ -234,7 +234,6 @@ namespace TS_SE_Tool
 
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                //Find label control
                 Label lpText = groupBoxUserTruckTruckDetails.Controls.Find("labelLicensePlate", true).FirstOrDefault() as Label;
 
                 SelectedUserCompanyTruck.TruckMainData.license_plate = new Save.DataFormat.SCS_String(frm.licenseplatetext);
@@ -286,9 +285,7 @@ namespace TS_SE_Tool
                 "TruckTypeLabel", "GarageName", "TruckName", "DriverName", "TruckState");
             combDT.Columns.Add(dcDisplay);
 
-            //===
 
-            //Iterate through User trucks
             foreach (KeyValuePair<string, UserCompanyTruckData> UserTruck in UserTruckDictionary)
             {
                 if (String.IsNullOrEmpty(UserTruck.Key))
@@ -305,7 +302,7 @@ namespace TS_SE_Tool
 
                 //Setup values
                 string truckName = "undetected", 
-                       truckNameless = UserTruck.Key; //link
+                       truckNameless = UserTruck.Key;
                 string tmpTruckName = "", tmpGarageName = "", tmpDriverName = "";
                 byte tmpTruckType = 0, tmpTruckState = 1;
 
@@ -332,12 +329,6 @@ namespace TS_SE_Tool
                     isBusEntry = false;
                 }
 
-                // bus mode: only owned buses and the bus lent by the job belong on this page.
-                // The profile keeps the trucks it owned before the bus DLC, but those must not
-                // be listed here (they belong to the truck page only).
-                // This build only serves buses (ETS2) and cars (ATS): filter on the game mode,
-                // not on a save-shape guess. An ETS2 profile that still holds old trucks used to
-                // leak those truck models into the bus combo whenever IsBusSave() returned false.
                 if (!IsCarMode && !isBusEntry)
                     continue;
 
@@ -523,9 +514,6 @@ namespace TS_SE_Tool
 
             UpdateTruckPanelFuel();
             UpdateTruckPanelLicensePlate();
-
-            if (IsCarMode)
-                UpdateCarCargoPanel();
         }
 
         private void UpdateTruckPanelProgressBar(byte _number)
@@ -620,7 +608,6 @@ namespace TS_SE_Tool
                     return;
                 }
 
-                // 1.49 
 
                 _permanentWear = (float)SelectedUserCompanyTruck.TruckMainData.integrity_odometer / 5000000;
 
@@ -699,7 +686,6 @@ namespace TS_SE_Tool
 
                     if (MainSaveFileInfoData.Version > (byte)saveVTV.v148)
                     {
-                        //1.49
 
                         int pnlWidthUnfixable = (int)(pbPanel.Width * _unfixableWear);
 
@@ -724,7 +710,6 @@ namespace TS_SE_Tool
                             g.FillRectangle(brush, pbPanel.Width - (pnlWidthPermanent), 0, pnlWidthPermanent, pbPanel.Height);
                         }
 
-                        //1.49
                     }
 
                     int fontSize = 14;
@@ -753,7 +738,6 @@ namespace TS_SE_Tool
                     g.DrawPath(Pens.Black, p);
                 }
 
-                //===
 
                 pbPanel.BackgroundImage = progressBar;
             }
@@ -855,7 +839,6 @@ namespace TS_SE_Tool
 
             SCS.SCSLicensePlate thisLP = new SCS.SCSLicensePlate(LicensePlate, SCS.SCSLicensePlate.LPtype.Truck);
 
-            //Find label control
             Label lpText = groupBoxUserTruckTruckDetails.Controls.Find("labelLicensePlate", true).FirstOrDefault() as Label;
 
             if (lpText != null)
@@ -883,7 +866,7 @@ namespace TS_SE_Tool
         {
             ComboBox cmbbx = sender as ComboBox;
 
-            if (cmbbx.SelectedValue != null && cmbbx.SelectedValue.ToString() != "null") //cmbbx.SelectedIndex != -1 && 
+            if (cmbbx.SelectedValue != null && cmbbx.SelectedValue.ToString() != "null")
             {
                 ToggleTruckPartsCondition(true);
 
@@ -1180,11 +1163,11 @@ namespace TS_SE_Tool
                 return;
             }
 
-            SiiNunitData.Player.assigned_truck = SelectedItem[0].ToString(); // Truck link
+            SiiNunitData.Player.assigned_truck = SelectedItem[0].ToString();
 
             if (SiiNunitData.Player_Job != null)
             {
-                if ((string)SelectedItem[1] == "Q") // check Truck type
+                if ((string)SelectedItem[1] == "Q")
                 {
                     SiiNunitData.NamelessIgnoreList.Remove(SiiNunitData.Player.assigned_truck);
 
@@ -1203,10 +1186,7 @@ namespace TS_SE_Tool
 
         private void buttonUserTruckVehicleEditor_Click(object sender, EventArgs e)
         {
-            // The editor still works with the pre-1.62 accessory layout only. On the new
-            // saveformat the accessory links do not match the blocks any more, so building the
-            // editor data throws (missing block / changed attribute). Show a plain notice
-            // instead of the raw exception.
+            // 配件编辑器仅支持 1.62 前的布局；不匹配时提示，不抛异常。
             try
             {
                 UserTruckDictionary.TryGetValue(comboBoxUserTruckCompanyTrucks.SelectedValue.ToString(), out UserCompanyTruckData SelectedUserCompanyTruck);
@@ -1234,7 +1214,6 @@ namespace TS_SE_Tool
                         newAccList.Add(item.Key);
                     }
 
-                    //Remove acc link
                     List<string> removeAcc = new List<string>();
 
                     removeAcc = SelectedUserCompanyTruck.TruckMainData.accessories.Except(newAccList).ToList();
@@ -1246,7 +1225,6 @@ namespace TS_SE_Tool
                         SelectedUserCompanyTruck.TruckMainData.accessories.Remove(acc);
                     }
 
-                    //Add Acc
                     List<string> addAcc = new List<string>();
 
                     addAcc = newAccList.Except(SelectedUserCompanyTruck.TruckMainData.accessories).ToList();
@@ -1267,12 +1245,7 @@ namespace TS_SE_Tool
             }
         }
 
-        //Share buttons
-        // Inherited verbatim from the upstream truck repo. There the six share buttons are
-        // hard-disabled in FormMain.Designer (Enabled = false, and no code ever re-enables them)
-        // and the paint copy/paste bodies are stubbed -- the real UserTruckDictionary lookups are
-        // commented out below, so a click would only write an empty "TruckPaint" payload. Left
-        // as-is to stay in sync with upstream; this is not working code.
+        // 共享按钮沿用上游实现，当前不可用。
         private void buttonTruckPaintCopy_Click(object sender, EventArgs e)
         {
             string tempPaint = "TruckPaint\r\n";

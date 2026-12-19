@@ -1,0 +1,195 @@
+相册分组,地区英文,landmark_id,中文名,英文名,dlc_id,隐藏
+捷克共和国,Czechia,prague,日热科夫电视塔,Žižkov Television Tower,base,0
+捷克共和国,Czechia,brno,圣伯多禄圣保禄主教座堂,Cathedral of St. Peter and Paul,base,0
+斯洛伐克,Slovakia,bratislava,布拉迪斯拉发城堡,Bratislava Castle,base,0
+斯洛伐克,Slovakia,bystrica,班斯卡-比斯特里察老城,Banská Bystrica Old Town,eut2_east,0
+波兰,Poland,warsaw,科学文化宫,Palace of Culture and Science,eut2_east,0
+波兰,Poland,krakow,克拉科夫全景,Kraków Panorama,eut2_east,0
+波兰,Poland,gdansk,格但斯克老城,Gdańsk Old Town,eut2_east,0
+匈牙利,Hungary,budapest,匈牙利议会大厦,Hungarian Parliament Building,eut2_east,0
+德国,Germany,berlin,柏林电视塔,Berlin Television Tower,base,0
+德国,Germany,hamburg,克尔布兰德大桥,Köhlbrand Bridge,base,0
+德国,Germany,munchen,慕尼黑安联球场,Football Arena Munich,base,0
+德国,Germany,stuttgart,斯图加特展览中心停车区,Stuttgart Trade Fair Parking Garage,base,0
+德国,Germany,hannover,汉诺威展览中心,Hanover Trade Fair,base,0
+德国,Germany,ettal,埃塔尔修道院,Ettal Abbey,base,0
+德国,Germany,stut_theater,斯图加特州立剧院,Stuttgart State Theatre,base,0
+德国,Germany,nurnberg,纽伦堡歌剧院,Nuremberg Opera House,base,0
+德国,Germany,frankfurt,法兰克福机场长途客车站,Frankfurt Airport Long-distance Station,base,0
+德国,Germany,kiel,基尔火车总站,Kiel Central Railway Station,base,0
+德国,Germany,rostock,罗斯托克圣彼得教堂,St. Peter's Church in Rostock,base,0
+德国,Germany,kolnmesse,科隆展会/多伊茨站,Köln Messe/Deutz Station,base,0
+德国,Germany,dusseldome,杜塞尔多夫圆顶,Düsseldorf Dome,base,0
+德国,Germany,florianturm,弗洛里安塔,Florian Tower,base,0
+德国,Germany,gakbremen,不莱梅现代艺术博物馆,Modern Art Museum Bremen,base,0
+德国,Germany,pernickel,奥斯纳布吕克 - 佩尼克尔磨坊,Pernickelmühle Osnabrück,base,0
+德国,Germany,museumkassel,卡塞尔自然历史博物馆,Natural History Museum Kassel,base,0
+德国,Germany,iccberlin,柏林国际会议中心,ICC Berlin,base,0
+德国,Germany,speyer,施派尔莱茵河大桥,Speyer Bridge,base,0
+德国,Germany,hypohaus,慕尼黑行政大楼,Munich Administrative Building,base,0
+德国,Germany,leipzigbahn,莱比锡火车总站,Leipzig Hauptbahnhof,base,0
+德国,Germany,begerburg,贝格堡,Begerburg,base,0
+德国,Germany,dresdenmill,德累斯顿面粉厂,Dresden Mill,base,0
+奥地利,Austria,schonbrunn,美泉宫,Schönbrunn Palace,base,0
+奥地利,Austria,fuscher,富舍尔山口观景台,Fuscher Törl Lookout,base,0
+奥地利,Austria,burguine,克拉姆城堡遗址,Burgruine Klamm Castle,base,0
+奥地利,Austria,melk,梅尔克修道院,Melk Monastery,base,0
+奥地利,Austria,welzenegg,韦尔策内格宫,Welzenegg Palace,base,0
+瑞士,Switzerland,mesocco,梅索科城堡,Mesocco Castle,base,0
+瑞士,Switzerland,chillon,希永城堡,Chillon Castle,base,0
+瑞士,Switzerland,colroches,岩石山口,Col des Roches,base,0
+瑞士,Switzerland,paulklee,保罗·克利中心,Zentrum Paul Klee,base,0
+瑞士,Switzerland,cernglobe,科学与创新之球,Globe of Science and Innovation,base,0
+丹麦,Denmark,lillebael,新小贝尔特桥,New Little Belt Bridge,eut2_north,0
+丹麦,Denmark,storebael,大贝尔特桥,Great Belt Bridge,eut2_north,0
+丹麦,Denmark,dokk1,图书馆“Dokk1”,Dokk1,eut2_north,0
+丹麦,Denmark,skislope,哥本哈根滑雪场,Copenhagen Ski Slope,eut2_north,0
+丹麦,Denmark,museumkodan,哥本哈根博物馆,Museum of Copenhagen,eut2_north,0
+荷兰,Netherlands,amsterdam_ve,阿姆斯特丹活动空间,Amsterdam Venue,base,0
+荷兰,Netherlands,zuidas_distr,泽伊达斯区,Zuidas District,base,0
+荷兰,Netherlands,lonje_windmi,隆耶风车,Lonjé Windmill,base,0
+荷兰,Netherlands,pesse_gas_st,佩瑟加油站,Pesse Gas Station,base,0
+荷兰,Netherlands,van_brieneno,范布里讷诺德大桥,Van Brienenoord Bridge,base,0
+比利时,Belgium,antwerpen_ce,安特卫普中央火车站,Antwerpen-Centraal Railway Station,base,0
+比利时,Belgium,liege_guille,列日吉耶曼火车站,Liège-Guillemins Railway Station,base,0
+比利时,Belgium,wanlin_rest,旺兰服务区,Wanlin Rest Stop,base,0
+卢森堡,Luxembourg,philharmonie,卢森堡音乐厅,Philharmonie Luxembourg,base,0
+英国,United Kingdom,london,伦敦城,City of London,base,0
+英国,United Kingdom,cambridge,国王学院礼拜堂,King's College Chapel,base,0
+法国,France,bastia,巴斯蒂亚国际机场,Bastia International Airport,eut2_fr,0
+法国,France,bonifacio,博尼法乔城堡,Bonifacio Citadel,eut2_fr,0
+法国,France,marseille,马赛办公大楼,Marseille Office Towers,eut2_fr,0
+法国,France,stadiumnice,尼斯足球场,Nice Football Stadium,eut2_fr,0
+法国,France,museumlyon,汇流博物馆,Museum of Confluences,base,0
+法国,France,carcassonne,卡尔卡松城堡,Carcassonne Castle,eut2_fr,0
+法国,France,strasbourg,露易丝•魏斯大楼 - 欧洲议会总部,Louise Weiss Building - European Parliament,base,0
+法国,France,paris,巴黎办公大楼,Paris Office Towers,base,0
+法国,France,peyrat,佩拉堡法国抵抗运动博物馆,Museum of the Resistance in Peyrat-le-Château,eut2_fr,0
+法国,France,toupin,图潘高架桥,Toupin Viaduct,eut2_fr,0
+法国,France,clermont,克莱蒙费朗艺术博物馆,Clermont-Ferrand Art Museum,eut2_fr,0
+法国,France,iroise,伊鲁瓦斯大桥,Iroise Bridge,eut2_fr,0
+意大利,Italy,palermo,费利切门,Felice Gate,eut2_it,0
+意大利,Italy,reggioem,梅迪奥帕达纳高铁站,Mediopadana Railway Station,eut2_it,0
+意大利,Italy,favazzina,法瓦齐纳2012大桥,Favazzina 2012 Bridge,eut2_it,0
+意大利,Italy,etna,埃特纳火山,Mount Etna,eut2_it,0
+意大利,Italy,brancaccio,布兰卡乔城堡,Brancaccio Castle,eut2_it,0
+意大利,Italy,vesuv,维苏威火山,Mount Vesuvius,eut2_it,0
+意大利,Italy,livorno,里窝那旧堡垒,Old Fortress in Livorno,eut2_it,0
+意大利,Italy,artena,阿尔泰纳,Artena,eut2_it,0
+意大利,Italy,sassari,伯利恒圣母教堂,Church of St. Mary of Bethlehem,eut2_it,0
+意大利,Italy,moleant,安托内利尖塔,Mole Antonelliana,base,0
+意大利,Italy,sarrecastle,萨雷皇家城堡,Sarre Royal Castle,base,0
+意大利,Italy,montblanc,勃朗峰,Mont Blanc,base,0
+西班牙,Spain,barcelona,巴塞罗那税务局大楼,Taxation Office Building in Barcelona,eut2_iberia,0
+西班牙,Spain,pontederande,兰德大桥,Rande Bridge,eut2_iberia,0
+西班牙,Spain,santander,波廷中心,Botin Centre,eut2_iberia,0
+西班牙,Spain,madrid,马德里足球场,Madrid Football Stadium,eut2_iberia,0
+西班牙,Spain,damguadiana,瓜迪亚纳河大坝,River Guadiana Dam,eut2_iberia,0
+西班牙,Spain,maqueda,马克达城堡,Maqueda Castle,eut2_iberia,0
+西班牙,Spain,huelva,哥伦布纪念碑,Monument to the Discovery Faith,eut2_iberia,0
+西班牙,Spain,benidorm,贝尼多姆全景,Benidorm Panorama,eut2_iberia,0
+葡萄牙,Portugal,guadiana,瓜迪亚纳国际大桥,Guadiana International Bridge,eut2_iberia,0
+葡萄牙,Portugal,stadiumporto,波尔图火龙球场,Dragon Stadium in Porto,eut2_iberia,0
+葡萄牙,Portugal,lisbon,里斯本4月25日大桥,Lisbon 25 Abril Bridge,eut2_iberia,0
+葡萄牙,Portugal,duoro,杜罗河风景,Douro River View,eut2_iberia,0
+立陶宛,Lithuania,klaipeda,克莱佩达码头,Klaipeda Marina,eut2_balt,0
+立陶宛,Lithuania,kaunas,考纳斯火车站,Kaunas Railway Station,eut2_balt,0
+立陶宛,Lithuania,vilnius,维尔纽斯电视塔,Vilnius Television Tower,eut2_balt,0
+拉脱维亚,Latvia,rigavef,里加文化宫,Culture Palace in Riga,eut2_balt,0
+拉脱维亚,Latvia,rigatv,里加广播电视塔,Riga Radio and TV Tower,eut2_balt,0
+爱沙尼亚,Estonia,tallin,塔林机场,Tallinn Airport,eut2_balt,0
+爱沙尼亚,Estonia,hermann,赫尔曼城堡,Hermann Castle,eut2_balt,0
+爱沙尼亚,Estonia,parnu,恩德拉剧院,Endla Theatre,eut2_balt,0
+爱沙尼亚,Estonia,tartu,塔尔图圣彼得教堂,St. Peter's Church in Tartu,eut2_balt,0
+俄罗斯,Russia,stpeter,圣彼得堡全景,Saint Petersburg Panorama,eut2_balt,0
+罗马尼亚,Romania,castlebran,布兰城堡,Bran Castle,eut2_balkane,0
+罗马尼亚,Romania,piatra,石灰怪石,Piatra Teiului,eut2_balkane,0
+罗马尼亚,Romania,bacau,巴克乌市中心,Bacău City Centre,eut2_balkane,0
+罗马尼亚,Romania,rovinari,罗维纳里发电厂,Rovinari Power Station,eut2_balkane,0
+罗马尼亚,Romania,resita,雷希察圣母升天主教教堂,Assumption Cathedral in Reșița,eut2_balkane,0
+罗马尼亚,Romania,saschiz,萨斯基兹设防教堂,Saschiz Fortified Church,eut2_balkane,0
+罗马尼亚,Romania,mangalia,曼加利亚海军博物馆,Mangalia Marine Museum,eut2_balkane,0
+保加利亚,Bulgaria,varna,瓦尔纳公寓楼,Apartment Buildings Varna,eut2_balkane,0
+保加利亚,Bulgaria,ruse,鲁塞中央火车站,Ruse Central Train Station,eut2_balkane,0
+保加利亚,Bulgaria,tarnovo,大特尔诺沃,Veliko Tarnovo,eut2_balkane,0
+保加利亚,Bulgaria,neweubridge,新欧洲桥,New Europe Bridge,eut2_balkane,0
+土耳其,Turkey,istanbul,伊斯坦布尔购物中心,Istanbul Mall,eut2_balkane,0
+土耳其,Turkey,kapikule,卡珀库勒清真寺,Kapıkule Mosque,eut2_balkane,0
+斯洛文尼亚,Slovenia,ljubljana,卢布尔雅那东部全景,Eastern Panorama of Ljubljana,eut2_balkanw,0
+斯洛文尼亚,Slovenia,karawanks,卡拉万克斯隧道,Karawanks Tunnel,eut2_balkanw,0
+克罗地亚,Croatia,split,戴克里先宫,Diocletian's Palace,eut2_balkanw,0
+克罗地亚,Croatia,rijeka,特尔萨特城堡,Trsat Castle,eut2_balkanw,0
+克罗地亚,Croatia,dubrovnik,弗拉尼奥·图季曼博士大桥,Dr. Franjo Tuđman Bridge,eut2_balkanw,0
+克罗地亚,Croatia,peljesac,佩列沙茨大桥,Pelješac Bridge,eut2_balkanw,0
+波斯尼亚和黑塞哥维那,Bosnia and Gerzegowina,sarajevo,萨拉热窝市政厅,Sarajevo City Hall,eut2_balkanw,0
+波斯尼亚和黑塞哥维那,Bosnia and Gerzegowina,bihac,船长塔,Captain's Tower,eut2_balkanw,0
+波斯尼亚和黑塞哥维那,Bosnia and Gerzegowina,mostar,莫斯塔尔古桥,Old Bridge in Mostar,eut2_balkanw,0
+塞尔维亚,Serbia,uzice,乌日策足球场,Užice Football Stadium,eut2_balkanw,0
+塞尔维亚,Serbia,belgrade,贝尔格莱德的住宅塔楼,Belgrade Residential Tower,eut2_balkanw,0
+塞尔维亚,Serbia,mediana,梅迪亚纳考古遗址,Mediana Archaeological Site,eut2_balkanw,0
+塞尔维亚,Serbia,kragujevac,圣乔治十字架,St. George's Cross,eut2_balkanw,0
+黑山,Montenegro,durdevica,久尔杰维恰塔拉大桥,Đurđevića Tara Bridge,eut2_balkanw,0
+黑山,Montenegro,moracica,莫拉契察大桥,Moračica Bridge,eut2_balkanw,0
+科索沃,Kosovo,pristina,科索沃的国家图书馆,National Library of Kosovo,eut2_balkanw,0
+阿尔巴尼亚,Albania,tirana,地拉那天际线,Tirana Skyline,eut2_balkanw,0
+阿尔巴尼亚,Albania,durres,都拉斯渡轮码头,Durrës Ferry Terminal,eut2_balkanw,0
+北马其顿,North Macedonia,skopje,斯科普里购物中心,Skopje Shopping Mall,eut2_balkanw,0
+北马其顿,North Macedonia,bitola,比托拉圣主日教堂,Church of Holy Sunday in Bitola,eut2_balkanw,0
+希腊,Greece,meteora,迈泰奥拉,Meteora,eut2_greece,0
+希腊,Greece,kavala,卡瓦拉堡垒,Kavala Fortress,eut2_greece,0
+希腊,Greece,kalamata,卡拉马塔自由女神像,Statue of Liberty in Kalamata,eut2_greece,0
+希腊,Greece,thessaloniki,塞萨洛尼基城际巴士站,Thessaloniki Intercity Bus Station,eut2_greece,0
+希腊,Greece,athens,海运和岛屿政策部,Ministry of Shipping & Island Policy,eut2_greece,0
+希腊,Greece,kallithea,卡利地亚泉,Kallithea Springs,eut2_greece,0
+希腊,Greece,patras,里翁-安提里翁大桥,Rio-Antirrio Bridge,eut2_greece,0
+希腊,Greece,mytilene,米蒂利尼城堡,Castle of Mytilene,eut2_greece,0
+希腊,Greece,heraklion,伊拉克利翁童贞圣母教堂,Church of Virgin Mary in Heraklion,eut2_greece,0
+希腊,Greece,argostoli,阿尔戈斯托利童贞圣母教堂,Church of Virgin Mary in Argostoli,eut2_greece,0
+希腊,Greece,lamia,拉米亚圣特里丰教堂,Church of Saint Tryphon in Lamia,eut2_greece,0
+芬兰,Finland,helsinki,赫尔辛基的罗霍拉赫蒂街区,Helsinki Ruoholahti Quarter,eut2_balt,0
+芬兰,Finland,ivalo,伊瓦洛教堂,Ivalo Church,eut2_nordic,0
+芬兰,Finland,turtolan,图尔托拉教堂,Turtola Church,eut2_nordic,0
+芬兰,Finland,kalajoki,卡拉约基教堂,Kalajoki Church,eut2_nordic,0
+芬兰,Finland,vaasa,瓦萨教堂,Vaasa Church,eut2_nordic,0
+芬兰,Finland,siilinjarvi,锡林耶尔维纪念碑,Siilinjärvi Monument,eut2_nordic,0
+芬兰,Finland,joensuu,约恩苏火车站,Joensuu Train Station,eut2_nordic,0
+芬兰,Finland,jyvaskyla,于韦斯屈莱的大罗盘,Big Compass of Jyväskylä,eut2_nordic,0
+瑞典,Sweden,upsala,乌普萨拉主教座堂,Uppsala Cathedral,eut2_north,0
+瑞典,Sweden,globearena,斯德哥尔摩室内竞技场,Indoor Arena in Stockholm,eut2_north,0
+瑞典,Sweden,scandic,斯德哥尔摩塔,Stockholm Tower,eut2_north,0
+瑞典,Sweden,igelsta,伊格尔斯塔桥,Igelsta Bridge,eut2_north,0
+瑞典,Sweden,kalmar,卡尔马城堡,Kalmar Castle,eut2_north,0
+瑞典,Sweden,malmo,旋转中心,Turning Torso,eut2_north,0
+瑞典,Sweden,brahehus,布拉厄胡斯城堡遗址,Brahehus Castle Ruins,eut2_north,0
+瑞典,Sweden,uddevalla,乌德瓦拉大桥,Uddevalla Bridge,eut2_north,0
+瑞典,Sweden,garda,戈达的摩天大楼群,Skyscrapers in Gårda,eut2_north,0
+瑞典,Sweden,kiruna_clock,基律纳市政厅塔钟,Kiruna City Hall Tower Clock,eut2_nordic,0
+瑞典,Sweden,karlstad,卡尔斯塔德火车站,Karlstad Railway Station,eut2_north,0
+瑞典,Sweden,arvidsjaurs,阿尔维斯尧尔教堂,Arvidsjaurs Church,eut2_nordic,0
+瑞典,Sweden,ostersund,厄斯特松德市政厅,Östersund Town Hall,eut2_nordic,0
+瑞典,Sweden,wooden_bear,斯韦格的巨型木熊,Giant Wooden Bear of Sveg,eut2_nordic,0
+瑞典,Sweden,umea,于默奥市教堂,Umeå City Church,eut2_nordic,0
+瑞典,Sweden,high_coast,高海岸大桥,High Coast Bridge,eut2_nordic,0
+瑞典,Sweden,gavle,耶夫勒剧院,Gävle Theater,eut2_nordic,0
+挪威,Norway,oslo,奥斯陆歌剧院,Oslo Opera House,eut2_north,0
+挪威,Norway,erfjord,埃尔峡湾大桥,Erfjord Bridge,eut2_north,0
+挪威,Norway,fedafjord,费达峡湾大桥,Feda Fjord Bridge,eut2_north,0
+挪威,Norway,hardanger,哈当厄大桥,Hardanger Bridge,eut2_north,0
+挪威,Norway,lights_cathe,北极光大教堂,Cathedral of The Northern Lights,eut2_nordic,0
+挪威,Norway,arctic_cathe,北极大教堂,Arctic Cathedral,eut2_nordic,0
+挪威,Norway,halogaland,霍洛加兰大桥,Hålogaland Bridge,eut2_nordic,0
+挪威,Norway,stortinden,斯图尔峰与艾德峰,Stortinden and Eidtinden,eut2_nordic,0
+挪威,Norway,arctic_cente,北极圈中心,The Arctic Circle Center,eut2_nordic,0
+挪威,Norway,kirkelandet,希尔克兰教堂,Kirkelandet Church,eut2_nordic,0
+挪威,Norway,storseisunde,斯图塞海峡大桥,Storseisundet Bridge,eut2_nordic,0
+挪威,Norway,art_nouveau,新艺术中心与艺术博物馆“KUBE”,The Art Nouveau Centre & The Art Museum Kube,eut2_nordic,0
+挪威,Norway,dombas,杜姆奥斯教堂,Dombås Church,eut2_nordic,0
+挪威,Norway,sami_parliam,挪威萨米议会,Sámi Parliament of Norway,eut2_nordic,0
+冰岛,Iceland,kirkjufell,基尔丘山,Kirkjufell,eut2_iceland,0
+冰岛,Iceland,hvita,惠特河大桥,Hvítá Bridge,eut2_iceland,1
+冰岛,Iceland,reykjavikope,雷克雅未克歌剧院,Reykjavík Opera,eut2_iceland,0
+冰岛,Iceland,reynisfjall,雷尼斯山,Reynisfjall,eut2_iceland,0
+冰岛,Iceland,isfjord,斯特兹瓦菲厄泽峡湾,Stöðvarfjörður Fjord,eut2_iceland,0
+冰岛,Iceland,hverir,温泉群,Hverir,eut2_iceland,0
+冰岛,Iceland,ismemorial,斯特凡•G•斯特凡松纪念碑,Stephan G. Stephansson Memorial,eut2_iceland,0
+冰岛,Iceland,ischurch,伊萨菲厄泽教堂,Ísafjörður Church,eut2_iceland,0

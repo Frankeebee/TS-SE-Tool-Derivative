@@ -8,7 +8,6 @@ namespace TS_SE_Tool.Save.Items
 {
     internal class Car_job_Generator : SiiNBlockCore
     {
-        //v1.62
 
         #region variables
 

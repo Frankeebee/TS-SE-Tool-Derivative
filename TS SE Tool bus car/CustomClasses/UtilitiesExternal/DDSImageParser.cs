@@ -279,7 +279,7 @@ namespace S16.Drawing
                         format = PixelFormat.UNKNOWN;
                         blocksize *= 16;
                         break;
-                } // switch
+                }
             }
             else
             {

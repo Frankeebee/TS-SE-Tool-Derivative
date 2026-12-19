@@ -871,3 +871,34 @@ bcJobCarNotInSave;Araç mevcut kayıtta değil: {0}
 bcJobCargoJobNotInSave;Yük / iş çifti mevcut kayıtta bulunmuyor: {0} {1}
 bcJobNoFreeSlot;Boş bir yuva mevcut değil (oyun her zaman 1000 teklif bloğunu korur)
 bcJobReusedExpired;Süresi dolmuş {0} yuvası yeniden kullanıldı
+stringSwitchingGameCaption;
+stringSwitchGameUnsavedText;
+stringRestoreSaveBackupCaption;
+stringRestoreSaveBackupText;
+stringRestoreProfileBackupCaption;
+stringRestoreProfileBackupText;
+stringCloseApplicationCaption;
+stringCloseApplicationText;
+stringCloseApplicationUnsavedCaption;
+stringCloseApplicationUnsavedText;
+dialogCaptionDependenciesConflict;
+dialogTextDependenciesConflict;
+stringDependenciesOnlyInDatabase;
+stringDependenciesOnlyInSaveFile;
+errorDialogClose;
+errorDialogCaptionUI;
+errorDialogCaptionNonUI;
+errorDialogMessage;
+errorDialogGithubIssues;
+errorDialogDetails;
+errorDialogFeedbackHint;
+errorDialogFeedback;
+stringCustomPathAdded;
+stringCustomPathCaption;
+stringCustomPathAlreadyAdded;
+stringCustomPathExistCaption;
+stringCustomPathChooseFolder;
+stringCustomPathUnsavedText;
+stringCustomPathUnsavedCaption;
+stringCustomPathColumnPath;
+stringCustomPathColumnDelete;

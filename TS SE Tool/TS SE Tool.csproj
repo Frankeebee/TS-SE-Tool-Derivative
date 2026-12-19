@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -234,11 +234,14 @@
     <Compile Include="CustomClasses\SCSLicensePlate.cs" />
     <Compile Include="CustomClasses\Utilities\AssemblyData.cs" />
 <Compile Include="CustomClasses\Utilities\DateTimeUtilities.cs" />
+    <Compile Include="CustomClasses\Utilities\DriverModGuard.cs" />
     <Compile Include="CustomClasses\Utilities\DriverNameTable.cs" />
     <Compile Include="CustomClasses\Utilities\Graphics_TSSET.cs" />
     <Compile Include="CustomClasses\Utilities\IO_Utilities.cs" />
     <Compile Include="CustomClasses\Utilities\NumericUtilities.cs" />
+    <Compile Include="CustomClasses\Utilities\SqlCeSupport.cs" />
     <Compile Include="CustomClasses\Utilities\TextUtilities.cs" />
+    <Compile Include="CustomClasses\Utilities\UiFonts.cs" />
     <Compile Include="CustomClasses\Utilities\ZipDataUtilitiescs.cs" />
     <Compile Include="CustomClasses\Utilities\dotNetCheck.cs" />
     <Compile Include="CustomClasses\UtilitiesExternal\FlexibleMessageBox.cs" />
@@ -322,6 +325,9 @@
     <Compile Include="CustomClasses\Save\ItemsExtra\UserCompanyTruckDataPart.cs" />
     <Compile Include="CustomClasses\Save\ItemsExtra\VisitedCity.cs" />
     <Compile Include="CustomClasses\Save\ItemsExtra\Viewpoint.cs" />
+    <Compile Include="CustomClasses\Save\ItemsExtra\PhotoPoint.cs" />
+    <Compile Include="CustomClasses\Save\ItemsExtra\AlbumLandmarks.cs" />
+    <Compile Include="CustomClasses\Save\ItemsExtra\DealerCity.cs" />
     <Compile Include="DataManipulation.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -395,7 +401,10 @@
     <Compile Include="MethodsReadWrite.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Program.cs" />
+<Compile Include="Program.cs" />
+    <Compile Include="Forms\FormErrorFeedback.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RMcode\PlainTXTResourceManager.cs" />
     <Compile Include="RMcode\PlainTXTResourceReader.cs" />
@@ -484,6 +493,102 @@
     <Content Include="Resources\ats_viewpoints_all.csv">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Resources\ets2_landmarks_all.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\ats_landmarks_all.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\ets2_dealers.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\ats_dealers.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\DealerLogos\daf.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\DealerLogos\freightliner.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\DealerLogos\ivecco.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\DealerLogos\kenworth.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\DealerLogos\mack.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\DealerLogos\man.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\DealerLogos\mercedes_benz.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\DealerLogos\peterbilt.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\DealerLogos\renault_trucks.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\DealerLogos\scania.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\DealerLogos\sterling.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\DealerLogos\volvo.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\DealerLogos\western_star.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <EmbeddedResource Include="Resources\ets2_dealers.csv">
+      <LogicalName>TS_SE_Tool.Resources.ets2_dealers.csv</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\ats_dealers.csv">
+      <LogicalName>TS_SE_Tool.Resources.ats_dealers.csv</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\DealerLogos\daf.png">
+      <LogicalName>TS_SE_Tool.Resources.DealerLogos.daf.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\DealerLogos\freightliner.png">
+      <LogicalName>TS_SE_Tool.Resources.DealerLogos.freightliner.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\DealerLogos\ivecco.png">
+      <LogicalName>TS_SE_Tool.Resources.DealerLogos.ivecco.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\DealerLogos\kenworth.png">
+      <LogicalName>TS_SE_Tool.Resources.DealerLogos.kenworth.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\DealerLogos\mack.png">
+      <LogicalName>TS_SE_Tool.Resources.DealerLogos.mack.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\DealerLogos\man.png">
+      <LogicalName>TS_SE_Tool.Resources.DealerLogos.man.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\DealerLogos\mercedes_benz.png">
+      <LogicalName>TS_SE_Tool.Resources.DealerLogos.mercedes_benz.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\DealerLogos\peterbilt.png">
+      <LogicalName>TS_SE_Tool.Resources.DealerLogos.peterbilt.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\DealerLogos\renault_trucks.png">
+      <LogicalName>TS_SE_Tool.Resources.DealerLogos.renault_trucks.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\DealerLogos\scania.png">
+      <LogicalName>TS_SE_Tool.Resources.DealerLogos.scania.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\DealerLogos\sterling.png">
+      <LogicalName>TS_SE_Tool.Resources.DealerLogos.sterling.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\DealerLogos\volvo.png">
+      <LogicalName>TS_SE_Tool.Resources.DealerLogos.volvo.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\DealerLogos\western_star.png">
+      <LogicalName>TS_SE_Tool.Resources.DealerLogos.western_star.png</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
 <ItemGroup>
     <Content Include="lang\**\*">

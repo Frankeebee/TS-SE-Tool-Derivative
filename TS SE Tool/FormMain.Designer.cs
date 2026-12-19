@@ -1,4 +1,4 @@
-namespace TS_SE_Tool
+﻿namespace TS_SE_Tool
 {
     partial class FormMain
     {
@@ -120,6 +120,19 @@ namespace TS_SE_Tool
             this.labelUserCompanyVisitedCitiesDelimetry = new System.Windows.Forms.Label();
             this.labelUserCompanyVisitedCitiesCurrent = new System.Windows.Forms.Label();
             this.labelUserCompanyVisitedCities = new System.Windows.Forms.Label();
+            this.tabPageDealerCities = new System.Windows.Forms.TabPage();
+            this.tableLayoutPanelCompanyBottomDataDealerCities = new System.Windows.Forms.TableLayoutPanel();
+            this.listBoxDealerCities = new System.Windows.Forms.ListBox();
+            this.tableLayoutPanelDealers = new System.Windows.Forms.TableLayoutPanel();
+            this.buttonUserCompanyDealersUnlock = new System.Windows.Forms.Button();
+            this.buttonUserCompanyDealersLock = new System.Windows.Forms.Button();
+            this.buttonUserCompanyDealersSelectAll = new System.Windows.Forms.Button();
+            this.buttonUserCompanyDealersUnSelectAll = new System.Windows.Forms.Button();
+            this.panelDealers = new System.Windows.Forms.Panel();
+            this.labelUserCompanyDealersTotal = new System.Windows.Forms.Label();
+            this.labelUserCompanyDealersDelimetry = new System.Windows.Forms.Label();
+            this.labelUserCompanyDealersCurrent = new System.Windows.Forms.Label();
+            this.labelUserCompanyDealers = new System.Windows.Forms.Label();
             this.tabPageViewpoints = new System.Windows.Forms.TabPage();
             this.tableLayoutPanelCompanyBottomDataViewpoints = new System.Windows.Forms.TableLayoutPanel();
             this.listBoxViewpoints = new System.Windows.Forms.ListBox();
@@ -213,7 +226,13 @@ namespace TS_SE_Tool
             this.listBoxCargoMarketCargoListForCompany = new System.Windows.Forms.ListBox();
             this.listBoxCargoMarketSourceCargoSeeds = new System.Windows.Forms.ListBox();
             this.labelCargoMarketSource = new System.Windows.Forms.Label();
-            this.labelCargoMarketWorkInProgress = new System.Windows.Forms.Label();
+            this.labelCargoSeedsParams = new System.Windows.Forms.Label();
+            this.labelCargoSeedsCount = new System.Windows.Forms.Label();
+            this.numericCargoSeedsCount = new System.Windows.Forms.NumericUpDown();
+            this.labelCargoSeedsValid = new System.Windows.Forms.Label();
+            this.numericCargoSeedsValid = new System.Windows.Forms.NumericUpDown();
+            this.labelCargoSeedsSpacing = new System.Windows.Forms.Label();
+            this.numericCargoSeedsSpacing = new System.Windows.Forms.NumericUpDown();
             this.labelCargoMarketCompany = new System.Windows.Forms.Label();
             this.comboBoxCargoMarketSourceCity = new System.Windows.Forms.ComboBox();
             this.labelCargoMarketCity = new System.Windows.Forms.Label();
@@ -283,6 +302,10 @@ namespace TS_SE_Tool
             this.tableLayoutPanelCompanyBottomDataVisitedCities.SuspendLayout();
             this.tableLayoutPanel5.SuspendLayout();
             this.panelVisitedCities.SuspendLayout();
+            this.tabPageDealerCities.SuspendLayout();
+            this.tableLayoutPanelCompanyBottomDataDealerCities.SuspendLayout();
+            this.tableLayoutPanelDealers.SuspendLayout();
+            this.panelDealers.SuspendLayout();
             this.tabPageViewpoints.SuspendLayout();
             this.tableLayoutPanelCompanyBottomDataViewpoints.SuspendLayout();
             this.tableLayoutPanelViewpoints.SuspendLayout();
@@ -724,6 +747,7 @@ namespace TS_SE_Tool
             // tabPageCompany
             // 
             this.tabPageCompany.Controls.Add(this.tableLayoutPanelCompanyMain);
+            this.tabPageCompany.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.tabPageCompany.Location = new System.Drawing.Point(4, 28);
             this.tabPageCompany.Name = "tabPageCompany";
             this.tabPageCompany.Padding = new System.Windows.Forms.Padding(3);
@@ -753,7 +777,7 @@ namespace TS_SE_Tool
             // 
             this.tableLayoutPanelCompanyDataTopRow.ColumnCount = 4;
             this.tableLayoutPanelCompanyDataTopRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 112F));
-            this.tableLayoutPanelCompanyDataTopRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 133F));
+            this.tableLayoutPanelCompanyDataTopRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 96F));
             this.tableLayoutPanelCompanyDataTopRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.tableLayoutPanelCompanyDataTopRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 58F));
             this.tableLayoutPanelCompanyDataTopRow.Controls.Add(this.pictureBoxCompanyLogo, 0, 0);
@@ -828,9 +852,9 @@ namespace TS_SE_Tool
             // textBoxUserCompanyCompanyName
             // 
             this.textBoxUserCompanyCompanyName.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.textBoxUserCompanyCompanyName.Location = new System.Drawing.Point(248, 6);
+            this.textBoxUserCompanyCompanyName.Location = new System.Drawing.Point(214, 6);
             this.textBoxUserCompanyCompanyName.Name = "textBoxUserCompanyCompanyName";
-            this.textBoxUserCompanyCompanyName.Size = new System.Drawing.Size(255, 20);
+            this.textBoxUserCompanyCompanyName.Size = new System.Drawing.Size(291, 20);
             this.textBoxUserCompanyCompanyName.TabIndex = 14;
             this.textBoxUserCompanyCompanyName.TextChanged += new System.EventHandler(this.textBoxUserCompanyCompanyName_TextChanged);
             this.textBoxUserCompanyCompanyName.Validating += new System.ComponentModel.CancelEventHandler(this.textBoxUserCompanyCompanyName_Validating);
@@ -838,10 +862,11 @@ namespace TS_SE_Tool
             // comboBoxUserCompanyHQcity
             // 
             this.comboBoxUserCompanyHQcity.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.comboBoxUserCompanyHQcity.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.comboBoxUserCompanyHQcity.FormattingEnabled = true;
-            this.comboBoxUserCompanyHQcity.Location = new System.Drawing.Point(248, 72);
+            this.comboBoxUserCompanyHQcity.Location = new System.Drawing.Point(214, 72);
             this.comboBoxUserCompanyHQcity.Name = "comboBoxUserCompanyHQcity";
-            this.comboBoxUserCompanyHQcity.Size = new System.Drawing.Size(255, 21);
+            this.comboBoxUserCompanyHQcity.Size = new System.Drawing.Size(291, 21);
             this.comboBoxUserCompanyHQcity.TabIndex = 12;
             this.comboBoxUserCompanyHQcity.SelectedIndexChanged += new System.EventHandler(this.comboBoxUserCompanyHQcity_SelectedIndexChanged);
             // 
@@ -862,9 +887,9 @@ namespace TS_SE_Tool
             // textBoxUserCompanyMoneyAccount
             // 
             this.textBoxUserCompanyMoneyAccount.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.textBoxUserCompanyMoneyAccount.Location = new System.Drawing.Point(248, 39);
+            this.textBoxUserCompanyMoneyAccount.Location = new System.Drawing.Point(214, 39);
             this.textBoxUserCompanyMoneyAccount.Name = "textBoxUserCompanyMoneyAccount";
-            this.textBoxUserCompanyMoneyAccount.Size = new System.Drawing.Size(255, 20);
+            this.textBoxUserCompanyMoneyAccount.Size = new System.Drawing.Size(291, 20);
             this.textBoxUserCompanyMoneyAccount.TabIndex = 21;
             this.textBoxUserCompanyMoneyAccount.MouseClick += new System.Windows.Forms.MouseEventHandler(this.textBoxUserCompanyMoneyAccount_MouseClick);
             this.textBoxUserCompanyMoneyAccount.Enter += new System.EventHandler(this.textBoxUserCompanyMoneyAccount_Enter);
@@ -877,6 +902,7 @@ namespace TS_SE_Tool
             this.tabControlCompanyBottomData.Controls.Add(this.tabPageDrivers);
             this.tabControlCompanyBottomData.Controls.Add(this.tabPageViewpoints);
             this.tabControlCompanyBottomData.Controls.Add(this.tabPageVisitedCities);
+            this.tabControlCompanyBottomData.Controls.Add(this.tabPageDealerCities);
             this.tabControlCompanyBottomData.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabControlCompanyBottomData.Location = new System.Drawing.Point(3, 103);
             this.tabControlCompanyBottomData.Name = "tabControlCompanyBottomData";
@@ -1403,6 +1429,172 @@ namespace TS_SE_Tool
             this.labelUserCompanyVisitedCities.TabIndex = 20;
             this.labelUserCompanyVisitedCities.Text = "Visited cities";
             // 
+            // tabPageDealerCities
+            // 
+            this.tabPageDealerCities.Controls.Add(this.tableLayoutPanelCompanyBottomDataDealerCities);
+            this.tabPageDealerCities.Location = new System.Drawing.Point(4, 22);
+            this.tabPageDealerCities.Name = "tabPageDealerCities";
+            this.tabPageDealerCities.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPageDealerCities.Size = new System.Drawing.Size(550, 399);
+            this.tabPageDealerCities.TabIndex = 4;
+            this.tabPageDealerCities.Text = "Dealers";
+            this.tabPageDealerCities.UseVisualStyleBackColor = true;
+            // 
+            // tableLayoutPanelCompanyBottomDataDealerCities
+            // 
+            this.tableLayoutPanelCompanyBottomDataDealerCities.ColumnCount = 1;
+            this.tableLayoutPanelCompanyBottomDataDealerCities.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanelCompanyBottomDataDealerCities.Controls.Add(this.listBoxDealerCities, 0, 1);
+            this.tableLayoutPanelCompanyBottomDataDealerCities.Controls.Add(this.tableLayoutPanelDealers, 0, 2);
+            this.tableLayoutPanelCompanyBottomDataDealerCities.Controls.Add(this.panelDealers, 0, 0);
+            this.tableLayoutPanelCompanyBottomDataDealerCities.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanelCompanyBottomDataDealerCities.Location = new System.Drawing.Point(3, 3);
+            this.tableLayoutPanelCompanyBottomDataDealerCities.Margin = new System.Windows.Forms.Padding(0);
+            this.tableLayoutPanelCompanyBottomDataDealerCities.Name = "tableLayoutPanelCompanyBottomDataDealerCities";
+            this.tableLayoutPanelCompanyBottomDataDealerCities.RowCount = 3;
+            this.tableLayoutPanelCompanyBottomDataDealerCities.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
+            this.tableLayoutPanelCompanyBottomDataDealerCities.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanelCompanyBottomDataDealerCities.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 72F));
+            this.tableLayoutPanelCompanyBottomDataDealerCities.Size = new System.Drawing.Size(544, 393);
+            this.tableLayoutPanelCompanyBottomDataDealerCities.TabIndex = 30;
+            // 
+            // listBoxDealerCities
+            // 
+            this.listBoxDealerCities.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.listBoxDealerCities.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.listBoxDealerCities.Font = new System.Drawing.Font("Microsoft Sans Serif", 2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.listBoxDealerCities.FormattingEnabled = true;
+            this.listBoxDealerCities.ItemHeight = 48;
+            this.listBoxDealerCities.Location = new System.Drawing.Point(3, 43);
+            this.listBoxDealerCities.Name = "listBoxDealerCities";
+            this.listBoxDealerCities.SelectionMode = System.Windows.Forms.SelectionMode.MultiSimple;
+            this.listBoxDealerCities.Size = new System.Drawing.Size(538, 275);
+            this.listBoxDealerCities.TabIndex = 19;
+            this.listBoxDealerCities.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.listBoxDealerCities_DrawItem);
+            // 
+            // tableLayoutPanelDealers
+            // 
+            this.tableLayoutPanelDealers.ColumnCount = 3;
+            this.tableLayoutPanelDealers.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanelDealers.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanelDealers.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 90F));
+            this.tableLayoutPanelDealers.Controls.Add(this.buttonUserCompanyDealersUnlock, 0, 0);
+            this.tableLayoutPanelDealers.Controls.Add(this.buttonUserCompanyDealersLock, 1, 0);
+            this.tableLayoutPanelDealers.Controls.Add(this.buttonUserCompanyDealersSelectAll, 2, 0);
+            this.tableLayoutPanelDealers.Controls.Add(this.buttonUserCompanyDealersUnSelectAll, 2, 1);
+            this.tableLayoutPanelDealers.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanelDealers.Location = new System.Drawing.Point(0, 321);
+            this.tableLayoutPanelDealers.Margin = new System.Windows.Forms.Padding(0);
+            this.tableLayoutPanelDealers.Name = "tableLayoutPanelDealers";
+            this.tableLayoutPanelDealers.RowCount = 2;
+            this.tableLayoutPanelDealers.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanelDealers.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanelDealers.Size = new System.Drawing.Size(544, 72);
+            this.tableLayoutPanelDealers.TabIndex = 21;
+            // 
+            // buttonUserCompanyDealersUnlock
+            // 
+            this.buttonUserCompanyDealersUnlock.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.buttonUserCompanyDealersUnlock.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonUserCompanyDealersUnlock.Location = new System.Drawing.Point(3, 3);
+            this.buttonUserCompanyDealersUnlock.Name = "buttonUserCompanyDealersUnlock";
+            this.tableLayoutPanelDealers.SetRowSpan(this.buttonUserCompanyDealersUnlock, 2);
+            this.buttonUserCompanyDealersUnlock.Size = new System.Drawing.Size(221, 66);
+            this.buttonUserCompanyDealersUnlock.TabIndex = 26;
+            this.buttonUserCompanyDealersUnlock.Text = "Unlock";
+            this.buttonUserCompanyDealersUnlock.UseVisualStyleBackColor = true;
+            this.buttonUserCompanyDealersUnlock.Click += new System.EventHandler(this.buttonUserCompanyDealersUnlock_Click);
+            // 
+            // buttonUserCompanyDealersLock
+            // 
+            this.buttonUserCompanyDealersLock.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.buttonUserCompanyDealersLock.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonUserCompanyDealersLock.Location = new System.Drawing.Point(230, 3);
+            this.buttonUserCompanyDealersLock.Name = "buttonUserCompanyDealersLock";
+            this.tableLayoutPanelDealers.SetRowSpan(this.buttonUserCompanyDealersLock, 2);
+            this.buttonUserCompanyDealersLock.Size = new System.Drawing.Size(221, 66);
+            this.buttonUserCompanyDealersLock.TabIndex = 27;
+            this.buttonUserCompanyDealersLock.Text = "Lock";
+            this.buttonUserCompanyDealersLock.UseVisualStyleBackColor = true;
+            this.buttonUserCompanyDealersLock.Click += new System.EventHandler(this.buttonUserCompanyDealersLock_Click);
+            // 
+            // buttonUserCompanyDealersSelectAll
+            // 
+            this.buttonUserCompanyDealersSelectAll.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.buttonUserCompanyDealersSelectAll.Location = new System.Drawing.Point(457, 3);
+            this.buttonUserCompanyDealersSelectAll.Name = "buttonUserCompanyDealersSelectAll";
+            this.buttonUserCompanyDealersSelectAll.Size = new System.Drawing.Size(84, 30);
+            this.buttonUserCompanyDealersSelectAll.TabIndex = 28;
+            this.buttonUserCompanyDealersSelectAll.Text = "Select All";
+            this.buttonUserCompanyDealersSelectAll.UseVisualStyleBackColor = true;
+            this.buttonUserCompanyDealersSelectAll.Click += new System.EventHandler(this.buttonUserCompanyDealersSelectAll_Click);
+            // 
+            // buttonUserCompanyDealersUnSelectAll
+            // 
+            this.buttonUserCompanyDealersUnSelectAll.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.buttonUserCompanyDealersUnSelectAll.Location = new System.Drawing.Point(457, 39);
+            this.buttonUserCompanyDealersUnSelectAll.Name = "buttonUserCompanyDealersUnSelectAll";
+            this.buttonUserCompanyDealersUnSelectAll.Size = new System.Drawing.Size(84, 30);
+            this.buttonUserCompanyDealersUnSelectAll.TabIndex = 29;
+            this.buttonUserCompanyDealersUnSelectAll.Text = "Unselect All";
+            this.buttonUserCompanyDealersUnSelectAll.UseVisualStyleBackColor = true;
+            this.buttonUserCompanyDealersUnSelectAll.Click += new System.EventHandler(this.buttonUserCompanyDealersUnSelectAll_Click);
+            // 
+            // panelDealers
+            // 
+            this.panelDealers.Controls.Add(this.labelUserCompanyDealersTotal);
+            this.panelDealers.Controls.Add(this.labelUserCompanyDealersDelimetry);
+            this.panelDealers.Controls.Add(this.labelUserCompanyDealersCurrent);
+            this.panelDealers.Controls.Add(this.labelUserCompanyDealers);
+            this.panelDealers.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelDealers.Location = new System.Drawing.Point(0, 0);
+            this.panelDealers.Margin = new System.Windows.Forms.Padding(0);
+            this.panelDealers.Name = "panelDealers";
+            this.panelDealers.Size = new System.Drawing.Size(544, 40);
+            this.panelDealers.TabIndex = 24;
+            // 
+            // labelUserCompanyDealersTotal
+            // 
+            this.labelUserCompanyDealersTotal.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.labelUserCompanyDealersTotal.AutoSize = true;
+            this.labelUserCompanyDealersTotal.Location = new System.Drawing.Point(506, 14);
+            this.labelUserCompanyDealersTotal.Name = "labelUserCompanyDealersTotal";
+            this.labelUserCompanyDealersTotal.Size = new System.Drawing.Size(25, 13);
+            this.labelUserCompanyDealersTotal.TabIndex = 23;
+            this.labelUserCompanyDealersTotal.Text = "000";
+            this.labelUserCompanyDealersTotal.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // labelUserCompanyDealersDelimetry
+            // 
+            this.labelUserCompanyDealersDelimetry.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.labelUserCompanyDealersDelimetry.AutoSize = true;
+            this.labelUserCompanyDealersDelimetry.Location = new System.Drawing.Point(491, 14);
+            this.labelUserCompanyDealersDelimetry.Name = "labelUserCompanyDealersDelimetry";
+            this.labelUserCompanyDealersDelimetry.Size = new System.Drawing.Size(9, 13);
+            this.labelUserCompanyDealersDelimetry.TabIndex = 22;
+            this.labelUserCompanyDealersDelimetry.Text = "|";
+            // 
+            // labelUserCompanyDealersCurrent
+            // 
+            this.labelUserCompanyDealersCurrent.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.labelUserCompanyDealersCurrent.Location = new System.Drawing.Point(460, 14);
+            this.labelUserCompanyDealersCurrent.Name = "labelUserCompanyDealersCurrent";
+            this.labelUserCompanyDealersCurrent.Size = new System.Drawing.Size(25, 13);
+            this.labelUserCompanyDealersCurrent.TabIndex = 21;
+            this.labelUserCompanyDealersCurrent.Text = "000";
+            this.labelUserCompanyDealersCurrent.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // labelUserCompanyDealers
+            // 
+            this.labelUserCompanyDealers.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.labelUserCompanyDealers.AutoSize = true;
+            this.labelUserCompanyDealers.Location = new System.Drawing.Point(3, 14);
+            this.labelUserCompanyDealers.Name = "labelUserCompanyDealers";
+            this.labelUserCompanyDealers.Size = new System.Drawing.Size(65, 13);
+            this.labelUserCompanyDealers.TabIndex = 20;
+            this.labelUserCompanyDealers.Text = "Dealers";
+            // 
             // tabPageViewpoints
             // 
             this.tabPageViewpoints.Controls.Add(this.tableLayoutPanelCompanyBottomDataViewpoints);
@@ -1573,6 +1765,7 @@ namespace TS_SE_Tool
             // tabPageTruck
             // 
             this.tabPageTruck.Controls.Add(this.tableLayoutPanel9);
+            this.tabPageTruck.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.tabPageTruck.Location = new System.Drawing.Point(4, 28);
             this.tabPageTruck.Name = "tabPageTruck";
             this.tabPageTruck.Padding = new System.Windows.Forms.Padding(3);
@@ -1673,6 +1866,7 @@ namespace TS_SE_Tool
             // comboBoxUserTruckCompanyTrucks
             // 
             this.tableLayoutPanel8.SetColumnSpan(this.comboBoxUserTruckCompanyTrucks, 2);
+            this.comboBoxUserTruckCompanyTrucks.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.comboBoxUserTruckCompanyTrucks.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBoxUserTruckCompanyTrucks.FormattingEnabled = true;
             this.comboBoxUserTruckCompanyTrucks.Location = new System.Drawing.Point(3, 3);
@@ -1745,7 +1939,7 @@ namespace TS_SE_Tool
             this.buttonShareTruckTruckDetailsPaste.Name = "buttonShareTruckTruckDetailsPaste";
             this.buttonShareTruckTruckDetailsPaste.Size = new System.Drawing.Size(179, 39);
             this.buttonShareTruckTruckDetailsPaste.TabIndex = 4;
-            this.buttonShareTruckTruckDetailsPaste.Text = "Paste Truck Datails";
+            this.buttonShareTruckTruckDetailsPaste.Text = "Paste Truck Details";
             this.buttonShareTruckTruckDetailsPaste.UseVisualStyleBackColor = true;
             // 
             // buttonShareTruckTruckPaintPaste
@@ -1779,7 +1973,7 @@ namespace TS_SE_Tool
             this.buttonShareTruckTruckDetailsCopy.Name = "buttonShareTruckTruckDetailsCopy";
             this.buttonShareTruckTruckDetailsCopy.Size = new System.Drawing.Size(179, 38);
             this.buttonShareTruckTruckDetailsCopy.TabIndex = 2;
-            this.buttonShareTruckTruckDetailsCopy.Text = "Copy Truck Datails";
+            this.buttonShareTruckTruckDetailsCopy.Text = "Copy Truck Details";
             this.buttonShareTruckTruckDetailsCopy.UseVisualStyleBackColor = true;
             // 
             // groupBoxUserTruckTruckDetails
@@ -1855,6 +2049,7 @@ namespace TS_SE_Tool
             // tabPageTrailer
             // 
             this.tabPageTrailer.Controls.Add(this.tableLayoutPanel12);
+            this.tabPageTrailer.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.tabPageTrailer.Location = new System.Drawing.Point(4, 28);
             this.tabPageTrailer.Name = "tabPageTrailer";
             this.tabPageTrailer.Padding = new System.Windows.Forms.Padding(3);
@@ -1921,7 +2116,7 @@ namespace TS_SE_Tool
             this.buttonShareTrailerWholeTrailerPaste.Name = "buttonShareTrailerWholeTrailerPaste";
             this.buttonShareTrailerWholeTrailerPaste.Size = new System.Drawing.Size(180, 39);
             this.buttonShareTrailerWholeTrailerPaste.TabIndex = 5;
-            this.buttonShareTrailerWholeTrailerPaste.Text = "Paste All Truck Settings";
+            this.buttonShareTrailerWholeTrailerPaste.Text = "Paste All Trailer Settings";
             this.buttonShareTrailerWholeTrailerPaste.UseVisualStyleBackColor = true;
             // 
             // buttonShareTrailerTrailerPaintCopy
@@ -1943,7 +2138,7 @@ namespace TS_SE_Tool
             this.buttonShareTrailerTrailerDetailsPaste.Name = "buttonShareTrailerTrailerDetailsPaste";
             this.buttonShareTrailerTrailerDetailsPaste.Size = new System.Drawing.Size(179, 39);
             this.buttonShareTrailerTrailerDetailsPaste.TabIndex = 4;
-            this.buttonShareTrailerTrailerDetailsPaste.Text = "Paste Truck Datails";
+            this.buttonShareTrailerTrailerDetailsPaste.Text = "Paste Trailer Details";
             this.buttonShareTrailerTrailerDetailsPaste.UseVisualStyleBackColor = true;
             // 
             // buttonShareTrailerTrailerPaintPaste
@@ -1965,7 +2160,7 @@ namespace TS_SE_Tool
             this.buttonShareTrailerWholeTrailerCopy.Name = "buttonShareTrailerWholeTrailerCopy";
             this.buttonShareTrailerWholeTrailerCopy.Size = new System.Drawing.Size(180, 38);
             this.buttonShareTrailerWholeTrailerCopy.TabIndex = 3;
-            this.buttonShareTrailerWholeTrailerCopy.Text = "Copy All Truck Settings";
+            this.buttonShareTrailerWholeTrailerCopy.Text = "Copy All Trailer Settings";
             this.buttonShareTrailerWholeTrailerCopy.UseVisualStyleBackColor = true;
             // 
             // buttonShareTrailerTrailerDetailsCopy
@@ -1976,7 +2171,7 @@ namespace TS_SE_Tool
             this.buttonShareTrailerTrailerDetailsCopy.Name = "buttonShareTrailerTrailerDetailsCopy";
             this.buttonShareTrailerTrailerDetailsCopy.Size = new System.Drawing.Size(179, 38);
             this.buttonShareTrailerTrailerDetailsCopy.TabIndex = 2;
-            this.buttonShareTrailerTrailerDetailsCopy.Text = "Copy Truck Datails";
+            this.buttonShareTrailerTrailerDetailsCopy.Text = "Copy Trailer Details";
             this.buttonShareTrailerTrailerDetailsCopy.UseVisualStyleBackColor = true;
             // 
             // groupBoxUserTruckTrailer
@@ -2042,6 +2237,7 @@ namespace TS_SE_Tool
             // comboBoxUserTrailerCompanyTrailers
             // 
             this.tableLayoutPanel13.SetColumnSpan(this.comboBoxUserTrailerCompanyTrailers, 2);
+            this.comboBoxUserTrailerCompanyTrailers.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.comboBoxUserTrailerCompanyTrailers.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBoxUserTrailerCompanyTrailers.FormattingEnabled = true;
             this.comboBoxUserTrailerCompanyTrailers.Location = new System.Drawing.Point(3, 3);
@@ -2152,6 +2348,7 @@ namespace TS_SE_Tool
             this.tabPageFreightMarket.Padding = new System.Windows.Forms.Padding(3);
             this.tabPageFreightMarket.Size = new System.Drawing.Size(570, 537);
             this.tabPageFreightMarket.TabIndex = 3;
+            this.tabPageFreightMarket.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.tabPageFreightMarket.Text = "FreightMarket";
             this.tabPageFreightMarket.UseVisualStyleBackColor = true;
             // 
@@ -2171,7 +2368,7 @@ namespace TS_SE_Tool
             // 
             this.comboBoxFreightMarketTrailerVariant.DropDownHeight = 208;
             this.comboBoxFreightMarketTrailerVariant.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxFreightMarketTrailerVariant.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F);
+            this.comboBoxFreightMarketTrailerVariant.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.comboBoxFreightMarketTrailerVariant.FormattingEnabled = true;
             this.comboBoxFreightMarketTrailerVariant.IntegralHeight = false;
             this.comboBoxFreightMarketTrailerVariant.Location = new System.Drawing.Point(322, 154);
@@ -2185,7 +2382,7 @@ namespace TS_SE_Tool
             // 
             this.comboBoxFreightMarketTrailerDef.DropDownHeight = 210;
             this.comboBoxFreightMarketTrailerDef.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxFreightMarketTrailerDef.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F);
+            this.comboBoxFreightMarketTrailerDef.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.comboBoxFreightMarketTrailerDef.FormattingEnabled = true;
             this.comboBoxFreightMarketTrailerDef.IntegralHeight = false;
             this.comboBoxFreightMarketTrailerDef.ItemHeight = 24;
@@ -2357,7 +2554,7 @@ namespace TS_SE_Tool
             // 
             this.comboBoxFreightMarketUrgency.DropDownHeight = 150;
             this.comboBoxFreightMarketUrgency.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxFreightMarketUrgency.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.comboBoxFreightMarketUrgency.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.comboBoxFreightMarketUrgency.FormattingEnabled = true;
             this.comboBoxFreightMarketUrgency.IntegralHeight = false;
             this.comboBoxFreightMarketUrgency.Location = new System.Drawing.Point(406, 116);
@@ -2380,7 +2577,7 @@ namespace TS_SE_Tool
             // 
             this.comboBoxFreightMarketCargoList.DropDownHeight = 366;
             this.comboBoxFreightMarketCargoList.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxFreightMarketCargoList.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.comboBoxFreightMarketCargoList.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.comboBoxFreightMarketCargoList.FormattingEnabled = true;
             this.comboBoxFreightMarketCargoList.IntegralHeight = false;
             this.comboBoxFreightMarketCargoList.ItemHeight = 24;
@@ -2466,7 +2663,13 @@ namespace TS_SE_Tool
             // 
             // tabPageCargoMarket
             // 
-            this.tabPageCargoMarket.Controls.Add(this.labelCargoMarketWorkInProgress);
+            this.tabPageCargoMarket.Controls.Add(this.labelCargoSeedsParams);
+            this.tabPageCargoMarket.Controls.Add(this.labelCargoSeedsCount);
+            this.tabPageCargoMarket.Controls.Add(this.numericCargoSeedsCount);
+            this.tabPageCargoMarket.Controls.Add(this.labelCargoSeedsValid);
+            this.tabPageCargoMarket.Controls.Add(this.numericCargoSeedsValid);
+            this.tabPageCargoMarket.Controls.Add(this.labelCargoSeedsSpacing);
+            this.tabPageCargoMarket.Controls.Add(this.numericCargoSeedsSpacing);
             this.tabPageCargoMarket.Controls.Add(this.labelCMTrailerType);
             this.tabPageCargoMarket.Controls.Add(this.comboBoxCMTrailerTypes);
             this.tabPageCargoMarket.Controls.Add(this.buttonCargoMarketRandomizeCargoCompany);
@@ -2484,18 +2687,76 @@ namespace TS_SE_Tool
             this.tabPageCargoMarket.Name = "tabPageCargoMarket";
             this.tabPageCargoMarket.Size = new System.Drawing.Size(570, 537);
             this.tabPageCargoMarket.TabIndex = 6;
+            this.tabPageCargoMarket.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.tabPageCargoMarket.Text = "CargoMarket";
             this.tabPageCargoMarket.UseVisualStyleBackColor = true;
             // 
-            // labelCargoMarketWorkInProgress
+            // labelCargoSeedsParams
             // 
-            this.labelCargoMarketWorkInProgress.Font = new System.Drawing.Font("Microsoft Sans Serif", 21.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelCargoMarketWorkInProgress.Location = new System.Drawing.Point(3, 258);
-            this.labelCargoMarketWorkInProgress.Name = "labelCargoMarketWorkInProgress";
-            this.labelCargoMarketWorkInProgress.Size = new System.Drawing.Size(562, 202);
-            this.labelCargoMarketWorkInProgress.TabIndex = 20;
-            this.labelCargoMarketWorkInProgress.Text = "Work In Progres";
-            this.labelCargoMarketWorkInProgress.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.labelCargoSeedsParams.AutoSize = true;
+            this.labelCargoSeedsParams.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.labelCargoSeedsParams.Location = new System.Drawing.Point(3, 292);
+            this.labelCargoSeedsParams.Name = "labelCargoSeedsParams";
+            this.labelCargoSeedsParams.Size = new System.Drawing.Size(76, 13);
+            this.labelCargoSeedsParams.TabIndex = 29;
+            this.labelCargoSeedsParams.Text = "Seed params";
+            // 
+            // labelCargoSeedsCount
+            // 
+            this.labelCargoSeedsCount.AutoSize = true;
+            this.labelCargoSeedsCount.Location = new System.Drawing.Point(3, 319);
+            this.labelCargoSeedsCount.Name = "labelCargoSeedsCount";
+            this.labelCargoSeedsCount.Size = new System.Drawing.Size(65, 13);
+            this.labelCargoSeedsCount.TabIndex = 30;
+            this.labelCargoSeedsCount.Text = "Count 1-64";
+            // 
+            // numericCargoSeedsCount
+            // 
+            this.numericCargoSeedsCount.Location = new System.Drawing.Point(140, 315);
+            this.numericCargoSeedsCount.Maximum = new decimal(new int[] { 64, 0, 0, 0});
+            this.numericCargoSeedsCount.Minimum = new decimal(new int[] { 1, 0, 0, 0});
+            this.numericCargoSeedsCount.Name = "numericCargoSeedsCount";
+            this.numericCargoSeedsCount.Size = new System.Drawing.Size(60, 20);
+            this.numericCargoSeedsCount.TabIndex = 31;
+            this.numericCargoSeedsCount.Value = new decimal(new int[] { 10, 0, 0, 0});
+            // 
+            // labelCargoSeedsValid
+            // 
+            this.labelCargoSeedsValid.AutoSize = true;
+            this.labelCargoSeedsValid.Location = new System.Drawing.Point(3, 345);
+            this.labelCargoSeedsValid.Name = "labelCargoSeedsValid";
+            this.labelCargoSeedsValid.Size = new System.Drawing.Size(109, 13);
+            this.labelCargoSeedsValid.TabIndex = 32;
+            this.labelCargoSeedsValid.Text = "Valid min 1-10080";
+            // 
+            // numericCargoSeedsValid
+            // 
+            this.numericCargoSeedsValid.Location = new System.Drawing.Point(140, 341);
+            this.numericCargoSeedsValid.Maximum = new decimal(new int[] { 10080, 0, 0, 0});
+            this.numericCargoSeedsValid.Minimum = new decimal(new int[] { 1, 0, 0, 0});
+            this.numericCargoSeedsValid.Name = "numericCargoSeedsValid";
+            this.numericCargoSeedsValid.Size = new System.Drawing.Size(60, 20);
+            this.numericCargoSeedsValid.TabIndex = 33;
+            this.numericCargoSeedsValid.Value = new decimal(new int[] { 600, 0, 0, 0});
+            // 
+            // labelCargoSeedsSpacing
+            // 
+            this.labelCargoSeedsSpacing.AutoSize = true;
+            this.labelCargoSeedsSpacing.Location = new System.Drawing.Point(3, 371);
+            this.labelCargoSeedsSpacing.Name = "labelCargoSeedsSpacing";
+            this.labelCargoSeedsSpacing.Size = new System.Drawing.Size(107, 13);
+            this.labelCargoSeedsSpacing.TabIndex = 34;
+            this.labelCargoSeedsSpacing.Text = "Spacing min 1-1440";
+            // 
+            // numericCargoSeedsSpacing
+            // 
+            this.numericCargoSeedsSpacing.Location = new System.Drawing.Point(140, 367);
+            this.numericCargoSeedsSpacing.Maximum = new decimal(new int[] { 1440, 0, 0, 0});
+            this.numericCargoSeedsSpacing.Minimum = new decimal(new int[] { 1, 0, 0, 0});
+            this.numericCargoSeedsSpacing.Name = "numericCargoSeedsSpacing";
+            this.numericCargoSeedsSpacing.Size = new System.Drawing.Size(60, 20);
+            this.numericCargoSeedsSpacing.TabIndex = 35;
+            this.numericCargoSeedsSpacing.Value = new decimal(new int[] { 90, 0, 0, 0});
             // 
             // labelCMTrailerType
             // 
@@ -2843,7 +3104,7 @@ namespace TS_SE_Tool
             // 
             this.buttonMainLoadSave.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonMainLoadSave.Enabled = false;
-            this.buttonMainLoadSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonMainLoadSave.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonMainLoadSave.Location = new System.Drawing.Point(3, 3);
             this.buttonMainLoadSave.Name = "buttonMainLoadSave";
             this.buttonMainLoadSave.Size = new System.Drawing.Size(238, 56);
@@ -2915,7 +3176,7 @@ namespace TS_SE_Tool
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelHelpText.AutoSize = true;
             this.labelHelpText.Cursor = System.Windows.Forms.Cursors.Help;
-            this.labelHelpText.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelHelpText.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelHelpText.ForeColor = System.Drawing.Color.Red;
             this.labelHelpText.Location = new System.Drawing.Point(3, 408);
             this.labelHelpText.Name = "labelHelpText";
@@ -3155,6 +3416,11 @@ namespace TS_SE_Tool
             this.tableLayoutPanel5.ResumeLayout(false);
             this.panelVisitedCities.ResumeLayout(false);
             this.panelVisitedCities.PerformLayout();
+            this.tabPageDealerCities.ResumeLayout(false);
+            this.tableLayoutPanelCompanyBottomDataDealerCities.ResumeLayout(false);
+            this.tableLayoutPanelDealers.ResumeLayout(false);
+            this.panelDealers.ResumeLayout(false);
+            this.panelDealers.PerformLayout();
             this.tabPageViewpoints.ResumeLayout(false);
             this.tableLayoutPanelCompanyBottomDataViewpoints.ResumeLayout(false);
             this.tableLayoutPanelViewpoints.ResumeLayout(false);
@@ -3324,7 +3590,13 @@ namespace TS_SE_Tool
         private System.Windows.Forms.Button buttonUserColorsShareColors;
         private System.Windows.Forms.TabPage tabPageCargoMarket;
         private System.Windows.Forms.Label labelCargoMarketSource;
-        private System.Windows.Forms.Label labelCargoMarketWorkInProgress;
+        private System.Windows.Forms.Label labelCargoSeedsParams;
+        private System.Windows.Forms.Label labelCargoSeedsCount;
+        private System.Windows.Forms.NumericUpDown numericCargoSeedsCount;
+        private System.Windows.Forms.Label labelCargoSeedsValid;
+        private System.Windows.Forms.NumericUpDown numericCargoSeedsValid;
+        private System.Windows.Forms.Label labelCargoSeedsSpacing;
+        private System.Windows.Forms.NumericUpDown numericCargoSeedsSpacing;
         private System.Windows.Forms.Label labelCargoMarketCompany;
         private System.Windows.Forms.ComboBox comboBoxCargoMarketSourceCity;
         private System.Windows.Forms.Label labelCargoMarketCity;
@@ -3405,6 +3677,19 @@ namespace TS_SE_Tool
         private System.Windows.Forms.Label labelUserCompanyVisitedCitiesTotal;
         private System.Windows.Forms.Label labelUserCompanyVisitedCitiesDelimetry;
         private System.Windows.Forms.Label labelUserCompanyVisitedCitiesCurrent;
+        private System.Windows.Forms.TabPage tabPageDealerCities;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanelCompanyBottomDataDealerCities;
+        private System.Windows.Forms.ListBox listBoxDealerCities;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanelDealers;
+        private System.Windows.Forms.Button buttonUserCompanyDealersUnlock;
+        private System.Windows.Forms.Button buttonUserCompanyDealersLock;
+        private System.Windows.Forms.Button buttonUserCompanyDealersSelectAll;
+        private System.Windows.Forms.Button buttonUserCompanyDealersUnSelectAll;
+        private System.Windows.Forms.Panel panelDealers;
+        private System.Windows.Forms.Label labelUserCompanyDealersTotal;
+        private System.Windows.Forms.Label labelUserCompanyDealersDelimetry;
+        private System.Windows.Forms.Label labelUserCompanyDealersCurrent;
+        private System.Windows.Forms.Label labelUserCompanyDealers;
         private System.Windows.Forms.Panel panelGarages;
         private System.Windows.Forms.Label labelUserCompanyGaragesCurrent;
         private System.Windows.Forms.Label labelUserCompanyGaragesDelimetry;

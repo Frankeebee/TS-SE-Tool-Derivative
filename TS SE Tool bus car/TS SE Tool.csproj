@@ -247,7 +247,9 @@
     <Compile Include="CustomClasses\Utilities\Graphics_TSSET.cs" />
     <Compile Include="CustomClasses\Utilities\IO_Utilities.cs" />
     <Compile Include="CustomClasses\Utilities\NumericUtilities.cs" />
+    <Compile Include="CustomClasses\Utilities\SqlCeSupport.cs" />
     <Compile Include="CustomClasses\Utilities\TextUtilities.cs" />
+    <Compile Include="CustomClasses\Utilities\UiFonts.cs" />
     <Compile Include="CustomClasses\Utilities\ZipDataUtilitiescs.cs" />
     <Compile Include="CustomClasses\Utilities\dotNetCheck.cs" />
     <Compile Include="CustomClasses\UtilitiesExternal\FlexibleMessageBox.cs" />
@@ -425,6 +427,9 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Program.cs" />
+    <Compile Include="Forms\FormErrorFeedback.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RMcode\PlainTXTResourceManager.cs" />
     <Compile Include="RMcode\PlainTXTResourceReader.cs" />

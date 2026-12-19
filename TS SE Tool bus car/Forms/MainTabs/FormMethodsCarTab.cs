@@ -49,9 +49,7 @@ namespace TS_SE_Tool
         private int carRecordStarColumnIndex = -1;
         private int carRecordDistanceColumnIndex = -1;
 
-        // Distance unit of the transport-record list only. It is deliberately independent of
-        // ProgSettingsV.DistanceMes (the tool-wide unit), because the ATS transport history is
-        // read in miles; the tool setting stays untouched when this is toggled.
+        // 运输记录列表的里程单位，独立于全局单位设置。
         private const string CarRecordDistanceUnitMiles = "mi";
         private const string CarRecordDistanceUnitKilometres = "km";
         private string carRecordDistanceUnit = CarRecordDistanceUnitMiles;
@@ -61,9 +59,6 @@ namespace TS_SE_Tool
         private const int CarRecordStarsColumn = 0;
         private const int CarRecordDistanceColumn = 5;
 
-        private TableLayoutPanel tableLayoutPanelCarCargo;
-        private Panel panelCarCargoBar;
-        private Button buttonCarCargoRepair;
 
         private bool carRecordEditMode;
 
@@ -118,8 +113,7 @@ namespace TS_SE_Tool
             internal long EndTime;
 
             /// <summary>
-            /// A perfect transport is a record the game rated five stars; the bonus counts
-            /// consecutive ones (see CalculatePerfectStreak), so nothing per record is cached.
+            /// 完美运输：游戏评为五星的记录，加成按连续次数计算。
             /// </summary>
             internal bool IsPerfect
             {
@@ -128,14 +122,8 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Bus/Car 全部列表共用的表格控件，外观与绘制口径统一以「客车车库」表为基准，
-        /// 各页面只调 <see cref="ApplyBusGarageStyle"/>，不要再自己设置字体、边框、
-        /// 表头或另挂一套 Draw / MouseMove 事件。
-        ///
-        /// 公司车库、旅游任务、合约任务、调度市场和小车档案的运输记录都使用它。
-        /// 高亮采用“经过时间 -> 目标透明度”的插值，帧间隔由实际流逝时间决定，
-        /// 因此帧率变化不会改变过渡速度；每帧先用不透明底色覆盖单元格再绘制一次
-        /// 高亮与文字，不做上一帧与当前帧的叠加。
+        /// Bus/Car 列表共用控件：外观统一用 <see cref="ApplyBusGarageStyle"/>，不要另设字体、边框或绘制事件。
+        /// 高亮按实际流逝时间插值，每帧先铺不透明底色再画高亮与文字。
         /// </summary>
         private sealed class BusCarTableListView : ListView
         {
@@ -213,26 +201,7 @@ namespace TS_SE_Tool
             internal bool CenterAllCells { get; set; }
 
             /// <summary>
-            /// 客车车库表使用的正文字体。所有复用该样式的列表共享同一实例，
-            /// 页面反复重建也不会逐次泄漏字体句柄。
-            /// </summary>
-            private static Font garageFont;
-
-            private static Font GarageFont
-            {
-                get
-                {
-                    if (garageFont == null)
-                        garageFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular);
-
-                    return garageFont;
-                }
-            }
-
-            /// <summary>
-            /// 「客车车库」表格样式：9 pt 正文、单线边框、原生（不可点击）表头、无网格线、
-            /// 整行选中，单元格按列自身对齐方式绘制。旅游任务 / 合约任务、调度市场等页面
-            /// 统一调用本方法复用该样式，不再各自设置字体、边框或表头。
+            /// 客车车库表格样式：9 pt 正文、单线边框、原生表头、整行选中、按列对齐。
             /// </summary>
             internal void ApplyBusGarageStyle()
             {
@@ -244,7 +213,7 @@ namespace TS_SE_Tool
                 HeaderStyle = ColumnHeaderStyle.Nonclickable;
                 BorderStyle = BorderStyle.FixedSingle;
                 Scrollable = true;
-                Font = GarageFont;
+                Font = CompanyUiFont;
                 CenterAllCells = false;
             }
 
@@ -536,8 +505,7 @@ namespace TS_SE_Tool
             }
 
             /// <summary>
-            /// 该事件只负责在每次绘制前校准高亮坐标，行内容由 DrawContinuousSubItem 绘制。
-            /// 不设置 DrawDefault，否则系统会把单元格文字再画一遍，盖掉自绘结果。
+            /// 绘制前校准高亮坐标；不设置 DrawDefault，避免系统重复绘制文字。
             /// </summary>
             private void DrawContinuousItem(object _sender, DrawListViewItemEventArgs _e)
             {
@@ -548,12 +516,7 @@ namespace TS_SE_Tool
             }
 
             /// <summary>
-            /// 把缓存的高亮坐标校准到行的真实位置。
-            ///
-            /// selY / hoverY 是绘制用的缓存值，滚动会一次性移动所有行，缓存却还是滚动前的数值；
-            /// 若照旧绘制，选中框就会被画在“当前那个坐标上的行”，也就是点了某一项后再往下滚，
-            /// 突兀出现一个并没有被选中的框。静止状态一帧一帧按真实行坐标校准即可消除，
-            /// 动画进行中则跳过，否则会把插值过程拉直。
+            /// 按当前行 Bounds 校准高亮坐标；行滚出可见区时隐藏对应高亮。
             /// </summary>
             private void SnapBarsToRows()
             {
@@ -607,7 +570,7 @@ namespace TS_SE_Tool
                 if (IsDisposed || Disposing || !IsHandleCreated || !Visible)
                     return;
 
-                // 关键修复：仅在从静止转为运动时重置秒表，运动中绝不重置，避免丢失经过时间
+                // 仅在从静止转为运动时重置秒表，运动中绝不重置，避免丢失经过时间
                 if (!vsyncActive)
                 {
                     motionClock.Restart();
@@ -695,7 +658,6 @@ namespace TS_SE_Tool
                     if (dt < 0.001F) dt = 0.001F;
                     if (dt > 0.05F) dt = 0.05F;
 
-                    // 1. 渐进式滚轮步进（与显示器 VSync 同步）
                     if (pendingScrollLines != 0)
                     {
                         scrollStepAccumulator += dt;
@@ -714,7 +676,6 @@ namespace TS_SE_Tool
                         }
                     }
 
-                    // 2. 更新单一悬停高亮块的位置与透明度
                     bool hoverMoving = UpdateBarMotion(
                         hoveredIndex,
                         dt,
@@ -724,7 +685,6 @@ namespace TS_SE_Tool
                         ref hoverHeight,
                         ref hoverAlpha);
 
-                    // 3. 更新单一选中高亮块的位置与透明度
                     bool selMoving = UpdateBarMotion(
                         selectedIndex,
                         dt,
@@ -734,7 +694,6 @@ namespace TS_SE_Tool
                         ref selHeight,
                         ref selAlpha);
 
-                    // 4. 仅在整数像素或透明度实际发生变化时合并脏区
                     Rectangle curHoverRect = GetCurrentHoverRect();
                     Rectangle curSelRect = GetCurrentSelectionRect();
                     int curHoverAlphaByte = (int)Math.Round(hoverAlpha * HoverMaxAlpha);
@@ -976,10 +935,8 @@ namespace TS_SE_Tool
                 if (lastColumn && backgroundBounds.Right < ClientSize.Width)
                     backgroundBounds.Width = ClientSize.Width - backgroundBounds.Left;
 
-                // 1. 不透明清底（使用缓存画刷）
                 _e.Graphics.FillRectangle(GetBackBrush(), backgroundBounds);
 
-                // 2. 用预混合不透明色绘制单一滑动悬停条与选中条在当前单元格内的交集
                 int hoverA = (int)Math.Round(hoverAlpha * HoverMaxAlpha);
                 int selA = (int)Math.Round(selAlpha * SelectionMaxAlpha);
 
@@ -1014,7 +971,6 @@ namespace TS_SE_Tool
                         _e.Graphics.FillRectangle(GetBlendedBrush(Math.Min(255, hoverA + selA)), overlap);
                 }
 
-                // 3. 绘制选中条真实边缘的外框（跨行无缝拼接，滑动期间略柔化抑制细线频闪）
                 if (!selClip.IsEmpty)
                 {
                     int maxBorderAlpha = IsSelectionMoving()
@@ -1053,7 +1009,6 @@ namespace TS_SE_Tool
                     }
                 }
 
-                // 4. 绘制当前帧文字（保留单行自定义字体，如车库页“当前驾驶”行加粗）
                 Font font = firstColumn && FirstColumnFont != null
                     ? FirstColumnFont
                     : (_e.SubItem.Font ?? Font);
@@ -1119,10 +1074,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// The car profile has no XP and no skills, so the level box and the skill grid are
-        /// replaced by one list: every transport record plus the rating summary.
-        /// The list mirrors the in-game transport history (task / from / to / distance /
-        /// duration / rating / income) and is read-only unless the user opts in.
+        /// 小车档案无等级和技能，用运输记录列表替代等级框和技能格。
         /// </summary>
         private void BuildCarRecordsPage()
         {
@@ -1157,14 +1109,14 @@ namespace TS_SE_Tool
             labelCarRecordsSummary.Name = "labelCarRecordsSummary";
             labelCarRecordsSummary.Dock = DockStyle.Fill;
             labelCarRecordsSummary.TextAlign = ContentAlignment.MiddleLeft;
-            labelCarRecordsSummary.Font = CreateBusBoldFont(9F);
+            labelCarRecordsSummary.Font = CompanyUiFont;
             labelCarRecordsSummary.Text = GetLocalizedText("bcCarRecSummaryEmpty", "Courier rating -- · 0 transports");
 
             labelCarRecordsBonus = new Label();
             labelCarRecordsBonus.Name = "labelCarRecordsBonus";
             labelCarRecordsBonus.Dock = DockStyle.Fill;
             labelCarRecordsBonus.TextAlign = ContentAlignment.MiddleLeft;
-            labelCarRecordsBonus.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular);
+            labelCarRecordsBonus.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
             labelCarRecordsBonus.Text = GetLocalizedText("bcCarRecBonusEmpty", "Estimated bonus --");
             labelCarRecordsBonus.Margin = new Padding(0, 0, 0, 2);
 
@@ -1179,7 +1131,7 @@ namespace TS_SE_Tool
             listViewCarRecords.BorderStyle = BorderStyle.FixedSingle;
             listViewCarRecords.ShowItemToolTips = true;
             listViewCarRecords.Scrollable = true;
-            listViewCarRecords.Font = new Font("Microsoft Sans Serif", 7.5F, FontStyle.Regular);
+            listViewCarRecords.Font = new Font("Segoe UI", 7.5F, FontStyle.Regular);
             listViewCarRecords.Columns.Add(GetLocalizedText("bcCarRecColStars", "Rating"), 36);
             listViewCarRecords.Columns.Add(GetLocalizedText("bcCarRecColJob", "Job"), 64);
             listViewCarRecords.Columns.Add(GetLocalizedText("bcCarRecColDay", "Day"), 22);
@@ -1227,7 +1179,7 @@ namespace TS_SE_Tool
             labelCarRecordsHint.Name = "labelCarRecordsHint";
             labelCarRecordsHint.Dock = DockStyle.Fill;
             labelCarRecordsHint.TextAlign = ContentAlignment.MiddleLeft;
-            labelCarRecordsHint.Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Regular);
+            labelCarRecordsHint.Font = new Font("Segoe UI", 8F, FontStyle.Regular);
             labelCarRecordsHint.ForeColor = Color.FromKnownColor(KnownColor.GrayText);
             labelCarRecordsHint.Text = GetLocalizedText("bcCarRecHintReadOnly", "Read-only mode: the records are shown for reference only.");
 
@@ -1275,9 +1227,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Re-applies the lang texts of the transport-record page. Those widgets are created in
-        /// code and are not translated through the control-name lang keys, so a language switch
-        /// at runtime has to refresh them explicitly (ApplyGameModeTexts calls this).
+        /// 刷新运输记录页文案（控件由代码创建，不经过控件名语言键）。
         /// </summary>
         internal void ApplyCarRecordsLanguage()
         {
@@ -1330,70 +1280,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// 旧版详情区货损条构建器，已不再调用；现行入口是独立货物按钮 + FormCarCargoEditor。
-        /// </summary>
-        private void BuildCarCargoRow()
-        {
-            if (tableLayoutPanelTruckDetails == null || tableLayoutPanelCarCargo != null)
-                return;
-
-            tableLayoutPanelTruckDetails.RowCount = tableLayoutPanelTruckDetails.RowCount + 1;
-            tableLayoutPanelTruckDetails.RowStyles.Insert(5, new RowStyle(SizeType.Absolute, 0F));
-
-            if (tableLayoutPanelTruckLP != null)
-                tableLayoutPanelTruckDetails.SetRow(tableLayoutPanelTruckLP, 6);
-
-            tableLayoutPanelCarCargo = new TableLayoutPanel();
-            tableLayoutPanelCarCargo.Name = "tableLayoutPanelCarCargo";
-            tableLayoutPanelCarCargo.Dock = DockStyle.Fill;
-            tableLayoutPanelCarCargo.Margin = new Padding(1);
-            tableLayoutPanelCarCargo.ColumnCount = 3;
-            tableLayoutPanelCarCargo.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 64F));
-            tableLayoutPanelCarCargo.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tableLayoutPanelCarCargo.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 40F));
-            tableLayoutPanelCarCargo.RowCount = 1;
-            tableLayoutPanelCarCargo.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanelCarCargo.Visible = false;
-
-            Label caption = new Label();
-            caption.Name = "labelCarCargoCaption";
-            caption.Text = GetLocalizedText("bcCarCargoDamage", "Cargo damage");
-            caption.Dock = DockStyle.Fill;
-            caption.TextAlign = ContentAlignment.MiddleLeft;
-            caption.AutoSize = false;
-
-            panelCarCargoBar = new Panel();
-            panelCarCargoBar.Name = "progressbarCarCargo";
-            panelCarCargoBar.BorderStyle = BorderStyle.FixedSingle;
-            panelCarCargoBar.Dock = DockStyle.Fill;
-            panelCarCargoBar.Margin = new Padding(0, 4, 0, 4);
-
-            buttonCarCargoRepair = new Button();
-            buttonCarCargoRepair.Name = "buttonCarCargoRepair";
-            buttonCarCargoRepair.FlatStyle = FlatStyle.Flat;
-            buttonCarCargoRepair.FlatAppearance.BorderSize = 0;
-            buttonCarCargoRepair.BackgroundImage = RepairImg;
-            buttonCarCargoRepair.BackgroundImageLayout = ImageLayout.Zoom;
-            buttonCarCargoRepair.Text = "";
-            buttonCarCargoRepair.Dock = DockStyle.Fill;
-            buttonCarCargoRepair.Margin = new Padding(1);
-            buttonCarCargoRepair.Enabled = false;
-            buttonCarCargoRepair.Click += buttonCarCargoRepair_Click;
-            BusActionTooltip.SetToolTip(buttonCarCargoRepair, GetLocalizedText("bcCarRepairCargoTooltip", "Repair cargo: set the cargo damage of the running transport job to zero"));
-
-            tableLayoutPanelCarCargo.Controls.Add(caption, 0, 0);
-            tableLayoutPanelCarCargo.Controls.Add(panelCarCargoBar, 1, 0);
-            tableLayoutPanelCarCargo.Controls.Add(buttonCarCargoRepair, 2, 0);
-
-            tableLayoutPanelTruckDetails.Controls.Add(tableLayoutPanelCarCargo, 0, 5);
-            tableLayoutPanelTruckDetails.SetColumnSpan(tableLayoutPanelCarCargo, 4);
-        }
-
-        /// <summary>
-        /// The record font is derived from the DPI instead of a fixed point size: the pixel
-        /// height is scaled with the monitor DPI and padded by CarRecordFontSafetyPx, then
-        /// converted back to points. 7.5 pt at 96 dpi therefore renders 13 px tall instead of
-        /// 10 px, which keeps the glyph box clear of the row edges on every scaling.
+        /// 字体像素高 = DPI 缩放后的基准值 + CarRecordFontSafetyPx，再换回点。
         /// </summary>
         private Font CreateCarRecordFont()
         {
@@ -1405,7 +1292,7 @@ namespace TS_SE_Tool
             if (points < 6F)
                 points = 6F;
 
-            return new Font("Microsoft Sans Serif", points, FontStyle.Regular, GraphicsUnit.Point);
+            return new Font("Segoe UI", points, FontStyle.Regular, GraphicsUnit.Point);
         }
 
         private float ResolveCarRecordDpi()
@@ -1431,9 +1318,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// "Microsoft Sans Serif" has no star glyphs (U+2605 / U+2606), GDI would fall back to a
-        /// linked font of a different size. Microsoft YaHei has both glyphs and a real bold face,
-        /// which keeps the hollow stars crisp instead of the smeared synthetic bold.
+        /// 星级字体：Microsoft YaHei 含 ★/☆ 字形，避免 GDI 回退和合成粗体。
         /// </summary>
         private static Font CreateCarRecordStarFont(float _sizePoints)
         {
@@ -1497,7 +1382,6 @@ namespace TS_SE_Tool
         {
             bool carMode = IsCarMode;
 
-            //--- profile tab: skills + level vs transport records
             if (groupBoxProfilePlayerLevel != null)
                 groupBoxProfilePlayerLevel.Visible = !carMode;
 
@@ -1510,7 +1394,7 @@ namespace TS_SE_Tool
                 LayoutCarRecordsProfilePage();
             }
 
-            //--- car page buttons: the truck row (set current + repair / refuel / settings).
+            // car page buttons: the truck row (set current + repair / refuel / settings).
             //    The small icon button is reused: in 小车 mode it is the cargo-info entry
             //    point (cargo.dds) that opens 货物信息 / 货损程度 / 修复货物.
             if (buttonBusPassengers != null)
@@ -1540,11 +1424,7 @@ namespace TS_SE_Tool
                 }
             }
 
-            //--- 大红色扳手（buttonTruckRepair）的悬停文案：
-            //    ATS 小车模式下它是"修全部"按钮——除了修车，还把当前小车运输任务的
-            //    货损（player_car_job.cargo_damage）一并清零，所以文案由翻译文件里的
-            //    "修理整辆客车"改为"修理这辆小车和修理货损"（见 RepairCarCargoDamage()）。
-            //    客车模式恢复翻译文件里的原文案。truck 版本没有小车模式，不涉及此处。
+            // 小车模式“修全部”的悬停文案：车损与货损一起修，客车模式用原文案。
             Button repairAllButton = tableLayoutPanelUserTruckControls == null
                 ? null
                 : tableLayoutPanelUserTruckControls.Controls.Find("buttonTruckRepair", true).FirstOrDefault() as Button;
@@ -1587,15 +1467,7 @@ namespace TS_SE_Tool
                 }
             }
 
-            //--- share-settings captions. lngfile.txt only carries the bus wording, and the
-            //    ATS car build reuses the very same buttons. Override the four captions that
-            //    literally say 客车, and restore the translated bus text when switching back.
-            //    (复制/粘贴喷漆设置 contain no 客车, so they are intentionally left alone.)
-            //    NOTE: these six share buttons are inherited as-is from the upstream truck build,
-            //    where they are hard-disabled in FormMain.Designer (Enabled = false, and no code
-            //    ever re-enables them) and the paint copy/paste body is stubbed out. They are
-            //    therefore inert here too; the captions are kept in sync with upstream on purpose
-            //    instead of being removed, so a future upstream fix stays a drop-in.
+            // 小车模式把四个含“客车”的共享按钮文案改为“小车”；这些按钮当前不可用。
             ApplyShareCaption(buttonShareTruckWholeTruckCopy, "buttonShareTruckWholeTruckCopy",
                 "复制所有客车设置", GetLocalizedText("bcCarCopyAll", "Copy all car settings"), carMode);
             ApplyShareCaption(buttonShareTruckWholeTruckPaste, "buttonShareTruckWholeTruckPaste",
@@ -1610,16 +1482,7 @@ namespace TS_SE_Tool
                     ? GetLocalizedText("bcCarShareGroup", "Share car settings")
                     : BusTranslation("groupBoxUserTruckShareTruckSettings", "分享客车设置");
 
-            //--- 旧版货损条已废弃：tableLayoutPanelCarCargo 恒为 null，此块不执行。
-            if (tableLayoutPanelCarCargo != null)
-            {
-                tableLayoutPanelCarCargo.Visible = carMode;
-
-                if (tableLayoutPanelTruckDetails != null && tableLayoutPanelTruckDetails.RowStyles.Count > 5)
-                    tableLayoutPanelTruckDetails.RowStyles[5].Height = carMode ? 34F : 0F;
-            }
-
-            //--- car "驾驶舱" part icon: swap the ETS2 placeholder for the dedicated car cabin
+            // car "驾驶舱" part icon: swap the ETS2 placeholder for the dedicated car cabin
             //    art in 小车 mode, and restore the bus art when switching back.
             if (tableLayoutPanelTruckDetails != null)
             {
@@ -1641,7 +1504,7 @@ namespace TS_SE_Tool
                 }
             }
 
-            //--- 加载小车存档 tooltip: Simplified Chinese only
+            // 加载小车存档 tooltip: Simplified Chinese only
             if (buttonMainLoadSave != null)
             {
                 bool zhCN = IsSimplifiedChineseUi();
@@ -1655,7 +1518,6 @@ namespace TS_SE_Tool
                 // the list may be shown on another monitor / scaling than when it was built
                 UpdateCarRecordFont();
                 FillCarRecordsList();
-                UpdateCarCargoPanel();
             }
             else
             {
@@ -1664,7 +1526,7 @@ namespace TS_SE_Tool
                 UpdateCarRecordsModeUi();
             }
 
-            //--- company pages + vehicle list hold mode-specific rows (buses / cars / the stock
+            // company pages + vehicle list hold mode-specific rows (buses / cars / the stock
             //    truck garages). Refresh them on every mode switch, otherwise the previous mode's
             //    content stays on screen until the user clicks the page again (that missing
             //    refresh is what made the garage page still show trucks in car mode).
@@ -1683,10 +1545,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// ATS car profiles have no skills and no level box, so the profile page shows the
-        /// colour column and the transport-record list side by side. The colour column sits
-        /// on the left; the list takes the remaining width on the right. In bus mode the
-        /// original layout (skills left, colours right) is restored.
+        /// 小车档案页布局：左侧颜色列，右侧运输记录列表；客车模式恢复原布局。
         /// </summary>
         private void LayoutCarRecordsProfilePage()
         {
@@ -1756,7 +1615,6 @@ namespace TS_SE_Tool
             listViewCarRecords.Items.Clear();
             ((BusCarTableListView)listViewCarRecords).ResetTableMotion();
 
-            // the game rates the courier from the newest 25 transports only
             List<CarJobRecord> ratingWindow = TakeNewestRecords(records, CarRatingWindow);
 
             double averageRating = ratingWindow.Count > 0
@@ -1925,13 +1783,7 @@ TextFormatFlags measureFlags = TextFormatFlags.NoPadding | TextFormatFlags.Singl
         }
 
         /// <summary>
-        /// The two bonuses the game shows as 额外奖励.
-        ///
-        /// Rating (快递员评级) is averaged over the newest CarRatingWindow records only, while
-        /// the perfect-delivery count spans every record in the log - the game keeps both
-        /// numbers separately, which is why a long perfect history can add +10% even when the
-        /// 25-record rating window is already saturated. Both bonuses are additive:
-        /// 30% (rating 5.0) + 10% (20+ perfect streak) = the +40% the game displays.
+        /// 额外奖励 = 评级加成（最近 25 条均值）+ 完美运输加成（全日志计数），两者相加。
         /// </summary>
         private static string BuildCarBonusText(List<CarJobRecord> _records, double _averageRating)
         {
@@ -1940,7 +1792,6 @@ TextFormatFlags measureFlags = TextFormatFlags.NoPadding | TextFormatFlags.Singl
 
             double ratingBonus = CalculateRatingBonus(_averageRating);
 
-            // perfect transports are counted over the whole log, not over the rating window
             long perfectStreak = CalculatePerfectStreak(_records);
             long perfectTotal = _records.Count(x => x.IsPerfect);
 
@@ -1961,9 +1812,7 @@ TextFormatFlags measureFlags = TextFormatFlags.NoPadding | TextFormatFlags.Singl
         }
 
         /// <summary>
-        /// Longest run of consecutive five-star records in the whole log, oldest to newest.
-        /// The save stores the log in append order, so StartTime only acts as a tie-breaker for
-        /// records that share a timestamp (and as a stable sort key it keeps that order).
+        /// 按 StartTime 稳定升序遍历，返回日志末尾的连续五星记录数，而非历史最长连续段。
         /// </summary>
         private static long CalculatePerfectStreak(List<CarJobRecord> _records)
         {
@@ -1994,9 +1843,7 @@ TextFormatFlags measureFlags = TextFormatFlags.NoPadding | TextFormatFlags.Singl
         }
 
         /// <summary>
-        /// The newest _count records (the game averages the rating over the last 25 transports).
-        /// Sorted by start_time; because OrderBy is stable, records without a timestamp keep the
-        /// log's append order, which is oldest-first as well.
+        /// 取最近 _count 条运输记录，按开始时间稳定排序。
         /// </summary>
         private static List<CarJobRecord> TakeNewestRecords(List<CarJobRecord> _records, int _count)
         {
@@ -2012,13 +1859,7 @@ TextFormatFlags measureFlags = TextFormatFlags.NoPadding | TextFormatFlags.Singl
         }
 
         /// <summary>
-        /// Calculates the rating-based bonus coefficient according to game rules. The rating is
-        /// the average of the newest CarRatingWindow (25) records - the game does not rate a
-        /// courier over his whole history:
-        /// 2.5及以下    无加成(0%)
-        /// 2.6～3.5    +10%
-        /// 3.6～4.5    +20%
-        /// 4.6～5.0    +30%
+        /// 按最近 25 条运输的平均评级计算评级加成。
         /// </summary>
         private static double CalculateRatingBonus(double _rating)
         {
@@ -2031,18 +1872,11 @@ TextFormatFlags measureFlags = TextFormatFlags.NoPadding | TextFormatFlags.Singl
             else if (_rating <= 5.0)
                 return 30.0;
             else
-                return 30.0;  // Cap at maximum
+                return 30.0;
         }
 
         /// <summary>
-        /// Calculates the perfect delivery bonus coefficient according to game rules. The input
-        /// is the longest run of consecutive five-star records over the whole log (the in-game
-        /// 完美运输纪录), not a 25-record window:
-        /// 0-1次  无加成(0%)
-        /// 2-4次  +1%
-        /// 5-9次  +3%
-        /// 10-19次 +5%
-        /// 20次及以上 +10%
+        /// 按全日志最长连续五星次数计算完美运输加成。
         /// </summary>
         private static double CalculatePerfectBonus(long _perfectCount)
         {
@@ -2123,8 +1957,7 @@ TextFormatFlags measureFlags = TextFormatFlags.NoPadding | TextFormatFlags.Singl
         }
 
         /// <summary>
-        /// The button shows the unit the user would switch to, not the current one:
-        /// miles shown -> "切换公里", kilometres shown -> "切换英里".
+        /// 按钮显示切换后的单位：当前英里显示“切换公里”，当前公里显示“切换英里”。
         /// </summary>
         private void UpdateCarRecordsDistanceUnitUi()
         {
@@ -2412,8 +2245,7 @@ List<string> lines = RawSiiBlock.GetLines(SiiNunitData, entryRef);
         }
 
 /// <summary>
-        /// rating_lvl (0-5) shown as five stars: ★ for the earned ones, ☆ for the rest.
-        /// The column keeps a fixed width of five glyphs so the rows line up.
+        /// 将 rating_lvl 限制到 0–5，并用 ★/☆ 格式化为五个星级字符。
         /// </summary>
         private static string FormatCarRecordStars(int _rating)
         {
@@ -2436,10 +2268,7 @@ List<string> lines = RawSiiBlock.GetLines(SiiNunitData, entryRef);
         }
 
         /// <summary>
-        /// Distance of one transport record in the unit of this list (英制默认). The savefile
-        /// always stores kilometres, so the conversion is applied here and nowhere else; the
-        /// tool-wide DistanceMultiplier / ProgSettingsV.DistanceMes setting is deliberately not
-        /// consulted, so switching this list never changes the rest of the tool.
+        /// 运输记录里程：存档存公里，按本列表单位换算。
         /// </summary>
         private string FormatCarRecordDistance(long _kilometres)
         {
@@ -2459,14 +2288,12 @@ List<string> lines = RawSiiBlock.GetLines(SiiNunitData, entryRef);
             if (minutes <= 0)
                 return "--";
 
-            // Round up: less than 1 minute counts as 1 minute
             if (minutes < 1)
                 minutes = 1;
 
             long hours = minutes / 60;
             long mins = minutes % 60;
 
-            // Display format: "4m" or "1h 30m" to keep column narrow
             if (hours == 0)
                 return string.Format("{0}m", mins);
             else
@@ -2677,14 +2504,7 @@ List<string> lines = RawSiiBlock.GetLines(SiiNunitData, entryRef);
         }
 
         /// <summary>
-        /// The car the player is currently using.
-        ///
-        /// A running car job lends its own car (player_car_job.company_car) and that one wins.
-        /// Otherwise player.assigned_vehicles names the driven slot, but it only counts when
-        /// player.assigned_vehicles_mode reads "car" - with a truck in use both mode fields read
-        /// "truck" and there is no current car. (Verified on two ATS saves: the 2006 car parked
-        /// in Las Vegas while a Peterbilt was assigned, then the 2024 car assigned with
-        /// assigned_vehicles_mode = car.)
+        /// 当前使用的小车：任务借车优先，否则取 assigned_vehicles 指定的车位。
         /// </summary>
         internal string GetCurrentCarRef()
         {
@@ -2718,9 +2538,7 @@ List<string> lines = RawSiiBlock.GetLines(SiiNunitData, entryRef);
         }
 
         /// <summary>
-        /// player.assigned_vehicles_mode / player.my_vehicles_mode read "car" while a car is in
-        /// use and "truck" while a truck is. Older saves do not carry the field, so an empty
-        /// value falls back to the slot check in <see cref="GetCurrentCarRef"/>.
+        /// 仅读取 assigned_vehicles_mode；字段缺失或为空时按旧存档兼容为小车模式。
         /// </summary>
         private bool IsCarVehicleMode()
         {
@@ -2757,11 +2575,7 @@ List<string> lines = RawSiiBlock.GetLines(SiiNunitData, entryRef);
         }
 
         /// <summary>
-        /// Switches the driven car the way the game does (verified on two ATS saves):
-        /// player.assigned_vehicles is repointed, the slot that carries the parking city is
-        /// repointed with it, and both mode fields switch to "car". The car that was in use keeps
-        /// its row in player.cars (still owned) but loses its player_vehicles slot - exactly what
-        /// the save showed when the 2006 car was replaced by the 2024 one.
+        /// 切换当前小车：重指 assigned_vehicles 和停车车位，两个模式字段写为 car。
         /// </summary>
         internal bool SetCurrentCar(string _carRef, out string _error)
         {
@@ -2897,9 +2711,7 @@ List<string> lines = RawSiiBlock.GetLines(SiiNunitData, entryRef);
         }
 
         /// <summary>
-        /// Fills the garage page with the owned cars (the bus mode uses the same flat list).
-        /// "当前驾驶" comes from <see cref="GetCurrentCarRef"/>; city and state come from the
-        /// player_vehicles slots, so a car that was never parked reads "未停放".
+        /// 在车库页列出已拥有小车；当前驾驶、城市和州来自 player_vehicles 车位。
         /// </summary>
         internal void FillCarGaragesList()
         {
@@ -2961,7 +2773,7 @@ List<string> lines = RawSiiBlock.GetLines(SiiNunitData, entryRef);
                 if (carRef == currentRef)
                 {
                     if (busGarageCurrentFont == null)
-                        busGarageCurrentFont = CreateBusBoldFont(9F);
+                        busGarageCurrentFont = CompanyUiFont;
 
                     row.Font = busGarageCurrentFont;
                     row.ForeColor = Color.FromArgb(21, 101, 192);
@@ -2987,11 +2799,7 @@ List<string> lines = RawSiiBlock.GetLines(SiiNunitData, entryRef);
         }
 
         /// <summary>
-        /// Fills the 车库 page for whichever game mode is active. Called after a save is read
-        /// (PopulateFormControls), because the tab handler only runs when the page is clicked and
-        /// the mode-switch refresh only runs when the game is toggled - without this the page
-        /// kept showing the previous mode's (or the empty bus) list until the user left and came
-        /// back.
+        /// 按当前模式填充车库页；读档后调用。
         /// </summary>
         internal void FillGarageListForCurrentMode()
         {
@@ -3064,10 +2872,7 @@ List<string> lines = RawSiiBlock.GetLines(SiiNunitData, entryRef);
                 if (!string.IsNullOrEmpty(translated))
                     return translated;
 
-            // fallback for the cars shipped with 1.62, so the page stays readable even when
-            // the release folder's truck_brands.txt is older than the exe. Keys are the
-            // folder name under /def/vehicle/car/ (see the real ATS saves: ford.victoria_06,
-            // ford.bronco_24).
+            // 1.62 小车品牌名回退表，键为 /def/vehicle/car/ 下的文件夹名。
             switch (_modelKey.ToLowerInvariant())
             {
                 case "ford.victoria_06":
@@ -3089,9 +2894,7 @@ List<string> lines = RawSiiBlock.GetLines(SiiNunitData, entryRef);
         }
 
         /// <summary>
-        /// Keeps the car page consistent with the selection: "设为当前小车" is enabled only for an
-        /// owned car (a car lent by the running job cannot be assigned), the garage list follows
-        /// the same switch, and the cargo bar follows the job block.
+        /// 仅对自有小车启用“设为当前小车”，并同步刷新车库列表。
         /// </summary>
         internal void UpdateCarActionState()
         {
@@ -3113,9 +2916,7 @@ List<string> lines = RawSiiBlock.GetLines(SiiNunitData, entryRef);
                           : GetLocalizedText("bcCarQuickJobTooltip", "This vehicle is provided by the job (quick job), not owned by the player, so it cannot be set as the current car"));
             }
 
-            // the garage page shows the same cars, so it has to follow a "set as current"
             FillCarGaragesList();
-            UpdateCarCargoPanel();
         }
 
         #endregion
@@ -3123,7 +2924,7 @@ List<string> lines = RawSiiBlock.GetLines(SiiNunitData, entryRef);
         #region cargo damage
 
         /// <summary>
-        /// 小车页的“乘客满意度”位改为货物按钮，点击打开货物信息窗（含修复货损）。
+        /// 打开当前小车任务的货物信息窗（含修复货损）。
         /// </summary>
         internal void OpenCarCargoDialog()
         {
@@ -3158,92 +2959,13 @@ List<string> lines = RawSiiBlock.GetLines(SiiNunitData, entryRef);
 
                 if (result == DialogResult.OK)
                 {
-                    UpdateCarCargoPanel();
                     FillUserCompanyTrucksList();
                 }
             }
         }
 
-        private void UpdateCarCargoPanel()
-        {
-            // Legacy row only (dead): BuildCarCargoRow() is never called, so panelCarCargoBar
-            // stays null and this returns immediately. The active cargo entry is FormCarCargoEditor.
-            if (panelCarCargoBar == null)
-                return;
-
-            List<string> lines = GetCurrentCarJobBlockLines();
-            bool hasJob = lines != null;
-            double damage = hasJob ? RawSiiBlock.GetDouble(lines, "cargo_damage", 0) : 0;
-
-            if (damage < 0)
-                damage = 0;
-            else if (damage > 1)
-                damage = 1;
-
-            if (buttonCarCargoRepair != null)
-                buttonCarCargoRepair.Enabled = hasJob && damage > 0.0001;
-
-            DrawCarCargoBar(damage, hasJob);
-        }
-
-        private void DrawCarCargoBar(double _damage, bool _hasJob)
-        {
-            Panel panel = panelCarCargoBar;
-
-            int width = panel.Width, height = panel.Height;
-
-            if (width <= 0 || height <= 0)
-                return;
-
-            Bitmap bitmap = new Bitmap(width, height);
-
-            using (Graphics g = Graphics.FromImage(bitmap))
-            {
-                g.SmoothingMode = SmoothingMode.HighQuality;
-                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
-                g.Clear(Color.White);
-
-                if (_hasJob && _damage > 0.0001)
-                {
-                    int fill = (int)(width * _damage);
-
-                    using (SolidBrush brush = new SolidBrush(Graphics_TSSET.GetProgressbarColor((float)_damage)))
-                        g.FillRectangle(brush, 0, 0, fill, height);
-                }
-
-                string text = !_hasJob
-                    ? GetLocalizedText("bcCarCargoNoJob", "No running job")
-                    : (_damage <= 0.0001
-                        ? GetLocalizedText("bcCarCargoZero", "Cargo damage 0%")
-                        : string.Format(GetLocalizedText("bcCarCargoPercent", "Cargo damage {0:0.0}%"), _damage * 100));
-
-                Font font = new Font(FontFamily.GenericSansSerif, 9F, FontStyle.Bold);
-
-                SizeF textSize = g.MeasureString(text, font);
-
-                using (SolidBrush backBrush = new SolidBrush(Color.FromArgb(210, Color.White)))
-                    g.FillRectangle(backBrush,
-                        (width - textSize.Width) / 2,
-                        (height - textSize.Height) / 2,
-                        textSize.Width,
-                        textSize.Height);
-
-                StringFormat format = new StringFormat();
-                format.LineAlignment = StringAlignment.Center;
-                format.Alignment = StringAlignment.Center;
-
-                g.DrawString(text, font, Brushes.Black, new RectangleF(0, 0, width, height), format);
-
-                font.Dispose();
-            }
-
-            panel.BackgroundImage = bitmap;
-        }
-
         /// <summary>
-        /// ATS 小车模式把大红色扳手扩展为“修全部”：除车损外一并清零 player_car_job.cargo_damage，
-        /// 悬停文案随之改为“修理这辆小车和修理货损”；卡车与客车模式不变。
-        /// 返回 true 表示确实改写了 cargo_damage。
+        /// 小车模式“修全部”：车损与 cargo_damage 一并清零；返回是否写入。
         /// </summary>
         internal bool RepairCarCargoDamage()
         {
@@ -3265,25 +2987,8 @@ List<string> lines = RawSiiBlock.GetLines(SiiNunitData, entryRef);
                 lines.Insert(close, " cargo_damage: " + RawSiiBlock.FormatFloat(0));
             }
 
-            UpdateCarCargoPanel();
 
             return true;
-        }
-
-        // Legacy row handler (dead): BuildCarCargoRow() is never called, so its button is never
-        // created and this only runs if that dead code is restored. The active path is the cargo
-        // button + FormCarCargoEditor.
-        private void buttonCarCargoRepair_Click(object sender, EventArgs e)
-        {
-            if (!IsCarMode)
-                return;
-
-            if (!RepairCarCargoDamage())
-            {
-                MessageBox.Show(this,
-                    GetLocalizedText("bcCarRepairNoJob", "There is no running car transport job, the cargo cannot be repaired."),
-                    GetLocalizedText("bcCarRepairCargoCaption", "Repair cargo"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
         }
 
         #endregion

@@ -17,7 +17,6 @@ namespace TS_SE_Tool.Save.Items
         internal string command { get; set; } = "";
 
         internal List<string> num_params { get; set; } = new List<string>();
-        //internal List<SCS_Float> num_params { get; set; } = new List<SCS_Float>();
 
         internal List<string> str_params { get; set; } = new List<string>();
 

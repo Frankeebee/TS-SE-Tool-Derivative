@@ -11,7 +11,6 @@ namespace TS_SE_Tool.Save.Items
 {
     internal class Used_vehicle_Assortment : SiiNBlockCore
     {
-        //v1.49
 
         #region variables
 
@@ -76,7 +75,6 @@ namespace TS_SE_Tool.Save.Items
 
                         default:
                             {
-                                // [fallback]
                                 UnidentifiedLines.Add(currentLine);
                                 break;
                             }

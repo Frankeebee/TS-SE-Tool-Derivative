@@ -871,3 +871,97 @@ Kilometers;Kilometers
 Tiny;Tiny
 Small;Small
 Not owned;Not owned
+labelCMTrailerType;Trailer Type
+stringSwitchingGameCaption;Switching game
+stringSwitchGameUnsavedText;Savefile not saved.{0}Do you want to discard changes and switch game type?
+stringRestoreSaveBackupCaption;Restoring Save file from Backup
+stringRestoreSaveBackupText;Restoring from backup file will overwrite existing save file.{0}Select: Yes - Overwrite | No - Swap files | Cancel - Abort restoring.
+stringRestoreProfileBackupCaption;Restoring Profile from Backup
+stringRestoreProfileBackupText;Restoring from backup file will overwrite existing file.{0}Select: Yes - Overwrite | No - Swap files | Cancel - Abort restoring.
+stringCloseApplicationCaption;Close Application
+stringCloseApplicationText;Do you really want to close down application?
+stringCloseApplicationUnsavedCaption;Close Application without saving changes
+stringCloseApplicationUnsavedText;You have unsaved changes.{0}Do you really want to close down application?
+dialogCaptionDependenciesConflict;Dependencies conflict
+dialogTextDependenciesConflict;Save file and Database has different Dependencies due to installed\deleted mods\dlc's.{0}This may result in wrong path and cargo data.{0}{0}Do you want to Proceed and Update Dependencies?{0}{0}{1}{0}{2}
+stringDependenciesOnlyInDatabase;Dependencies only in Database ({0}) will be Deleted:
+stringDependenciesOnlyInSaveFile;Dependencies only in Save file ({0}) will be Added:
+errorDialogAbort;Abort
+errorDialogRetry;Retry
+errorDialogIgnore;Ignore
+errorDialogClose;Close
+errorDialogCaptionUI;Windows Forms Error
+errorDialogCaptionNonUI;Non-UI Error
+errorDialogMessage;An application error occurred. Please report it at {0}
+errorDialogGithubIssues;GitHub issues
+errorDialogDetails; or Email{0}Information can be found in " Errorlog " file.
+errorDialogFeedbackHint;Click the Feedback button to open the issue feedback pre-fill window.
+errorDialogFeedback;Feedback
+loadFailureDialogCaption;TS SE Tool - Load cancelled
+loadFailureDialogText;An error occurred while reading the save file. This save load has been cancelled.{0}{0}Error: {1}{2}
+loadFailureDialogModsLabel;Save mods: 
+loadFailureDialogUnknownReason;Unknown error
+loadFailureDialogDatabaseReason;SQL Server Compact database components are not usable.
+feedbackWindowTitle;Crash / Exception Feedback Form
+feedbackTitle;Crash / Exception Issue Form
+feedbackSubtitle;Complete the fields below, then select Next to generate a copy-ready report.
+feedbackToolLabel;Affected tool
+feedbackGameLabel;Game title
+feedbackGameVersionLabel;Game version
+feedbackGameVersionHint;e.g. 1.62.3.2s
+feedbackGameSelect;Please select
+feedbackSaveGroup;Are you willing to provide the affected save file for issue investigation?
+feedbackYes;Yes
+feedbackNo;No
+feedbackModsGroup;Does the save file contain mods? (including local mods and Steam Workshop items)
+feedbackModsHint;Provide the mod page URL and display name. Number each entry when listing multiple mods.
+feedbackSdkGroup;Does your game directory contain unofficial advanced SDK plugins?
+feedbackSdkHint;Provide the SDK plugin name, source address (e.g. GitHub repository URL or download channel), and its purpose.
+feedbackStepsLabel;Steps to reproduce the issue
+feedbackNext;Next
+feedbackClose;Close
+feedbackResultTitle;Copy-ready issue report
+feedbackCopy;Copy
+feedbackEdit;Edit
+feedbackAttachmentsHint;The crash was recorded in errorlog.log. When submitting, attach: 1. your error log 2. the affected save file (if you are willing to provide it).
+feedbackSubmitPrefix;Submit via: 
+feedbackGithubIssue;GitHub issue
+feedbackCopyMail;Copy email address
+feedbackWarnGame;Please select the game title.
+feedbackWarnGameVersion;Please enter the game version in which the issue occurred.
+feedbackWarnSdk;Please specify whether your game directory contains unofficial advanced SDK plugins.
+feedbackWarnSdkDetail;Please provide the SDK plugin name, source address and purpose.
+feedbackWarnSave;Please specify whether you can provide the affected save file.
+feedbackWarnMods;Please specify whether the save file contains mods.
+feedbackWarnModsDetail;Please provide the mod page URL(s) and name(s).
+feedbackWarnSteps;Please describe the steps to reproduce the issue.
+feedbackWarnTitle;Required information
+feedbackReportTitle;### Crash / Exception Issue Report
+feedbackReportTool;- Affected tool: 
+feedbackUnknown;(unknown)
+feedbackReportGame;- Game title: 
+feedbackNotSelected;(not selected)
+feedbackReportGameVersion;- Game version: 
+feedbackNotProvided;(not provided)
+feedbackReportSdk;- Unofficial advanced SDK plugins in game directory: 
+feedbackReportSdkDetail;- SDK plugin name, source address and purpose: 
+feedbackReportSave;- Save file provided: 
+feedbackReportMods;- Save contains mods: 
+feedbackReportModsDetail;- Mod pages and names: 
+feedbackReportSteps;- Steps to reproduce: 
+feedbackReportErrorLog;Error log full path: 
+feedbackNotSpecified;Not specified
+feedbackCopied;Copied
+feedbackSubmitSuffix; ({0})\r\nor email {1}
+feedbackResultNote;Paste the report into a GitHub issue, or use it as the message body for {0}.
+feedbackHintWithSave;When submitting through GitHub Issues or email ({0}), attach the crash log together with game.sii and info.sii from the affected save.
+feedbackHintNoSave;When submitting through GitHub Issues or email ({0}), attach the crash log (errorlog.log).
+stringCustomPathAdded;Path {0} added to the {1} list
+stringCustomPathCaption;Custom path
+stringCustomPathAlreadyAdded;Path {0} already added to the {1} list
+stringCustomPathExistCaption;Path exist in the list
+stringCustomPathChooseFolder;Choose folder...
+stringCustomPathUnsavedText;You have unsaved changes.\r\nDo you really want to close dialogue without saving?
+stringCustomPathUnsavedCaption;Dialogue close
+stringCustomPathColumnPath;Path
+stringCustomPathColumnDelete;Delete

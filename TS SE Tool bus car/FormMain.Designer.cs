@@ -1,4 +1,4 @@
-namespace TS_SE_Tool
+﻿namespace TS_SE_Tool
 {
     partial class FormMain
     {
@@ -707,6 +707,7 @@ namespace TS_SE_Tool
             // tabPageCompany
             // 
             this.tabPageCompany.Controls.Add(this.tableLayoutPanelCompanyMain);
+            this.tabPageCompany.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.tabPageCompany.Location = new System.Drawing.Point(4, 28);
             this.tabPageCompany.Name = "tabPageCompany";
             this.tabPageCompany.Padding = new System.Windows.Forms.Padding(3);
@@ -736,7 +737,7 @@ namespace TS_SE_Tool
             // 
             this.tableLayoutPanelCompanyDataTopRow.ColumnCount = 4;
             this.tableLayoutPanelCompanyDataTopRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 112F));
-            this.tableLayoutPanelCompanyDataTopRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 133F));
+            this.tableLayoutPanelCompanyDataTopRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 96F));
             this.tableLayoutPanelCompanyDataTopRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.tableLayoutPanelCompanyDataTopRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 58F));
             this.tableLayoutPanelCompanyDataTopRow.Controls.Add(this.pictureBoxCompanyLogo, 0, 0);
@@ -811,9 +812,9 @@ namespace TS_SE_Tool
             // textBoxUserCompanyCompanyName
             // 
             this.textBoxUserCompanyCompanyName.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.textBoxUserCompanyCompanyName.Location = new System.Drawing.Point(248, 6);
+            this.textBoxUserCompanyCompanyName.Location = new System.Drawing.Point(214, 6);
             this.textBoxUserCompanyCompanyName.Name = "textBoxUserCompanyCompanyName";
-            this.textBoxUserCompanyCompanyName.Size = new System.Drawing.Size(255, 20);
+            this.textBoxUserCompanyCompanyName.Size = new System.Drawing.Size(291, 20);
             this.textBoxUserCompanyCompanyName.TabIndex = 14;
             this.textBoxUserCompanyCompanyName.TextChanged += new System.EventHandler(this.textBoxUserCompanyCompanyName_TextChanged);
             this.textBoxUserCompanyCompanyName.Validating += new System.ComponentModel.CancelEventHandler(this.textBoxUserCompanyCompanyName_Validating);
@@ -821,10 +822,11 @@ namespace TS_SE_Tool
             // comboBoxUserCompanyHQcity
             // 
             this.comboBoxUserCompanyHQcity.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.comboBoxUserCompanyHQcity.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.comboBoxUserCompanyHQcity.FormattingEnabled = true;
-            this.comboBoxUserCompanyHQcity.Location = new System.Drawing.Point(248, 72);
+            this.comboBoxUserCompanyHQcity.Location = new System.Drawing.Point(214, 72);
             this.comboBoxUserCompanyHQcity.Name = "comboBoxUserCompanyHQcity";
-            this.comboBoxUserCompanyHQcity.Size = new System.Drawing.Size(255, 21);
+            this.comboBoxUserCompanyHQcity.Size = new System.Drawing.Size(291, 21);
             this.comboBoxUserCompanyHQcity.TabIndex = 12;
             this.comboBoxUserCompanyHQcity.SelectedIndexChanged += new System.EventHandler(this.comboBoxUserCompanyHQcity_SelectedIndexChanged);
             // 
@@ -845,9 +847,9 @@ namespace TS_SE_Tool
             // textBoxUserCompanyMoneyAccount
             // 
             this.textBoxUserCompanyMoneyAccount.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.textBoxUserCompanyMoneyAccount.Location = new System.Drawing.Point(248, 39);
+            this.textBoxUserCompanyMoneyAccount.Location = new System.Drawing.Point(214, 39);
             this.textBoxUserCompanyMoneyAccount.Name = "textBoxUserCompanyMoneyAccount";
-            this.textBoxUserCompanyMoneyAccount.Size = new System.Drawing.Size(255, 20);
+            this.textBoxUserCompanyMoneyAccount.Size = new System.Drawing.Size(291, 20);
             this.textBoxUserCompanyMoneyAccount.TabIndex = 21;
             this.textBoxUserCompanyMoneyAccount.MouseClick += new System.Windows.Forms.MouseEventHandler(this.textBoxUserCompanyMoneyAccount_MouseClick);
             this.textBoxUserCompanyMoneyAccount.Enter += new System.EventHandler(this.textBoxUserCompanyMoneyAccount_Enter);
@@ -1388,6 +1390,7 @@ namespace TS_SE_Tool
             // tabPageTruck
             // 
             this.tabPageTruck.Controls.Add(this.tableLayoutPanel9);
+            this.tabPageTruck.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.tabPageTruck.Location = new System.Drawing.Point(4, 28);
             this.tabPageTruck.Name = "tabPageTruck";
             this.tabPageTruck.Padding = new System.Windows.Forms.Padding(3);
@@ -1488,6 +1491,7 @@ namespace TS_SE_Tool
             // comboBoxUserTruckCompanyTrucks
             // 
             this.tableLayoutPanel8.SetColumnSpan(this.comboBoxUserTruckCompanyTrucks, 2);
+            this.comboBoxUserTruckCompanyTrucks.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.comboBoxUserTruckCompanyTrucks.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBoxUserTruckCompanyTrucks.FormattingEnabled = true;
             this.comboBoxUserTruckCompanyTrucks.Location = new System.Drawing.Point(3, 3);
@@ -1670,6 +1674,7 @@ namespace TS_SE_Tool
             // tabPageTrailer
             // 
             this.tabPageTrailer.Controls.Add(this.tableLayoutPanel12);
+            this.tabPageTrailer.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.tabPageTrailer.Location = new System.Drawing.Point(4, 28);
             this.tabPageTrailer.Name = "tabPageTrailer";
             this.tabPageTrailer.Padding = new System.Windows.Forms.Padding(3);
@@ -1857,6 +1862,7 @@ namespace TS_SE_Tool
             // comboBoxUserTrailerCompanyTrailers
             // 
             this.tableLayoutPanel13.SetColumnSpan(this.comboBoxUserTrailerCompanyTrailers, 2);
+            this.comboBoxUserTrailerCompanyTrailers.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.comboBoxUserTrailerCompanyTrailers.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBoxUserTrailerCompanyTrailers.FormattingEnabled = true;
             this.comboBoxUserTrailerCompanyTrailers.Location = new System.Drawing.Point(3, 3);
@@ -1967,6 +1973,7 @@ namespace TS_SE_Tool
             this.tabPageFreightMarket.Padding = new System.Windows.Forms.Padding(3);
             this.tabPageFreightMarket.Size = new System.Drawing.Size(570, 537);
             this.tabPageFreightMarket.TabIndex = 3;
+            this.tabPageFreightMarket.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.tabPageFreightMarket.Text = "FreightMarket";
             this.tabPageFreightMarket.UseVisualStyleBackColor = true;
             // 
@@ -1986,7 +1993,7 @@ namespace TS_SE_Tool
             // 
             this.comboBoxFreightMarketTrailerVariant.DropDownHeight = 208;
             this.comboBoxFreightMarketTrailerVariant.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxFreightMarketTrailerVariant.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F);
+            this.comboBoxFreightMarketTrailerVariant.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.comboBoxFreightMarketTrailerVariant.FormattingEnabled = true;
             this.comboBoxFreightMarketTrailerVariant.IntegralHeight = false;
             this.comboBoxFreightMarketTrailerVariant.Location = new System.Drawing.Point(322, 154);
@@ -2000,7 +2007,7 @@ namespace TS_SE_Tool
             // 
             this.comboBoxFreightMarketTrailerDef.DropDownHeight = 210;
             this.comboBoxFreightMarketTrailerDef.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxFreightMarketTrailerDef.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F);
+            this.comboBoxFreightMarketTrailerDef.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.comboBoxFreightMarketTrailerDef.FormattingEnabled = true;
             this.comboBoxFreightMarketTrailerDef.IntegralHeight = false;
             this.comboBoxFreightMarketTrailerDef.ItemHeight = 24;
@@ -2172,7 +2179,7 @@ namespace TS_SE_Tool
             // 
             this.comboBoxFreightMarketUrgency.DropDownHeight = 150;
             this.comboBoxFreightMarketUrgency.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxFreightMarketUrgency.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.comboBoxFreightMarketUrgency.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.comboBoxFreightMarketUrgency.FormattingEnabled = true;
             this.comboBoxFreightMarketUrgency.IntegralHeight = false;
             this.comboBoxFreightMarketUrgency.Location = new System.Drawing.Point(406, 116);
@@ -2195,7 +2202,7 @@ namespace TS_SE_Tool
             // 
             this.comboBoxFreightMarketCargoList.DropDownHeight = 366;
             this.comboBoxFreightMarketCargoList.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxFreightMarketCargoList.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.comboBoxFreightMarketCargoList.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.comboBoxFreightMarketCargoList.FormattingEnabled = true;
             this.comboBoxFreightMarketCargoList.IntegralHeight = false;
             this.comboBoxFreightMarketCargoList.ItemHeight = 24;
@@ -2299,12 +2306,13 @@ namespace TS_SE_Tool
             this.tabPageCargoMarket.Name = "tabPageCargoMarket";
             this.tabPageCargoMarket.Size = new System.Drawing.Size(570, 537);
             this.tabPageCargoMarket.TabIndex = 6;
+            this.tabPageCargoMarket.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.tabPageCargoMarket.Text = "CargoMarket";
             this.tabPageCargoMarket.UseVisualStyleBackColor = true;
             // 
             // label1
             // 
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 21.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 21.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.label1.Location = new System.Drawing.Point(3, 258);
             this.label1.Name = "labelWorkInProgressCargoMarket";
             this.label1.Size = new System.Drawing.Size(562, 202);
@@ -2658,7 +2666,7 @@ namespace TS_SE_Tool
             // 
             this.buttonMainLoadSave.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonMainLoadSave.Enabled = false;
-            this.buttonMainLoadSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonMainLoadSave.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonMainLoadSave.Location = new System.Drawing.Point(3, 3);
             this.buttonMainLoadSave.Name = "buttonMainLoadSave";
             this.buttonMainLoadSave.Size = new System.Drawing.Size(238, 56);
@@ -2730,7 +2738,7 @@ namespace TS_SE_Tool
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelHelpText.AutoSize = true;
             this.labelHelpText.Cursor = System.Windows.Forms.Cursors.Help;
-            this.labelHelpText.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelHelpText.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelHelpText.ForeColor = System.Drawing.Color.Red;
             this.labelHelpText.Location = new System.Drawing.Point(3, 408);
             this.labelHelpText.Name = "labelHelpText";

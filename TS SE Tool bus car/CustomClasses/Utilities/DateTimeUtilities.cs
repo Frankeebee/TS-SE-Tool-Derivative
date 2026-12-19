@@ -37,7 +37,6 @@ namespace TS_SE_Tool.Utilities
 
         public static long DateTimeToUnixTimeStamp(DateTime _dateTime)
         {
-            // Unix timestamp is seconds past epoch
             long unixTimeStamp = Convert.ToInt64(Math.Floor(_dateTime.ToUniversalTime().Subtract(EpochTime).TotalSeconds));
 
             return unixTimeStamp;
@@ -45,7 +44,6 @@ namespace TS_SE_Tool.Utilities
 
         public static long DateTimeToUnixTimeStamp()
         {
-            // Unix timestamp is seconds past epoch
             DateTime _dateTime = DateTime.Now;
             return DateTimeToUnixTimeStamp(_dateTime);
         }

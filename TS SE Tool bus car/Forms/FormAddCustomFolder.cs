@@ -46,8 +46,10 @@ namespace TS_SE_Tool
 
             MainForm.HelpTranslateFormMethod(this);
 
+            TranslateCustomPathForm();
+
             ChangeCustomPathListVisibility();
-            CustomPathsArr = new Dictionary<string, List<string>>();//(MainForm.ProgSettingsV.CustomPaths);
+            CustomPathsArr = new Dictionary<string, List<string>>();
             foreach (KeyValuePair<string, List<string>> k1 in MainForm.ProgSettingsV.CustomPaths)
             {
                 List<string> tmp = new List<string>();
@@ -60,10 +62,8 @@ namespace TS_SE_Tool
 
             radioButtonGameTypeETS2.Checked = true;
         }
-        //Buttons
         private void buttonChooseFolder_Click(object sender, EventArgs e)
         {
-            // Show the FolderBrowserDialog.            
             DialogResult result = folderBrowserDialogAddCustomFolder.ShowDialog();
             if (result == DialogResult.OK)
             {
@@ -119,7 +119,9 @@ namespace TS_SE_Tool
             {
                 if (CustomPathsArr[GameType].Contains(SelectedfolderPath))
                 {
-                    MessageBox.Show("Path " + SelectedfolderPath + " already added to the " + GameType + " list", "Path exist in the list", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    string text = MainForm.HelpTranslateString("CustomPathAlreadyAdded") ?? "Path {0} already added to the {1} list";
+                    string caption = MainForm.HelpTranslateString("CustomPathExistCaption") ?? "Path exist in the list";
+                    MessageBox.Show(string.Format(text, SelectedfolderPath, GameType), caption, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 }
                 else
                 {
@@ -127,7 +129,9 @@ namespace TS_SE_Tool
                     CustomPathChanged = true;
                     if (ListOpen)
                         UpdatedataGridView();
-                    MessageBox.Show("Path " + SelectedfolderPath + " added to the " + GameType + " list", "Custom path", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    string text = MainForm.HelpTranslateString("CustomPathAdded") ?? "Path {0} added to the {1} list";
+                    string caption = MainForm.HelpTranslateString("CustomPathCaption") ?? "Custom path";
+                    MessageBox.Show(string.Format(text, SelectedfolderPath, GameType), caption, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
             else
@@ -138,10 +142,13 @@ namespace TS_SE_Tool
                 CustomPathChanged = true;
                 if (ListOpen)
                         UpdatedataGridView();
-                MessageBox.Show("Path " + SelectedfolderPath + " added to the " + GameType + " list", "Custom path", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                string text = MainForm.HelpTranslateString("CustomPathAdded") ?? "Path {0} added to the {1} list";
+                string caption = MainForm.HelpTranslateString("CustomPathCaption") ?? "Custom path";
+                MessageBox.Show(string.Format(text, SelectedfolderPath, GameType), caption, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
 
-            labelCustomPathDir.Text = "Choose folder...";
+            string resetLabel = MainForm.HelpTranslateString("CustomPathChooseFolder") ?? "Choose folder...";
+            labelCustomPathDir.Text = resetLabel;
 
             groupBoxFolderType.Enabled = false;
             radioButtonUnknownFolderType.Checked = true;
@@ -156,7 +163,6 @@ namespace TS_SE_Tool
             CustomPathChanged = false;
             buttonSave.Enabled = false;
         }
-        //Radio button
         private void radioButtonFolderType_CheckedChanged(object sender, EventArgs e)
         {
             RadioButton a = sender as RadioButton;
@@ -176,7 +182,21 @@ namespace TS_SE_Tool
             if (ListOpen)
                 UpdatedataGridView();
         }
-        //Methods
+        private void TranslateCustomPathForm()
+        {
+            // DataGridView columns are not Controls, so HelpTranslateFormMethod can not reach them.
+            string pathHeader = MainForm.HelpTranslateString("CustomPathColumnPath") ?? "Path";
+            string deleteHeader = MainForm.HelpTranslateString("CustomPathColumnDelete") ?? "Delete";
+            Path.HeaderText = pathHeader;
+            Del.HeaderText = deleteHeader;
+            Del.Text = deleteHeader;
+
+            // Initial label text comes from the designer; HelpTranslateControl only rewrites
+            // controls whose Name has a matching language key, so set it explicitly.
+            string chooseFolder = MainForm.HelpTranslateString("CustomPathChooseFolder") ?? "Choose folder...";
+            labelCustomPathDir.Text = chooseFolder;
+        }
+
         private void ChangeCustomPathListVisibility()
         {
             if (ListOpen)
@@ -282,7 +302,9 @@ namespace TS_SE_Tool
 
             if (CustomPathChanged)
             {
-                exitDR = MessageBox.Show("You have unsaved changes.\r\nDo you really want to close dialogue without saving?", "Dialogue close", MessageBoxButtons.YesNo);
+                string text = MainForm.HelpTranslateString("CustomPathUnsavedText") ?? "You have unsaved changes.\r\nDo you really want to close dialogue without saving?";
+                string caption = MainForm.HelpTranslateString("CustomPathUnsavedCaption") ?? "Dialogue close";
+                exitDR = MessageBox.Show(text, caption, MessageBoxButtons.YesNo);
 
                 if (exitDR == DialogResult.Yes)
                 {
@@ -295,7 +317,6 @@ namespace TS_SE_Tool
             }
         }
 
-        //Extra
         static string GetDirectoryName2(string f)
         {
             try

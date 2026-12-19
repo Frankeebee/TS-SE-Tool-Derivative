@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -8,12 +8,6 @@ namespace TS_SE_Tool
     class CargoLoadVariants
     {
         public SaveNumber UnitsCount { get; set; } = 1;
-        
-        /*
-        public int Volume { get; set; } = 1;
-
-        public int CargoWeight { get; set; } = 1;
-        */
 
         public CargoLoadVariants(SaveNumber _UnitsCount)
         {

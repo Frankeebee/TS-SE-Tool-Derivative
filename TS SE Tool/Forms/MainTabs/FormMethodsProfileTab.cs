@@ -27,13 +27,7 @@ namespace TS_SE_Tool
         //Profile tab
         private void CreateProfilePanelControls()
         {
-            // In-game skill page order (game 1.62, see development-README section 5) is:
-            //   Long Distance, High Value Cargo, Fragile Cargo, Just-In-Time Delivery,
-            //   Ecodriving, then Hazardous Cargo (ADR) last.
-            // The tool keeps the ADR certificate at data slot 0 (SkillImgS[0] / labelProfileSkill0 /
-            // ADRbuttonArray), so every display row draws slot (row + 1) % 6:
-            // rows 0..4 = skill slots 1..5, the last row = ADR (slot 0).
-            // ETS2/ATS wording for slots 5 and 0 is resolved by ApplySkillTextMapping.
+            // 技能显示顺序：长途、贵重、易碎、加急、节油、危险品；数据槽 0 为 ADR，显示在最后一行。
             int pSkillsNameHeight = 64, pSkillsNameWidth = 64, pSkillsNameOffset = 5, pSkillsNamelOffset = 12;
             
             for (int i = 0; i < 6; i++)
@@ -134,7 +128,6 @@ namespace TS_SE_Tool
 
             foreach (Control control in groupBoxProfileSkill.Controls)
             {
-                // labels are AutoSize and sit above their icon; only the real grid cells count
                 if (control is Panel || control is CheckBox)
                 {
                     if (control.Bottom > bottom)
@@ -155,9 +148,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Keeps the profile columns inside the page viewport. The colour column ends with
-        /// "+ slot" and "Share colors", so its bottom must stay above the page edge; both
-        /// buttons are then visible without scrolling.
+        /// 把档案页各列限制在页面可视区内，避免按钮被裁切。
         /// </summary>
         private void LayoutProfileTab()
         {
@@ -436,7 +427,6 @@ namespace TS_SE_Tool
 
                 panelProfileUserColors.VerticalScroll.Maximum = (height + spacing) * SiiNunitData.Economy.user_colors.Count / 4;
 
-                //Return to top position
                 int location = panelProfileUserColors.VerticalScroll.Maximum - panelProfileUserColors.Height;
 
                 if (location > 0)
@@ -444,7 +434,6 @@ namespace TS_SE_Tool
                     panelProfileUserColors.AutoScrollPosition = new Point(0, location);
                     panelProfileUserColors.VerticalScroll.Value = location;
                 }
-                //
             }
             else
             {
@@ -578,7 +567,6 @@ namespace TS_SE_Tool
             UpdateUserColorsButtons();
 
 
-            //Return to top position
             int location = panelProfileUserColors.VerticalScroll.Maximum - panelProfileUserColors.Height;
 
             if (location > 0)

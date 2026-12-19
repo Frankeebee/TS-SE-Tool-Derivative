@@ -1,0 +1,183 @@
+相册分组,地区英文,landmark_id,中文名,英文名,dlc_id,隐藏
+California,California,ca_golden_bg,金门大桥,Golden Gate Bridge,base,0
+California,California,ca_bigfoot_s,红杉国家森林内的大脚商店,Bigfoot Shop in Sequoia National Forest,base,0
+California,California,ca_donner_l,唐纳湖,Donner Lake,base,0
+California,California,ca_sf_pier,旧金山 - 39号码头,San Francisco - Pier 39,base,0
+California,California,ca_yose_p,约塞米蒂国家公园,Yosemite National Park,base,0
+California,California,ca_sc_light,圣克鲁斯 - 灯塔角,Santa Cruz - Lighthouse Point,base,0
+California,California,ca_sddwntown,圣迭戈天际线,San Diego Skyline,base,0
+California,California,ca_coronadob,科罗纳多大桥,Coronado Bridge,base,0
+California,California,ca_stmonicap,圣莫尼卡码头,Santa Monica Pier,base,0
+California,California,ca_vincent_b,文森特·托马斯大桥,Vincent Thomas Bridge,base,0
+California,California,ca_ladwntown,洛杉矶天际线,Los Angeles Skyline,base,0
+California,California,ca_barstow_s,巴斯托车站,Barstow Station,base,0
+Nevada,Nevada,nv_reno_skyl,里诺天际线,Reno Skyline,ats_nevada,0
+Nevada,Nevada,nv_lasvegas,拉斯维加斯市中心,Las Vegas Downtown,ats_nevada,0
+Nevada,Nevada,nv_hooverdam,胡佛水坝,Hoover Dam,ats_nevada,0
+Arizona,Arizona,az_grand_ca,大峡谷,Grand Canyon,ats_arizona,0
+Arizona,Arizona,az_salt_riv,盐河,Salt River,ats_arizona,0
+Arizona,Arizona,az_phoenix,凤凰城天际线,Phoenix Skyline,ats_arizona,0
+New Mexico,New Mexico,nm_albuquerq,大立交桥,Big I,ats_nwmexico,0
+New Mexico,New Mexico,nm_ufo_centr,罗斯维尔UFO博物馆与研究中心,UFO Centre in Roswell,ats_nwmexico,0
+New Mexico,New Mexico,nm_red_rock,拉普顿,Lupton,ats_nwmexico,0
+New Mexico,New Mexico,nm_clovisjet,克洛维斯纪念公园,Clovis Memorial Park,ats_nwmexico,0
+Oregon,Oregon,or_fremont_b,弗里蒙特桥,Fremont Bridge,ats_oregon,0
+Oregon,Oregon,or_newport_b,亚奎纳湾大桥,Yaquina Bay Bridge,ats_oregon,0
+Oregon,Oregon,or_astoria_b,阿斯托里亚-梅格勒大桥,Astoria-Megler Bridge,ats_oregon,0
+Oregon,Oregon,or_dalles,达尔斯市,City of The Dalles,ats_oregon,0
+Oregon,Oregon,or_mt_hood,胡德山,Mount Hood,ats_oregon,0
+Oregon,Oregon,or_deadman_p,“死人关”观景台,Deadman Pass Lookout Area,ats_oregon,0
+Washington,Washington,wa_st_helens,圣海伦斯山,Mount St. Helens,ats_wa,0
+Washington,Washington,wa_swispan_b,轮船搁浅桥,Steamboat Slough Bridge,ats_wa,0
+Washington,Washington,wa_space_nee,太空针塔,Space Needle,ats_wa,0
+Washington,Washington,wa_float_bge,霍默·M·哈德利纪念大桥,Homer M. Hadley Memorial Bridge,ats_wa,0
+Washington,Washington,wa_couleedam,大古力水坝,Grand Coulee Dam,ats_wa,0
+Washington,Washington,wa_deception,欺骗水道,Deception Pass,ats_wa,0
+Washington,Washington,wa_air_fact,飞机制造厂,Aircraft Factory,ats_wa,0
+Utah,Utah,ut_san_rafae,圣拉菲尔岩隆俯瞰区,San Rafael Swell Top View Area,ats_utah,0
+Utah,Utah,ut_kanab,卡纳布,Kanab,ats_utah,0
+Utah,Utah,ut_life_tree,生命之树,Tree of Life,ats_utah,0
+Utah,Utah,ut_s_l_city,盐湖城市中心,Salt Lake City Downtown,ats_utah,0
+Utah,Utah,ut_monument,纪念碑谷,Monument Valley,ats_utah,0
+Utah,Utah,ut_dino_mus,摩押巨兽,Moab Giants,ats_utah,0
+Utah,Utah,ut_provotemp,普若佛市中心圣殿,Provo City Centre Temple,ats_utah,0
+Idaho,Idaho,id_perrine_b,佩林纪念大桥,Perrine Memorial Bridge,ats_idaho,0
+Idaho,Idaho,id_craters,月面形陨石坑国家保护区,Craters of the Moon National Monument,ats_idaho,0
+Idaho,Idaho,id_white_bat,白鸟战场,White Bird Battlefield,ats_idaho,0
+Idaho,Idaho,id_boise,博伊西市中心,Downtown Boise,ats_idaho,0
+Idaho,Idaho,id_id_falls,爱达荷福尔斯,Idaho Falls,ats_idaho,0
+Idaho,Idaho,id_payette_l,帕耶特湖,Payette Lake,ats_idaho,0
+Idaho,Idaho,id_mackay_rs,麦凯水库,Mackay Reservoir,ats_idaho,0
+Colorado,Colorado,co_alpine_cn,落基山国家公园高山游客中心,Alpine Visitor Centre in Rocky Mountain National Park,ats_colorado,0
+Colorado,Colorado,co_ej_tunnel,艾森豪威尔-约翰逊纪念隧道,Eisenhower-Johnson Tunnels,ats_colorado,0
+Colorado,Colorado,co_glen_cany,悬湖隧道,Hanging Lake Tunnel,ats_colorado,0
+Colorado,Colorado,co_milion_hw,百万美金公路,Million Dollar Highway,ats_colorado,0
+Colorado,Colorado,co_gold_mine,克里普尔克里克和维克托金矿,Cripple Creek & Victor Gold Mine,ats_colorado,0
+Colorado,Colorado,co_four_corn,四角纪念碑,The Four Corners Monument,ats_arizona,0
+Wyoming,Wyoming,wy_yellowsto,黄石国家公园,Yellowstone National Park,ats_wyoming,0
+Wyoming,Wyoming,wy_teton,大蒂顿国家公园,Grand Teton National Park,ats_wyoming,0
+Wyoming,Wyoming,wy_buffalo_c,西部布法罗比尔中心,Buffalo Bill Centre of the West,ats_wyoming,0
+Wyoming,Wyoming,wy_indy_rock,独立岩,Independence Rock,ats_wyoming,0
+Wyoming,Wyoming,wy_devils_tw,魔鬼塔,Devils Tower,ats_wyoming,0
+Wyoming,Wyoming,wy_union_pac,夏延火车站博物馆,Cheyenne Depot Museum,ats_wyoming,0
+Wyoming,Wyoming,wy_jackson,杰克逊镇广场,Jackson Town Square,ats_wyoming,0
+Wyoming,Wyoming,wy_univerity,怀俄明大学,University of Wyoming,ats_wyoming,0
+Wyoming,Wyoming,wy_laramie_c,圣马太主教座堂,St. Matthew’s Episcopal Cathedral,ats_wyoming,0
+Montana,Montana,mt_oberlin,奥伯林山,Mount Oberlin,ats_montana,0
+Montana,Montana,mt_fort_peck,佩克堡发电厂,Fort Peck Power Plant,ats_montana,0
+Montana,Montana,mt_black_fal,黑鹰瀑布,Black Eagle Falls,ats_montana,0
+Montana,Montana,mt_capitol,海伦娜 - 蒙大拿州议会大厦,Helena - Montana State Capitol,ats_montana,0
+Montana,Montana,mt_flat_lake,弗拉特黑德湖,Flathead Lake,ats_montana,0
+Montana,Montana,mt_missoula,米苏拉 - 县法院大楼,Missoula - County Court House,ats_montana,0
+Montana,Montana,mt_butte,比尤特 - 锡尔弗博县法院大楼,Butte - Silver Bow Courthouse,ats_montana,0
+Montana,Montana,mt_quake_lk,地震湖,Earthquake Lake,ats_montana,0
+Montana,Montana,mt_bozeman,博兹曼的历史街区,Historic District of Bozeman,ats_montana,0
+Texas,Texas,tx_hs_spacec,休斯顿航天中心,Space Centre Houston,ats_texas,0
+Texas,Texas,tx_six_flags,六旗得州乐园,Six Flags Over Texas,ats_texas,0
+Texas,Texas,tx_pacific_l,得克萨斯和太平洋阁楼,Texas & Pacific Lofts,ats_texas,0
+Texas,Texas,tx_reu_tower,达拉斯天际线,Dallas Skyline,ats_texas,0
+Texas,Texas,tx_usslexing,列克星敦号航空母舰,USS Lexington,ats_texas,0
+Texas,Texas,tx_americ_tw,美洲之塔,Tower of the Americas,ats_texas,0
+Texas,Texas,tx_sam_houst,山姆•休斯敦雕像,Sam Houston Statue,ats_texas,0
+Texas,Texas,tx_houston_s,休斯顿地区天际线,Houston Skyline District,ats_texas,0
+Texas,Texas,tx_paso_univ,得克萨斯大学埃尔帕索分校,The University of Texas at El Paso,ats_texas,0
+Texas,Texas,tx_elcapitan,酋长岩,El Capitan,ats_texas,0
+Texas,Texas,tx_heavy_cra,重型起重设备,Heavy Lifting Device,ats_texas,0
+Texas,Texas,tx_chisholm,奇泽姆小径户外博物馆,The Chisholm Trail Outdoor Museum,ats_texas,0
+Texas,Texas,tx_falcon,超重型推进器与星舰,Super Heavy Starship,ats_texas,0
+Texas,Texas,tx_heart_chu,圣心天主教教堂,Sacred Heart Catholic Church,ats_texas,0
+Oklahoma,Oklahoma,ok_skydance,天空之舞桥,Skydance Bridge,ats_oklahoma,0
+Oklahoma,Oklahoma,ok_rt66,66号国道博物馆,Route 66 Museum,ats_oklahoma,0
+Oklahoma,Oklahoma,ok_hericent,遗产中心,Heritage Center,ats_oklahoma,0
+Oklahoma,Oklahoma,ok_kerrdam,罗伯特·S·克尔大坝,Robert S. Kerr Dam,ats_oklahoma,0
+Oklahoma,Oklahoma,ok_3sticks,三棍纪念碑,Three Sticks Monument,ats_oklahoma,0
+Oklahoma,Oklahoma,ok_redriver,红河博物馆,Museum of the Red River,ats_oklahoma,0
+Oklahoma,Oklahoma,ok_mcalest,麦卡莱斯特市中心,McAlester Downtown,ats_oklahoma,0
+Oklahoma,Oklahoma,ok_tulsauni,塔尔萨大学,Tulsa University,ats_oklahoma,0
+Oklahoma,Oklahoma,ok_altus,阿尔特斯 B-47,Altus B-47,ats_oklahoma,0
+Oklahoma,Oklahoma,ok_brokenbow,断弓大坝,Broken Bow Dam,ats_oklahoma,0
+Oklahoma,Oklahoma,ok_glossmt,格洛斯山脉州立公园,Gloss Mountain State Park,ats_oklahoma,0
+Kansas,Kansas,ks_colby_cou,托马斯县法院大楼,Thomas County District Court,ats_kansas,0
+Kansas,Kansas,ks_dodge_mus,史迹 - 圣菲车站,Historic Santa Fe Depot,ats_kansas,0
+Kansas,Kansas,ks_hays_ster,斯滕伯格自然历史博物馆,Sternberg Museum of Natural History,ats_kansas,0
+Kansas,Kansas,ks_jctc_chur,圣方济各·沙勿略天主教教堂,St. Francis Xavier Catholic Church,ats_kansas,0
+Kansas,Kansas,ks_kscty_sky,堪萨斯城天际线,Skyline of Kansas City,ats_kansas,0
+Kansas,Kansas,ks_wichita,集团银行竞技场,Group Bank Arena,ats_kansas,0
+Kansas,Kansas,ks_salina,圣殿,The Temple,ats_kansas,0
+Kansas,Kansas,ks_marysvile,史迹 - 法院大楼与博物馆,Historic Courthouse and Museum,ats_kansas,0
+Kansas,Kansas,ks_hutch_egg,雕像蛋,Eggs Statue,ats_kansas,0
+Kansas,Kansas,ks_gard_c_wp,室内水上乐园,Indoor Water Park,ats_kansas,0
+Nebraska,Nebraska,ne_omaha_wal,艺术筒仓,Art Silos,ats_nebraska,0
+Nebraska,Nebraska,ne_np_art,大草原艺术中心,Prairie Arts Center,ats_nebraska,0
+Nebraska,Nebraska,ne_gi_court,霍尔县法院大楼,Hall County Courthouse,ats_nebraska,0
+Nebraska,Nebraska,ne_antioch,安蒂奥克钾肥厂遗址,Antioch Potash Plant Ruins,ats_nebraska,0
+Nebraska,Nebraska,ne_church,史迹 - 比阿特丽斯圣公会教堂,Historic Church in Beatrice,ats_nebraska,0
+Nebraska,Nebraska,ne_montera,西德尼的体育用品商店,Sporting Goods Store in Sidney,ats_nebraska,0
+Nebraska,Nebraska,ne_gi_bison,“饥饿野牛”熏肉坊,Hungry Bison Smokehouse,ats_nebraska,0
+Nebraska,Nebraska,ne_rc_bank,农商银行历史博物馆,Farmers' and Merchants' Bank Historical Museum,ats_nebraska,0
+Nebraska,Nebraska,ne_aub_corn,赫策尔街区历史建筑,Hetzel's Block Historical Building,ats_nebraska,0
+Nebraska,Nebraska,ne_memorial,安德鲁·杰克逊·希金斯国家纪念碑,Andrew Jackson Higgins National Memorial,ats_nebraska,0
+Arkansas,Arkansas,ar_hotspring,温泉城浴室,Hot Springs Bathhouses,ats_arkansas,0
+Arkansas,Arkansas,ar_lrockch,小石城教堂,Church of Little Rock,ats_arkansas,0
+Arkansas,Arkansas,ar_magnolia,马格诺利亚广场,Magnolia Square,ats_arkansas,0
+Arkansas,Arkansas,ar_jonesboro,琼斯伯勒市中心,Jonesboro Downtown,ats_arkansas,0
+Arkansas,Arkansas,ar_eldorado,埃尔多拉多教堂,Church of Eldorado,ats_arkansas,0
+Arkansas,Arkansas,ar_hamburg,汉堡教堂,Church of Hamburg,ats_arkansas,0
+Arkansas,Arkansas,ar_lockdam4,4号闸坝,Lock & Dam #4,ats_arkansas,0
+Arkansas,Arkansas,ar_lakeport,莱克波特种植园,Lakeport Plantation,ats_arkansas,0
+Arkansas,Arkansas,ar_lrockpano,小石城全景,Little Rock Panorama,ats_arkansas,0
+Arkansas,Arkansas,ar_hsmttower,温泉山塔,Hot Springs Mountain Tower,ats_arkansas,0
+Arkansas,Arkansas,ar_wccourt,史迹 - 华盛顿县法院大楼,Historic Washington County Courthouse,ats_arkansas,0
+Missouri,Missouri,mo_gatway_ar,圣路易斯拱门,Gateway Arch,ats_missouri,0
+Missouri,Missouri,mo_kansas_ci,堪萨斯城体育馆,Celestel Center,ats_missouri,0
+Missouri,Missouri,mo_stjoph_st,主题雕塑《西进》,The Journey West Sculpture,ats_missouri,0
+Missouri,Missouri,mo_kirksvill,阿代尔县法院大楼,Adair County Courthouse,ats_missouri,0
+Missouri,Missouri,mo_columbhal,理查德·H·杰西博士礼堂,Dr. Richard H. Jesse Hall,ats_missouri,0
+Missouri,Missouri,mo_jeffe_cap,密苏里州议会大厦,Missouri State Capitol,ats_missouri,0
+Missouri,Missouri,mo_roll_cen,哈维纳中心,Havener Center,ats_missouri,0
+Missouri,Missouri,mo_popbl_crt,巴特勒县第二巡回法院,Butler County Circuit Court II,ats_missouri,0
+Missouri,Missouri,mo_capgi_crt,开普吉拉多市政厅,Cape Girardeau City Hall,ats_missouri,0
+Missouri,Missouri,mo_joplin_li,公用事业公司,Utilities Company,ats_missouri,0
+Iowa,Iowa,ia_adairmm81,阿代尔的80号州际公路休息站,I-80 Rest Stop At Adair,ats_iowa,0
+Iowa,Iowa,ia_iowa_80,最棒的SCS卡车休息站,The Greatest SCS Truck Station,ats_iowa,0
+Iowa,Iowa,ia_fort_mus,堡垒博物馆与边境村,The Fort Museum and Frontier Village,ats_iowa,0
+Iowa,Iowa,ia_grain_bin,世界最大粮仓,The World's Largest Grain Bins,ats_iowa,0
+Iowa,Iowa,ia_capitol,艾奥瓦州议会大厦,Iowa State Capitol,ats_iowa,0
+Iowa,Iowa,ia_tree,路中之树,Tree in the Middle of the Road,ats_iowa,0
+Iowa,Iowa,ia_madison,史迹 - 雪松廊桥,Historic Cedar Covered Bridge,ats_iowa,0
+Iowa,Iowa,ia_crater,曼森陨石坑,Manson Crater Monolith,ats_iowa,0
+Iowa,Iowa,ia_albert,艾伯特，世界上最大的公牛,"Albert, The World's Largest Bull",ats_iowa,0
+Iowa,Iowa,ia_odyssey,奥德赛桥,Odyssey Bridge,ats_iowa,0
+Iowa,Iowa,ia_event_cen,泰森活动中心,Tyson Events Center,ats_iowa,0
+Louisiana,Louisiana,la_monroe_ch,门罗教堂,Monroe Church,ats_louisian,0
+Louisiana,Louisiana,la_jalapeno,Flavorfair 墨西哥辣椒,Jalapeño by Flavorfair,ats_louisian,0
+Louisiana,Louisiana,la_natchitoc,纳基托什,Natchitoches,ats_louisian,0
+Louisiana,Louisiana,la_de_ridder,德里德,DeRidder,ats_louisian,0
+Louisiana,Louisiana,la_new_orlea,新奥尔良穹顶体育馆与全景,New Orleans Dome & Panorama,ats_louisian,0
+Louisiana,Louisiana,la_baton_rou,巴吞鲁日的纪念广场,Baton Rouge Memorial Plaza,ats_louisian,0
+Louisiana,Louisiana,la_shrevepor,什里夫波特石柱和塔楼,Shreveport Pillar and Towers,ats_louisian,0
+Louisiana,Louisiana,la_laura_vil,劳拉别墅,Laura Villa,ats_louisian,0
+Louisiana,Louisiana,la_capitols,旧州议会大厦和新州议会大厦,Old and New State Capitol,ats_louisian,0
+Louisiana,Louisiana,la_old_river,旧河坝,Old River Dam,ats_louisian,0
+Illinois,Illinois,il_rockford,罗克福德纪念堂,Rockford Memorial,ats_illinois,0
+Illinois,Illinois,il_moline_un,莫林大学,Moline University,ats_illinois,0
+Illinois,Illinois,il_quincy_br,昆西大桥,Quincy Bridges,ats_illinois,0
+Illinois,Illinois,il_peoria_sk,皮奥里亚天际线,Peoria Skyline,ats_illinois,0
+Illinois,Illinois,il_bloomingt,布卢明顿银行,Bloomington Bank,ats_illinois,0
+Illinois,Illinois,il_champaign,尚佩恩盆地,Champaign Basin,ats_illinois,0
+Illinois,Illinois,il_springfie,斯普林菲尔德州议会大厦,Springfield Capitol,ats_illinois,0
+Illinois,Illinois,il_effingham,埃芬汉十字,Effingham Cross,ats_illinois,0
+Illinois,Illinois,il_east_st_l,东圣路易斯教堂,East St. Louis Church,ats_illinois,0
+Illinois,Illinois,il_marion_to,马里恩钟楼,Marion Tower,ats_illinois,0
+Illinois,Illinois,il_chicago_s,芝加哥天际线,Chicago Skyline,ats_illinois,0
+Illinois,Illinois,il_chicago_f,芝加哥白金汉喷泉,Chicago Buckingham Fountain,ats_illinois,0
+South Dakota,South Dakota,sd_rushmore,拉什莫尔山国家纪念公园,Mount Rushmore National Memorial,ats_southdak,0
+South Dakota,South Dakota,sd_corn_pala,玉米宫,Corn Palace,ats_southdak,0
+South Dakota,South Dakota,sd_falls_arc,苏福尔斯之弧,Sioux Falls Arc,ats_southdak,0
+South Dakota,South Dakota,sd_state_cap,州议会大厦,South Dakota State Capitol,ats_southdak,0
+South Dakota,South Dakota,sd_largest_p,世界最大雉鸡,World’s Largest Pheasant,ats_southdak,0
+South Dakota,South Dakota,sd_battleshi,战列舰纪念馆,Battleship Memorial,ats_southdak,0
+South Dakota,South Dakota,sd_heavy_met,重金属霸王龙“Sue”,Heavy Metal Sue,ats_southdak,0
+South Dakota,South Dakota,sd_dignity_o,雕塑《大地与天空的尊严》,Dignity of Earth and Sky,ats_southdak,0
+South Dakota,South Dakota,sd_porter_sc,波特雕塑公园,Porter Sculpture Park,ats_southdak,0
+South Dakota,South Dakota,sd_giant_woo,巨型鹿角兔木雕,Giant Wooden Jackalope,ats_southdak,0

@@ -60,7 +60,6 @@ namespace TS_SE_Tool
 
         private void CorrectControlsPositions()
         {
-            //Longest setting string
             int longeststr = 0, margin = 6;
 
             Control[] labellist = new Control[] { labelJobPickupTime, labelLoopEvery, labelDistance, labelWeight, labelCurrency };
@@ -77,7 +76,6 @@ namespace TS_SE_Tool
 
             CorrectControlsPositionsMover(Controllist, longeststr, margin);
 
-            //
             labellist = new Control[] { labelCurrencyETS2, labelCurrencyATS };
             longeststr = CorrectControlsPositionsLoongest(labellist);
 
@@ -253,7 +251,6 @@ namespace TS_SE_Tool
             numericUpDownSettingPickTimeD.Value = Math.Floor((decimal)(MainForm.ProgSettingsV.JobPickupTime / 24));
             numericUpDownSettingPickTimeH.Value = MainForm.ProgSettingsV.JobPickupTime - numericUpDownSettingPickTimeD.Value * 24;
 
-            //Loop width
             numericUpDownSettingLoopCitys.Value = MainForm.ProgSettingsV.LoopEvery;
 
             if (_fixSettings)
@@ -262,7 +259,6 @@ namespace TS_SE_Tool
         
         //Events
         
-        //Pickup window
         private void numericUpDownSettingPickTimeD_ValueChanged(object sender, EventArgs e)
         {
             numericUpDownSettingPickTimeH.Value = 0;
@@ -290,7 +286,6 @@ namespace TS_SE_Tool
             }
         }
 
-        //
         private void numericUpDownSettingLoopCitys_ValueChanged(object sender, EventArgs e)
         {
             MainForm.ProgSettingsV.LoopEvery = ((SaveNumber)numericUpDownSettingLoopCitys.Value).ClampToByte();

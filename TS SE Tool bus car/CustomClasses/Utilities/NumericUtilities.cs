@@ -25,13 +25,10 @@ namespace TS_SE_Tool.Utilities
         {
             if (_input.Contains('&'))
             {               
-                //Split
                 string[] stringByteArray = SplitStringIntoChunks(_input.Substring(1), 2).ToArray();
 
-                //Reverse order
                 Array.Reverse(stringByteArray);
 
-                //Get bytes
                 uint bits;
                 if (!uint.TryParse(string.Concat(stringByteArray), System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.InvariantCulture, out bits))
                     return 0f;
@@ -40,7 +37,6 @@ namespace TS_SE_Tool.Utilities
                 if (BitConverter.IsLittleEndian)                
                     tmpByteArray = tmpByteArray.Reverse().ToArray();
 
-                //Result
                 return BitConverter.ToSingle(tmpByteArray, 0);
             }
             else
@@ -76,13 +72,10 @@ namespace TS_SE_Tool.Utilities
 
         public static string SingleFloatToHexFloat(float _input)
         {
-            //Get bytes
             byte[] tmpByteArray = BitConverter.GetBytes(_input);
 
-            //Reverse order
             Array.Reverse(tmpByteArray);
 
-            //remove dashes and make it lower case
             string hexFloat = BitConverter.ToString(tmpByteArray).Replace("-", "").ToLower();
 
             return hexFloat;

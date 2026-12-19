@@ -871,3 +871,34 @@ bcJobCargoJobNotInSave;La combinaison de marchandises / mission n'est pas dans l
 bcJobNoFreeSlot;Aucun emplacement libre disponible (le jeu réserve 1000 blocs d'offres)
 bcJobReusedExpired;Réutilisation de l'emplacement expiré {0}
 Miles;mi
+stringSwitchingGameCaption;
+stringSwitchGameUnsavedText;
+stringRestoreSaveBackupCaption;
+stringRestoreSaveBackupText;
+stringRestoreProfileBackupCaption;
+stringRestoreProfileBackupText;
+stringCloseApplicationCaption;
+stringCloseApplicationText;
+stringCloseApplicationUnsavedCaption;
+stringCloseApplicationUnsavedText;
+dialogCaptionDependenciesConflict;
+dialogTextDependenciesConflict;
+stringDependenciesOnlyInDatabase;
+stringDependenciesOnlyInSaveFile;
+errorDialogClose;
+errorDialogCaptionUI;
+errorDialogCaptionNonUI;
+errorDialogMessage;
+errorDialogGithubIssues;
+errorDialogDetails;
+errorDialogFeedbackHint;
+errorDialogFeedback;
+stringCustomPathAdded;
+stringCustomPathCaption;
+stringCustomPathAlreadyAdded;
+stringCustomPathExistCaption;
+stringCustomPathChooseFolder;
+stringCustomPathUnsavedText;
+stringCustomPathUnsavedCaption;
+stringCustomPathColumnPath;
+stringCustomPathColumnDelete;

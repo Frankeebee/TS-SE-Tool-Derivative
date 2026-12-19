@@ -27,7 +27,7 @@ namespace TS_SE_Tool
     class PlainTXTResourceSet : ResourceSet
     {
 
-        internal PlainTXTResourceSet(CultureInfo culture) : base(new PlainTXTResourceReader(culture))//(dsn, culture))
+        internal PlainTXTResourceSet(CultureInfo culture) : base(new PlainTXTResourceReader(culture))
         {
         }
 

@@ -1,4 +1,4 @@
-﻿/*
+/*
    Copyright 2016-2022 LIPtoH <liptoh.codebase@gmail.com>
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,7 +36,6 @@ namespace TS_SE_Tool
 
         private void buttonGPSCurrentPositionPaste_Click(object sender, EventArgs e)
         {
-            //UserCompanyAssignedTruckPlacement
             try
             {
                 string inputData = Utilities.ZipDataUtilities.unzipText(Clipboard.GetText());
@@ -108,7 +107,6 @@ namespace TS_SE_Tool
                 }
             }
 
-            //MessageBox.Show(tempPaint);
             string asd = BitConverter.ToString(Utilities.ZipDataUtilities.zipText(tempData)).Replace("-", "");
             Clipboard.SetText(asd);
             MessageBox.Show("GPS Path data has been copied.");
@@ -230,7 +228,6 @@ namespace TS_SE_Tool
                         }
                     }
 
-                    //GPSbehind = tempGPSbehind
                     if (tempGPSbehind.Count > 0)
                     {
                         GPSbehind.Clear();
@@ -240,7 +237,6 @@ namespace TS_SE_Tool
                         }
                     }
 
-                    //GPSahead = tempGPSahead
                     if (tempGPSahead.Count > 0)
                     {
                         GPSahead.Clear();
@@ -250,7 +246,6 @@ namespace TS_SE_Tool
                         }
                     }
 
-                    //GPSavoid = tempGPSavoid
                     if (tempGPSavoid.Count > 0)
                     {
                         GPSAvoid.Clear();

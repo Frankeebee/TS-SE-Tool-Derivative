@@ -26,7 +26,7 @@ namespace TS_SE_Tool.Save.Jobs
         /// <summary>Route after the source, in order. Bus: "city.x" / "viewpoints.y".</summary>
         internal List<string> Targets = new List<string>();
 
-        /// <summary>Per-leg road distance in km, same length as <see cref="Targets"/>.</summary>
+        /// <summary>各段道路里程（km）；卡车空槽可能在没有 Targets 时仍含一个 0。</summary>
         internal List<long> LegsKm = new List<long>();
 
         // long, not int: savefile scalars are arbitrary-precision (SaveNumber) and hand-edited
@@ -45,7 +45,6 @@ namespace TS_SE_Tool.Save.Jobs
         internal bool IsExpired;
         internal bool IsEmpty;
 
-        /// <summary>Extra line for the list view (cargo units, job urgency, ...).</summary>
         internal string Extra = "";
 
         internal int StopCount { get { return Targets.Count; } }

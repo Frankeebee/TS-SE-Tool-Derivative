@@ -86,7 +86,6 @@ namespace TS_SE_Tool
                 tableLayoutPanelTrailerDetails.Controls.Add(tbllPanel, 0, i);
                 tbllPanel.Dock = DockStyle.Fill;
                 tbllPanel.Margin = new Padding(0);
-                //
                 tbllPanel.Name = "tableLayoutPanelTrailerDetails" + toolskillimgtooltip[i];
 
                 tbllPanel.ColumnCount = 3;
@@ -96,7 +95,6 @@ namespace TS_SE_Tool
                 tbllPanel.RowCount = 2;
                 tbllPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 18F));
                 tbllPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-                //
 
                 //FlowLayoutPanel
                 FlowLayoutPanel flowPanel = new FlowLayoutPanel();
@@ -107,7 +105,6 @@ namespace TS_SE_Tool
 
                 tbllPanel.Controls.Add(flowPanel, 0, 0);
                 tbllPanel.SetColumnSpan(flowPanel, 2);
-                //
                 //Part type
                 partLabel = new Label();
                 partLabel.Name = "labelTrailerPartName" + toolskillimgtooltip[i];
@@ -218,7 +215,6 @@ namespace TS_SE_Tool
 
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                //Find label control
                 Label lpText = groupBoxUserTrailerTrailerDetails.Controls.Find("labelLicensePlateTrailer", true).FirstOrDefault() as Label;
 
                 SelectedUserCompanyTrailer.TrailerMainData.license_plate = new Save.DataFormat.SCS_String(frm.licenseplatetext);
@@ -269,13 +265,11 @@ namespace TS_SE_Tool
                 "{2} + IIF(DriverName <> 'null', ' || " + stringIU + " - ' + {3},''), '" + stringIM + "')",
                 "TrailerType", "GarageName", "TrailerName", "DriverName", "TrailerState");
             combDT.Columns.Add(dcDisplay);
-            //
 
             // Trailer the player is using right now, used to mark and select it in the list.
             string currentTrailerRef = GetCurrentTrailerRef();
 
             combDT.Rows.Add("null"); // -- NONE --
-            //
 
             foreach (KeyValuePair<string, UserCompanyTrailerData> UserTrailer in UserTrailerDictionary)
             {
@@ -378,7 +372,6 @@ namespace TS_SE_Tool
                     if (IsRealRef(currentTrailerRef) && trailerNameless == currentTrailerRef)
                         tmpDriverName = "> " + Utilities.TextUtilities.FromHexToString(Globals.SelectedProfile);
 
-                    //
                     combDT.Rows.Add(trailerNameless, tmpTrailerType, tmpTrailerName, tmpGarageName, tmpDriverName, tmpTruckState);
                 }
             }
@@ -397,11 +390,6 @@ namespace TS_SE_Tool
                 if (IsRealRef(currentTrailerRef))
                     comboBoxUserTrailerCompanyTrailers.SelectedValue = currentTrailerRef;
 
-                // The used trailer can be missing from the list (a trailer whose save block has no
-                // accessories is skipped above). The combobox then keeps its default selection,
-                // which is the "--- none ---" row: the details panel and both current-trailer
-                // buttons would stay disabled for a trailer that is in use. Do not touch the
-                // selection when nothing is attached - "--- none ---" is the right state then.
                 if (IsRealRef(currentTrailerRef) && !IsTrailerInList(currentTrailerRef))
                     comboBoxUserTrailerCompanyTrailers.SelectedIndex = GetFirstTrailerRowIndex();
             }
@@ -449,11 +437,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Label shown in the trailer dropdown. A bought trailer stays a bought trailer even when
-        /// it is used for a cargo market job. A company trailer comes from player_job: a company
-        /// truck means a quick job, a company trailer without a company truck means the freight
-        /// market. Simplified Chinese shows these names; other languages keep the original short
-        /// label (Q for a company trailer, U for a bought one).
+        /// 挂车下拉框标签：已购买显示 U，公司挂车显示 Q；简体中文显示全称。
         /// </summary>
         private string GetTrailerJobTypeLabel(UserCompanyTrailerData _trailerData)
         {
@@ -493,13 +477,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// The trailer the player is currently using.
-        ///
-        /// 1.62 does not use player.assigned_trailer any more - it reads "null" even while a
-        /// trailer is attached (verified on the ETS2 1.62 save samples). The attached trailer is
-        /// the one stored in the player_vehicles slot named by player.assigned_vehicles, i.e. the
-        /// slot of the vehicle that is being driven. The legacy fields and the trailer lent by the
-        /// running job are kept as fallbacks so pre-1.62 savefiles keep working.
+        /// 当前使用的挂车：取驾驶车辆车位中的挂车；assigned_trailer 仅作旧存档回退。
         /// </summary>
         internal string GetCurrentTrailerRef()
         {
@@ -527,7 +505,6 @@ namespace TS_SE_Tool
 
             return "null";
         }
-        //
         private void UpdateTrailerPanelDetails()
         {
             for (byte i = 0; i < 4; i++)
@@ -547,7 +524,6 @@ namespace TS_SE_Tool
             if (SelectedUserCompanyTrailer == null)
                 return;
 
-            //Progres bar
             Panel progressBarPanel = groupBoxUserTrailerTrailerDetails.Controls.Find("progressbarTrailerPart" + _number, true).FirstOrDefault() as Panel;
 
             //Part name
@@ -617,11 +593,9 @@ namespace TS_SE_Tool
                     return;
                 }
 
-                // 1.49 
 
                 _permanentWear = (float)SelectedUserCompanyTrailer.TrailerMainData.integrity_odometer / 5000000;
 
-                //
 
                 // Part name
 
@@ -655,16 +629,14 @@ namespace TS_SE_Tool
                         cargoEmpty = partType == "cargo" && pnlText == "none";
                     }
                 }
-                //===
 
-                //=== Repair button
+                // Repair button
 
                 if (_wear == 0 && _unfixableWear == 0 && _permanentWear == 0)
                     repairButton.Enabled = false;
                 else
                     repairButton.Enabled = true;
 
-                //===
 
                 // No cargo loaded: leave the row empty instead of showing zero wear as a full green bar.
                 if (cargoEmpty)
@@ -676,7 +648,7 @@ namespace TS_SE_Tool
 
                 float totalWear = _wear + _unfixableWear + _permanentWear;
 
-                //=== Progress bar
+                // Progress bar
 
                 SolidBrush ppen = new SolidBrush(Graphics_TSSET.GetProgressbarColor(totalWear));
 
@@ -705,7 +677,6 @@ namespace TS_SE_Tool
 
                     if (MainSaveFileInfoData.Version > (byte)saveVTV.v148)
                     {
-                        //1.49
 
                         int pnlWidthUnfixable = (int)(progressBarPanel.Width * _unfixableWear);
 
@@ -730,7 +701,6 @@ namespace TS_SE_Tool
                             g.FillRectangle(brush, progressBarPanel.Width - (pnlWidthPermanent), 0, pnlWidthPermanent, progressBarPanel.Height);
                         }
 
-                        //1.49
                     }
 
                     int fontSize = 14;
@@ -746,7 +716,6 @@ namespace TS_SE_Tool
                     g.FillRectangle(pbPen, (progressBarPanel.ClientRectangle.Width - textSize.Width) / 2,
                                            (progressBarPanel.ClientRectangle.Height - textSize.Height) / 2, textSize.Width, textSize.Height);
 
-                    //
 
                     StringFormat sf = new StringFormat();
                     sf.LineAlignment = StringAlignment.Center;
@@ -755,19 +724,18 @@ namespace TS_SE_Tool
                     GraphicsPath p = new GraphicsPath();
 
                     p.AddString(
-                        textPercent,                    // text to draw
-                        percentFont.FontFamily,         // or any other font family
-                        (int)percentFont.Style,         // font style (bold, italic, etc.)
-                        fontSize,                       // em size
-                        new Rectangle(0, 0, progressBarPanel.Width, progressBarPanel.Height),     // location where to draw text
-                        sf);                            // set options here (e.g. center alignment)
+                        textPercent,
+                        percentFont.FontFamily,
+                        (int)percentFont.Style,
+                        fontSize,
+                        new Rectangle(0, 0, progressBarPanel.Width, progressBarPanel.Height),
+                        sf);
 
                     g.FillPath(Brushes.Black, p);
                     g.DrawPath(Pens.Black, p);
                 }
 
                 progressBarPanel.BackgroundImage = progress;
-                //===
             }
         }
 
@@ -799,8 +767,6 @@ namespace TS_SE_Tool
                 if (pnlText == "")
                     pnlText = GetTrailerCargoDisplayName(_trailerMainData);
 
-                // A Special Transport job (player_job.special points at an oversize_offer) carries
-                // oversize cargo; tag the name so the trailer tab shows the job type right away.
                 if (!string.IsNullOrEmpty(pnlText) && pnlText != "none" && IsSpecialTransportJob())
                     pnlText += IsSimplifiedChineseUI() ? "（⚠特种运输）" : "（⚠Special Transport）";
             }
@@ -865,8 +831,6 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// 当前进行的任务是否为特种运输（Special Transport）。
-        /// 这类存档会把 player_job.special 指向一个 oversize_offer，普通任务则为 "null"。
         /// </summary>
         private bool IsSpecialTransportJob()
         {
@@ -960,7 +924,6 @@ namespace TS_SE_Tool
 
             SCS.SCSLicensePlate thisLP = new SCS.SCSLicensePlate(LicensePlate, SCS.SCSLicensePlate.LPtype.Truck);
 
-            //Find label control
             Label lpText = groupBoxUserTrailerTrailerDetails.Controls.Find("labelLicensePlateTrailer", true).FirstOrDefault() as Label;
 
             if (lpText != null)
@@ -1148,7 +1111,6 @@ namespace TS_SE_Tool
             CheckTrailerRepair();
         }
 
-        //
         //"Player's current trailer" - jumps the dropdown to the trailer that is being used
         private void buttonUserTrailerSelectCurrent_Click(object sender, EventArgs e)
         {
@@ -1201,7 +1163,6 @@ namespace TS_SE_Tool
             if (!IsRealRef(trailerRef))
                 return;
 
-            // A trailer lent by the running quick job cannot be the player's current trailer.
             if (!IsOwnedTrailer(trailerRef))
             {
                 UpdateStatusBarMessage.ShowMessageBox(this,
@@ -1229,8 +1190,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Stores the given trailer as the one the player uses. Writes the legacy
-        /// player.assigned_trailer and the player_vehicles slot of the driven vehicle.
+        /// 把指定挂车设为当前使用：写 assigned_trailer 和驾驶车辆的车位。
         /// </summary>
         internal bool SetCurrentTrailer(string _trailerRef, out string _error)
         {
@@ -1282,7 +1242,6 @@ namespace TS_SE_Tool
 
             byte buttonIndex = SaveNumber.Parse(reMatch.Value).ClampToByte();
 
-            //
             string trailerNameless = "", slaveTrailerNameless = "";
             Save.Items.Trailer selectedTrailerData;
 

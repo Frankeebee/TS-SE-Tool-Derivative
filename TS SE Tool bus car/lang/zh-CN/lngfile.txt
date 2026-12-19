@@ -99,6 +99,7 @@ Kilometers;公里
 labelCargoMarketCity;城市
 labelCargoMarketCompany;公司
 labelCargoMarketSource;起点
+labelCMTrailerType;挂车类型
 labelCheckUpdatesOnStartup;启动时自动检查更新
 labelCity;城市
 labelCurrency;币种
@@ -871,3 +872,96 @@ bcJobCargoJobNotInSave;货物 / 任务组合不在当前存档中: {0} + {1}
 bcJobNoFreeSlot;没有可用的空槽位（游戏固定保留 1000 个报价块）
 bcJobReusedExpired;复用已过期槽位 {0}
 stringBusAtsUnsupported;暂不支持
+stringSwitchingGameCaption;切换游戏
+stringSwitchGameUnsavedText;存档尚未保存。{0}确定要放弃修改并切换游戏类型吗？
+stringRestoreSaveBackupCaption;从备份还原存档
+stringRestoreSaveBackupText;从备份还原会覆盖现有存档文件。{0}请选择：是 - 覆盖 | 否 - 交换文件 | 取消 - 放弃还原。
+stringRestoreProfileBackupCaption;从备份还原配置文件
+stringRestoreProfileBackupText;从备份还原会覆盖现有文件。{0}请选择：是 - 覆盖 | 否 - 交换文件 | 取消 - 放弃还原。
+stringCloseApplicationCaption;关闭程序
+stringCloseApplicationText;确定要关闭程序吗？
+stringCloseApplicationUnsavedCaption;不保存更改并关闭程序
+stringCloseApplicationUnsavedText;有未保存的更改。{0}确定要关闭程序吗？
+dialogCaptionDependenciesConflict;依赖关系冲突
+dialogTextDependenciesConflict;存档与数据库中的依赖关系不同，原因可能是安装\删除了模组\dlc。{0}这可能导致路径和货物数据错误。{0}{0}是否继续并更新依赖关系？{0}{0}{1}{0}{2}
+stringDependenciesOnlyInDatabase;仅在数据库中存在的依赖关系（{0}）将被删除：
+stringDependenciesOnlyInSaveFile;仅在存档中存在的依赖关系（{0}）将被添加：
+errorDialogAbort;中止
+errorDialogRetry;重试
+errorDialogIgnore;忽略
+errorDialogClose;关闭
+errorDialogCaptionUI;Windows Forms 错误
+errorDialogCaptionNonUI;非界面错误
+errorDialogMessage;发生应用程序错误。请通过以下方式反馈：{0}
+errorDialogGithubIssues;GitHub issues
+errorDialogDetails; 或电子邮件{0}相关信息可在 " Errorlog " 文件中找到。
+errorDialogFeedbackHint;点击反馈按钮 打开问题反馈信息预填窗口
+errorDialogFeedback;反馈
+loadFailureDialogCaption;TS SE Tool - 加载已取消
+loadFailureDialogText;读取存档时发生错误，已取消本次存档加载。{0}{0}错误信息：{1}{2}
+loadFailureDialogModsLabel;存档记录的 Mod：
+loadFailureDialogUnknownReason;未知错误
+loadFailureDialogDatabaseReason;数据库组件（SQL Server Compact）无法使用。
+feedbackWindowTitle;崩溃/异常问题反馈预填内容单
+feedbackTitle;崩溃/异常问题反馈预填内容单
+feedbackSubtitle;填写后点击「下一步」生成可复制的反馈文本
+feedbackToolLabel;崩溃的工具
+feedbackGameLabel;游戏名称
+feedbackGameVersionLabel;游戏版本
+feedbackGameVersionHint;例如 1.62.3.2s
+feedbackGameSelect;请选择
+feedbackSaveGroup;是否愿意提供发生问题的存档，用于提交问题？
+feedbackYes;是
+feedbackNo;否
+feedbackModsGroup;您的存档是否包含模组？（包括但不限于本地模组和 Steam 创意工坊）
+feedbackModsHint;请提供您的模组的详情页和名字。多个请使用序号标注清晰
+feedbackSdkGroup;您的游戏目录是否包含 非官方的高阶SDK插件？
+feedbackSdkHint;请提供SDK插件的名称、来源地址（如Github仓库地址、下载渠道）、插件用途是什么
+feedbackStepsLabel;描述您的复现该问题的步骤
+feedbackNext;下一步
+feedbackClose;关闭
+feedbackResultTitle;可复制的完整反馈内容
+feedbackCopy;复制内容
+feedbackEdit;返回修改
+feedbackAttachmentsHint;本次崩溃已记录错误日志（errorlog.log）请在反馈时候上传附件：1. 您的错误日志 2. 发生问题的存档 （如果您愿意提供的话）
+feedbackSubmitPrefix;提交方式：
+feedbackGithubIssue;GitHub issue
+feedbackCopyMail;复制邮箱地址
+feedbackWarnGame;请选择游戏名称。
+feedbackWarnGameVersion;请填写发生问题的游戏版本。
+feedbackWarnSdk;请选择您的游戏目录是否包含非官方的高阶SDK插件。
+feedbackWarnSdkDetail;请提供SDK插件的名称、来源地址和用途。
+feedbackWarnSave;请选择是否愿意提供发生问题的存档。
+feedbackWarnMods;请选择您的存档是否包含模组。
+feedbackWarnModsDetail;请提供您的模组的详情页和名字。
+feedbackWarnSteps;请描述您的复现该问题的步骤。
+feedbackWarnTitle;请完善信息
+feedbackReportTitle;### 崩溃/异常问题反馈
+feedbackReportTool;- 崩溃的工具：
+feedbackUnknown;（未知）
+feedbackReportGame;- 游戏名称：
+feedbackNotSelected;（未选择）
+feedbackReportGameVersion;- 游戏版本：
+feedbackNotProvided;（未填写）
+feedbackReportSdk;- 游戏目录含非官方高阶SDK插件：
+feedbackReportSdkDetail;- SDK插件名称、来源地址与用途：
+feedbackReportSave;- 是否愿意提供存档：
+feedbackReportMods;- 存档是否包含模组：
+feedbackReportModsDetail;- 模组详情页和名称：
+feedbackReportSteps;- 复现步骤：
+feedbackReportErrorLog;错误日志完整路径：
+feedbackNotSpecified;未选择
+feedbackCopied;已复制
+feedbackSubmitSuffix;（{0}）\r\n或 电子邮件 {1}
+feedbackResultNote;复制后可直接粘贴到 GitHub issue，或作为电子邮件正文发送至 {0}。
+feedbackHintWithSave;别忘了请您在提交 issue 或通过电子邮件（{0}）反馈问题时，带上附件：本次崩溃日志，以及您的存档文件 game.sii 和 info.sii。
+feedbackHintNoSave;别忘了请您在提交 issue 或通过电子邮件（{0}）反馈问题时，带上附件（本次崩溃日志）。
+stringCustomPathAdded;路径 {0} 已添加到 {1} 列表
+stringCustomPathCaption;自定义路径
+stringCustomPathAlreadyAdded;路径 {0} 已在 {1} 列表中
+stringCustomPathExistCaption;路径已存在于列表中
+stringCustomPathChooseFolder;选择文件夹...
+stringCustomPathUnsavedText;存在未保存的更改。\r\n确定要在不保存的情况下关闭对话框吗？
+stringCustomPathUnsavedCaption;关闭对话框
+stringCustomPathColumnPath;路径
+stringCustomPathColumnDelete;删除

@@ -1,4 +1,4 @@
-﻿/*
+/*
    Copyright 2016-2022 LIPtoH <liptoh.codebase@gmail.com>
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -19,6 +19,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.IO;
+using System.Runtime.InteropServices;
+using System.Security.Principal;
 
 namespace TS_SE_Tool.Utilities
 {
@@ -31,20 +33,17 @@ namespace TS_SE_Tool.Utilities
 
         internal static void DirectoryCopy(string _sourceDirName, string _destDirName, bool _copySubDirs, string[] _fileList)
         {
-            // Get the subdirectories for the specified directory.
             DirectoryInfo dirInfo = new DirectoryInfo(_sourceDirName);
 
             if (!dirInfo.Exists)
             {
                 throw new DirectoryNotFoundException("Source directory does not exist or could not be found: " + _sourceDirName);
             }
-            // If the destination directory doesn't exist, create it.
             if (!Directory.Exists(_destDirName))
             {
                 Directory.CreateDirectory(_destDirName);
             }
 
-            // Get the files in the directory and copy them to the new location.
             FileInfo[] files = dirInfo.GetFiles();
             string tempPath = "";
 
@@ -59,7 +58,6 @@ namespace TS_SE_Tool.Utilities
                 file.CopyTo(tempPath, false);
             }
 
-            // If copying subdirectories, copy them and their contents to new location.
             if (_copySubDirs)
             {
                 DirectoryInfo[] dirInfoArray = dirInfo.GetDirectories();
@@ -101,9 +99,7 @@ namespace TS_SE_Tool.Utilities
             { }
         }
 
-        // [add] Non-error diagnostics (unknown save blocks/fields that are preserved as-is, merge
-        //       notes, etc.) go to info.log so errorlog.log stays reserved for real exceptions.
-        //       Same header as ErrorLogWriter so entries remain traceable to profile/save.
+        // 非错误诊断写入 info.log，errorlog.log 只保留异常。
         internal static void InfoLogWriter(string _message)
         {
             try
@@ -123,6 +119,152 @@ namespace TS_SE_Tool.Utilities
         internal static void WritePreviewTOBJ(string _path, string _name, string _pathToTGA)
         {
             WritePreviewTOBJ(_path + "\\" + _name + ".tobj", _pathToTGA);
+        }
+
+        private const uint TOKEN_QUERY = 0x0008;
+        private const int TokenIntegrityLevel = 25;
+
+        [DllImport("advapi32.dll", SetLastError = true)]
+        private static extern bool OpenProcessToken(IntPtr ProcessHandle, uint DesiredAccess, out IntPtr TokenHandle);
+
+        [DllImport("advapi32.dll", SetLastError = true)]
+        private static extern bool GetTokenInformation(IntPtr TokenHandle, int TokenInformationClass,
+            IntPtr TokenInformation, int TokenInformationLength, out int ReturnLength);
+
+        [DllImport("advapi32.dll")]
+        private static extern IntPtr GetSidSubAuthorityCount(IntPtr pSid);
+
+        [DllImport("advapi32.dll")]
+        private static extern IntPtr GetSidSubAuthority(IntPtr pSid, uint nSubAuthority);
+
+        [DllImport("kernel32.dll")]
+        private static extern bool CloseHandle(IntPtr hObject);
+
+        internal static int GetProcessIntegrityLevel()
+        {
+            IntPtr token = IntPtr.Zero;
+            IntPtr buffer = IntPtr.Zero;
+            try
+            {
+                if (!OpenProcessToken(System.Diagnostics.Process.GetCurrentProcess().Handle, TOKEN_QUERY, out token))
+                    return -1;
+
+                int size = 0;
+                GetTokenInformation(token, TokenIntegrityLevel, IntPtr.Zero, 0, out size);
+                if (size <= 0)
+                    return -1;
+
+                buffer = Marshal.AllocHGlobal(size);
+                if (!GetTokenInformation(token, TokenIntegrityLevel, buffer, size, out size))
+                    return -1;
+
+                // TOKEN_MANDATORY_LABEL 的首个字段是 SID_AND_ATTRIBUTES.Sid
+                IntPtr sid = Marshal.ReadIntPtr(buffer);
+                if (sid == IntPtr.Zero)
+                    return -1;
+
+                IntPtr countPtr = GetSidSubAuthorityCount(sid);
+                if (countPtr == IntPtr.Zero)
+                    return -1;
+
+                byte count = Marshal.ReadByte(countPtr);
+                if (count == 0)
+                    return -1;
+
+                IntPtr ridPtr = GetSidSubAuthority(sid, (uint)(count - 1));
+                if (ridPtr == IntPtr.Zero)
+                    return -1;
+
+                return Marshal.ReadInt32(ridPtr);
+            }
+            catch
+            {
+                return -1;
+            }
+            finally
+            {
+                if (buffer != IntPtr.Zero) Marshal.FreeHGlobal(buffer);
+                if (token != IntPtr.Zero) CloseHandle(token);
+            }
+        }
+
+        internal static bool IsLowIntegrityProcess()
+        {
+            int level = GetProcessIntegrityLevel();
+            return level >= 0 && level < 0x2000;
+        }
+
+        internal static bool CanWriteToDirectory(string _dir)
+        {
+            if (string.IsNullOrEmpty(_dir) || !Directory.Exists(_dir))
+                return false;
+
+            string probe = Path.Combine(_dir, ".writeprobe_" + Guid.NewGuid().ToString("N").Substring(0, 8) + ".tmp");
+            bool writable = false;
+            try
+            {
+                using (FileStream stream = new FileStream(probe, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    stream.WriteByte(0);
+                }
+                writable = true;
+            }
+            catch
+            {
+                writable = false;
+            }
+            finally
+            {
+                try { if (File.Exists(probe)) File.Delete(probe); }
+                catch { }
+            }
+
+            return writable;
+        }
+
+        /// <summary>
+        /// 返回第一个存在但写入探测失败的目录；空路径和不存在目录跳过，无此类目录返回 null。
+        /// </summary>
+        internal static string FirstUnwritableDirectory(string[] _dirs)
+        {
+            if (_dirs == null)
+                return null;
+
+            foreach (string dir in _dirs)
+            {
+                if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir))
+                    continue;
+
+                if (!CanWriteToDirectory(dir))
+                    return dir;
+            }
+
+            return null;
+        }
+
+        internal static string[] GetWriteTargetDirectories()
+        {
+            List<string> targets = new List<string>();
+
+            targets.Add(AppDomain.CurrentDomain.BaseDirectory);
+
+            string documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            bool anyGameDir = false;
+
+            foreach (string name in new string[] { "\\Euro Truck Simulator 2", "\\American Truck Simulator" })
+            {
+                string dir = documents + name;
+                if (Directory.Exists(dir))
+                {
+                    targets.Add(dir);
+                    anyGameDir = true;
+                }
+            }
+
+            if (!anyGameDir)
+                targets.Add(documents);
+
+            return targets.ToArray();
         }
 
         internal static void WritePreviewTOBJ(string _pathToTOBJ, string _pathToTGA)

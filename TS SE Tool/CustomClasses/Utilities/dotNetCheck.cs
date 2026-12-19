@@ -33,12 +33,10 @@ namespace TS_SE_Tool
                     if (ndpKey != null && ndpKey.GetValue("Release") != null)
                     {
                         IO_Utilities.LogWriter($"Installed .NET Framework {CheckFor45PlusVersion((int)ndpKey.GetValue("Release"))} version");
-                        //Console.WriteLine($".NET Framework Version: {CheckFor45PlusVersion((int)ndpKey.GetValue("Release"))}");
                     }
                     else
                     {
                         IO_Utilities.LogWriter(".NET Framework Version 4.5 or later is not detected.");
-                        //Console.WriteLine(".NET Framework Version 4.5 or later is not detected.");
                     }
                 }
 

@@ -28,13 +28,10 @@ namespace TS_SE_Tool
 
         }
 
-        //public string DriverName { get; set; } = null;
         public int DriverReadiness { get; set; } = 0;
         public bool DriverQuitWarned { get; set; } = false;
-        //
         public string AssignedTruck { get; set; }
         public string AssignedTrailer { get; set; }
-        //
         public PlayerJob DriverJob { get; set; } = new PlayerJob();
 
     }

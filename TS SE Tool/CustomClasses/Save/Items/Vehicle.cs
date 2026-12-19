@@ -22,7 +22,6 @@ namespace TS_SE_Tool.Save.Items
 
         internal List<SCS_Float> wheels_wear { get; set; } = new List<SCS_Float>();
 
-        //v1.49
         internal SCS_Float      engine_wear_unfixable { get; set; } = 0;
 
         internal SCS_Float      transmission_wear_unfixable { get; set; } = 0;
@@ -38,7 +37,6 @@ namespace TS_SE_Tool.Save.Items
         internal SaveNumber       integrity_odometer { get; set; } = 0;
         internal SCS_Float  integrity_odometer_float_part { get; set; } = 0;
 
-        //v1.49
 
         internal List<string> accessories { get; set; } = new List<string>();
 
@@ -161,7 +159,6 @@ namespace TS_SE_Tool.Save.Items
                                 break;
                             }
 
-                        //v1.49
 
                         case "engine_wear_unfixable":
                             {
@@ -217,7 +214,6 @@ namespace TS_SE_Tool.Save.Items
                                 break;
                             }
 
-                        //v1.49
 
                         case "fuel_relative":
                             {
@@ -383,7 +379,6 @@ namespace TS_SE_Tool.Save.Items
                             
                         default:
                             {
-                                // [fallback]
                                 UnidentifiedLines.Add(currentLine);
                                 break;
                             }

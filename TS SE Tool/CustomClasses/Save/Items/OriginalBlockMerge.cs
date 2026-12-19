@@ -135,8 +135,7 @@ namespace TS_SE_Tool.Save.Items
                 string text = TagOf(item);
                 if (text == null) continue;
 
-                // A later duplicate is a raw line preserved after a failed parse.
-                // Give it priority instead of writing a fallback zero/default value.
+                // 后出现的重复标签通常是写回时追加的原始行；让其覆盖模型默认值，避免丢失原始数据。
                 if (!dictionary.ContainsKey(text))
                 {
                     dictionary.Add(text, item);

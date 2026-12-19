@@ -21,6 +21,7 @@ namespace TS_SE_Tool
         internal FormVehicleEditor(Save.Items.Vehicle _data, Dictionary<string, dynamic> _accessories)
         {
             InitializeComponent();
+            Utilities.UiFonts.Apply(this);
 
             VehicleData = _data;
             Accessories = _accessories;
@@ -51,8 +52,8 @@ namespace TS_SE_Tool
             }
             catch
             {
-                // Newer savefiles do not match the accessory layout this editor was built for.
-                // Close instead of letting the exception reach the global error handler.
+                // 配件填充或初始化失败时按不支持的数据关闭，避免异常继续上抛；
+                // 此处不区分新格式、空列表或其他异常。
                 MessageBox.Show(UnderDevelopmentNotice, FormMain.GetLocalizedText("FormVehicleEditor", "Vehicle Editor"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 DialogResult = DialogResult.Cancel;
@@ -139,7 +140,6 @@ namespace TS_SE_Tool
             catch
             {
                 // Printing an accessory of a newer savefile may fail: show the notice instead
-                // of an unhandled exception.
                 textBoxAccessoryData.Text = UnderDevelopmentNotice;
             }
         }
@@ -148,7 +148,6 @@ namespace TS_SE_Tool
         {
             var senderGrid = (DataGridView)sender;
 
-            //Delete button
             if (senderGrid.Columns[e.ColumnIndex] is DataGridViewButtonColumn && e.ColumnIndex == 3 && e.RowIndex >= 0)
             {
                 dynamic item = senderGrid.Rows[e.RowIndex].Cells[2].Value;
@@ -204,7 +203,7 @@ namespace TS_SE_Tool
                 }
                 catch
                 {
-                    // Parsing an edited accessory of a newer savefile is not supported yet.
+                    // 手工编辑格式错误，或来自尚未支持的新存档格式，均无法解析。
                     // Known issues: The color scheme of the HS modification package, and the parsing of some DLC cargo models has failed.(No restoration plan)
                     MessageBox.Show(UnderDevelopmentNotice, FormMain.GetLocalizedText("FormVehicleEditor", "Vehicle Editor"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
@@ -226,14 +225,12 @@ namespace TS_SE_Tool
         //Main buttons        
         private void buttonApply_Click(object sender, EventArgs e)
         {
-            //Close
             DialogResult = DialogResult.OK;
             this.Close();
         }
 
         private void buttonCancel_Click(object sender, EventArgs e)
         {
-            //Close
             DialogResult = DialogResult.Cancel;
             this.Close();
         }
@@ -244,7 +241,6 @@ namespace TS_SE_Tool
 
             string format = exportFormatString + Environment.NewLine;
 
-            // Set data to clipboard
             int selectedIndex = dataGridViewAccessories.CurrentCell.RowIndex;
             dynamic item = dataGridViewAccessories.Rows[selectedIndex].Cells[2].Value;
 
@@ -255,7 +251,6 @@ namespace TS_SE_Tool
 
         private void buttonPaste_Click(object sender, EventArgs e)
         {
-            // Get data from clipboard
             string result = null;
 
             if (Clipboard.ContainsText(TextDataFormat.Text))

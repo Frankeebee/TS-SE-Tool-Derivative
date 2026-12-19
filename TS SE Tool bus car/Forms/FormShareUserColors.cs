@@ -81,19 +81,16 @@ namespace TS_SE_Tool
 
             buttonApply.Enabled = false;
 
-            //
             panelProfileUserColors.VerticalScroll.Enabled = false;
             panelProfileUserColors.VerticalScroll.Visible = false;
             panelProfileUserColors.VerticalScroll.Maximum = 0;
             panelProfileUserColors.HorizontalScroll.Enabled = true;
             panelProfileUserColors.AutoScroll = true;
-            //
             panelImportedColors.VerticalScroll.Enabled = false;
             panelImportedColors.VerticalScroll.Visible = false;
             panelImportedColors.VerticalScroll.Maximum = 0;
             panelImportedColors.HorizontalScroll.Enabled = true;
             panelImportedColors.AutoScroll = true;
-            //
 
             ChangeFormSize(false);
         }
@@ -119,7 +116,6 @@ namespace TS_SE_Tool
 
                 for (int i = start; i < ucc; i++)
                 {
-                    //Parent panel
                     Panel groupPanel = new Panel();
 
                     groupPanel.Name = nameUCc + i.ToString();
@@ -142,7 +138,6 @@ namespace TS_SE_Tool
 
                     panelProfileUserColors.Controls.Add(groupPanel);
 
-                    //Checkboxes for export
                     CheckBox colorCB = new CheckBox();
                     colorCB.Name = nameUCcb + i.ToString();
 
@@ -172,7 +167,6 @@ namespace TS_SE_Tool
 
                     UserColorsCB[i] = colorCB;
 
-                    //Panels for colors
                     for (int j = 0; j < 4; j++)
                     {
                         int multX = 0;
@@ -221,7 +215,6 @@ namespace TS_SE_Tool
 
                     panelProfileUserColors.Controls.Add(colorB);
 
-                    //=== CheckBox's
                     CheckBox colorCB = new CheckBox();
                     panelProfileUserColors.Controls.Add(colorCB);
                     colorCB.Parent = panelProfileUserColors;
@@ -251,7 +244,6 @@ namespace TS_SE_Tool
                 canvas.DrawLine(linePen, offsetT, width / 2, width - offsetT, width / 2);
             }
 
-            //Parent panel
             Panel groupPanel = new Panel();
 
             groupPanel.Name = newSlotName;
@@ -291,14 +283,12 @@ namespace TS_SE_Tool
 
                 if (userColors.Count() / 4 < 40)
                 {
-                    //Move
                     nsp.Location = new Point(nsp.Location.X + (width + padding + offsetL), nsp.Location.Y);
 
                     panelProfileUserColors.AutoScrollPosition = new Point((panelProfileUserColors.HorizontalScroll.Maximum + 1 - panelProfileUserColors.Bounds.Width), 0);
                 }
                 else
                 {
-                    //Remove
                     panelProfileUserColors.Controls.Remove(nsp);
                 }
             }
@@ -356,7 +346,6 @@ namespace TS_SE_Tool
 
             MainForm.HelpTranslateFormMethod(this);
         }
-        //
         private void CreateImportColorsButtons(int _colorcount)
         {
             int colorcount = _colorcount, lineThickness = 4;
@@ -381,7 +370,6 @@ namespace TS_SE_Tool
 
             for (int i = 0; i < colorcount; i++)
             {
-                //Parent panel
                 Panel groupPanel = new Panel();
 
                 groupPanel.Name = nameICc + i.ToString();
@@ -409,7 +397,6 @@ namespace TS_SE_Tool
 
                 ImportColorsB[i] = groupPanel;
 
-                //==
                 if (SaveVersion >= 49)
                 {
                     int width2 = width / 2;
@@ -459,29 +446,10 @@ namespace TS_SE_Tool
                 }
                 else
                 {
-                    /*
-                    Button bttn = new Button();
-                    panelImportedColors.Controls.Add(bttn);
-
-                    bttn.Name = "buttonIC" + i.ToString();
-                    bttn.Location = new Point(offsetL + (padding + width) * i, offsetT + padding + chkbox.Height);
-                    bttn.Size = new Size(width, width);
-                    bttn.FlatStyle = FlatStyle.Flat;
-                    bttn.Enabled = false;
-                    bttn.BackColor = ImportedColors[i];
-
-                    if (bttn.BackColor.A != 0)
-                        bttn.Text = null;
-                    else
-                        bttn.Text = "X";
-
-                    ImportColorsB[i] = bttn;
-                    */
                 }
             }
         }
 
-        //==
         private void panelImport_MouseDown(object sender, MouseEventArgs e)
         {
             (sender as Panel).DoDragDrop((sender as Panel).BackColor, DragDropEffects.Copy | DragDropEffects.Move);
@@ -510,7 +478,6 @@ namespace TS_SE_Tool
             buttonApply.Enabled = true;
         }
 
-        //==
         private void groupPanelImport_MouseDown(object sender, MouseEventArgs e)
         {
             Panel source = sender as Panel;
@@ -579,7 +546,6 @@ namespace TS_SE_Tool
             source.Cursor = Cursors.Default;
         }
 
-        //==
         private void newSlotPanelImport_DragEnter(object sender, DragEventArgs e)
         {
             if (e.Data.GetDataPresent(typeof(List<Color>)) || e.Data.GetDataPresent(typeof(Color)) )
@@ -590,14 +556,12 @@ namespace TS_SE_Tool
 
         private void newSlotPanelImport_DragDrop(object sender, DragEventArgs e)
         {
-            //Setup
             int prev = userColors.Count();
 
             userColors.AddRange(new SCS_Color[4] { new SCS_Color(0), new SCS_Color(0), new SCS_Color(0), new SCS_Color(0) });
 
             Array.Resize(ref UserColorsCB, UserColorsCB.Count() + 1);
 
-            //Create regular panel
             CreateUserColorsButtons(prev / 4);
 
             Panel nsp = (Panel)panelProfileUserColors.Controls.Find(nameUCc + prev / 4, false)[0];
@@ -605,40 +569,31 @@ namespace TS_SE_Tool
             if (e.Data.GetDataPresent(typeof(Color)))
             {
                 e.Data.SetData(new List<Color>() { (Color)e.Data.GetData(typeof(Color)), Color.FromArgb(0), Color.FromArgb(0), Color.FromArgb(0) });
-                //Add single color
                 groupPanelImport_DragDrop(nsp, e);
             }
             else
             {
-                //Add colors
                 groupPanelImport_DragDrop(nsp, e);
             }
 
-            //Move new slot
             MoveNewSlotUserColors();
 
             buttonApply.Enabled = true;
         }
 
-        //==
         private void panelDragSource_QueryContinueDrag(object sender, QueryContinueDragEventArgs e)
         {
-            // Cancel the drag if the mouse moves off the form.
             Panel lb = sender as Panel;
 
             if (lb != null)
             {
                 Form f = lb.FindForm();
-                // The screenOffset is used to account for any desktop bands 
-                // that may be at the top or left side of the screen when 
-                // determining when to cancel the drag drop operation.
+                // screenOffset 用于补偿桌面顶部/左侧区域，判断拖放取消。
                 Point screenOffset;
                 screenOffset = SystemInformation.WorkingArea.Location;
 
                 // Cancel the drag if the mouse moves off the form. The screenOffset
-                // takes into account any desktop bands that may be at the top or left
-                // side of the screen.
-                if (((Control.MousePosition.X - screenOffset.X) < f.DesktopBounds.Left) ||
+                                                if (((Control.MousePosition.X - screenOffset.X) < f.DesktopBounds.Left) ||
                     ((Control.MousePosition.X - screenOffset.X) > f.DesktopBounds.Right) ||
                     ((Control.MousePosition.Y - screenOffset.Y) < f.DesktopBounds.Top) ||
                     ((Control.MousePosition.Y - screenOffset.Y) > f.DesktopBounds.Bottom))
@@ -648,7 +603,6 @@ namespace TS_SE_Tool
             }
         }
 
-        //==
         private void checkBoxExport_CheckedChanged(object sender, EventArgs e)
         {
             foreach (CheckBox chbox in UserColorsCB)
@@ -663,7 +617,6 @@ namespace TS_SE_Tool
             buttonExport.Enabled = false;
         }
 
-        //==
         private Image CreateCrossIMG(int _width, int _lineThickness, int _padding)
         {
             return CreateCrossIMG(_width, _width, _lineThickness, _padding);
@@ -739,45 +692,37 @@ namespace TS_SE_Tool
                 }
             }
 
-            ImportedColors.Clear(); //Clear imorted color list
+            ImportedColors.Clear();
             
-            //Start import
             try
             {
-                //check for gz file format
                 string probGZfile = Clipboard.GetText();
 
                 if (probGZfile.Substring(0, 4).ToUpper() != "1F8B")
                     return;
 
-                //unzip
-                string inputData = Utilities.ZipDataUtilities.unzipText(probGZfile); //Get data and unzip
+                string inputData = Utilities.ZipDataUtilities.unzipText(probGZfile);
 
                 if (inputData == null)
                     return;
 
-                string[] Lines = inputData.Split(new string[] { "\r\n" }, StringSplitOptions.RemoveEmptyEntries); //Split
+                string[] Lines = inputData.Split(new string[] { "\r\n" }, StringSplitOptions.RemoveEmptyEntries);
 
-                if (Lines[0] == "UserColors") //Check if it is color data
+                if (Lines[0] == "UserColors")
                 {
-                    //Populate color list
                     for (int i = 1; i < Lines.Length; i++)
                     {
                         ImportedColors.Add(Color.FromArgb(Int32.Parse( Lines[i])));
                     }
 
-                    //Create color represantation buttons with chkboxes
                     int impColors = Lines.Length - 1;
                     CreateImportColorsButtons(impColors);
 
-                    //Uncheck all in existing color list
                     foreach (CheckBox colorCB in UserColorsCB)
                         colorCB.Checked = false;
 
-                    //Show imported colors section
                     ChangeFormSize(true);
 
-                    //Enable checkboxes to enable import
                     foreach (CheckBox colorCB in UserColorsCB)
                     {
                         colorCB.Enabled = true;

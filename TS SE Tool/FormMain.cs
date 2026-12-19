@@ -1,4 +1,4 @@
-﻿/*
+/*
    Copyright 2016-2022 LIPtoH <liptoh.codebase@gmail.com>
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -37,6 +37,19 @@ namespace TS_SE_Tool
 {
     public partial class FormMain : Form
     {
+        private const int WS_EX_COMPOSITED = 0x02000000;
+
+        // 原生 ListBox 不走 Control.DoubleBuffered；用 WS_EX_COMPOSITED 消除滚动闪烁。
+        protected override CreateParams CreateParams
+        {
+            get
+            {
+                CreateParams cp = base.CreateParams;
+                cp.ExStyle |= WS_EX_COMPOSITED;
+                return cp;
+            }
+        }
+
         #region  Accesslevels
 
         internal int[] SupportedSavefileVersionETS2;
@@ -61,14 +74,15 @@ namespace TS_SE_Tool
         private string ProfileETS2;
         private string ProfileATS;
 
-        //Raw data in memory
         private string[] tempProfileFileInMemory;
         private string[] tempInfoFileInMemory;
         private string[] tempSavefileInMemory;
-        //
         private Dictionary<string, List<JobAdded>> AddedJobsDictionary;
         private List<JobAdded> AddedJobsList;
         private JobAdded FreightMarketJob;
+
+        // 用户是否改过货物市场种子；仅置位后才由 PrepareCargoMarketWrite 写回存档。
+        private bool CargoMarketEdited;
 
         public List<LevelNames> PlayerLevelNames;
 
@@ -99,7 +113,12 @@ namespace TS_SE_Tool
         public List<string> extraDrivers;
 
         private List<VisitedCity> VisitedCities;
+        private List<DealerCity> DealerCitiesList;
+        private Dictionary<string, Image> DealerBrandImg;
         private List<Viewpoint> ViewpointsList;
+        private List<PhotoPoint> PhotoPointsList;
+        private AlbumLandmarks PhotoAlbum;
+        private bool PhotoPointsWritePending;
 
         private List<CompanyTruck> CompanyTruckList;
         private List<CompanyTruck> CompanyTruckListDB;
@@ -108,6 +127,14 @@ namespace TS_SE_Tool
         private List<ExtCargo> ExtCargoList;
         private SqlCeConnection DBconnection;
 
+        // SQLCE 不可用时数据库功能整体降级：DBconnection 保持 null，所有数据库步骤直接跳过。
+        private bool DatabaseAvailable;
+
+        private bool HasDatabase
+        {
+            get { return DatabaseAvailable && DBconnection != null; }
+        }
+
         private DateTime LastModifiedTimestamp;
 
         internal Save.Items.SiiNunit SiiNunitData;
@@ -115,7 +142,6 @@ namespace TS_SE_Tool
         internal SaveFileProfileData MainSaveFileProfileData;
         internal SaveFileInfoData MainSaveFileInfoData;
 
-        //
         internal ProgSettings ProgSettingsV;
 
         private Random RandomValue;
@@ -137,7 +163,6 @@ namespace TS_SE_Tool
         private Dictionary<string, UserCompanyTrailerData> UserTrailerDictionary;
         private Dictionary<string, Save.Items.Trailer_Def> UserTrailerDefDictionary;
 
-        //private List<string> namelessList;
         private string namelessLast;
 
         private Dictionary<string, List<string>> GPSbehind, GPSahead, GPSAvoid, GPSbehindOnline, GPSaheadOnline;
@@ -145,11 +170,9 @@ namespace TS_SE_Tool
         internal Dictionary<string, double> DistanceMultipliers;
         internal Dictionary<string, double> WeightMultipliers;
 
-        //internal static Bitmap ProgressBarGradient;
-
         private Image RepairImg, RefuelImg, CustomizeImg;
 
-        internal Image[] MainIcons, ADRImgS, ADRImgSGrey, SkillImgSBG, SkillImgS, GaragesImg, GaragesHQImg, CitiesImg, UrgencyImg, CargoTypeImg, CargoType2Img, 
+        internal Image[] MainIcons, ADRImgS, ADRImgSGrey, SkillImgSBG, SkillImgS, GaragesImg, GaragesHQImg, UrgencyImg, CargoTypeImg, CargoType2Img, 
             TruckPartsImg, TrailerPartsImg, VehicleIntegrityPBImg, GameIconeImg, AccessoriesImg;
 
         internal Dictionary<string, Image> ProgUIImgsDict;
@@ -186,6 +209,7 @@ namespace TS_SE_Tool
         {
             IO_Utilities.LogWriter("Initializing form...");
             InitializeComponent();
+            EnableDoubleBuffered(tabControlMain);
             IO_Utilities.LogWriter("Form initialized.");
 
             SteamSelectedTimer.Tick += SteamSelectedTimer_Tick;
@@ -206,10 +230,10 @@ namespace TS_SE_Tool
             IO_Utilities.LogWriter("Loading resources...");
             LoadExtCountries();
             LoadExtImages();
+            DealerBrandImg = DealerCatalog.LoadBrandLogos();
             IO_Utilities.LogWriter("Resources loaded.");
             AddImagesToControls();
 
-            //Create page controls
             IO_Utilities.LogWriter("Creating form elements...");
             CreateProfilePanelControls();
             tabPageProfile.SizeChanged += ProfilePage_SizeChanged;
@@ -217,25 +241,26 @@ namespace TS_SE_Tool
             Graphics_TSSET.CreateProgressBarBitmap();
             CreateTruckPanelControls();
             CreateTrailerPanelControls();
+            CreateCargoMarketPanelControls();
             IO_Utilities.LogWriter("Done.");
 
-            //Clear elements
             IO_Utilities.LogWriter("Prepare form...");
             ClearFormControls(true);
 
             ToggleControlsAccess(false);
             IO_Utilities.LogWriter("Done.");
 
-            //Language
             IO_Utilities.LogWriter("Loading translation...");
             GetTranslationFiles();
             ChangeLanguage();
             IO_Utilities.LogWriter("Done.");
 
-            //Non program task
             IO_Utilities.LogWriter("Caching game data...");
             CacheGameData();
             IO_Utilities.LogWriter("Caching finished.");
+
+            // 启动时刷新一次本地化列表，避免沿用旧语言文本。
+            RefreshCompanyListsLocalization();
         }
 
         private void FormMain_Shown(object sender, EventArgs e)
@@ -271,10 +296,15 @@ namespace TS_SE_Tool
             if (this.ForseExit)            
                 return;
 
-            if (AddedJobsDictionary != null && AddedJobsDictionary.Count > 0)
-                exitDR = FlexibleMessageBox.Show(this, "You have unsaved changes."+ Environment.NewLine + "Do you really want to close down application?", "Close Application without saving changes", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button2);
+            string closeUnsavedText = HelpTranslateString("CloseApplicationUnsavedText") ?? "You have unsaved changes.{0}Do you really want to close down application?";
+            string closeUnsavedCaption = HelpTranslateString("CloseApplicationUnsavedCaption") ?? "Close Application without saving changes";
+            string closeText = HelpTranslateString("CloseApplicationText") ?? "Do you really want to close down application?";
+            string closeCaption = HelpTranslateString("CloseApplicationCaption") ?? "Close Application";
+
+            if ((AddedJobsDictionary != null && AddedJobsDictionary.Count > 0) || CargoMarketEdited)
+                exitDR = FlexibleMessageBox.Show(this, String.Format(closeUnsavedText, Environment.NewLine), closeUnsavedCaption, MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button2);
             else
-                exitDR = FlexibleMessageBox.Show(this, "Do you really want to close down application?", "Close Application", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+                exitDR = FlexibleMessageBox.Show(this, closeText, closeCaption, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
 
             if (exitDR == DialogResult.Yes)
             {
@@ -289,7 +319,6 @@ namespace TS_SE_Tool
 
         private void makeToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            //Set default culture
             string sysCI = CultureInfo.InstalledUICulture.Name;
 
             string folderPath = Directory.GetCurrentDirectory() + @"\lang\" + sysCI;
@@ -299,27 +328,21 @@ namespace TS_SE_Tool
 
             Process.Start(folderPath);
 
-            //Copy default files
 
         }
     }
 
     public class Globals
     {
-        //-----
         public static string[] ProfilesPaths = new string[0];
         public static List<string> ProfilesHex = new List<string>();
-        //
         public static string SelectedProfile = "";
         public static string SelectedProfilePath = "";
         public static string SelectedProfileName = "";
-        //----
         public static string[] SavesHex = new string[0];
-        //
         public static string SelectedSave = "";
         public static string SelectedSavePath = "";
         public static string SelectedSaveName = "";
-        //----
         public static int[] PlayerLevelUps = new int[0];
         public static string CurrencyName = "";
     }

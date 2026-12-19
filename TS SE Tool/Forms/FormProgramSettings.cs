@@ -49,7 +49,6 @@ namespace TS_SE_Tool
         private void LoadSettings()
         {
             // 两项任一开启即显示启动画面；启动画面只做本地完整性检查。
-            //Loading settings Setting checkboxes
             checkBoxShowSplashOnStartup.Checked = Properties.Settings.Default.ShowSplashOnStartup;
             checkBoxCheckUpdatesOnStartup.Checked = Properties.Settings.Default.CheckUpdatesOnStartup;
         }

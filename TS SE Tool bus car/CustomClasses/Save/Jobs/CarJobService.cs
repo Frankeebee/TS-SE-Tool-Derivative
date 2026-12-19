@@ -8,12 +8,7 @@ using TS_SE_Tool.Save.Items;
 namespace TS_SE_Tool.Save.Jobs
 {
     /// <summary>
-    /// One row of the ATS car dispatch market (游戏内「调度市场」).
-    ///
-    /// The game stores those offers in raw <c>car_offer_data</c> blocks owned by
-    /// <c>car_job_generator.car_offers[]</c>. Unlike the truck market they are not
-    /// grouped by company, so a row carries its source / target company block
-    /// names directly.
+    /// ATS 调度市场的一行；来源和目标公司直接记录在 car_offer_data 块中。
     /// </summary>
     internal sealed class CarJobOfferRow
     {
@@ -44,7 +39,7 @@ namespace TS_SE_Tool.Save.Jobs
         }
     }
 
-    /// <summary>A cargo / job pair observed in this savefile (safe game def ids).</summary>
+    /// <summary>存档报价中出现过的 cargo/job 原始 id 对。</summary>
     internal sealed class CarCargoJob
     {
         internal string Cargo = "";
@@ -64,7 +59,6 @@ namespace TS_SE_Tool.Save.Jobs
         }
     }
 
-    /// <summary>Request for <see cref="CarJobService.Generate"/>.</summary>
     internal sealed class CarJobRequest
     {
         /// <summary>Full company block, e.g. <c>apa_car_whs.las_vegas</c>.</summary>
@@ -92,7 +86,6 @@ namespace TS_SE_Tool.Save.Jobs
         internal bool AllowReuseExpired = false;
     }
 
-    /// <summary>Result of <see cref="CarJobService.Generate"/>.</summary>
     internal sealed class CarJobResult
     {
         internal bool Ok;
@@ -103,12 +96,7 @@ namespace TS_SE_Tool.Save.Jobs
     }
 
     /// <summary>
-    /// Read + generate service for the ATS car dispatch market.
-    ///
-    /// The offer blocks are intentionally handled as raw text: the tool already
-    /// passes unknown blocks through verbatim, so editing attributes in place keeps
-    /// every field this version of the tool does not know about. No block is added
-    /// or removed; an existing empty slot is reused instead.
+    /// ATS 小车调度市场服务；优先复用空槽，允许时再复用过期槽，按原文修改字段。
     /// </summary>
     internal sealed class CarJobService
     {
@@ -127,9 +115,6 @@ namespace TS_SE_Tool.Save.Jobs
 
         internal SiiNunit Save { get { return _sii; } }
 
-        // ------------------------------------------------------------------
-        // raw block access
-        // ------------------------------------------------------------------
 
         private IEnumerable<KeyValuePair<string, List<string>>> Blocks()
         {
@@ -224,9 +209,6 @@ namespace TS_SE_Tool.Save.Jobs
             return row;
         }
 
-        // ------------------------------------------------------------------
-        // read
-        // ------------------------------------------------------------------
 
         internal long GameTime()
         {
@@ -277,7 +259,7 @@ namespace TS_SE_Tool.Save.Jobs
             return result;
         }
 
-        /// <summary>Every company block that has actually been used by a car offer.</summary>
+        /// <summary>从全部报价（含空槽）收集非空、非 null 的起点和终点公司块。</summary>
         internal List<string> Points()
         {
             HashSet<string> set = new HashSet<string>(StringComparer.Ordinal);
@@ -336,9 +318,6 @@ namespace TS_SE_Tool.Save.Jobs
             return result;
         }
 
-        // ------------------------------------------------------------------
-        // distance
-        // ------------------------------------------------------------------
 
         /// <summary>
         /// Distance shown for a new offer. Priority: a distance already used by this
@@ -411,9 +390,6 @@ namespace TS_SE_Tool.Save.Jobs
             return best;
         }
 
-        // ------------------------------------------------------------------
-        // generate / clear
-        // ------------------------------------------------------------------
 
         internal string Validate(CarJobRequest _request)
         {

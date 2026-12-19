@@ -29,41 +29,29 @@ namespace TS_SE_Tool.SCS
     class SCSLicensePlate
     {
         static FormMain MainForm = Application.OpenForms.OfType<FormMain>().Single();
-        //
-        //
         private static int LicensePlateIMGwidth = 512, LicensePlateIMGheight = 128;
         internal Image LicensePlateIMG = new Bitmap(LicensePlateIMGwidth, LicensePlateIMGheight);
 
         internal string LicensePlateTXT { get; set; } = "";
-        //
-        //
         internal string SourceText { get; set; }
         internal bool ValidLPtext { get; set; } = false;
         internal bool ValidLPcountry { get; set; } = false;
 
         internal string SourceLPText { get; set; }
         internal string SourceLPCountry { get; set; }
-        //
-        //Fixed variables
         private decimal scaleXmult = 3.2m, scaleYmult = 3.2m;
         private Dictionary<string, int> baseLeftOffset = new Dictionary<string, int> {{ "ETS2", 228 }, { "ATS", 256 }};
         private Dictionary<string, int> baseAllignOffset = new Dictionary<string, int> { { "ETS2", 52 }, { "ATS", 0 } };
         private Dictionary<string, int> baseTopOffset = new Dictionary<string, int> { { "ETS2", -2 }, { "ATS", 8 } };
-        //
         private decimal fontXscale = 1.0m, fontYscale = 1.0m;
         private decimal fontSupSubScale = 1.0m;
         private int cursorPos = 0, vshift = 0;
         private int leftOffset = 0, allignOffset = 0, BaseLine = 32;
-        //Drawing area
         private int rightMostPos = 0, TopMostPxl = 30, DownMostPxl = 30;
-        //Ink extent of the drawn glyphs (excluding trailing advance). DrawTextToLP uses it
-        //to keep the text inside the plate bitmap instead of letting the centring offset
-        //push the first glyph off the left edge (the ATS plate truncation bug).
+        // 绘制字形的墨迹范围（不含尾部 advance），用于把文字限制在车牌位图内。
         private int inkLeft = int.MaxValue, inkRight = 0;
         private Color FontColor = Color.FromArgb(255, Color.Black);
-        //buffer
         private Bitmap LPtextBitmap = new Bitmap(LicensePlateIMGwidth, LicensePlateIMGheight + 30);
-        //
         LPtype LicensePlateType = LPtype.Truck;
 
         internal enum LPtype : byte
@@ -82,13 +70,11 @@ namespace TS_SE_Tool.SCS
             leftOffset = baseAllignOffset[MainForm.GameType];
             allignOffset = baseLeftOffset[MainForm.GameType];
 
-            //Load Font data
             string fontDataPath = @"img\" + MainForm.GameType + @"\lpFont\" + SourceLPCountry + @".font";
 
             if (File.Exists(fontDataPath))
                 CreateFontMap(fontDataPath);
 
-            //Create license plate
             Create();
         }
 
@@ -135,9 +121,7 @@ namespace TS_SE_Tool.SCS
             inkLeft = int.MaxValue;
             inkRight = 0;
 
-            //Background
 
-            //BG path
             string[] platePriority;
 
             if (LicensePlateType == LPtype.Truck)
@@ -165,28 +149,22 @@ namespace TS_SE_Tool.SCS
 
             if (ValidLPcountry)
             {
-                //Load BG image
                 Image BGImg = Utilities.Graphics_TSSET.ddsImgLoader(IMGpath).images[0];
 
                 if (BGImg == null)
                     return;
 
-                //
                 LicensePlateIMG = new Bitmap(BGImg.Width * 4, BGImg.Height * 4);
                 LicensePlateTXT = "";
 
                 // wide enough for the longest plate text so no glyph is lost at draw time
                 LPtextBitmap = new Bitmap(BGImg.Width * 8, BGImg.Height * 4 + 30);
-                //
-                //Resize BG
                 Image LicensePlateBGImg = SimpleResizeImage(BGImg, BGImg.Width * 4, BGImg.Height * 4);
 
-                //Draw BG
                 using (var canvas = Graphics.FromImage(LicensePlateIMG))
                 {
                     canvas.DrawImage(LicensePlateBGImg, 0, 0);
                 }
-                //
 
                 thisFontMap = MainForm.GlobalFontMap[SourceLPCountry];
             }
@@ -207,7 +185,6 @@ namespace TS_SE_Tool.SCS
                     {
                         string tagtext = _lpText.Substring(i + 1, _lpText.IndexOf('>', i + 1) - i - 1).Trim(new char[] { ' ' });
 
-                        //Detect tag type
                         int tagend = tagtext.IndexOf(' ');
                         int blockend = tagtext.Length - 1;
 
@@ -220,10 +197,8 @@ namespace TS_SE_Tool.SCS
                             tag = tagtext.Substring(0, ++blockend);
                         }
 
-                        //
                         DetectTag(tag, tagtext);
 
-                        //skip to ">"
                         int skip = _lpText.IndexOf('>', i + 1) - i;
                         i = i + skip;
                         continue;
@@ -268,10 +243,8 @@ namespace TS_SE_Tool.SCS
                                 if (yPoint + lettetHeight > DownMostPxl)
                                     DownMostPxl = yPoint + lettetHeight;
 
-                                //ReСolor
                                 if (FontColor != Color.Black)
                                     tmpLetterImage = ReColor(tmpLetterImage, FontColor);
-                                //
 
                                 using (var canvas = Graphics.FromImage(LPtextBitmap))
                                 {
@@ -308,10 +281,8 @@ namespace TS_SE_Tool.SCS
                     }
                     else
                     {
-                        //MakeText
                         LicensePlateTXT += letter;
                     }
-                    //
                 }
             }
 
@@ -382,7 +353,6 @@ namespace TS_SE_Tool.SCS
 
         private void DrawWarning(string _input)
         {
-            //Draw text
             using (var canvas = Graphics.FromImage(LicensePlateIMG))
             {
                 canvas.SmoothingMode = SmoothingMode.HighQuality;
@@ -420,7 +390,7 @@ namespace TS_SE_Tool.SCS
 
                 canvas.DrawPath(outlinePen, p);
 
-                canvas.DrawString(_input, new Font(FontFamily.GenericMonospace, 40, FontStyle.Bold), new SolidBrush(Color.White), new RectangleF(0, 0, LicensePlateIMG.Width, LicensePlateIMG.Height), stringFormat); //LicensePlateIMG.Width / 2, LicensePlateIMG.Height / 2
+                canvas.DrawString(_input, new Font(FontFamily.GenericMonospace, 40, FontStyle.Bold), new SolidBrush(Color.White), new RectangleF(0, 0, LicensePlateIMG.Width, LicensePlateIMG.Height), stringFormat);
             }
         }
 
@@ -472,11 +442,9 @@ namespace TS_SE_Tool.SCS
                 case "img":
                     {
                         LicensePlateTXT += " ";
-                        //
                         if (!ValidLPcountry)
                             break;
 
-                        //img source
                         datapos = _tagtext.IndexOf("src");
                         eqpos = _tagtext.IndexOf('=', datapos) + 1;
                         spacepos = _tagtext.IndexOf(' ', eqpos);
@@ -489,7 +457,6 @@ namespace TS_SE_Tool.SCS
                         if (string.IsNullOrEmpty(imgsource))
                             break;
 
-                        //
                         int imgwidth = 0, imgheight = 0;
 
                         datapos = _tagtext.IndexOf("width");
@@ -500,7 +467,6 @@ namespace TS_SE_Tool.SCS
                         if (imgwidth < 0)
                             break;
                         
-                        //
                         datapos = _tagtext.IndexOf("height");
 
                         if (datapos != -1)
@@ -530,12 +496,10 @@ namespace TS_SE_Tool.SCS
                             return -1;
                         }
 
-                        //MAT
                         string gameFilepathMat = imgsource.Split(new string[] { "/material/ui/lp" }, StringSplitOptions.RemoveEmptyEntries).Last();
 
                         string imgpath = gameFilepathMat.Substring(0, gameFilepathMat.LastIndexOf('/') + 1);
 
-                        //Side detect
                         if (gameFilepathMat.IndexOf("$SIDE$") != 1)
                         {
                             string side = "front";
@@ -546,7 +510,6 @@ namespace TS_SE_Tool.SCS
                             gameFilepathMat = gameFilepathMat.Replace("$SIDE$", side);
                         }
 
-                        //TOBJ
                         string tobjFilepath = "";
                         string imgToLoadMat = @"img\" + MainForm.GameType + @"\lp" + gameFilepathMat;
 
@@ -557,7 +520,6 @@ namespace TS_SE_Tool.SCS
                         else
                             break;
 
-                        //DDS
                         string gameFilepathDds = "";
                         string imgToLoadTobj = @"img\" + MainForm.GameType + @"\lp" + imgpath + tobjFilepath;
 
@@ -570,7 +532,6 @@ namespace TS_SE_Tool.SCS
 
                         string ddsFilepath = gameFilepathDds.Split(new string[] { "/material/ui/lp" }, StringSplitOptions.RemoveEmptyEntries).Last();
 
-                        //Load img
                         string tmpImgPath = @"img\" + MainForm.GameType + @"\lp" + ddsFilepath;
                         var tmpTuple = Utilities.Graphics_TSSET.ddsImgLoader(new string[] { tmpImgPath });
 
@@ -581,7 +542,6 @@ namespace TS_SE_Tool.SCS
                         else
                             tmpImg = null;
 
-                        //Draw img
                         if (tmpImg != null)
                         {
                             int imgSpacing = 0;
@@ -770,9 +730,7 @@ namespace TS_SE_Tool.SCS
                         if (!ValidLPcountry)
                             break;
 
-                        //start over
                         DrawTextToLP(); //Draw LP
-                                        //make new lptext
                         LPtextBitmap = new Bitmap(LicensePlateIMG.Width * 2, LicensePlateIMG.Height + 30);
 
                         cursorPos = 0;
@@ -788,13 +746,10 @@ namespace TS_SE_Tool.SCS
                 case "ret":
                     {
                         LicensePlateTXT += " ";
-                        //
                         if (!ValidLPcountry)
                             break;
 
-                        //start over
                         DrawTextToLP(); //Draw LP
-                                        //make new lptext
                         LPtextBitmap = new Bitmap(LicensePlateIMG.Width * 2, LicensePlateIMG.Height + 30);
                         cursorPos = 0;
                         rightMostPos = cursorPos;
@@ -840,20 +795,16 @@ namespace TS_SE_Tool.SCS
             if (!File.Exists(_fontDataPath))
                 return;
 
-            //Check if already done
             if (MainForm.GlobalFontMap.ContainsKey(SourceLPCountry))
                 return;
 
-            //Game type
             string gametype = MainForm.GameType;
             string IMGpath = "";
 
-            //Img Font map
             Dictionary<UInt16, SCSFontLetter> thisFontMap = new Dictionary<UInt16, SCSFontLetter>();
 
             string fontimg = "";
 
-            //Read
             try
             {
                 string[] tempFile = File.ReadAllLines(_fontDataPath);
@@ -875,7 +826,6 @@ namespace TS_SE_Tool.SCS
                         fontimg = info.Split(new char[] { ',' }, 3)[0].Split(new char[] { '/' }).Last().Split(new char[] { '.' }, 2)[0];
                     }
 
-                    //Letters map
                     if (line.StartsWith("x"))
                     {
                         string info = line.Split(new char[] { '#' }, 2)[0];
@@ -906,10 +856,8 @@ namespace TS_SE_Tool.SCS
             }
             catch
             {
-                //FormMain.LogWriter("Font file is missing");
             }
 
-            //Load Font 
             IMGpath = @"img\" + gametype + @"\lpFont\" + fontimg + @".dds";
             Image FontImg = null;
 
@@ -919,7 +867,6 @@ namespace TS_SE_Tool.SCS
             if (FontImg == null)
                 return;
 
-            //Create font map
             foreach (KeyValuePair< UInt16, SCSFontLetter> letter in thisFontMap)
             {
                 if (letter.Value.Width == 0 || letter.Value.Height == 0)
@@ -939,7 +886,6 @@ namespace TS_SE_Tool.SCS
         
         public static Image SimpleResizeImage(Image _inputImage, int _newWidth, int _newHeight)
         {
-            //Image newImage = new Bitmap(_inputImage, _newWidth, _newHeight);
 
             Image newImage = new Bitmap(_newWidth, _newHeight);
 

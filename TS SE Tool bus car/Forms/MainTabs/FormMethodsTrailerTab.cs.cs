@@ -90,7 +90,6 @@ namespace TS_SE_Tool
                 tableLayoutPanelTrailerDetails.Controls.Add(tbllPanel, 0, i);
                 tbllPanel.Dock = DockStyle.Fill;
                 tbllPanel.Margin = new Padding(0);
-                //
                 tbllPanel.Name = "tableLayoutPanelTrailerDetails" + toolskillimgtooltip[i];
 
                 tbllPanel.ColumnCount = 3;
@@ -100,7 +99,6 @@ namespace TS_SE_Tool
                 tbllPanel.RowCount = 2;
                 tbllPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 18F));
                 tbllPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-                //
 
                 //FlowLayoutPanel
                 FlowLayoutPanel flowPanel = new FlowLayoutPanel();
@@ -111,7 +109,6 @@ namespace TS_SE_Tool
 
                 tbllPanel.Controls.Add(flowPanel, 0, 0);
                 tbllPanel.SetColumnSpan(flowPanel, 2);
-                //
                 //Part type
                 partLabel = new Label();
                 partLabel.Name = "labelTrailerPartName" + toolskillimgtooltip[i];
@@ -222,7 +219,6 @@ namespace TS_SE_Tool
 
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                //Find label control
                 Label lpText = groupBoxUserTrailerTrailerDetails.Controls.Find("labelLicensePlateTrailer", true).FirstOrDefault() as Label;
 
                 SelectedUserCompanyTrailer.TrailerMainData.license_plate = new Save.DataFormat.SCS_String(frm.licenseplatetext);
@@ -274,10 +270,8 @@ namespace TS_SE_Tool
                 "{2} + IIF(DriverName <> 'null', ' || " + stringIU + " - ' + {3},''), '" + stringIM + "')",
                 "TrailerTypeLabel", "GarageName", "TrailerName", "DriverName", "TrailerState");
             combDT.Columns.Add(dcDisplay);
-            //
 
             combDT.Rows.Add("null"); // -- NONE --
-            //
 
             foreach (KeyValuePair<string, UserCompanyTrailerData> UserTrailer in UserTrailerDictionary)
             {
@@ -376,7 +370,6 @@ namespace TS_SE_Tool
                         }
                     }
 
-                    //
                     combDT.Rows.Add(trailerNameless, tmpTrailerType, GetVehicleJobTypeLabel(tmpTrailerType), tmpTrailerName, tmpGarageName, tmpDriverName, tmpTruckState);
                 }
             }
@@ -398,7 +391,6 @@ namespace TS_SE_Tool
 
             comboBoxUserTrailerCompanyTrailers.SelectedValue = SiiNunitData.Player.assigned_trailer;
         }
-        //
         private void UpdateTrailerPanelDetails()
         {
             for (byte i = 0; i < 4; i++)
@@ -418,7 +410,6 @@ namespace TS_SE_Tool
             if (SelectedUserCompanyTrailer == null)
                 return;
 
-            //Progres bar
             Panel progressBarPanel = groupBoxUserTrailerTrailerDetails.Controls.Find("progressbarTrailerPart" + _number, true).FirstOrDefault() as Panel;
 
             //Part name
@@ -487,11 +478,9 @@ namespace TS_SE_Tool
                     return;
                 }
 
-                // 1.49 
 
                 _permanentWear = (float)SelectedUserCompanyTrailer.TrailerMainData.integrity_odometer / 5000000;
 
-                //
 
                 // Part name
 
@@ -513,20 +502,18 @@ namespace TS_SE_Tool
                         toolTipMain.SetToolTip(partLabel, pnlText);
                     }
                 }
-                //===
 
-                //=== Repair button
+                // Repair button
 
                 if (_wear == 0 && _unfixableWear == 0 && _permanentWear == 0)
                     repairButton.Enabled = false;
                 else
                     repairButton.Enabled = true;
 
-                //===
 
                 float totalWear = _wear + _unfixableWear + _permanentWear;
 
-                //=== Progress bar
+                // Progress bar
 
                 SolidBrush ppen = new SolidBrush(Graphics_TSSET.GetProgressbarColor(totalWear));
 
@@ -555,7 +542,6 @@ namespace TS_SE_Tool
 
                     if (MainSaveFileInfoData.Version > (byte)saveVTV.v148)
                     {
-                        //1.49
 
                         int pnlWidthUnfixable = (int)(progressBarPanel.Width * _unfixableWear);
 
@@ -580,7 +566,6 @@ namespace TS_SE_Tool
                             g.FillRectangle(brush, progressBarPanel.Width - (pnlWidthPermanent), 0, pnlWidthPermanent, progressBarPanel.Height);
                         }
 
-                        //1.49
                     }
 
                     int fontSize = 14;
@@ -596,7 +581,6 @@ namespace TS_SE_Tool
                     g.FillRectangle(pbPen, (progressBarPanel.ClientRectangle.Width - textSize.Width) / 2,
                                            (progressBarPanel.ClientRectangle.Height - textSize.Height) / 2, textSize.Width, textSize.Height);
 
-                    //
 
                     StringFormat sf = new StringFormat();
                     sf.LineAlignment = StringAlignment.Center;
@@ -605,19 +589,18 @@ namespace TS_SE_Tool
                     GraphicsPath p = new GraphicsPath();
 
                     p.AddString(
-                        textPercent,                    // text to draw
-                        percentFont.FontFamily,         // or any other font family
-                        (int)percentFont.Style,         // font style (bold, italic, etc.)
-                        fontSize,                       // em size
-                        new Rectangle(0, 0, progressBarPanel.Width, progressBarPanel.Height),     // location where to draw text
-                        sf);                            // set options here (e.g. center alignment)
+                        textPercent,
+                        percentFont.FontFamily,
+                        (int)percentFont.Style,
+                        fontSize,
+                        new Rectangle(0, 0, progressBarPanel.Width, progressBarPanel.Height),
+                        sf);
 
                     g.FillPath(Brushes.Black, p);
                     g.DrawPath(Pens.Black, p);
                 }
 
                 progressBarPanel.BackgroundImage = progress;
-                //===
             }
         }
 
@@ -767,7 +750,6 @@ namespace TS_SE_Tool
 
             SCS.SCSLicensePlate thisLP = new SCS.SCSLicensePlate(LicensePlate, SCS.SCSLicensePlate.LPtype.Truck);
 
-            //Find label control
             Label lpText = groupBoxUserTrailerTrailerDetails.Controls.Find("labelLicensePlateTrailer", true).FirstOrDefault() as Label;
 
             if (lpText != null)
@@ -955,7 +937,6 @@ namespace TS_SE_Tool
             CheckTrailerRepair();
         }
 
-        //
         private void buttonUserTrailerSelectCurrent_Click(object sender, EventArgs e)
         {
             comboBoxUserTrailerCompanyTrailers.SelectedValue = SiiNunitData.Player.assigned_trailer;
@@ -976,7 +957,6 @@ namespace TS_SE_Tool
 
             byte buttonIndex = SaveNumber.Parse(reMatch.Value).ClampToByte();
 
-            //
             string trailerNameless = "", slaveTrailerNameless = "";
             Save.Items.Trailer selectedTrailerData;
 

@@ -7,12 +7,7 @@ using System.Text;
 namespace TS_SE_Tool.Save.Items
 {
     /// <summary>
-    /// Helpers for editing blocks that the tool keeps as raw text (Unidentified).
-    ///
-    /// The v1.62 bus blocks (player_bus_job / player_bus_job_stage / player_bus_passenger)
-    /// are not modelled as typed classes; they are edited line by line. Editing raw lines
-    /// keeps the round-trip guarantee: only the attributes this helper touches change,
-    /// every other field keeps its exact original text.
+    /// 编辑以原文保留的块（Unidentified）；只改目标属性，其余原文不变。
     /// </summary>
     internal static class RawSiiBlock
     {
@@ -157,8 +152,8 @@ namespace TS_SE_Tool.Save.Items
             {
                 try
                 {
-                    DataFormat.SCS_Float parsed = _raw;   // implicit string -> SCS_Float
-                    _value = parsed;                       // implicit SCS_Float -> float
+                    DataFormat.SCS_Float parsed = _raw;
+                    _value = parsed;
                     return true;
                 }
                 catch
@@ -171,8 +166,7 @@ namespace TS_SE_Tool.Save.Items
         }
 
         /// <summary>
-        /// Formats a 0..1 value the way the game writes it: "&3f7fb3d7"
-        /// (big-endian hex of the IEEE754 single precision bits).
+        /// 将值转换为 IEEE754 单精度，并以大端位序输出 "&xxxxxxxx"；示例 "&3f7fb3d7"。
         /// </summary>
         internal static string FormatFloat(double _value)
         {
@@ -243,14 +237,7 @@ namespace TS_SE_Tool.Save.Items
         }
 
         /// <summary>
-        /// Checks a hand-edited <c>car_job_log_entry</c> record (one block of
-        /// economy.car_job_log) before it replaces the stored lines. Returns null when the text
-        /// is safe to write, otherwise the reason to show to the user.
-        ///
-        /// Only that record type is accepted: the header must start with
-        /// <c>car_job_log_entry</c> (prefix check, so any tag beginning with that text passes),
-        /// carry <c>: &lt;record name&gt;</c>, end with <c>{</c>, keep the expected name, and the
-        /// braces must balance for the save to load.
+        /// 校验 car_job_log_entry 前缀、记录名、首尾花括号和花括号平衡；失败时返回原因。
         /// </summary>
         internal static string ValidateEntryLines(IList<string> _lines, string _expectedName)
         {
@@ -343,11 +330,7 @@ namespace TS_SE_Tool.Save.Items
         }
 
         /// <summary>
-        /// Replaces the whole raw text of a block (header, every attribute and the closing brace).
-        ///
-        /// SiiNunit.PrintOut merges each written block with the body of the file it was read from
-        /// so unknown attributes survive. That merge would put back attributes the user deleted
-        /// from the raw text, so the edited text is registered as the original body too.
+        /// 替换块的完整原文，并登记为原始正文，避免写回时合并回已删除的属性。
         /// </summary>
         internal static bool ReplaceLines(SiiNunit _data, string _nameless, IList<string> _newLines)
         {

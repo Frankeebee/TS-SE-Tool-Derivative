@@ -1,4 +1,4 @@
-﻿/*
+/*
    TS SE Tool Bus Car 0.1.0.0
    Bus mode adaptation of TS SE Tool.
 
@@ -33,9 +33,7 @@ namespace TS_SE_Tool
 
         private CheckBox[,] busSkillButtons = new CheckBox[6, 6];
 
-        // ETS2 bus skills cap at 3 points each (the truck template this was ported
-        // from used 6). Only the first BusSkillMaxPoints columns of busSkillButtons
-        // are ever populated; the rest stay null and are skipped via null checks.
+        // ETS2 客车技能上限 3 点；只填充前 BusSkillMaxPoints 列。
         private const int BusSkillMaxPoints = 3;
 
         private Panel panelBusDriversPlaceholder;
@@ -47,21 +45,20 @@ namespace TS_SE_Tool
         private Label labelBusGarageHint;
         private Font busGarageCurrentFont;
 
-        // 客车/小车没有雇员司机功能，该页是占位提示，不是被移除的页面。
+        // 客车/小车没有雇员司机；共享控件保留兼容，但页面隐藏，招聘与解雇禁用。
         private const string BusNoDriversText = "Hired drivers are not available in 1.62 bus mode";
 
         /// <summary>
-        /// "Microsoft Sans Serif" has no CJK face, so a Bold Chinese label gets its
-        /// weight synthesised by GDI and the strokes smear at 9pt. Microsoft YaHei
-        /// ships a real bold face and keeps the glyphs crisp.
+        /// UI 文本不使用粗体：小字号中文加粗后笔画会糊在一起。用常规字重的 Segoe UI，
+        /// 中文由系统字体链回退到微软雅黑。
         /// </summary>
-        private static Font CreateBusBoldFont(float _size)
+        private static Font CreateBusUiFont(float _size)
         {
-            string[] families = { "Microsoft YaHei UI", "Microsoft YaHei" };
+            string[] families = { "Segoe UI", "Microsoft Sans Serif" };
 
             foreach (string family in families)
             {
-                Font candidate = new Font(family, _size, FontStyle.Bold);
+                Font candidate = new Font(family, _size, FontStyle.Regular);
 
                 if (string.Equals(candidate.Name, family, StringComparison.OrdinalIgnoreCase))
                     return candidate;
@@ -69,7 +66,7 @@ namespace TS_SE_Tool
                 candidate.Dispose();
             }
 
-            return new Font("Microsoft Sans Serif", _size, FontStyle.Bold);
+            return new Font("Microsoft Sans Serif", _size, FontStyle.Regular);
         }
 
         #endregion
@@ -85,13 +82,9 @@ namespace TS_SE_Tool
 
             RemoveTruckOnlyTabs();
 
-            // The freight page is the ATS car dispatch market, the cargo page is the
-            // ETS2 bus contract page. ApplyMainTabLayout decides per game mode which one is
-            // visible and how the freight page is labelled; the page contents are built by
-            // FormMethodsBusJobTab (bus markets) and FormMethodsCarTab (dispatch market).
             WireBusTruckTab();
             PatchDriversTab();
-            BuildDriversPlaceholder();
+            HideDriversTab();
             BuildBusGaragePage();
 
             if (tabControlCompanyBottomData != null)
@@ -130,7 +123,7 @@ namespace TS_SE_Tool
             Label caption = new Label();
             caption.Name = "labelBusDriversPlaceholderCaption";
             caption.Text = BusNoDriversText;
-            caption.Font = CreateBusBoldFont(13F);
+            caption.Font = CreateBusUiFont(13F);
             caption.AutoSize = true;
             caption.Anchor = AnchorStyles.None;
             caption.ForeColor = Color.FromKnownColor(KnownColor.ControlDarkDark);
@@ -142,7 +135,7 @@ namespace TS_SE_Tool
             Label hint = new Label();
             hint.Name = "labelBusDriversPlaceholderHint";
             hint.Text = GetLocalizedText("bcBusDriversHint", "Bus profiles have no driver data. Hire / fire is disabled because writing drivers would make the save unloadable.");
-            hint.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular);
+            hint.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
             hint.AutoSize = true;
             hint.Anchor = AnchorStyles.None;
             hint.Margin = new Padding(3, 10, 3, 3);
@@ -158,12 +151,21 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Refreshes the drivers-page wording. The page is a placeholder in both modes because
-        /// the 1.62 game has no employee-driver feature for buses / cars at all - so it reads as
-        /// "not available yet", not as a permanent removal. If a future version ships drivers,
-        /// this page has to be rebuilt (it stays a placeholder until then). Its wording only
-        /// follows the game mode here: the bus build says 客车, the ATS car build says 小车.
-        /// Called from ApplyGameModeTexts so a language / game switch always refreshes it.
+        /// 客车/小车版本不提供司机功能，直接隐藏整个司机页而不是显示占位提示。
+        /// </summary>
+        private void HideDriversTab()
+        {
+            if (tabPageDrivers == null || tabControlCompanyBottomData == null)
+                return;
+
+            if (tabControlCompanyBottomData.TabPages.Contains(tabPageDrivers))
+                tabControlCompanyBottomData.TabPages.Remove(tabPageDrivers);
+
+            tabPageDrivers.Visible = false;
+        }
+
+        /// <summary>
+        /// 刷新司机页文案：客车模式显示客车，小车模式显示小车；该页暂无司机功能。
         /// </summary>
         private void ApplyDriversPlaceholderTexts(bool _carMode)
         {
@@ -195,9 +197,7 @@ namespace TS_SE_Tool
 
         private void RemoveTruckOnlyTabs()
         {
-            // Trailer / convoy tabs never exist in the bus-car build (both modes).
-            // The convoy page is removed wholesale, so its legacy "Work In Progress" label
-            // (labelWorkInProgressConvoyTools) never shows even though the designer still holds it.
+            // Bus/Car 版本没有挂车和车队页；车队页整体移除。
             if (tabControlMain.TabPages.Contains(tabPageTrailer))
                 tabControlMain.TabPages.Remove(tabPageTrailer);
 
@@ -219,11 +219,7 @@ namespace TS_SE_Tool
         private const int ImageIndexBusTruck = 9;
 
         /// <summary>
-        /// Per-game-mode main tab layout:
-        ///   bus (ETS2): 档案 / 公司 / 客车 / 旅游任务 / 合约任务  (original wording + bus icons)
-        ///   car (ATS) : 档案 / 公司 / 小车 / 调度市场           (contract tab hidden)
-        /// Called from ApplyGameModeTexts, which runs at startup, on language change and on
-        /// every ETS2/ATS toggle, so the layout always matches the current game.
+        /// 按游戏模式设置主标签：客车显示客车/旅游/合约，小车显示小车/调度市场并隐藏合约。
         /// </summary>
         private void ApplyMainTabLayout(bool carMode)
         {
@@ -274,10 +270,9 @@ namespace TS_SE_Tool
             if (tableLayoutPanelUserTruckControls == null || buttonUserTruckSwitchCurrent == null)
                 return;
 
-            // Same font as the "玩家当前客车" button so both rows look identical.
             Font buttonFont = buttonUserTruckSelectCurrent != null
                 ? buttonUserTruckSelectCurrent.Font
-                : new Font("Microsoft Sans Serif", 8.25F, FontStyle.Regular);
+                : new Font("Segoe UI", 8.25F, FontStyle.Regular);
 
             buttonUserTruckSwitchCurrent.Text = GetLocalizedText("bcSetCurrentBus", "Set as Current Bus");
             buttonUserTruckSwitchCurrent.Font = buttonFont;
@@ -354,7 +349,6 @@ namespace TS_SE_Tool
                 UpdateBusActionState();
             }
 
-            // keep all four buttons on the same row height as the baseline button
             if (buttonUserTruckSelectCurrent != null && buttonUserTruckSelectCurrent.Parent is TableLayoutPanel)
             {
                 holder.Height = tableLayoutPanelUserTruckControls.Height
@@ -374,12 +368,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Keeps the two bus-row buttons in sync with the selection:
-        ///   - the switch button is only enabled for an owned bus (a quick job [快] lends the
-        ///     bus to the player, so it cannot be made the current vehicle);
-        ///   - the passenger-satisfaction icon is the game's job_market_bus art in its normal
-        ///     gray + orange colours as soon as the profile owns / drives any bus, and drops to
-        ///     a flat gray when the profile has no bus at all.
+        /// 同步客车按钮图标、提示及“设为当前”的可用状态；仅自有客车可设为当前。
         /// </summary>
         private void UpdateBusActionState()
         {
@@ -449,8 +438,7 @@ namespace TS_SE_Tool
 
         private void PatchDriversTab()
         {
-            // 1.62 bus mode has no employee-driver feature at all: the page stays visible as a
-            // placeholder but is inert - "not in the game yet", not a permanent disable.
+            // 共享司机控件仍可能触发事件；禁用编辑并显示当前模式的禁用原因。
             if (listBoxUserCompanyDrivers != null)
             {
                 listBoxUserCompanyDrivers.Click -= listBoxUserCompanyDrivers_BusModeClick;
@@ -471,10 +459,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Hiring / firing must not be reachable: a bus / car profile has no employee-driver
-        /// slots (the 1.62 game has no driver feature yet), and writing one would produce a save
-        /// the game cannot load. This is a placeholder state, not a permanent removal - a version
-        /// that adds drivers would have to rewire these buttons.
+        /// 客车/小车档案没有雇员司机；禁止招聘和解雇，避免写出无法加载的存档。
         /// </summary>
         internal void DisableBusModeDriverEditing()
         {
@@ -534,7 +519,7 @@ namespace TS_SE_Tool
             labelBusGarageSummary.Name = "labelBusGarageSummary";
             labelBusGarageSummary.Dock = DockStyle.Fill;
             labelBusGarageSummary.TextAlign = ContentAlignment.MiddleLeft;
-            labelBusGarageSummary.Font = CreateBusBoldFont(9F);
+            labelBusGarageSummary.Font = CompanyUiFont;
             labelBusGarageSummary.Text = GetLocalizedText("bcNoSaveLoaded", "No save loaded");
 
             // 客车车库表是全体 Bus/Car 列表的样式基准，其它页直接复用，不再单独设置字体/边框/表头。
@@ -554,7 +539,7 @@ namespace TS_SE_Tool
             labelBusGarageHint.Name = "labelBusGarageHint";
             labelBusGarageHint.Dock = DockStyle.Fill;
             labelBusGarageHint.TextAlign = ContentAlignment.MiddleLeft;
-            labelBusGarageHint.Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Regular);
+            labelBusGarageHint.Font = new Font("Segoe UI", 8F, FontStyle.Regular);
             labelBusGarageHint.ForeColor = Color.FromKnownColor(KnownColor.GrayText);
             labelBusGarageHint.Text = GetLocalizedText("bcGarageHintBusLine1", "Current = the bus being driven; In garage = parked in a city where you own a garage;")
                 + Environment.NewLine +
@@ -581,7 +566,6 @@ namespace TS_SE_Tool
         {
             if (listViewBusGarage != null && listViewBusGarage.Columns.Count >= 5)
             {
-                // Re-applied on every language change, so all captions must be re-set here.
                 listViewBusGarage.Columns[0].Text = _carMode ? GetLocalizedText("bcColCar", "Car") : GetLocalizedText("bcColBus", "Bus");
                 listViewBusGarage.Columns[1].Text = GetLocalizedText("bcColLicensePlate", "License plate");
                 listViewBusGarage.Columns[2].Text = GetLocalizedText("bcColStatus", "Status");
@@ -685,7 +669,7 @@ namespace TS_SE_Tool
                 if (busRef == currentRef)
                 {
                     if (busGarageCurrentFont == null)
-                        busGarageCurrentFont = CreateBusBoldFont(9F);
+                        busGarageCurrentFont = CompanyUiFont;
 
                     row.Font = busGarageCurrentFont;
                     row.ForeColor = Color.FromArgb(21, 101, 192);
@@ -866,12 +850,7 @@ namespace TS_SE_Tool
         #region bus helpers
 
         /// <summary>
-        /// True when the loaded profile should use the bus pages.
-        ///
-        /// The save itself decides: a profile that owns a bus, is running a bus job, or has
-        /// player.assigned_vehicles_mode / my_vehicles_mode set to "bus" is a bus profile.
-        /// Owning trucks does not make it a truck profile - a 1.62 profile keeps the trucks it
-        /// bought before the bus DLC - and the bus pages must not fall back to the truck UI.
+        /// 当前档案是否为客车档案：拥有客车、正在跑客车任务或模式字段为 bus。
         /// </summary>
         internal bool IsBusSave()
         {
@@ -916,8 +895,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Vehicle used by the running bus job. For a quick job this bus is not part of
-        /// player.buses - it belongs to the job and is reported as "[快]".
+        /// 当前客车任务使用的车辆；快速任务的客车不属于 player.buses，标记为 [快]。
         /// </summary>
         internal string GetCurrentBusJobVehicleRef()
         {
@@ -996,12 +974,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// The bus the player is actually driving is the one sitting in the vehicle slot that
-        /// carries a stored city (the parked / driven instance). player.assigned_vehicles alone
-        /// is not enough - that was the mistake of an early build.
-        ///
-        /// Only bus vehicles count: a profile that also parks trucks would otherwise report a
-        /// truck as the current bus.
+        /// 当前客车依次取：带停车城市的车位、assigned_vehicles 指定车位、快速任务借车。
         /// </summary>
         internal string GetCurrentBusRef()
         {
@@ -1042,13 +1015,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Switches the driven bus.
-        ///
-        /// The game keeps two slots pointing at the driven vehicle: the one with the stored
-        /// city (parked instance) and player.assigned_vehicles. A manual in-game switch
-        /// repoints both and leaves player.buses[] untouched, so that is what we reproduce:
-        /// every slot that referenced the old vehicle is repointed, and a stale slot that
-        /// referenced the new one (left behind by the first build) is cleared.
+        /// 切换当前客车：重指所有指向旧车的车位，并清除指向新车的残留车位。
         /// </summary>
         internal bool SetCurrentBus(string _busRef, out string _error)
         {
@@ -1140,7 +1107,6 @@ namespace TS_SE_Tool
             if (twinKey == null)
                 twinKey = citySlotKey;
 
-            // repoint everything that referenced the old vehicle
             foreach (KeyValuePair<string, Player_Vehicles> slot in slots)
                 if (slot.Value.vehicle == oldRef)
                     slot.Value.vehicle = _busRef;
@@ -1162,10 +1128,7 @@ namespace TS_SE_Tool
             {
                 SiiNunitData.Player.assigned_vehicles = twinKey;
 
-                // Which vehicle category is in use. The game writes "bus" here while a bus is
-                // driven (ETS2 bus save: assigned_vehicles_mode = "bus"), and IsBusSave() reads
-                // the same field. Leaving it at the old value made the game keep showing the
-                // truck as the current vehicle until the in-game 使用 → 驾驶 steps were done again.
+                // 写入车辆类别 bus；游戏按该字段显示当前车辆。
                 SiiNunitData.Player.assigned_vehicles_mode = "bus";
             }
             catch
@@ -1267,7 +1230,7 @@ namespace TS_SE_Tool
             // The language decides whether the "显示中文城市名称（实验性）" option exists at all,
             // so it is passed explicitly instead of relying on the UI culture.
             using (FormBusSatisfactionEditor editor = new FormBusSatisfactionEditor(SiiNunitData,
-                       ProgSettingsV != null ? ProgSettingsV.Language : null))
+                       ProgSettingsV != null ? ProgSettingsV.EffectiveLanguage : null))
             {
                 DialogResult result = editor.ShowDialog(this);
 
@@ -1289,12 +1252,8 @@ namespace TS_SE_Tool
         {
             bool carMode = GameType == "ATS";
 
-            // Main tab set + labeling depends on the game:
-            //   car  → 旅游任务 变 调度市场、隐藏合约任务
-            //   bus  → 恢复 旅游任务 / 合约任务 两个客车市场页面
             ApplyMainTabLayout(carMode);
 
-            // ATS gets the real 调度市场 page; ETS2 keeps the two coach market pages.
             if (carMode)
                 BuildCarDispatchMarketPage();
             else
@@ -1362,11 +1321,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// ETS2 buses have a real, stored player level (implemented in SetBusPlayerLevel).
-        /// ATS cars have no level system at all: their rating is a score evaluated dynamically
-        /// from the transport records (see FormMethodsCarTab), not a persisted level. So in ATS
-        /// mode the ETS2 bus level is kept off this screen and the label says the car has no
-        /// level mechanic - NOT "still being built", because no car level will ever exist.
+        /// ETS2 客车有等级；ATS 小车无等级，评级由运输记录动态计算。
         /// </summary>
         internal void ShowCarLevelPlaceholder()
         {

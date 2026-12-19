@@ -39,6 +39,23 @@ namespace TS_SE_Tool
 
         public string   Language        { get; set; } = "Default";
 
+        /// <summary>
+        /// "Default" 使用系统语言（有 lang 包时），否则用英文基础包；Language 保持配置值。
+        /// </summary>
+        public string EffectiveLanguage
+        {
+            get
+            {
+                if (!String.IsNullOrEmpty(Language) && Language != "Default")
+                    return Language;
+
+                string systemLanguage = CultureInfo.InstalledUICulture.Name;
+                string systemLangFile = Path.Combine(Directory.GetCurrentDirectory(), "lang", systemLanguage, "lngfile.txt");
+
+                return File.Exists(systemLangFile) ? systemLanguage : "Default";
+            }
+        }
+
         public bool     ProposeRandom   { get; set; } = false;
 
         public Int16    JobPickupTime   { get; set; } = 72;
@@ -80,10 +97,6 @@ namespace TS_SE_Tool
                         case "Language":
                             {
                                 Language = data;
-
-                                if (Language == "Default")
-                                    Thread.CurrentThread.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
-
                                 break;
                             }
 
@@ -197,7 +210,7 @@ namespace TS_SE_Tool
 
         public void WriteConfigToFile()
         {
-            string[] ExcludeList = new string[] { "CustomPaths", "ProgPrevVersion", "LastUpdateCheck" };
+            string[] ExcludeList = new string[] { "CustomPaths", "ProgPrevVersion", "LastUpdateCheck", "EffectiveLanguage" };
 
             try
             {

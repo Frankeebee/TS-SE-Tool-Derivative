@@ -31,7 +31,7 @@ namespace TS_SE_Tool
 
         private string language;
 
-        public PlainTXTResourceReader (CultureInfo culture) //(string _dsn, CultureInfo culture)
+        public PlainTXTResourceReader (CultureInfo culture)
         {
             language = culture.Name;
         }

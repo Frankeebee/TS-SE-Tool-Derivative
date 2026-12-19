@@ -1,4 +1,4 @@
-﻿/*
+/*
    Copyright 2016-2022 LIPtoH <liptoh.codebase@gmail.com>
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -166,6 +166,9 @@ namespace TS_SE_Tool
 
         public void SetDefaultValues(bool _initial)
         {
+            // 司机模组防御：回到默认状态即解除锁定，判定结果由存档加载时重新计算。
+            DriverModGuard.Reset();
+
             if (_initial)
             {
                 listBoxFreightMarketAddedJobs.DrawMode = DrawMode.OwnerDrawVariable;
@@ -180,10 +183,10 @@ namespace TS_SE_Tool
                 ProgSettingsV.ProgramVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
 
                 // ETS2、ATS 各自的版本数组，供关于窗口显示。
-                SupportedSavefileVersionETS2 = new int[] { 61, 105 }; //Supported save version
-                SupportedGameVersionETS2 = "1.43.x - 1.62.x"; //Last game version Tested on
-                SupportedSavefileVersionATS = new int[] { 61, 105 }; //Supported save version (ATS)
-                SupportedGameVersionATS = "1.43.x - 1.62.x"; //Last game version Tested on
+                SupportedSavefileVersionETS2 = new int[] { 61, 105 };
+                SupportedGameVersionETS2 = "1.43.x - 1.62.x";
+                SupportedSavefileVersionATS = new int[] { 61, 105 };
+                SupportedGameVersionATS = "1.43.x - 1.62.x";
 
                 comboBoxRootFolders.FlatStyle =
                 comboBoxProfiles.FlatStyle =
@@ -325,7 +328,6 @@ namespace TS_SE_Tool
                 CurrencyDictFormatATS.Add(curName, curLst);
                 #endregion
 
-                //Urgency
                 UrgencyArray = new int[] { 0, 1, 2 };
 
                 DistanceMultipliers = new Dictionary<string, double> { { "km", 1 }, { "mi", km_to_mile } };
@@ -338,7 +340,6 @@ namespace TS_SE_Tool
                 SkillImgS = new Image[6];
                 GaragesImg = new Image[1];
                 GaragesHQImg = new Image[1];
-                CitiesImg = new Image[3];
                 UrgencyImg = new Image[3];
                 CargoTypeImg = new Image[3];
                 CargoType2Img = new Image[3];
@@ -367,12 +368,10 @@ namespace TS_SE_Tool
 
             SiiNunitData = null;
 
-            //Game dependant
             if (GameType == "ETS2")
             {
                 Globals.PlayerLevelUps = new int[] {200, 500, 700, 900, 1000, 1100, 1300, 1600, 1700, 2100, 2300, 2600, 2700,
                     2900, 3000, 3100, 3400, 3700, 4000, 4300, 4600, 4700, 4900, 5200, 5700, 5900, 6000, 6200, 6600, 6800};
-                //Currency
                 CurrencyDictFormat = CurrencyDictFormatETS2;
                 CurrencyDictConversion = CurrencyDictConversionETS2;
                 Globals.CurrencyName = ProgSettingsV.CurrencyMesETS2;
@@ -381,7 +380,6 @@ namespace TS_SE_Tool
             {
                 Globals.PlayerLevelUps = new int[] {200, 500, 700, 900, 1100, 1300, 1500, 1700, 1900, 2100, 2300, 2500, 2700,
                     2900, 3100, 3300, 3500, 3700, 4000, 4300, 4600, 4900, 5200, 5500, 5800, 6100, 6400, 6700, 7000, 7300};
-                //Currency
                 CurrencyDictFormat = CurrencyDictFormatATS;
                 CurrencyDictConversion = CurrencyDictConversionATS;
                 Globals.CurrencyName = ProgSettingsV.CurrencyMesATS;
@@ -415,7 +413,11 @@ namespace TS_SE_Tool
             extraDrivers = new List<string>();
 
             VisitedCities = new List<VisitedCity>();
+            DealerCitiesList = new List<DealerCity>();
             ViewpointsList = new List<Viewpoint>();
+            PhotoPointsList = new List<PhotoPoint>();
+            PhotoAlbum = null;
+            PhotoPointsWritePending = false;
 
             CargoesListDB = new List<Cargo>();
             CitiesListDB = new List<string>();
@@ -467,9 +469,7 @@ namespace TS_SE_Tool
         {
             if (SiiNunitData != null)
             {
-                //Company
                 FillAccountMoneyTB();
-                //Freight
                 RefreshFreightMarketDistance();
                 listBoxFreightMarketAddedJobs.Refresh();
             }
@@ -478,13 +478,10 @@ namespace TS_SE_Tool
         private void AddImagesToControls()
         {
             //Main menu
-            //Program
             toolStripMenuItemProgram.DropDownItems["toolStripMenuItemProgramSettings"].Image = ProgUIImgsDict["ProgramSettings"];
             toolStripMenuItemProgram.DropDownItems["toolStripMenuItemSettings"].Image = ProgUIImgsDict["Settings"];
             toolStripMenuItemProgram.DropDownItems["toolStripMenuItemExit"].Image = ProgUIImgsDict["Cross"];
-            //Language
             menuStripMain.Items["toolStripMenuItemLanguage"].Image = ProgUIImgsDict["Language"];
-            //Help
             toolStripMenuItemHelp.DropDownItems["toolStripMenuItemAbout"].Image = ProgUIImgsDict["Info"];
             toolStripMenuItemHelp.DropDownItems["toolStripMenuItemTutorial"].Image = ProgUIImgsDict["Question"];
                 //Help - How to
@@ -494,7 +491,6 @@ namespace TS_SE_Tool
             //Main controls
             radioButtonMainGameSwitchETS.Image = GameIconeImg[0];
             radioButtonMainGameSwitchATS.Image = GameIconeImg[1];
-            //
             buttonProfilesAndSavesRefreshAll.BackgroundImage = ProgUIImgsDict["Reload"];
             buttonProfilesAndSavesEditProfile.BackgroundImage = ProgUIImgsDict["EditList"];
             buttonProfilesAndSavesRestoreBackup.BackgroundImage = ProgUIImgsDict["Extract"];
@@ -571,9 +567,6 @@ namespace TS_SE_Tool
         {
             this.SuspendLayout();
 
-            //=== Profile
-
-            //--- Level            
             labelPlayerLevelName.Text = "*****";
             panelPlayerLevel.BackColor = Color.Transparent;
             labelPlayerLevelNumber.Text = "";
@@ -581,18 +574,16 @@ namespace TS_SE_Tool
             labelPlayerExperience.Text = "0";
             labelPlayerExperienceNxtLvlThreshhold.Text = "0";
             
-            //--- Skills
             foreach (CheckBox temp in ADRbuttonArray)
                 temp.Checked = false;
 
             foreach (CheckBox temp in SkillButtonArray)
                 temp.Checked = false;
 
-            //--- User Colors
+            // User Colors
             tableLayoutPanelUserColors.RowStyles[1].Height = 0; //Hide add slot
             DeleteUserColorsButtons();
 
-            //=== Company
 
             pictureBoxCompanyLogo.Image = null;
 
@@ -601,17 +592,29 @@ namespace TS_SE_Tool
             comboBoxUserCompanyHQcity.DataSource = null;
 
             listBoxVisitedCities.Items.Clear();
+            listBoxDealerCities.Items.Clear();
             listBoxViewpoints.Items.Clear();
+            if (listBoxPhotoPoints != null)
+                listBoxPhotoPoints.Items.Clear();
             listBoxGarages.Items.Clear();
             listBoxUserCompanyDrivers.Items.Clear();
 
-            //--- clear labels
+            // clear labels
 
             labelUserCompanyVisitedCitiesCurrent.Text = "0";
             labelUserCompanyVisitedCitiesTotal.Text = "0";
 
+            labelUserCompanyDealersCurrent.Text = "0";
+            labelUserCompanyDealersTotal.Text = "0";
+
             labelUserCompanyViewpointsCurrent.Text = "0";
             labelUserCompanyViewpointsTotal.Text = "0";
+
+            if (labelUserCompanyPhotoPointsCurrent != null)
+            {
+                labelUserCompanyPhotoPointsCurrent.Text = "0";
+                labelUserCompanyPhotoPointsTotal.Text = "0";
+            }
 
             labelUserCompanyGaragesCurrent.Text = "0";
             labelUserCompanyGaragesTotal.Text = "0";
@@ -619,13 +622,11 @@ namespace TS_SE_Tool
             labelUserCompanyDriversCurrent.Text = "0";
             labelUserCompanyDriversTotal.Text = "0";
 
-            //=== Truck
             comboBoxUserTruckCompanyTrucks.DataSource = null;
 
-            //=== Trailer
             comboBoxUserTrailerCompanyTrailers.DataSource = null;
 
-            //=== FreightMarket
+            // FreightMarket
             comboBoxFreightMarketCountries.DataSource = null;
             comboBoxFreightMarketCompanies.DataSource = null;
 
@@ -643,11 +644,10 @@ namespace TS_SE_Tool
 
             listBoxFreightMarketAddedJobs.Items.Clear();
 
-            //=== CargoMarket
+            // CargoMarket
             comboBoxCargoMarketSourceCity.DataSource = null;
             comboBoxCargoMarketSourceCompany.DataSource = null;
 
-            //
             this.ResumeLayout();
         }
 
@@ -655,16 +655,20 @@ namespace TS_SE_Tool
         {
             AddTranslationToData();
             
-            FillFormProfileControls();          //Profile
-            FillFormCompanyControls();          //Company
-            FillUserCompanyTrucksList();        //Truck
-            FillUserCompanyTrailerList();       //Trailer
-            FillFormFreightMarketControls();    //FreightMarket
+            FillFormProfileControls();
+            FillFormCompanyControls();
+            FillUserCompanyTrucksList();
+            FillUserCompanyTrailerList();
+            FillFormFreightMarketControls();
             FillFormCargoOffersControls();      //CargoMarket
         }
 
         //Help methods for searching controls
         private char[] charsToTrimTranslation = { '1', '2', '3', '4', '5', '6', '7', '8', '9', '0' };
+
+        // Marks controls that are drawn only with their background image. Their text must
+        // survive ChangeLanguage without being restored from the language file.
+        internal const string IconOnlyControlTag = "IconOnly";
 
         internal void HelpTranslateFormMethod(Control parent, ToolTip _formTooltip)
         {
@@ -679,9 +683,13 @@ namespace TS_SE_Tool
                     if (translatedString == null)
                         translatedString = ResourceManagerMain.GetString(cntrl.Name.TrimEnd(charsToTrimTranslation), _ci);
 
+                    bool iconOnly = string.Equals(cntrl.Tag as string, IconOnlyControlTag, StringComparison.Ordinal);
+
                     if (translatedString != null && translatedString != "")
                     {
-                        if (cntrl.GetType() == typeof(Panel))
+                        if (iconOnly)
+                            cntrl.AccessibleName = translatedString; // keep screen-reader text, draw icon only
+                        else if (cntrl.GetType() == typeof(Panel))
                         {
                             Bitmap _img = new Bitmap(cntrl.Width, cntrl.Height);
 
@@ -734,15 +742,8 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// 技能显示文本映射：按"游戏 + 位置(玩家/司机) + 槽位"取文案。
+        /// 技能显示文本映射：按游戏、玩家/司机、槽位取文案。
         /// </summary>
-        /// <remarks>
-        /// 1.62 中 ETS2/ATS、玩家/司机的第 5、6 项用词不同。中文语言文件提供 *_ATS 变体键；
-        /// 仅 ATS 覆盖标签和提示，变体键缺失时回退通用键。
-        /// </remarks>
-        /// <param name="_root">包含技能控件的窗体（主窗体或司机编辑器）</param>
-        /// <param name="_driver">true = 司机技能面板，false = 玩家技能面板</param>
-        /// <param name="_tooltip">该窗体对应的 ToolTip 组件，可为 null</param>
         internal void ApplySkillTextMapping(Control _root, bool _driver, ToolTip _tooltip)
         {
             if (_root == null || ResourceManagerMain == null)
@@ -806,7 +807,7 @@ namespace TS_SE_Tool
         /// </summary>
         internal bool IsSimplifiedChineseUI()
         {
-            return ProgSettingsV != null && ProgSettingsV.Language == "zh-CN";
+            return ProgSettingsV != null && ProgSettingsV.EffectiveLanguage == "zh-CN";
         }
 
         /// <summary>
@@ -822,14 +823,8 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// 玩家等级名称映射：代码保留英文键，运行时按 UI 语言取 lang 译文。
+        /// 玩家等级名称映射：按 UI 语言取 lang 译文，缺失时回退英文。
         /// </summary>
-        /// <remarks>
-        /// 译文缺失或为空时回退英文；英文回退按 PlayerLevelNameEnglishAliases 映射为现用词。
-        /// lang 键不含空格：King of the Road -> stringPlayerLevelNameKingoftheRoad
-        /// </remarks>
-        /// <param name="_levelName">等级英文名称，如 "Newbie"、"King of the Road"</param>
-        /// <returns>当前 UI 语言下的等级名称</returns>
         internal static string GetLocalizedPlayerLevelName(string _levelName)
         {
             if (String.IsNullOrEmpty(_levelName))
@@ -966,7 +961,6 @@ namespace TS_SE_Tool
                 catch
                 { }
 
-                //HelpTranslateMenuStripDDMethod(tmpTSMI, ResourceManagerMain, _ci);
             }
         }
 
@@ -1051,15 +1045,12 @@ namespace TS_SE_Tool
             return translatedString;
         }
 
-        //Correct positions
         private void CorrectControlsPositions()
         {
-            //Truck
             Label labelPlate = (Label)tabControlMain.TabPages["tabPageTruck"].Controls.Find("labelUserTruckLicensePlate", true).FirstOrDefault();
             if (labelPlate != null)
                 tableLayoutPanelTruckLP.ColumnStyles[0] = new ColumnStyle(SizeType.Absolute, labelPlate.PreferredSize.Width);
 
-            //Trailer
             labelPlate = (Label)tabControlMain.TabPages["tabPageTrailer"].Controls.Find("labelUserTrailerLicensePlate", true).FirstOrDefault();
             if (labelPlate != null)
                 tableLayoutPanelTrailerLP.ColumnStyles[0] = new ColumnStyle(SizeType.Absolute, labelPlate.PreferredSize.Width);
@@ -1068,7 +1059,6 @@ namespace TS_SE_Tool
             labelFreightMarketDistanceNumbers.Location = new Point( labelFreightMarketDistance.Location.X + labelFreightMarketDistance.Width + 6, labelFreightMarketDistanceNumbers.Location.Y);
         }
 
-        //Timers
         System.Windows.Forms.Timer SteamSelectedTimer = new System.Windows.Forms.Timer();
         bool SteamSelectedToggler = false;
 
@@ -1100,6 +1090,12 @@ namespace TS_SE_Tool
                 if (savedindex != -1)
                     savedvalue = comboBoxUserTruckCompanyTrucks.SelectedValue.ToString();
 
+                // 先解绑再逐行改：绑定状态下每写一格都会触发
+                // CurrencyManager.ListChanged → ComboBox 整表重建，总代价是行数的平方。
+                string _trkDM = comboBoxUserTruckCompanyTrucks.DisplayMember,
+                       _trkVM = comboBoxUserTruckCompanyTrucks.ValueMember;
+                comboBoxUserTruckCompanyTrucks.DataSource = null;
+
                 foreach (DataRow temp in temptable.Rows)
                 {
                     string source = temp[0].ToString();
@@ -1119,7 +1115,7 @@ namespace TS_SE_Tool
                                 temp["GarageName"] = grg.GarageNameTranslated;
                                 temp["TruckState"] = 2;
                             }
-                            else // Sorting
+                            else // 未分配到车库
                             {
                                 temp["GarageName"] = "Not In Garage";
                                 temp["TruckState"] = 3;
@@ -1131,6 +1127,10 @@ namespace TS_SE_Tool
                         }
                     }
                 }
+
+                comboBoxUserTruckCompanyTrucks.DataSource = temptable;
+                comboBoxUserTruckCompanyTrucks.DisplayMember = _trkDM;
+                comboBoxUserTruckCompanyTrucks.ValueMember = _trkVM;
 
                 if (savedindex != -1)
                     comboBoxUserTruckCompanyTrucks.SelectedValue = savedvalue;
@@ -1153,7 +1153,9 @@ namespace TS_SE_Tool
                 if (savedindex != -1)
                     savedvalue = comboBoxUserTrailerCompanyTrailers.SelectedValue.ToString();
 
-                //comboBoxUserTrailerCompanyTrailers.SelectedIndexChanged -= comboBoxCompanyTrailers_SelectedIndexChanged;
+                string _trlDM = comboBoxUserTrailerCompanyTrailers.DisplayMember,
+                       _trlVM = comboBoxUserTrailerCompanyTrailers.ValueMember;
+                comboBoxUserTrailerCompanyTrailers.DataSource = null;
 
                 foreach (DataRow temp in temptable.Rows)
                 {
@@ -1177,10 +1179,12 @@ namespace TS_SE_Tool
                     }
                 }
 
+                comboBoxUserTrailerCompanyTrailers.DataSource = temptable;
+                comboBoxUserTrailerCompanyTrailers.DisplayMember = _trlDM;
+                comboBoxUserTrailerCompanyTrailers.ValueMember = _trlVM;
+
                 if (savedindex != -1)
                     comboBoxUserTrailerCompanyTrailers.SelectedValue = savedvalue;
-
-                //comboBoxUserTrailerCompanyTrailers.SelectedIndexChanged += comboBoxCompanyTrailers_SelectedIndexChanged;
             }
         }
 
@@ -1203,7 +1207,11 @@ namespace TS_SE_Tool
                     savedvalue = comboBoxFreightMarketCountries.SelectedValue.ToString();
 
                 comboBoxFreightMarketCountries.SelectedIndexChanged -= comboBoxCountries_SelectedIndexChanged;
-                //i = 0;
+
+                string _cntyDM = comboBoxFreightMarketCountries.DisplayMember,
+                       _cntyVM = comboBoxFreightMarketCountries.ValueMember;
+                comboBoxFreightMarketCountries.DataSource = null;
+
                 foreach (DataRow temp in temptable.Rows)
                 {
                     string source = temp[0].ToString();
@@ -1228,7 +1236,6 @@ namespace TS_SE_Tool
                 sortedDT = dv.ToTable();
                 sortedDT.DefaultView.Sort = "";
 
-                //Shift All
                 DataRow sourceRow = sortedDT.Select("Country = '+all'")[0];
                 int rowi = sortedDT.Rows.IndexOf(sourceRow);
 
@@ -1238,7 +1245,6 @@ namespace TS_SE_Tool
                 sortedDT.Rows.RemoveAt(rowi);
                 sortedDT.Rows.InsertAt(row, 0);
 
-                //Shift Unsorted
                 try
                 {
                     DataRow[] tmpRows = sortedDT.Select("Country = '+unsorted'");
@@ -1257,6 +1263,8 @@ namespace TS_SE_Tool
                 catch { }
 
                 comboBoxFreightMarketCountries.DataSource = sortedDT;
+                comboBoxFreightMarketCountries.DisplayMember = _cntyDM;
+                comboBoxFreightMarketCountries.ValueMember = _cntyVM;
                 
                 if (savedindex != -1)
                     comboBoxFreightMarketCountries.SelectedValue = savedvalue;
@@ -1266,7 +1274,6 @@ namespace TS_SE_Tool
                 comboBoxFreightMarketCountries.SelectedIndexChanged += comboBoxCountries_SelectedIndexChanged;
             }
             
-            //Companies
             temptable = comboBoxFreightMarketCompanies.DataSource as DataTable;
 
             if (temptable != null)
@@ -1277,7 +1284,11 @@ namespace TS_SE_Tool
                     savedvalue = comboBoxFreightMarketCompanies.SelectedValue.ToString();
 
                 comboBoxFreightMarketCompanies.SelectedIndexChanged -= comboBoxCompanies_SelectedIndexChanged;
-                //i = 0;
+
+                string _compDM = comboBoxFreightMarketCompanies.DisplayMember,
+                       _compVM = comboBoxFreightMarketCompanies.ValueMember;
+                comboBoxFreightMarketCompanies.DataSource = null;
+
                 foreach (DataRow temp in temptable.Rows)
                 {
                     string source = temp[0].ToString();
@@ -1312,6 +1323,8 @@ namespace TS_SE_Tool
 
 
                 comboBoxFreightMarketCompanies.DataSource = sortedDT;
+                comboBoxFreightMarketCompanies.DisplayMember = _compDM;
+                comboBoxFreightMarketCompanies.ValueMember = _compVM;
 
                 if (savedindex != -1)
                     comboBoxFreightMarketCompanies.SelectedValue = savedvalue;
@@ -1321,7 +1334,6 @@ namespace TS_SE_Tool
                 comboBoxFreightMarketCompanies.SelectedIndexChanged += comboBoxCompanies_SelectedIndexChanged;
             }
             
-            //////
             //Cities ComboBoxes
             ComboBox[] CitiesCB = { comboBoxFreightMarketSourceCity, comboBoxFreightMarketDestinationCity, comboBoxUserCompanyHQcity, comboBoxCargoMarketSourceCity };
             EventHandler[] CitiesCBeh = { comboBoxSourceCity_SelectedIndexChanged, comboBoxDestinationCity_SelectedIndexChanged, comboBoxUserCompanyHQcity_SelectedIndexChanged, comboBoxSourceCityCM_SelectedIndexChanged };
@@ -1337,6 +1349,9 @@ namespace TS_SE_Tool
                         savedvalue = tempCB.SelectedValue.ToString();
 
                     tempCB.SelectedIndexChanged -= CitiesCBeh[j];
+
+                    string _cityDM = tempCB.DisplayMember, _cityVM = tempCB.ValueMember;
+                    tempCB.DataSource = null;
 
                     foreach (DataRow temp in temptable.Rows)
                     {
@@ -1354,6 +1369,10 @@ namespace TS_SE_Tool
                         }
                     }
 
+                    tempCB.DataSource = temptable;
+                    tempCB.DisplayMember = _cityDM;
+                    tempCB.ValueMember = _cityVM;
+
                     if (savedindex != -1)
                         tempCB.SelectedValue = savedvalue;
 
@@ -1363,7 +1382,6 @@ namespace TS_SE_Tool
                 j++;
             }
 
-            //////
             //Companies ComboBoxes
             ComboBox[] CompaniesCB = { comboBoxFreightMarketSourceCompany, comboBoxFreightMarketDestinationCompany, comboBoxCargoMarketSourceCompany };
             EventHandler[] CompaniesCBeh = { comboBoxSourceCompany_SelectedIndexChanged, comboBoxDestinationCompany_SelectedIndexChanged, comboBoxSourceCompanyCM_SelectedIndexChanged };
@@ -1379,6 +1397,9 @@ namespace TS_SE_Tool
                         savedvalue = tempCB.SelectedValue.ToString();
 
                     tempCB.SelectedIndexChanged -= CompaniesCBeh[j];
+
+                    string _compCbDM = tempCB.DisplayMember, _compCbVM = tempCB.ValueMember;
+                    tempCB.DataSource = null;
 
                     foreach (DataRow temp in temptable.Rows)
                     {
@@ -1396,6 +1417,10 @@ namespace TS_SE_Tool
                         }
                     }
 
+                    tempCB.DataSource = temptable;
+                    tempCB.DisplayMember = _compCbDM;
+                    tempCB.ValueMember = _compCbVM;
+
                     if (savedindex != -1)
                         tempCB.SelectedValue = savedvalue;
 
@@ -1406,7 +1431,6 @@ namespace TS_SE_Tool
             }
 
             //Freight Market
-            //Cargo
             temptable = comboBoxFreightMarketCargoList.DataSource as DataTable;
             if (temptable != null)
             {
@@ -1417,7 +1441,10 @@ namespace TS_SE_Tool
 
                 comboBoxFreightMarketCargoList.SelectedIndexChanged -= comboBoxCargoList_SelectedIndexChanged;
 
-                //i = 0;
+                string _cargoDM = comboBoxFreightMarketCargoList.DisplayMember,
+                       _cargoVM = comboBoxFreightMarketCargoList.ValueMember;
+                comboBoxFreightMarketCargoList.DataSource = null;
+
                 foreach (DataRow temp in temptable.Rows)
                 {
                     string source = temp[0].ToString();
@@ -1434,17 +1461,28 @@ namespace TS_SE_Tool
                     }
                 }
 
+                comboBoxFreightMarketCargoList.DataSource = temptable;
+                comboBoxFreightMarketCargoList.DisplayMember = _cargoDM;
+                comboBoxFreightMarketCargoList.ValueMember = _cargoVM;
+
                 if (savedindex != -1)
                     comboBoxFreightMarketCargoList.SelectedValue = savedvalue;
 
                 comboBoxFreightMarketCargoList.SelectedIndexChanged += comboBoxCargoList_SelectedIndexChanged;
             }
 
-            //Urgency
             temptable = comboBoxFreightMarketUrgency.DataSource as DataTable;
             if (temptable != null)
             {
-                //i = 0;
+                savedindex = comboBoxFreightMarketUrgency.SelectedIndex;
+
+                if (savedindex != -1)
+                    savedvalue = comboBoxFreightMarketUrgency.SelectedValue.ToString();
+
+                string _urgDM = comboBoxFreightMarketUrgency.DisplayMember,
+                       _urgVM = comboBoxFreightMarketUrgency.ValueMember;
+                comboBoxFreightMarketUrgency.DataSource = null;
+
                 foreach (DataRow temp in temptable.Rows)
                 {
                     string source = temp[0].ToString();
@@ -1460,9 +1498,15 @@ namespace TS_SE_Tool
                         temp[1] = source + ntFormat;
                     }
                 }
+
+                comboBoxFreightMarketUrgency.DataSource = temptable;
+                comboBoxFreightMarketUrgency.DisplayMember = _urgDM;
+                comboBoxFreightMarketUrgency.ValueMember = _urgVM;
+
+                if (savedindex != -1)
+                    comboBoxFreightMarketUrgency.SelectedValue = savedvalue;
             }
 
-            //////
             //ListBoxes
             FillVisitedCities(listBoxVisitedCities.TopIndex);
             FillGaragesList(listBoxGarages.TopIndex);
@@ -1470,7 +1514,6 @@ namespace TS_SE_Tool
             listBoxFreightMarketAddedJobs.Refresh();
         }
         
-        //Get translation line
         private string GetranslatedString(string _key)
         {
             if (_key == "")
@@ -1498,24 +1541,6 @@ namespace TS_SE_Tool
         private void AddTranslationToData()
         {
             string ntFormat = " -nt";
-            //Countries
-            /*
-            foreach (string tempitem in CountriesList)
-            {
-                CountriesLngDict.TryGetValue(tempitem, out string value);
-
-                if (value != null && value != "")
-                {
-                    tempitem.CountryNameTranslated = value;
-                }
-                else
-                {
-                    string CapName = CultureInfo.InvariantCulture.TextInfo.ToTitleCase(tempitem);
-                    tempitem.CountryNameTranslated = CapName;
-                }
-            }
-            */
-            //Cities
             foreach (City _city in from x in CitiesList where !x.Disabled select x)
             {
                 CitiesLngDict.TryGetValue(_city.CityName, out string _translated);
@@ -1532,7 +1557,25 @@ namespace TS_SE_Tool
 
             CitiesList = CitiesList.OrderBy(x => x.CityNameTranslated).ToList();
 
-            //Garages
+            if (DealerCitiesList != null)
+            {
+                foreach (DealerCity _dealer in DealerCitiesList)
+                {
+                    string _translated = null;
+                    if (CitiesLngDict != null)
+                        CitiesLngDict.TryGetValue(_dealer.Token, out _translated);
+
+                    if (!string.IsNullOrEmpty(_translated))
+                        _dealer.CityNameTranslated = _translated;
+                    else if (!string.IsNullOrEmpty(_dealer.CityName))
+                        _dealer.CityNameTranslated = _dealer.CityName;
+                    else
+                        _dealer.CityNameTranslated = _dealer.Token;
+                }
+
+                DealerCitiesList = DealerCitiesList.OrderBy(x => x.CityNameTranslated).ToList();
+            }
+
             foreach (Garages _garage in GaragesList)
             {
                 CitiesLngDict.TryGetValue(_garage.GarageName, out string _translated);
@@ -1549,15 +1592,15 @@ namespace TS_SE_Tool
 
             GaragesList = GaragesList.OrderBy(x => x.GarageNameTranslated).ToList();
 
-            //Companies
 
             if (listBoxViewpoints != null && ViewpointsList != null && ViewpointsList.Count > 0)
                 FillViewpoints(listBoxViewpoints.TopIndex);
+
+            if (listBoxPhotoPoints != null && PhotoPointsList != null && PhotoPointsList.Count > 0)
+                FillPhotoPoints(listBoxPhotoPoints.TopIndex);
         }
         //Language End
                 
-        //Extra
-        //Search index in CB by Value
         private int FindByValue (ComboBox _inputComboBox, string _value)
         {
             DataTable _combDT = new DataTable();
@@ -1579,7 +1622,6 @@ namespace TS_SE_Tool
             return _value == null ? "null" : _value.ToString();
         }
 
-        //Iterating throught nameless
         internal string GetSpareNameless()
         {
             if (namelessLast == "")
@@ -1664,7 +1706,6 @@ namespace TS_SE_Tool
                 }
             }
 
-            //namelessLast
             return "_nameless." + namelessLast;
         }
 
@@ -1681,6 +1722,5 @@ namespace TS_SE_Tool
             return result;
         }
 
-        //end Form methods
     }
 }

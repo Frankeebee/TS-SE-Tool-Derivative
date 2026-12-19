@@ -15,10 +15,7 @@ namespace TS_SE_Tool.Save.Items
         #region variables
         internal string hq_city { get; set; } = "";
 
-        //v1.62 player vehicles
-        //The driven vehicle is the one player.assigned_vehicles names, and its type is written
-        // 对应 player.assigned_vehicles_mode / my_vehicles_mode（"truck" / "car" / "bus"）。
-        // assigned_truck / my_truck 在 1.62 存档中为 "null"，保留字段以兼容旧存档。
+        // 1.62 车辆字段：my_vehicles 为已拥有车辆列表，my_vehicles_mode 记录其模式；assigned_vehicles 指定当前驾驶车辆。
         internal string my_vehicles_mode { get; set; } = "";
 
         internal List<string> my_vehicles { get; set; } = new List<string>();
@@ -94,13 +91,11 @@ namespace TS_SE_Tool.Save.Items
 
         internal List<bool> driver_quit_warned { get; set; } = new List<bool>();
 
-        //v1.49
 
         internal List<SaveNumber> driver_flags { get; set; } = new List<SaveNumber>();
 
         internal List<SaveNumber> driver_undrivable_truck_timers { get; set; } = new List<SaveNumber>();
 
-        //v1.49
 
         #endregion
         internal Player()
@@ -429,7 +424,6 @@ namespace TS_SE_Tool.Save.Items
                                 break;
                             }
 
-                        //v1.49
 
                         case "driver_flags":
                             {
@@ -455,11 +449,9 @@ namespace TS_SE_Tool.Save.Items
                                 break;
                             }
 
-                        //v1.49
 
                         default:
                             {
-                                // [fallback]
                                 UnidentifiedLines.Add(currentLine);
                                 break;
                             }
@@ -489,7 +481,6 @@ namespace TS_SE_Tool.Save.Items
 
             returnSB.AppendLine(" hq_city: " + hq_city);
 
-            //v1.62 player vehicles: the driven vehicle (= the current truck in a truck profile)
             returnSB.AppendLine(" my_vehicles_mode: " + my_vehicles_mode);
             returnSB.AppendLine(" my_vehicles: " + my_vehicles.Count);
             for (int i = 0; i < my_vehicles.Count; i++)

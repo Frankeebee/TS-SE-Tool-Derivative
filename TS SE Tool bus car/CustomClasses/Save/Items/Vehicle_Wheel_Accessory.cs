@@ -77,7 +77,7 @@ namespace TS_SE_Tool.Save.Items
 
                                 switch (pathString)
                                 {
-                                    // "/x_tire/" is the car (1.62 passenger car) tyre path
+                                    // /x_tire/ 与 /x_wheel/ 均为 1.62 乘用车轮配件路径。
                                     case var s when s.Contains("/f_tire/") || s.Contains("/r_tire/") || s.Contains("/f_wheel/") || s.Contains("/r_wheel/") || s.Contains("/t_wheel/") || s.Contains("/x_tire/") || s.Contains("/x_wheel/"):
                                         accType = "tire";
                                         break;

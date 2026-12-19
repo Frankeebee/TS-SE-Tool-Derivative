@@ -26,17 +26,8 @@ using TS_SE_Tool.Utilities;
 namespace TS_SE_Tool
 {
     /// <summary>
-    /// 旅游任务 (tourist) and 合约任务 (contract) tabs.
-    ///
-    /// Both read and write <c>bus_stop.lines_offer[]</c> -&gt; <c>line_offer_data</c>
-    /// through <see cref="BusJobService"/>. The pages are built in code because the
-    /// designer pages were repurposed from the truck market tabs and cleared at
-    /// runtime in bus mode.
-    ///
-    /// Names are shown through <see cref="FormMain.CitiesLngDict"/>
-    /// (lang\&lt;lang&gt;\cities_translate.txt, generated from the game locale).
-    /// A stop without a dictionary entry falls back to its raw savefile id, so a
-    /// new DLC never produces an empty cell.
+    /// 旅游任务 / 合约任务页：通过 <see cref="BusJobService"/> 读写 bus_stop.lines_offer[]。
+    /// 页面在代码中构建；站名走 CitiesLngDict，缺译文时回退存档 id。
     /// </summary>
     public partial class FormMain
     {
@@ -61,12 +52,9 @@ namespace TS_SE_Tool
         private bool busContractColumnsUserSized;
         private bool busJobColumnWidthChanging;
 
-        // ------------------------------------------------------------------
-        // localization
-        // ------------------------------------------------------------------
 
         /// <summary>
-        /// "city.berlin" -&gt; 柏林, "viewpoints.deberlin" -&gt; 柏林市中心.
+        /// 查询城市/观景点词典；未命中时去掉首层 city. 或 viewpoints. 前缀。
         /// Anything the dictionary does not know keeps its savefile id.
         /// </summary>
         internal static string LocalizeStopRepr(string _repr)
@@ -104,15 +92,7 @@ namespace TS_SE_Tool
             return localized + " (" + raw + ")";
         }
 
-        // --------------------------------------------------------------
-        // in-game market row formatting
-        //
-        // The savefile only stores the market offer itself (bus_stop.lines_offer[]
-        // -> line_offer_data); the reward is computed by the game at runtime, so it
-        // is reproduced here. The two constants match the live 1.62 profile exactly
-        // (reward = (sum of leg km + base) * rate; every sample row matched euro-for-euro,
-        // and the game prints the rate as "€15.00 / km").
-        // --------------------------------------------------------------
+        // 市场行格式：报酬 =（各段公里 + 基数）× 费率。
         private const long BusRewardPerKm = 15;   // the "€15.00 / km" the game shows
         private const long BusRewardBaseKm = 40;  // fixed extra km folded into the payout
         private const long BusStageMinutes = 15;  // def: bus_economy_data.sii offer_additional_time_stage_m
@@ -135,7 +115,6 @@ namespace TS_SE_Tool
             return source + " ▶ " + LocalizeStopRepr(_row.Targets[_row.Targets.Count - 1]);
         }
 
-        /// <summary>Minutes-of-day -> "HH:MM".</summary>
         private static string ClockText(long _minuteOfDay)
         {
             long m = ((_minuteOfDay % 1440) + 1440) % 1440;
@@ -143,11 +122,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Arrival time the way the game shows it (verified against a live 1.62 save):
-        ///   contract - arrival at the final destination = departure + all leg times
-        ///              + 15 min per extra stage (offer_additional_time_stage_m)
-        ///   tourist  - arrival at the viewpoint = departure + the first leg only
-        /// "+1" marks a time that rolls past midnight.
+        /// 按游戏规则计算到达时间：合约累加各段并加每阶段 15 分钟；旅游只算第一段。
         /// </summary>
         private static string BusArrivalText(JobOfferRow _row, bool _tourist)
         {
@@ -228,7 +203,6 @@ namespace TS_SE_Tool
             }
         }
 
-        /// <summary>Full stop chain, e.g. "布尔诺 ▶ 布拉格 ▶ 德累斯顿 ▶ 柏林".</summary>
         private static string RouteChainText(JobOfferRow _row)
         {
             List<string> parts = new List<string>();
@@ -273,7 +247,6 @@ namespace TS_SE_Tool
             return string.Join(Environment.NewLine, lines.ToArray());
         }
 
-        /// <summary>White magnifier on a transparent background (drawn, no image asset).</summary>
         private static Control MakeSearchButton()
         {
             return new MagnifierButton();
@@ -410,7 +383,6 @@ namespace TS_SE_Tool
             refill();
         }
 
-        /// <summary>ComboBox entry: shows the localized name, carries the savefile name.</summary>
         private sealed class BusStopItem
         {
             internal readonly string StopName;
@@ -426,9 +398,6 @@ namespace TS_SE_Tool
             }
         }
 
-        // ------------------------------------------------------------------
-        // build
-        // ------------------------------------------------------------------
 
         internal void BuildBusJobMarketPages()
         {
@@ -456,11 +425,7 @@ namespace TS_SE_Tool
             bool tourist = _kind == BusTouristTabKind;
 
             _page.SuspendLayout();
-            // Wipe the stock designer content before building the real page. The host pages still
-            // carry legacy "Work In Progress" placeholder labels from the truck designer
-            // (labelWorkInProgressCargoMarket on the cargo page, labelWorkInProgressConvoyTools on
-            // the convoy page); clearing / removing those pages is what keeps them off screen now
-            // that every tab has real content.
+            // 清空设计器遗留的占位内容，再构建真实页面。
             _page.Controls.Clear();
 
             // 两个宿主页来自卡车设计器、内边距不同（货运 3 / 货物 0），统一为 0 才能让
@@ -478,12 +443,12 @@ namespace TS_SE_Tool
             layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
 
-            // ---- filter row ----
             Panel filterRow = new Panel();
             filterRow.Dock = DockStyle.Fill;
             filterRow.Padding = new Padding(6, 6, 6, 0);
 
             Label caption = new Label();
+            caption.Font = CompanyUiFont;
             caption.Text = FormMain.GetLocalizedText("bcJobSourceStop", "Source stop");
             caption.AutoSize = true;
             caption.Location = new Point(6, 10);
@@ -493,6 +458,7 @@ namespace TS_SE_Tool
             int cityLeft = Math.Max(62, TextRenderer.MeasureText(caption.Text, caption.Font).Width + 14);
 
             ComboBox city = new ComboBox();
+            city.Font = CompanyUiFont;
             city.DropDownStyle = ComboBoxStyle.DropDownList;
             city.Location = new Point(cityLeft, 6);
             city.Width = Math.Max(120, 362 - cityLeft);
@@ -504,7 +470,6 @@ namespace TS_SE_Tool
             refresh.Width = 70;
             refresh.Click += delegate { RefreshBusJobPage(_kind); };
 
-            // grey magnifier: search the 起点站 city list by english or chinese name
             Control search = MakeSearchButton();
             search.Location = new Point(446, 4);
             search.Click += delegate { ShowBusCitySearch(city, search, _kind); };
@@ -514,9 +479,7 @@ namespace TS_SE_Tool
             filterRow.Controls.Add(refresh);
             filterRow.Controls.Add(search);
 
-            // ---- list ----
-            // 旅游任务 / 合约任务复用客车的车库样式：同一字体、单线边框、原生表头与列对齐，
-            // 不再为这两张表单独设置外观。
+            // 旅游/合约任务表复用客车车库样式。
             BusCarTableListView list = new BusCarTableListView();
             list.Dock = DockStyle.Fill;
             list.ApplyBusGarageStyle();
@@ -564,7 +527,6 @@ namespace TS_SE_Tool
             listHost.Padding = new Padding(6, 2, 6, 2);
             listHost.Controls.Add(list);
 
-            // ---- action row ----
             Panel actionRow = new Panel();
             actionRow.Dock = DockStyle.Fill;
             actionRow.Padding = new Padding(6, 6, 6, 6);
@@ -582,6 +544,7 @@ namespace TS_SE_Tool
             remove.Click += delegate { RemoveSelectedBusJob(_kind); };
 
             Label summary = new Label();
+            summary.Font = CompanyUiFont;
             summary.Text = "";
             summary.AutoSize = true;
             summary.Location = new Point(242, 9);
@@ -615,7 +578,7 @@ namespace TS_SE_Tool
             _page.ResumeLayout();
         }
 
-        /// <summary>「路线」列撑满剩余宽度，其余六列固定，整表无横向滚动条。</summary>
+        /// <summary>自动布局时，路线列占剩余宽度且至少 160 px，其余列保持原宽。</summary>
         private void FitBusJobColumns(ListView _list)
         {
             if (_list == null || _list.IsDisposed || !_list.IsHandleCreated || _list.Columns.Count < 7)
@@ -653,9 +616,6 @@ namespace TS_SE_Tool
             }
         }
 
-        // ------------------------------------------------------------------
-        // data
-        // ------------------------------------------------------------------
 
         private BusJobService BusJobs()
         {
@@ -663,7 +623,6 @@ namespace TS_SE_Tool
             return new BusJobService(SiiNunitData);
         }
 
-        /// <summary>Fills both pages - called from PopulateFormControls after a save loads.</summary>
         internal void FillBusJobMarketPages()
         {
             // 旅游 / 合约任务只属于 ETS2 客车模式；ATS 小车模式下 tabPageFreightMarket
@@ -818,9 +777,6 @@ namespace TS_SE_Tool
             return row == null ? null : row.Uid;
         }
 
-        // ------------------------------------------------------------------
-        // actions
-        // ------------------------------------------------------------------
 
         private void AddBusJob(string _kind)
         {
@@ -894,13 +850,7 @@ namespace TS_SE_Tool
     }
 
     /// <summary>
-    /// Minimal route composer for one bus offer. Tourist mode only asks for a
-    /// viewpoint (the return leg is added automatically); contract mode builds a
-    /// 1..9 stop route from the city list.
-    ///
-    /// The mileage shown here is the tool's own estimate (exact legs seen in the
-    /// savefile first, then a shortest path over the city graph). The game keeps
-    /// its own route length and may display a different number.
+    /// 客车报价路线编辑器：旅游任务只选观景点，合约任务构建 1..9 站路线。
     /// </summary>
     internal sealed class FormBusJobAdd : Form
     {
@@ -1003,9 +953,9 @@ namespace TS_SE_Tool
             _labelDistance.Size = new Size(404, 34);
             _labelDistance.Text = "";
 
-            // [change] no mileage input box: the service always resolves each leg by itself
-            //          (savefile leg -> city graph -> 300 km fallback). The 里程/提示 labels are
-            //          gone with it - the estimate shown above is what actually gets written.
+            // No mileage input box: the service always resolves each leg by itself
+            // (savefile leg -> city graph -> 300 km fallback); the estimate shown above
+            // is what actually gets written.
             _checkLongLife = new CheckBox();
             _checkLongLife.Text = FormMain.GetLocalizedText("bcJobLongLife", "Long-lived (so the game does not refresh it away)");
             _checkLongLife.AutoSize = true;
@@ -1103,7 +1053,7 @@ namespace TS_SE_Tool
             return route;
         }
 
-        /// <summary>Shows what the tool would write, leg by leg.</summary>
+        /// <summary>逐段预览里程；未知段显示“?”且不计入预览总计，生成时每段回退为 300 km。</summary>
         private void UpdateDistancePreview()
         {
             if (_labelDistance == null) return;
@@ -1164,13 +1114,12 @@ namespace TS_SE_Tool
                 return false;
             }
 
-            // [change] mileage is always resolved inside the service (savefile leg -> city graph
-            //          -> 300 km fallback); nothing is taken from the UI any more.
+            // Mileage is always resolved inside the service (savefile leg -> city graph
+            // -> 300 km fallback); nothing is taken from the UI.
             Request = request;
             return true;
         }
 
-        /// <summary>ComboBox/ListBox entry that shows the localized name.</summary>
         private sealed class RouteItem
         {
             internal readonly string Repr;

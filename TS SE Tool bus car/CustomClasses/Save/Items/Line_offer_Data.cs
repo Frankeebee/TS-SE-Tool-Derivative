@@ -7,32 +7,8 @@ using System.Threading.Tasks;
 namespace TS_SE_Tool.Save.Items
 {
     /// <summary>
-    /// One bus market offer (ETS2 coach mode, savefile version 105 / 1.62+).
-    ///
-    /// Owned by <see cref="Bus_stop"/>: <c>bus_stop.lines_offer[]</c> holds the
-    /// nameless ids and every id resolves to one of these blocks. Both market
-    /// tabs share this structure and are told apart by <see cref="type"/>:
-    ///
-    ///   "regular" - contract / line job   (city -> city -> ... -> city)
-    ///   "tourist" - tourist job           (city -> viewpoint -> city)
-    ///
-    /// Shape rules verified on one 1.62 savefile (2353 offers / 224 city stops /
-    /// 98 viewpoint stops, 0 dangling refs); those counts are a snapshot of that save,
-    /// not a rule that follows from the format:
-    ///   * <c>saved_targets.Count</c> equals every <c>targets_*</c> array length
-    ///   * "regular"  : 1..9 targets  (def: stops_per_route_max = 10 incl. source)
-    ///   * "tourist"  : exactly 2, the last one is the source city again
-    ///   * <c>source</c> always equals the name of the bus_stop that owns the block
-    ///   * an expired / unused slot is kept as <c>source: null</c>, 0 targets,
-    ///     <c>bus_name: ""</c>, <c>expiration_time: 0</c> - safe to overwrite
-    ///
-    /// STRING FIELDS ARE STORED RAW (including the surrounding quotes when the
-    /// savefile has them). <c>Save.DataFormat.SCS_String</c> must not be used
-    /// here: through <c>TextUtilities.FromOutputStringToString</c> it returns
-    /// <c>Substring(1, Length - 2)</c> whenever the value contains anything but
-    /// letters, digits or '_' (<c>char.IsLetterOrDigit</c>), assuming the first
-    /// and last characters are the quotes. Such values lose one character at
-    /// each end, so <c>bus_stop.city.madrid</c> becomes <c>us_stop.city.madri</c>.
+    /// 一条客车市场报价；regular 为合约线路，tourist 为旅游线路。
+    /// 字符串字段按原文保存。
     /// </summary>
     internal class Line_offer_Data : SiiNBlockCore
     {
@@ -215,29 +191,23 @@ namespace TS_SE_Tool.Save.Items
             }
         }
 
-        // ------------------------------------------------------------------
-        // helpers used by the job services / probes
-        // ------------------------------------------------------------------
 
-        /// <summary>Plain "regular" / "tourist" without the savefile quoting.</summary>
         internal string Kind
         {
             get { return Unquote(type); }
         }
 
-        /// <summary>Plain source name without quoting; an unused slot is <c>""</c> or <c>"null"</c> (see <see cref="IsEmpty"/>).</summary>
         internal string SourceName
         {
             get { return Unquote(source); }
         }
 
-        /// <summary>Plain bus id without quoting.</summary>
         internal string BusName
         {
             get { return Unquote(bus_name); }
         }
 
-        /// <summary>An unused slot: nothing in it, safe to overwrite.</summary>
+        /// <summary>source 为 null/空，或 saved_targets 为空时视为可复用空槽。</summary>
         internal bool IsEmpty
         {
             get
@@ -270,7 +240,7 @@ namespace TS_SE_Tool.Save.Items
             return v;
         }
 
-        /// <summary>Quotes a value exactly the way the game writes it.</summary>
+        /// <summary>按存档常规形式为未加引号的标识符包裹双引号；null 输出空字符串。</summary>
         internal static string Quote(string _value)
         {
             if (_value == null) return "\"\"";

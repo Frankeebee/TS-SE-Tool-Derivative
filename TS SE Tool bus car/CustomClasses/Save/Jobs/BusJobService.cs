@@ -9,7 +9,6 @@ using TS_SE_Tool.Save.Items;
 
 namespace TS_SE_Tool.Save.Jobs
 {
-    /// <summary>Request for <see cref="BusJobService.Generate"/>.</summary>
     internal sealed class BusJobRequest
     {
         /// <summary>Owning stop, e.g. <c>bus_stop.city.tekirdag</c>.</summary>
@@ -37,7 +36,6 @@ namespace TS_SE_Tool.Save.Jobs
         internal int FallbackKm = 300;
     }
 
-    /// <summary>Result of <see cref="BusJobService.Generate"/>.</summary>
     internal sealed class BusJobResult
     {
         internal bool Ok;
@@ -50,7 +48,6 @@ namespace TS_SE_Tool.Save.Jobs
     /// <summary>
     /// Read + generate service for the two coach markets that live in
     /// <c>bus_stop.lines_offer[]</c> -&gt; <c>line_offer_data</c>.
-    ///
     /// Everything here works on a plain <see cref="SiiNunit"/>; there is no
     /// dependency on FormMain, so it can be driven headlessly by the probes.
     /// </summary>
@@ -95,9 +92,6 @@ namespace TS_SE_Tool.Save.Jobs
 
         internal SiiNunit Save { get { return _sii; } }
 
-        // ------------------------------------------------------------------
-        // base data
-        // ------------------------------------------------------------------
 
         internal IEnumerable<Bus_stop> Stops()
         {
@@ -149,7 +143,7 @@ namespace TS_SE_Tool.Save.Jobs
             return item as Line_offer_Data;
         }
 
-        /// <summary>Coach ids that already appear in this savefile (always valid for the game).</summary>
+        /// <summary>收集当前存档报价中非空、非 null 的车辆 id。</summary>
         internal List<string> KnownBusNames()
         {
             HashSet<string> names = new HashSet<string>(StringComparer.Ordinal);
@@ -174,11 +168,7 @@ namespace TS_SE_Tool.Save.Jobs
             }
         }
 
-        // ------------------------------------------------------------------
-        // read
-        // ------------------------------------------------------------------
 
-        /// <summary>All offers of one stop, optionally filtered by kind.</summary>
         internal List<JobOfferRow> Rows(string _stopName, string _kind, bool _includeEmpty)
         {
             List<JobOfferRow> result = new List<JobOfferRow>();
@@ -284,9 +274,6 @@ namespace TS_SE_Tool.Save.Jobs
             return n;
         }
 
-        // ------------------------------------------------------------------
-        // leg distances (savefile offers first, shipped city_distances.csv fills the gaps)
-        // ------------------------------------------------------------------
 
         internal struct Leg
         {
@@ -312,7 +299,7 @@ namespace TS_SE_Tool.Save.Jobs
             _legs = new Dictionary<string, Leg>(StringComparer.Ordinal);
             long gameTime = GameTime();
 
-            // --- bus offers: source -> target[0] -> target[1] ...
+            // bus offers: source -> target[0] -> target[1] ...
             foreach (Line_offer_Data offer in AllOffers())
             {
                 if (offer.IsEmpty) continue;
@@ -333,7 +320,7 @@ namespace TS_SE_Tool.Save.Jobs
                 }
             }
 
-            // --- truck offers: <company>.<city> of the owner -> <company>.<city> of the target
+            // truck offers: <company>.<city> of the owner -> <company>.<city> of the target
             foreach (KeyValuePair<string, dynamic> pair in _sii.SiiNitems)
             {
                 Job_offer_Data truckOffer = pair.Value as Job_offer_Data;
@@ -354,10 +341,7 @@ namespace TS_SE_Tool.Save.Jobs
                 long km = truckOffer.shortest_distance_km.ClampToInt64();
                 if (km <= 0) continue;
 
-                // A truck offer that needs a long ferry only stores the driving part
-                // (Plymouth - Santander is listed as 5 km with a 1080 min crossing), so
-                // those legs would create bogus shortcuts. Short crossings - Channel
-                // tunnel, 35..91 min - are real road distances and stay.
+                // 长途渡轮只存驾驶段距离，过滤这类腿以避免虚假捷径；短途渡轮保留。
                 long ferry = truckOffer.ferry_time.ClampToInt64();
                 if (ferry > MaxTruckFerryMinutes) continue;
 
@@ -366,7 +350,7 @@ namespace TS_SE_Tool.Save.Jobs
                 AddLeg("city." + sourceCity, "city." + targetCity, new Leg(km, estimate, estimate + ferry));
             }
 
-            // --- shipped fallback table (never overrides what the savefile knows)
+            // shipped fallback table (never overrides what the savefile knows)
             foreach (KeyValuePair<string, Leg> pair in ExternalLegs())
             {
                 if (!_legs.ContainsKey(pair.Key))
@@ -494,9 +478,7 @@ namespace TS_SE_Tool.Save.Jobs
         }
 
         /// <summary>
-        /// Fallback for pairs the savefile never showed. Least-squares fit over
-        /// 7541 legs of one 1.62 savefile: base minutes ≈ 0.8298 × km + 37.9
-        /// (the coefficients used below).
+        /// 按里程估算缺失行程时间：约 0.8298×km + 37.9 分钟。
         /// </summary>
         internal static long EstimateBaseMinutes(long _km)
         {
@@ -504,23 +486,13 @@ namespace TS_SE_Tool.Save.Jobs
             return (long)Math.Round(0.8298 * _km + 37.9);
         }
 
-        // ------------------------------------------------------------------
-        // city distance graph
-        // ------------------------------------------------------------------
 
         private Dictionary<string, Dictionary<string, long>> _cityGraph;
         private readonly Dictionary<string, Dictionary<string, long>> _shortestFrom =
             new Dictionary<string, Dictionary<string, long>>(StringComparer.Ordinal);
 
         /// <summary>
-        /// Adjacency over every stop that carries a distance (cities and viewpoints),
-        /// built from the legs the savefile already contains.
-        ///
-        /// Viewpoints are kept as intermediate nodes on purpose: a tourist offer is a
-        /// real driven path "city A -&gt; viewpoint -&gt; city B", so letting a shortest
-        /// path pass through one connects city clusters that have no direct truck or
-        /// bus leg between them. On the 1.62 savefile used for verification this lifted
-        /// city-to-city coverage from ~92% to ~100%; both figures are a snapshot of that save.
+        /// 由 _legs 构建城市/观景点的双向里程邻接图。
         /// </summary>
         private void BuildCityGraph()
         {
@@ -626,10 +598,7 @@ namespace TS_SE_Tool.Save.Jobs
         }
 
         /// <summary>
-        /// Best available road distance between two route stops, in km.
-        /// 0 means "unknown" - the caller decides the fallback.
-        /// Order: exact leg seen in the savefile -&gt; shortest path over the stop
-        /// graph -&gt; 0.
+        /// 顺序：已知直接腿（存档或后备表）→ 图最短路径 → 0（未知）。
         /// </summary>
         internal long ResolveDistanceKm(string _fromRepr, string _toRepr)
         {
@@ -652,9 +621,6 @@ namespace TS_SE_Tool.Save.Jobs
             return km;
         }
 
-        // ------------------------------------------------------------------
-        // generate
-        // ------------------------------------------------------------------
 
         /// <summary>
         /// Validates a request without modifying the savefile (stops and jobs are still read from it).
@@ -711,12 +677,7 @@ namespace TS_SE_Tool.Save.Jobs
         }
 
         /// <summary>
-        /// Writes one offer into the market of <see cref="BusJobRequest.StopName"/>.
-        ///
-        /// An unused slot (<c>source: null</c>, 0 targets) of the same stop is reused
-        /// first - that keeps the block count stable and avoids inventing ids.
-        /// Otherwise a new block is created and registered in
-        /// <c>bus_stop.lines_offer[]</c>.
+        /// 把报价写入指定站点的市场；优先复用同站点的空槽，否则新建并登记。
         /// </summary>
         internal BusJobResult Generate(BusJobRequest _request)
         {
@@ -760,7 +721,6 @@ namespace TS_SE_Tool.Save.Jobs
                 stop.lines_offer.Add(uid);
             }
 
-            // --- route ---
             string sourceRepr = JobOfferRow.ReprOf(_request.StopName);
             List<string> targets = new List<string>(_request.Targets);
 
@@ -771,7 +731,6 @@ namespace TS_SE_Tool.Save.Jobs
             foreach (string t in targets)
                 offer.saved_targets.Add(Line_offer_Data.Quote(t));
 
-            // --- distances / times ---
             offer.targets_distances.Clear();
             offer.targets_times.Clear();
             offer.targets_base_times.Clear();
@@ -802,7 +761,6 @@ namespace TS_SE_Tool.Save.Jobs
 
                 if (km <= 0)
                 {
-                    // no exact leg in the savefile - walk the city graph
                     long resolved = ResolveDistanceKm(previous, targets[i]);
 
                     if (resolved > 0)
@@ -835,7 +793,6 @@ namespace TS_SE_Tool.Save.Jobs
 
             offer.NormalizeArrays();
 
-            // --- presentation ---
             int departure = _request.DepartureMinuteOfDay;
             if (departure < 0 || departure >= 1440)
                 departure = new Random(Environment.TickCount ^ uid.GetHashCode()).Next(0, 1440);

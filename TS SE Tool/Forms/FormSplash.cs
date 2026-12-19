@@ -1,4 +1,4 @@
-/*
+﻿/*
    Copyright 2016-2022 LIPtoH <liptoh.codebase@gmail.com>
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -63,12 +63,10 @@ namespace TS_SE_Tool
         private void FormSplash_Shown(object sender, EventArgs e)
         { }
 
-        //Actions
         private void linkLabelNewVersion_Click(object sender, EventArgs e)
         {
-            // [custom build] update flow removed - never offer to download the stock release
+            // 更新链接为空：不提供在线更新。
         }
-        //Links
         private void linkFirst_Click(object sender, EventArgs e)
         {
             Process.Start(Utilities.Web_Utilities.External.linkSCSforum);
@@ -106,10 +104,7 @@ namespace TS_SE_Tool
 
         private void buttonOK_ClickCloseApp(object sender, EventArgs e)
         {
-            // Application.Exit() enumerates Application.OpenForms; when this handler runs
-            // from a button click the forms collection can still be changing, which throws
-            // "Collection was modified" and shows an error dialog instead of closing.
-            // Terminate the process directly so the Close button always works.
+            // 按钮关闭时直接结束进程，避开 Application.Exit 枚举窗体集合的异常。
             Environment.Exit(0);
         }
 
@@ -122,18 +117,14 @@ namespace TS_SE_Tool
                 System.Diagnostics.Process.Start(url);
         }
 
-        //Extra
         private void CheckLatestVersion()
         {
-            // ---------------------------------------------------------------
             // [custom build] The tool does not check for updates: it never determines
             // whether this build is the latest one, and nothing is fetched from the net.
-            //
             // Only a LOCAL integrity check is left (MainForm.TssetFoldersExist). If the
             // distribution is missing img/ lang/ etc. the user is still warned and the app
             // still refuses to continue. The old version-check links still sit in
             // Web_Utilities but nothing reads them.
-            // ---------------------------------------------------------------
             tableLayoutPanel2.RowStyles[3] = new RowStyle(SizeType.Absolute, 0F);
 
             if (MainForm.TssetFoldersExist)
@@ -151,7 +142,6 @@ namespace TS_SE_Tool
             }
         }
 
-        //
         internal enum visualStatus : SByte
         {
             neutral = 0,
@@ -184,7 +174,7 @@ namespace TS_SE_Tool
                         linkLabelNewVersion.LinkBehavior = LinkBehavior.NeverUnderline;
                         linkLabelNewVersion.LinkColor = this.ForeColor;
                         linkLabelNewVersion.DisabledLinkColor = this.ForeColor;
-                        linkLabelNewVersion.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 204);
+                        linkLabelNewVersion.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
 
                         break;
                     }
@@ -196,7 +186,7 @@ namespace TS_SE_Tool
                         linkLabelNewVersion.LinkBehavior = LinkBehavior.AlwaysUnderline;
                         linkLabelNewVersion.LinkColor = this.ForeColor;
                         linkLabelNewVersion.DisabledLinkColor = this.ForeColor;
-                        linkLabelNewVersion.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 204);
+                        linkLabelNewVersion.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
 
                         break;
                     }
@@ -207,7 +197,7 @@ namespace TS_SE_Tool
 
                         linkLabelNewVersion.LinkBehavior = LinkBehavior.AlwaysUnderline;
                         linkLabelNewVersion.LinkColor = Color.LimeGreen;
-                        linkLabelNewVersion.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 204);
+                        linkLabelNewVersion.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
 
                         break;
                     }
@@ -218,7 +208,7 @@ namespace TS_SE_Tool
 
                         linkLabelNewVersion.LinkBehavior = LinkBehavior.NeverUnderline;
                         linkLabelNewVersion.DisabledLinkColor = Color.Crimson;
-                        linkLabelNewVersion.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 204);
+                        linkLabelNewVersion.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
 
                         break;
                     }

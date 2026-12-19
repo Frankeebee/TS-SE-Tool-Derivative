@@ -1,0 +1,147 @@
+token,city_name,country,country_code,brand,brand_name
+aberdeen,Aberdeen,uk,GB,scania,Scania
+ajaccio,Ajaccio,france,F,man,MAN
+albacete,Albacete,spain,E,volvo,Volvo
+alesund,Ålesund,norway,N,mercedes,Mercedes-Benz
+almeria,Almería,spain,E,iveco,IVECO
+amsterdam,Amsterdam,netherlands,NL,daf,DAF
+badajoz,Badajoz,spain,E,mercedes,Mercedes-Benz
+banja_luka,Бања Лука,bosnia,BIH,scania,Scania
+barcelona,Barcelona,spain,E,renault,Renault Trucks
+bayonne,Bayonne,france,F,scania,Scania
+beograd,Београд,serbia,SRB,iveco,IVECO
+bergen,Bergen,norway,N,daf,DAF
+berlin,Berlin,germany,D,man,MAN
+bern,Bern,switzerland,CH,man,MAN
+birmingham,Birmingham,uk,GB,man,MAN
+bologna,Bologna,italy,I,mercedes,Mercedes-Benz
+bordeaux,Bordeaux,france,F,daf,DAF
+borlange,Borlänge,sweden,S,scania,Scania
+bourges,Bourges,france,F,renault,Renault Trucks
+brasov,Brașov,romania,RO,volvo,Volvo
+bratislava,Bratislava,slovakia,SK,mercedes,Mercedes-Benz
+bremen,Bremen,germany,D,daf,DAF
+brest,Brest,france,F,scania,Scania
+brussel,Brussel,belgium,B,iveco,IVECO
+bucuresti,București,romania,RO,iveco,IVECO
+budapest,Budapest,hungary,HU,renault,Renault Trucks
+burgos,Burgos,spain,E,daf,DAF
+cagliari,Cagliari,italy,I,scania,Scania
+calais,Calais,france,F,man,MAN
+cardiff,Cardiff,uk,GB,daf,DAF
+catania,Catania,italy,I,daf,DAF
+cluj_napoca,Cluj-Napoca,romania,RO,man,MAN
+constanta,Constanța,romania,RO,iveco,IVECO
+cordoba,Córdoba,spain,E,man,MAN
+dortmund,Dortmund,germany,D,man,MAN
+dresden,Dresden,germany,D,scania,Scania
+duisburg,Duisburg,germany,D,renault,Renault Trucks
+edinburgh,Edinburgh,uk,GB,man,MAN
+edirne,Edirne,turkey,TR,renault,Renault Trucks
+felixstowe,Felixstowe,uk,GB,renault,Renault Trucks
+firenze,Firenze,italy,I,scania,Scania
+frankfurt,Frankfurt am Main,germany,D,iveco,IVECO
+galati,Galați,romania,RO,iveco,IVECO
+gdansk,Gdańsk,poland,PL,scania,Scania
+geneve,Genève,switzerland,CH,mercedes,Mercedes-Benz
+gijon,Gijón,spain,E,iveco,IVECO
+glasgow,Glasgow,uk,GB,daf,DAF
+goteborg,Göteborg,sweden,S,volvo,Volvo
+graz,Graz,austria,A,volvo,Volvo
+grimsby,Grimsby,uk,GB,iveco,IVECO
+hamburg,Hamburg,germany,D,iveco,IVECO
+hannover,Hannover,germany,D,scania,Scania
+helsinki,Helsinki,finland,FI,iveco,IVECO
+iasi,Iași,romania,RO,daf,DAF
+ioannina,Ιωάννινα,greece,GR,man,MAN
+istanbul,İstanbul,turkey,TR,mercedes,Mercedes-Benz
+joensuu,Joensuu,finland,FI,volvo,Volvo
+kalamata,Καλαμάτα,greece,GR,volvo,Volvo
+kaliningrad,Калининград,russia,RU,mercedes,Mercedes-Benz
+kalmar,Kalmar,sweden,S,mercedes,Mercedes-Benz
+kaunas,Kaunas,lithuania,LT,renault,Renault Trucks
+klaipeda,Klaipėda,lithuania,LT,iveco,IVECO
+kobenhavn,København,denmark,DK,iveco,IVECO
+kokkola,Kokkola,finland,FI,daf,DAF
+kragujevac,Крагујевац,serbia,SRB,renault,Renault Trucks
+krakow,Kraków,poland,PL,man,MAN
+kuopio,Kuopio,finland,FI,iveco,IVECO
+lahti,Lahti,finland,FI,scania,Scania
+lamia,Λαμία,greece,GR,scania,Scania
+leipzig,Leipzig,germany,D,daf,DAF
+lemans,Le Mans,france,F,iveco,IVECO
+leon,León,spain,E,renault,Renault Trucks
+lille,Lille,france,F,scania,Scania
+lillehammer,Lillehammer,norway,N,volvo,Volvo
+limoges,Limoges,france,F,volvo,Volvo
+linkoping,Linköping,sweden,S,man,MAN
+lisboa,Lisboa,portugal,P,scania,Scania
+ljubljana,Ljubljana,slovenia,SLO,renault,Renault Trucks
+london,London,uk,GB,volvo,Volvo
+lulea,Luleå,sweden,S,mercedes,Mercedes-Benz
+luxembourg,Luxembourg,luxembourg,L,volvo,Volvo
+lyon,Lyon,france,F,renault,Renault Trucks
+madrid,Madrid,spain,E,man,MAN
+malaga,Málaga,spain,E,volvo,Volvo
+manchester,Manchester,uk,GB,scania,Scania
+maribor,Maribor,slovenia,SLO,daf,DAF
+marseille,Marseille,france,F,man,MAN
+milano,Milano,italy,I,scania,Scania
+munchen,München,germany,D,man,MAN
+nantes,Nantes,france,F,mercedes,Mercedes-Benz
+napoli,Napoli,italy,I,volvo,Volvo
+narvik,Narvik,norway,N,volvo,Volvo
+newcastle,Newcastle-upon-Tyne,uk,GB,mercedes,Mercedes-Benz
+nurnberg,Nürnberg,germany,D,volvo,Volvo
+oslo,Oslo,norway,N,renault,Renault Trucks
+osnabruck,Osnabrück,germany,D,volvo,Volvo
+oulu,Oulu,finland,FI,scania,Scania
+palermo,Palermo,italy,I,renault,Renault Trucks
+paris,Paris,france,F,renault,Renault Trucks
+patras,Πάτρα,greece,GR,daf,DAF
+petersburg,Санкт-Петербург,russia,RU,daf,DAF
+pitesti,Pitești,romania,RO,scania,Scania
+plovdiv,Пловдив,bulgaria,BG,volvo,Volvo
+plymouth,Plymouth,uk,GB,mercedes,Mercedes-Benz
+podgorica,Подгорица,montenegro,MNE,mercedes,Mercedes-Benz
+porto,Porto,portugal,P,man,MAN
+prague,Praha,czech,CZ,renault,Renault Trucks
+pristina,Prishtinë,kosovo,RKS,volvo,Volvo
+reykjavik,Reykjavík,iceland,IS,volvo,Volvo
+riga,Rīga,latvia,LV,man,MAN
+rijeka,Rijeka,croatia,HR,man,MAN
+roma,Roma,italy,I,iveco,IVECO
+rostock,Rostock,germany,D,renault,Renault Trucks
+rotterdam,Rotterdam,netherlands,NL,mercedes,Mercedes-Benz
+rovaniemi,Rovaniemi,finland,FI,mercedes,Mercedes-Benz
+salzburg,Salzburg,austria,A,daf,DAF
+sassari,Sassari,italy,I,mercedes,Mercedes-Benz
+sevilla,Sevilla,spain,E,daf,DAF
+skopje,Скопје,macedonia,MK,daf,DAF
+sofia,София,bulgaria,BG,renault,Renault Trucks
+split,Split,croatia,HR,man,MAN
+stockholm,Stockholm,sweden,S,scania,Scania
+strasbourg,Strasbourg,france,F,scania,Scania
+stuttgart,Stuttgart,germany,D,mercedes,Mercedes-Benz
+szczecin,Szczecin,poland,PL,mercedes,Mercedes-Benz
+szeged,Szeged,hungary,HU,renault,Renault Trucks
+tallinn,Tallinn,estonia,EST,scania,Scania
+taranto,Taranto,italy,I,man,MAN
+tartu,Tartu,estonia,EST,daf,DAF
+thessaloniki,Θεσσαλονίκη,greece,GR,daf,DAF
+tirana,Tiranë,albania,AL,man,MAN
+torino,Torino,italy,I,iveco,IVECO
+toulouse,Toulouse,france,F,renault,Renault Trucks
+trondheim,Trondheim,norway,N,daf,DAF
+turku,Turku,finland,FI,volvo,Volvo
+tuzla,Тузла,bosnia,BIH,man,MAN
+valladolid,Valladolid,spain,E,mercedes,Mercedes-Benz
+veli_tarnovo,Велико Търново,bulgaria,BG,iveco,IVECO
+verona,Verona,italy,I,volvo,Volvo
+vilnius,Vilnius,lithuania,LT,volvo,Volvo
+warszawa,Warszawa,poland,PL,mercedes,Mercedes-Benz
+wien,Wien,austria,A,iveco,IVECO
+wroclaw,Wrocław,poland,PL,volvo,Volvo
+zagreb,Zagreb,croatia,HR,scania,Scania
+zaragoza,Zaragoza,spain,E,iveco,IVECO
+zurich,Zürich,switzerland,CH,daf,DAF

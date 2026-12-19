@@ -40,7 +40,6 @@ namespace TS_SE_Tool
         internal int CarSatisfactionValue { get { return (int)numericCar.Value; } }
 
         /// <summary>
-        /// The block text the caller should write back: what the user left in the text box.
         /// </summary>
         internal string RawText
         {
@@ -57,7 +56,6 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Kept for callers that only need the counters; no raw text is shown for them.
         /// </summary>
         internal FormCarRecordEditor(string _cargo, string _source, string _destination,
                                      int _rating, int _cargoSatisfaction, int _timeSatisfaction, int _carSatisfaction)
@@ -86,7 +84,7 @@ namespace TS_SE_Tool
             header.Text = string.IsNullOrEmpty(_cargo)
                 ? FormMain.GetLocalizedText("bcRecEdHeader", "Transport record")
                 : _cargo;
-            header.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold);
+            header.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
             header.Location = new Point(16, 14);
             header.Size = new Size(608, 22);
             header.AutoEllipsis = true;
@@ -205,6 +203,8 @@ namespace TS_SE_Tool
             numericCar.ValueChanged += NumericCounter_ValueChanged;
 
             textBoxRaw.TextChanged += textBoxRaw_TextChanged;
+
+            Utilities.UiFonts.Apply(this);
         }
 
         /// <summary>
@@ -288,8 +288,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Refuses to close on invalid text: the block header must keep the record name and the
-        /// braces must balance, otherwise the save would not load.
+        /// 文本无效时拒绝关闭：块头保留记录名且括号配对。
         /// </summary>
         private void buttonOk_Click(object sender, EventArgs e)
         {

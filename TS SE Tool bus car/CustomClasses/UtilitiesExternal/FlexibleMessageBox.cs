@@ -53,30 +53,7 @@ namespace JR.Utils.GUI.Forms
      *  LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM,
      *  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OF THIS
      *  SOFTWARE.
-     *  
-     ************************************************************************************************************
-     * History:
-     *  Version 1.3 - 19.Dezember 2014
-     *  - Added refactoring function GetButtonText()
-     *  - Used CurrentUICulture instead of InstalledUICulture
-     *  - Added more button localizations. Supported languages are now: ENGLISH, GERMAN, SPANISH, ITALIAN
-     *  - Added standard MessageBox handling for "copy to clipboard" with <Ctrl> + <C> and <Ctrl> + <Insert>
-     *  - Tab handling is now corrected (only tabbing over the visible buttons)
-     *  - Added standard MessageBox handling for ALT-Keyboard shortcuts
-     *  - SetDialogSizes: Refactored completely: Corrected sizing and added caption driven sizing
-     * 
-     *  Version 1.2 - 10.August 2013
-     *   - Do not ShowInTaskbar anymore (original MessageBox is also hidden in taskbar)
-     *   - Added handling for Escape-Button
-     *   - Adapted top right close button (red X) to behave like MessageBox (but hidden instead of deactivated)
-     * 
-     *  Version 1.1 - 14.June 2013
-     *   - Some Refactoring
-     *   - Added internal form class
-     *   - Added missing code comments, etc.
-     *  
-     *  Version 1.0 - 15.April 2013
-     *   - Initial Version
+     *
     */
     public class FlexibleMessageBox
     {

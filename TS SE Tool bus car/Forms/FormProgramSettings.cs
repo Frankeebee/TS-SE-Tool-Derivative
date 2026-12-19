@@ -48,7 +48,6 @@ namespace TS_SE_Tool
 
         private void LoadSettings()
         {
-            //Loading settings Setting checkboxes
             checkBoxShowSplashOnStartup.Checked = Properties.Settings.Default.ShowSplashOnStartup;
             checkBoxCheckUpdatesOnStartup.Checked = Properties.Settings.Default.CheckUpdatesOnStartup;
         }

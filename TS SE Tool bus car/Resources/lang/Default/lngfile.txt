@@ -871,3 +871,34 @@ Kilometers;Kilometers
 Tiny;Tiny
 Small;Small
 Not owned;Not owned
+stringSwitchingGameCaption;Switching game
+stringSwitchGameUnsavedText;Savefile not saved.{0}Do you want to discard changes and switch game type?
+stringRestoreSaveBackupCaption;Restoring Save file from Backup
+stringRestoreSaveBackupText;Restoring from backup file will overwrite existing save file.{0}Select: Yes - Overwrite | No - Swap files | Cancel - Abort restoring.
+stringRestoreProfileBackupCaption;Restoring Profile from Backup
+stringRestoreProfileBackupText;Restoring from backup file will overwrite existing file.{0}Select: Yes - Overwrite | No - Swap files | Cancel - Abort restoring.
+stringCloseApplicationCaption;Close Application
+stringCloseApplicationText;Do you really want to close down application?
+stringCloseApplicationUnsavedCaption;Close Application without saving changes
+stringCloseApplicationUnsavedText;You have unsaved changes.{0}Do you really want to close down application?
+dialogCaptionDependenciesConflict;Dependencies conflict
+dialogTextDependenciesConflict;Save file and Database has different Dependencies due to installed\deleted mods\dlc's.{0}This may result in wrong path and cargo data.{0}{0}Do you want to Proceed and Update Dependencies?{0}{0}{1}{0}{2}
+stringDependenciesOnlyInDatabase;Dependencies only in Database ({0}) will be Deleted:
+stringDependenciesOnlyInSaveFile;Dependencies only in Save file ({0}) will be Added:
+errorDialogClose;Close
+errorDialogCaptionUI;Windows Forms Error
+errorDialogCaptionNonUI;Non-UI Error
+errorDialogMessage;An application error occurred. Please report it at {0}
+errorDialogGithubIssues;GitHub issues
+errorDialogDetails; or Email{0}Information can be found in " Errorlog " file.
+errorDialogFeedbackHint;Click the Feedback button to open the issue feedback pre-fill window.
+errorDialogFeedback;Feedback
+stringCustomPathAdded;Path {0} added to the {1} list
+stringCustomPathCaption;Custom path
+stringCustomPathAlreadyAdded;Path {0} already added to the {1} list
+stringCustomPathExistCaption;Path exist in the list
+stringCustomPathChooseFolder;Choose folder...
+stringCustomPathUnsavedText;You have unsaved changes.\r\nDo you really want to close dialogue without saving?
+stringCustomPathUnsavedCaption;Dialogue close
+stringCustomPathColumnPath;Path
+stringCustomPathColumnDelete;Delete

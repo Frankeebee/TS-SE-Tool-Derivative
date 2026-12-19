@@ -46,13 +46,7 @@ namespace TS_SE_Tool.Save.Items
 
         internal SaveNumber[] _playerSkills { get; set; } = new SaveNumber[6] { 0, 0, 0, 0, 0, 0 };
 
-// v1.62 bus skills - 6 fields, independent from the truck skill set.
-        // Field order = save order = in-game UI row order (labelProfileSkill0..5).
-        // The two "satisfaction" fields are named after the effect, not after the GUI skill name:
-        //   satisfaction_decrease = Premium Service / 优质服务  (star medal, sat_decrease.dds)
-        //   satisfaction_increase = Passenger Favourite / 乘客之选 (cupped hands, sat_increase.dds)
-        // Verified with the 7 decrypted bus saves: "Premium Service +1" writes
-        // satisfaction_decrease, "Passenger Favourite +1" writes satisfaction_increase.
+// 1.62 客车技能字段，顺序与存档及界面行一致。
         internal SaveNumber long_duty { get; set; } = 0;            // Longer Duties / 延长班次
         internal SaveNumber tight_schedule { get; set; } = 0;       // Demanding Timetables / 高要求时刻表
         internal SaveNumber satisfaction_decrease { get; set; } = 0;// Premium Service / 优质服务
@@ -208,11 +202,9 @@ namespace TS_SE_Tool.Save.Items
         internal SaveNumber bus_game_time { get; set; } = 0;
         internal SaveNumber bus_playing_time { get; set; } = 0;
 
-        //v1.49
 
         internal string used_vehicle_assortment { get; set; } = "";
 
-        //v1.49
 
         #endregion
 
@@ -1162,7 +1154,6 @@ namespace TS_SE_Tool.Save.Items
                                 break;
                             }
 
-                        //v1.49
 
                         case "used_vehicle_assortment":
                             {
@@ -1170,7 +1161,6 @@ namespace TS_SE_Tool.Save.Items
                                 break;
                             }
 
-                        //v1.49
 
                         default:
                             {
@@ -1188,7 +1178,6 @@ namespace TS_SE_Tool.Save.Items
                     continue;   // [fix] do not abandon the rest of the block on one bad attribute
                 }
 
-                //Populate helping variables
                 setPlayerSkillsArray();
             }
         }
@@ -1200,10 +1189,8 @@ namespace TS_SE_Tool.Save.Items
 
         internal string PrintOut(uint _version, string _nameless)
         {
-            //get data from helping variables
             getPlayerSkillsFromArray();
 
-            //
             string returnString = "";
 
             StringBuilder returnSB = new StringBuilder();
@@ -1497,7 +1484,6 @@ namespace TS_SE_Tool.Save.Items
             return returnString;
         }
 
-        //Methods Support
         internal void setPlayerSkillsArray()
         {
             _playerSkills = new SaveNumber[6] { adr, long_dist, heavy, fragile, urgent, mechanical};
@@ -1584,31 +1570,16 @@ internal void setPlayerExp(int _plLvl)
         }
 
         /// <summary>
-        /// Removes the "screen.skills" entry from <see cref="screen_access_list"/>.
+        /// 从 screen_access_list 和 screen_visit_list 移除 screen.skills，使升级后能获得技能点。
         /// </summary>
-        /// <remarks>
-        /// The list records which screens the profile has opened. An in-game level-up leaves
-        /// "screen.skills" out (verified by diffing two 1.62 reference ETS2 saves), and that is
-        /// the state in which the game hands out the pending bus skill points; writing only
-        /// <c>bus_experience_points</c> would show the new level but let no point be spent.
-        /// Counts come from <c>List.Count</c> and indexes are regenerated in the save loop, so
-        /// removing an element renumbers the rest automatically. <c>screen_visit_list</c> is not
-        /// typed and reaches the output via <see cref="SiiNBlockCore.UnidentifiedLines"/>, so it
-        /// is filtered separately by <see cref="RemoveRawScreenEntry"/>.
-        /// </remarks>
         internal int ClearSkillScreenAccess()
         {
             return RemoveScreenEntry(screen_access_list) + RemoveRawScreenEntry("screen_visit_list");
         }
 
         /// <summary>
-        /// Removes the "screen.skills" entry from a list that is not part of the typed model.
+        /// 从未建模的原始列表中移除 screen.skills，并重建数量与连续下标。
         /// </summary>
-        /// <remarks>
-        /// <c>screen_visit_list</c> is parsed into <see cref="SiiNBlockCore.UnidentifiedLines"/> and
-        /// re-emitted verbatim, so its entry has to be filtered there. The header count and the
-        /// <c>[i]</c> indexes are rebuilt so the block stays consistent.
-        /// </remarks>
         private int RemoveRawScreenEntry(string _listName)
         {
             if (UnidentifiedLines == null || UnidentifiedLines.Count == 0)

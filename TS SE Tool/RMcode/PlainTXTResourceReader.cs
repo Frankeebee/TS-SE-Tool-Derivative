@@ -1,4 +1,4 @@
-﻿/*
+/*
    Copyright 2016-2022 LIPtoH <liptoh.codebase@gmail.com>
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,12 +28,10 @@ namespace TS_SE_Tool
     class PlainTXTResourceReader : IResourceReader
     {
 
-        //private string dsn;
         private string language;
 
-        public PlainTXTResourceReader (CultureInfo culture) //(string _dsn, CultureInfo culture)
+        public PlainTXTResourceReader (CultureInfo culture)
         {
-            //dsn = _dsn;
             language = culture.Name;
         }
 

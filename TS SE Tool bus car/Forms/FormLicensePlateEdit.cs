@@ -39,6 +39,7 @@ namespace TS_SE_Tool
             ToggleTagHelpText();
 
             MainForm.HelpTranslateFormMethod(this);
+            Utilities.UiFonts.Apply(this);
 
             licenseplatetext = _licenseplatetext;
 

@@ -43,15 +43,12 @@ namespace TS_SE_Tool
 
             var keys = new DataColumn[1];
             keys[0] = dc;
-            // Set the PrimaryKeys property to the array.
             combDT.PrimaryKey = keys;
 
             dc = new DataColumn("CityName", typeof(string));
             combDT.Columns.Add(dc);
 
-            //start filling
 
-            //fill source and destination cities
             foreach (City tempcity in from x in CitiesList where !x.Disabled select x)
             {
                 combDT.Rows.Add(tempcity.CityName, tempcity.CityNameTranslated);
@@ -166,7 +163,7 @@ namespace TS_SE_Tool
         {
             listBoxCargoMarketSourceCargoSeeds.Items.Clear();
 
-            if (comboBoxCargoMarketSourceCity.SelectedValue != null && comboBoxCargoMarketSourceCompany.SelectedValue != null) //&& ExternalCompanies.Count > 0)
+            if (comboBoxCargoMarketSourceCity.SelectedValue != null && comboBoxCargoMarketSourceCompany.SelectedValue != null)
             {
                 foreach (SaveNumber cargoseed in CitiesList.Find(x => x.CityName == comboBoxCargoMarketSourceCity.SelectedValue.ToString()).ReturnCompanies().Find(x => x.CompanyName == comboBoxCargoMarketSourceCompany.SelectedValue.ToString()).CargoSeeds)
                 {

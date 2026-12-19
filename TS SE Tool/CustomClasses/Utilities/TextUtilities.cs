@@ -1,4 +1,4 @@
-﻿/*
+/*
    Copyright 2016-2022 LIPtoH <liptoh.codebase@gmail.com>
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -34,7 +34,7 @@ namespace TS_SE_Tool.Utilities
                     raw[i] = Convert.ToByte(_input.Substring(i * 2, 2), 16);
                 }
 
-                return Encoding.UTF8.GetString(raw); //UTF8
+                return Encoding.UTF8.GetString(raw); // 按 UTF-8 解码；失败由外层 catch 返回 null。
             }
             catch
             {
@@ -95,14 +95,14 @@ namespace TS_SE_Tool.Utilities
             try
             {
                 if (_input == "" || _input == null)
-                    return "\"\"";          //Empty
+                    return "\"\"";          // null 和空字符串统一输出为 SII 空字符串字面量。
 
                 string byteArrayString = StringToByteArrayStringFull(_input);
 
                 if (CheckStringAlphaNumeric(byteArrayString))
                     return _input;                          //Simple AlphaNumeric string 
                 else
-                    return "\"" + byteArrayString + "\"";   //Else
+                    return "\"" + byteArrayString + "\"";
             }
             catch
             {
@@ -114,10 +114,21 @@ namespace TS_SE_Tool.Utilities
         {
             try
             {
+                if (string.IsNullOrEmpty(_input))
+                    return _input;
+
                 string byteArrayString = StringToByteArrayStringFull(_input);
 
                 if (!CheckStringAlphaNumeric(byteArrayString))
-                    return _input.Substring(1, _input.Length - 2);
+                {
+                    // 剥离成对引号，将 \xNN 按 UTF-8 解码；失败时回退去引号原文。
+                    string inner = (_input.Length >= 2 && _input[0] == '"' && _input[_input.Length - 1] == '"')
+                        ? _input.Substring(1, _input.Length - 2)
+                        : _input;
+
+                    string decoded = FromUtfHexToString(inner);
+                    return decoded ?? inner;
+                }
                 else
                     return _input;
             }
@@ -156,12 +167,10 @@ namespace TS_SE_Tool.Utilities
 
         internal static string CapitalizeWord(string _input)
         {
-            // Check for empty string.
             if (string.IsNullOrEmpty(_input))
             {
                 return string.Empty;
             }
-            // Return char and concat substring.
             return char.ToUpper(_input[0]) + _input.Substring(1).ToLower();
         }
 
@@ -190,7 +199,7 @@ namespace TS_SE_Tool.Utilities
 
             if (_input.StartsWith("\"") && _input.EndsWith("\""))
             {
-                string innerData = _input.Substring(1, _input.Length - 2);//.Remove(_input.Length - 1, 1).Remove(0, 1);
+                string innerData = _input.Substring(1, _input.Length - 2);
 
                 if (innerData == "")
                     return "";

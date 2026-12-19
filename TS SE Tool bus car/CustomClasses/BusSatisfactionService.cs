@@ -9,8 +9,7 @@ using TS_SE_Tool.Save.Items;
 namespace TS_SE_Tool
 {
     /// <summary>
-    /// How the running bus job was taken: quick job (company bus), company job (own bus) or
-    /// the tourist / excursion job of the bus DLC.
+    /// 客车任务的类型：快速、公司或旅游。
     /// </summary>
     internal enum BusJobKind
     {
@@ -22,18 +21,7 @@ namespace TS_SE_Tool
     }
 
     /// <summary>
-    /// One stop interval of the running bus job (= one player_bus_job_stage unit).
-    ///
-    /// N waypoints produce N+1 intervals, read straight from player_bus_job.stages, so the
-    /// dialog always shows the real number of intervals of the loaded task.
-    ///
-    /// The satisfaction of an interval is the mean satisfaction of "its" passengers:
-    ///   completed interval -> the passengers that got off at its end stop
-    ///                         (player_bus_job.left_passengers with the same target_bus_stop);
-    ///   current interval   -> the passengers on board (player_bus_job.passengers);
-    ///   future interval    -> none, nothing to edit yet.
-    /// How closely that mean matches player_bus_job_stage.satisfaction is documented once
-    /// on <see cref="BusSatisfactionService"/> (~1% on the 1.62 save samples).
+    /// 一个停靠区间（player_bus_job_stage）；N 个途经点产生 N+1 个区间。
     /// </summary>
     internal sealed class BusJobStage
     {
@@ -43,7 +31,6 @@ namespace TS_SE_Tool
         internal string SourceCity = "--";
         internal string TargetCity = "--";
 
-        /// <summary>Bare city key of the stop (e.g. "prague"), used for the language dictionary.</summary>
         internal string SourceKey = "";
         internal string TargetKey = "";
 
@@ -67,7 +54,6 @@ namespace TS_SE_Tool
         internal bool Missing;
         internal string Note = "";
 
-        /// <summary>Where the editable passengers of this interval come from (shown in the list).</summary>
         internal string PassengerSourceText = "";
 
         internal List<string> PassengerRefs = new List<string>();
@@ -93,7 +79,6 @@ namespace TS_SE_Tool
         }
     }
 
-    /// <summary>Bucket counts for one interval, as staged by the dialog.</summary>
     internal sealed class BusStageEdit
     {
         internal int Index;
@@ -153,16 +138,7 @@ namespace TS_SE_Tool
     }
 
     /// <summary>
-    /// v1.62 bus passenger satisfaction, edited per stop interval.
-    ///
-    /// The savegame stores a continuous value per passenger
-    /// (player_bus_passenger.satisfaction, 0..1). The interval / job satisfaction shown by the
-    /// game tracks the mean of those values but applies its own weighting, so the mean is an
-    /// approximation (within ~1% on the 1.62 savefiles used for verification), not an exact
-    /// equality. Buckets are therefore only a presentation layer:
-    /// each continuous satisfaction value is quantised to the nearest of four representative
-    /// FaceValues (1, 2/3, 1/3, 0) -- the Classify thresholds are the midpoints between
-    /// neighbouring values. All green gives exactly 100%.
+    /// 按停靠区间编辑乘客满意度；连续值按四个人脸档位量化。
     /// </summary>
     internal static class BusSatisfactionService
     {
@@ -308,7 +284,7 @@ namespace TS_SE_Tool
                 if (RawSiiBlock.TryParseFloat(RawSiiBlock.GetRawValue(stageLines, "satisfaction"), out value))
                     stage.RecordedSatisfaction = value;
 
-                // "-1" is the "not reached yet" sentinel of both fields.
+                // starting_satisfaction=-1 表示尚未激活，satisfaction=-1 表示尚未完成。
                 stage.IsCompleted = stage.RecordedSatisfaction >= 0;
                 stage.IsCurrent = !stage.IsCompleted && i == snapshot.CurrentIndex;
                 stage.IsFuture = !stage.IsCompleted && !stage.IsCurrent;
@@ -383,10 +359,7 @@ namespace TS_SE_Tool
                 current.PassengerSourceText = FormMain.GetLocalizedText("bcPassengerSourceOnboard", "Passengers on board");
             }
 
-            // Tourist job: one group travels to the viewpoint and back, nobody gets off at the
-            // viewpoint (planned_leaving_passenger_count = 0) and the game leaves their
-            // target_bus_stop empty, so the alighting lookup below would find nobody. Every
-            // interval of a tourist job is therefore measured on the whole group.
+            // 已完成区间共用整组统计；当前区间只用在车乘客。
             if (_snapshot.Kind == BusJobKind.TouristJob)
             {
                 List<string> wholeGroup = new List<string>(onboard);
@@ -546,10 +519,6 @@ namespace TS_SE_Tool
                     break;
 
                 case BusJobKind.TouristJob:
-                    // Fixed shape: the same group is driven to the viewpoint and back
-                    // (A -> B -> A, only the mileage differs), so both intervals are editable
-                    // exactly like a regular job. The viewpoint name is translated too, via the
-                    // viewpoints.<id> keys in cities_translate.txt (see ReadStopKey; 98 entries).
                     _snapshot.KindText = FormMain.GetLocalizedText("bcKindTouristJob", "Tourist job");
                     _snapshot.KindDetail = FormMain.GetLocalizedText("bcKindTouristJobDetail", "Round trip to a viewpoint");
                     _snapshot.Supported = true;
@@ -628,7 +597,6 @@ namespace TS_SE_Tool
                 return false;
             }
 
-            // ---- validate ----
             foreach (BusStageEdit edit in _edits)
             {
                 if (edit.Green < 0 || edit.Yellow < 0 || edit.Orange < 0 || edit.Red < 0)
@@ -663,7 +631,6 @@ namespace TS_SE_Tool
                 }
             }
 
-            // ---- write ----
             foreach (BusStageEdit edit in _edits)
             {
                 BusJobStage stage = snapshot.Find(edit.Index);
@@ -679,8 +646,6 @@ namespace TS_SE_Tool
         {
             _error = "";
 
-            // Best first, so a "green" passenger keeps the best current mood: only the counts
-            // matter for the mean, but this keeps individual values intuitive.
             List<KeyValuePair<string, double>> ordered = new List<KeyValuePair<string, double>>();
 
             foreach (string passengerRef in _stage.PassengerRefs)

@@ -24,18 +24,7 @@ namespace TS_SE_Tool
 {
     public partial class FormMain
     {
-        //Profile tab
-        // v1.62 bus build: six bus skills, THREE levels each (the game UI draws three
-        // pips under every skill icon), on the same grid the truck build used
-        // (icon + name on the left, level buttons on the right).
-        //   0 Longer Duties        -> economy.long_duty
-        //   1 Demanding Timetables -> economy.tight_schedule
-        //   2 Premium Service      -> economy.satisfaction_decrease
-        //   3 Cushioned Journey    -> economy.low_acceleration
-        //   4 Passenger Favourite  -> economy.satisfaction_increase
-        //   5 Ecodriving           -> economy.ecodriving
-        // (this order is both the in-save field order and the in-game UI row order, verified
-        //  against decrypted bus saves; the icon slot mapping lives in MethodsReadWrite)
+        // 档案页：六项客车技能，每项三级，按存档字段和界面行顺序排列。
         private void CreateProfilePanelControls()
         {
             int skillIconSize = 64, skillIconOffset = 5, skillIconLeft = 12;
@@ -107,7 +96,6 @@ namespace TS_SE_Tool
 
             foreach (Control control in groupBoxProfileSkill.Controls)
             {
-                // labels are AutoSize and sit above their icon; only the real grid cells count
                 if (control is Panel || control is CheckBox)
                 {
                     if (control.Bottom > bottom)
@@ -128,10 +116,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Keeps the profile columns inside the page viewport. The colour column ends with
-        /// "+ slot" and "Share colors", so its bottom must stay above the page edge; both
-        /// buttons are then visible without scrolling. In car mode the colour column moves to
-        /// the left and the transport-record list takes the right side.
+        /// 把档案页各列限制在页面可视区内，避免按钮被裁切。
         /// </summary>
         private void LayoutProfileTab()
         {
@@ -350,20 +335,7 @@ namespace TS_SE_Tool
             }
         }
 
-        // Bus level-up XP (1.62 bus mode); index N = XP needed for level N -> N+1.
-        // Lower steps (0->1 .. 29->30) are the individually measured values listed below. From
-        // 30->31 upward the cost is a flat +6800, and the play test verified that flat section
-        // up to the 50->51 step (i.e. levels 30 through 51 were checked, not just up to 30).
-        // The 51->52 .. 100->101 steps were NOT tested and are assumed to stay at 6800 too.
-        //   0->1 200, 1->2 500, 2->3 700, 3->4 900, 4->5 1000, 5->6 1100, 6->7 1300,
-        //   7->8 1600, 8->9 1700, 9->10 2100, 10->11 2300, 11->12 2600, 12->13 2700,
-        //   13->14 2900, 14->15 3000, 15->16 3100, 16->17 3400, 17->18 3700, 18->19 4000,
-        //   19->20 4300, 20->21 4600, 21->22 4700, 22->23 4900, 23->24 5200, 24->25 5700,
-        //   25->26 5900, 26->27 6000, 27->28 6200, 28->29 6600, 29->30 6800, then +6800 each.
-        //   Cumulative (verified up to level 51, extrapolated past it): 200 / 700 / 1400 /
-        //   2300 / 3300 / 4400 / 5700 / 7300 / 9000 / 11100 / 13400 / 16000 / 18700 / 21600 /
-        //   24600 / 27700 / 31100 / 34800 / 38800 / 43100 / 47700 / 52400 / 57300 / 62500 / 68200 /
-        //   74100 / 80100 / 86300 / 92900 / 99700 / 106500 / ... / 242500 (50->51) / ... / 582500 (100->101).
+        // 客车升级经验表：索引 N 为 N→N+1 所需经验；30 级后每级 +6800。
         private static readonly int[] BusLevelUps =
         {
             200, 500, 700, 900, 1000, 1100, 1300, 1600, 1700, 2100, 2300, 2600, 2700, 2900, 3000,
@@ -375,7 +347,6 @@ namespace TS_SE_Tool
             6800, 6800, 6800, 6800, 6800, 6800, 6800, 6800, 6800, 6800, 6800
 };
 
-        // The bus build supports levels 0..100; higher XP is clamped to 100.
         private const int BusMaxSupportedLevel = 100;
 
         // How far past the level start line the written XP sits: 1 = the first XP that belongs to
@@ -417,16 +388,8 @@ namespace TS_SE_Tool
         };
 
         /// <summary>
-        /// Level and next-level threshold from the bus XP counter.
+        /// 由 bus_experience_points 计算当前等级和下一级阈值。
         /// </summary>
-        /// <remarks>
-        /// Level N starts at the cumulative XP of the N steps before it (level 0 = 0 XP,
-        /// level 1 = 200 XP, ...), so an exact step boundary is the first point of the next
-        /// level and never one level above it. Past the end of the table every level costs the
-        /// same as the last step, and the level keeps growing - that is what lets the caller
-        /// notice a save that is already beyond <see cref="BusMaxSupportedLevel"/> and leave its
-        /// XP untouched instead of flattening it to the top of the ladder.
-        /// </remarks>
         private static int GetBusLevel(long _xp, out long _nextThreshold)
         {
             int level = 0;
@@ -484,35 +447,13 @@ namespace TS_SE_Tool
         }
 
 /// <summary>
-        /// Writes the bus XP of level _level: the first XP that belongs to that level (level 0 = 0,
-        /// level 1 = level start + <see cref="BusLevelEntryOffsetXp"/>), never the exact boundary
-        /// value. If the loaded save already exceeds the highest supported level, the original XP
-        /// value is preserved and nothing is written.
-        /// </summary>
-        /// <remarks>
-        /// The save has no skill point / level-up counter to fill in: <c>economy</c> carries only the
-        /// six bus skill fields plus <c>bus_experience_points</c>, and the <c>player</c> block has
-        /// nothing related either (checked on the 7 decrypted bus saves). Two things therefore have
-        /// to line up before a level-0 profile can spend a point:
-        /// <list type="number">
-        /// <item>the XP must read as the requested level. Writing exactly on the level boundary is
-        /// ambiguous - a game that advances a level only once XP passes the threshold still reads
-        /// level N-1 there and grants no point at all - while one XP inside the level reads as level
-        /// N under either convention;</item>
-        /// <item>the screen-access list must not mark the skill screen as already opened. The save
-        /// made after an in-game level-up has no "screen.skills" entry, the tool-edited save does,
-        /// and that difference is what keeps the edited profile from receiving its points. See
-        /// <see cref="Economy.ClearSkillScreenAccess"/>.</item>
-        /// </list>
-        /// </remarks>
+/// 写入指定等级的起始经验；超出支持等级时保留原 XP。
+/// </summary>
         private void SetBusPlayerLevel(int _level)
         {
             if (SiiNunitData == null)
                 return;
 
-            // Preserve beyond-table saves: when the current XP maps past the highest supported
-            // level (100), the tool cannot reproduce that value from its table, so keep the
-            // original XP and do not overwrite it.
             long currentXp = 0;
 
             try
@@ -556,9 +497,7 @@ namespace TS_SE_Tool
 
         private void FormUpdatePlayerLevel()
         {
-            // ETS2 buses store a real player level. ATS cars have no level system: their rating
-            // is a score evaluated dynamically from the transport records, not a persisted level.
-            // Never show the ETS2 bus level in ATS mode.
+            // ATS 小车无等级，隐藏 ETS2 客车等级。
             if (GameType == "ATS")
             {
                 ShowCarLevelPlaceholder();
@@ -752,7 +691,6 @@ namespace TS_SE_Tool
 
                 panelProfileUserColors.VerticalScroll.Maximum = (height + spacing) * SiiNunitData.Economy.user_colors.Count / 4;
 
-                //Return to top position
                 int location = panelProfileUserColors.VerticalScroll.Maximum - panelProfileUserColors.Height;
 
                 if (location > 0)
@@ -760,7 +698,6 @@ namespace TS_SE_Tool
                     panelProfileUserColors.AutoScrollPosition = new Point(0, location);
                     panelProfileUserColors.VerticalScroll.Value = location;
                 }
-                //
             }
             else
             {
@@ -894,7 +831,6 @@ namespace TS_SE_Tool
             UpdateUserColorsButtons();
 
 
-            //Return to top position
             int location = panelProfileUserColors.VerticalScroll.Maximum - panelProfileUserColors.Height;
 
             if (location > 0)

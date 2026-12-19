@@ -155,9 +155,9 @@ namespace TS_SE_Tool
 
             if (File.Exists(ProfilePathBackup))
             {
-                DialogResult dr = MessageBox.Show("Restoring from backup file will overwrite existing file." + Environment.NewLine +
-                                                  "Select: Yes - Overwrite | No - Swap files | Cancel - Abort restoring.",
-                                                  "Restoring Profile from Backup", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+                string restoreText = MainForm.HelpTranslateString("RestoreProfileBackupText") ?? "Restoring from backup file will overwrite existing file.{0}Select: Yes - Overwrite | No - Swap files | Cancel - Abort restoring.";
+                string restoreCaption = MainForm.HelpTranslateString("RestoreProfileBackupCaption") ?? "Restoring Profile from Backup";
+                DialogResult dr = MessageBox.Show(String.Format(restoreText, Environment.NewLine), restoreCaption, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
 
                 if (dr == DialogResult.Cancel)
                     return;
@@ -199,7 +199,6 @@ namespace TS_SE_Tool
 
                 if (result == DialogResult.OK)
                 {
-                    //string val = form.ReturnNewName;
 
                     this.labelProfileNameValue.Text = "Export";
                 }
@@ -217,7 +216,6 @@ namespace TS_SE_Tool
 
                 if (result == DialogResult.OK)
                 {
-                    //string val = form.ReturnNewName;
 
                     this.labelProfileNameValue.Text = "Import";
                 }

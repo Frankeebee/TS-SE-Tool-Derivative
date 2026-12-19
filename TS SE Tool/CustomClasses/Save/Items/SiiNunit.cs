@@ -66,7 +66,6 @@ namespace TS_SE_Tool.Save.Items
         {
             string tagLine = "", dataLine = "", nameless = "";
 
-            //block decoding
             for (int line = 0; line < _input.Length; line++)
             {
                 string currentLine = _input[line];
@@ -99,7 +98,6 @@ namespace TS_SE_Tool.Save.Items
 
                 continue;
 
-                //===
                 List<string> GetLines()
                 {
                     string workLine = "";
@@ -117,7 +115,6 @@ namespace TS_SE_Tool.Save.Items
 
                     return Data;
                 }
-                //===
             }
         }
 
@@ -386,7 +383,6 @@ namespace TS_SE_Tool.Save.Items
                         return new Bus_job_log_entry(_input);
                     }
 
-                //v1.49
 
                 case "used_vehicle_assortment":
                     {
@@ -398,7 +394,6 @@ namespace TS_SE_Tool.Save.Items
                         return new Used_truck_Offer(_input);
                     }
 
-                //v1.62
 
                 case "player_vehicles":
                     {
@@ -415,7 +410,6 @@ namespace TS_SE_Tool.Save.Items
                         return new Car_job_Generator(_input);
                     }
 
-                //v1.62
 
                 default:
                     {
@@ -444,7 +438,7 @@ namespace TS_SE_Tool.Save.Items
 
             StringBuilder returnSB = new StringBuilder();
 
-            //=== Remove Ignored blocks
+            // Remove Ignored blocks
 
             if (NamelessIgnoreList.Count > 0)
             {
@@ -489,15 +483,15 @@ namespace TS_SE_Tool.Save.Items
                 }
             }
 
-            //=== Start row
+            // Start row
 
             returnSB.AppendLine("SiiNunit" + Environment.NewLine + "{");
 
-            //=== Economy
+            // Economy
 
             returnSB.AppendLine(Economy.PrintOut(_version, EconomyNameless));
 
-            //=== Bank
+            // Bank
 
             returnSB.AppendLine(Bank.PrintOut(_version, Economy.bank));
 
@@ -506,11 +500,11 @@ namespace TS_SE_Tool.Save.Items
                 returnSB.AppendLine(SiiNitems[item].PrintOut(_version, item));
             }
 
-            //=== Player
+            // Player
 
             returnSB.AppendLine(Player.PrintOut(_version, Economy.player));
 
-            //=== Trailers
+            // Trailers
 
             List<string> tmpAccList = new List<string>();
 
@@ -540,7 +534,7 @@ namespace TS_SE_Tool.Save.Items
                 tmpAccList.Clear();
             }
 
-            //--- utilization logs
+            // utilization logs
 
             foreach (string item in Player.trailer_utilization_logs.Where(x => x != null && x != "null"))
             {
@@ -554,14 +548,14 @@ namespace TS_SE_Tool.Save.Items
                 }
             }
 
-            //--- definitions
+            // definitions
 
             foreach (string item in Player.trailer_defs.Where(x => x != null && x != "null"))
             {
                 returnSB.AppendLine(SiiNitems[item].PrintOut(_version, item));
             }
 
-            //=== Current job
+            // Current job
 
             if (Player.current_job != "null")
             {
@@ -613,7 +607,7 @@ namespace TS_SE_Tool.Save.Items
                 }
             }
 
-            //=== Selected job
+            // Selected job
 
             if (Player.selected_job != "null")
             {
@@ -627,7 +621,7 @@ namespace TS_SE_Tool.Save.Items
                 }
             }
 
-            //=== Trucks
+            // Trucks
 
             foreach (string item in Player.trucks.Where(x => x != null && x != "null"))
             {
@@ -641,7 +635,7 @@ namespace TS_SE_Tool.Save.Items
                 }
             }
 
-            //--- Profit logs
+            // Profit logs
 
             foreach (string item in Player.truck_profit_logs.Where(x => x != null && x != "null"))
             {
@@ -655,7 +649,7 @@ namespace TS_SE_Tool.Save.Items
                 }
             }
 
-            //=== Drivers
+            // Drivers
 
             foreach (string item in Player.drivers.Where(x => x != null && x != "null"))
             {
@@ -691,7 +685,7 @@ namespace TS_SE_Tool.Save.Items
                 }
             }
 
-            //=== Companies
+            // Companies
 
             foreach (string item in Economy.companies.Where(x => x != null && x != "null"))
             {
@@ -699,7 +693,7 @@ namespace TS_SE_Tool.Save.Items
 
                 returnSB.AppendLine(Company.PrintOut(_version, item));
 
-                //--- Delivered Trailer
+                // Delivered Trailer
 
                 if (Company.delivered_trailer != "null")
                 {
@@ -727,7 +721,7 @@ namespace TS_SE_Tool.Save.Items
                     tmpAccList.Clear();
                 }
 
-                //--- Job offers
+                // Job offers
 
                 foreach (string item2 in Company.job_offer.Where(x => x != null && x != "null"))
                 {
@@ -735,7 +729,7 @@ namespace TS_SE_Tool.Save.Items
                 }
             }
 
-            //=== Garages
+            // Garages
 
             foreach (string item in Economy.garages.Where(x => x != null && x != "null"))
             {
@@ -753,31 +747,28 @@ namespace TS_SE_Tool.Save.Items
                 }
             }
 
-            //=== Game Progress
+            // Game Progress
 
             Game_Progress Game_Progress = SiiNitems[Economy.game_progress];
 
             returnSB.AppendLine(Game_Progress.PrintOut(_version, Economy.game_progress));
 
-            //---
 
             Transport_Data Transport_Data = SiiNitems[Game_Progress.generic_transports];
 
             returnSB.AppendLine(Transport_Data.PrintOut(_version, Game_Progress.generic_transports));
 
-            //---
 
             Transport_Data = SiiNitems[Game_Progress.undamaged_transports];
 
             returnSB.AppendLine(Transport_Data.PrintOut(_version, Game_Progress.undamaged_transports));
 
-            //---
 
             Transport_Data = SiiNitems[Game_Progress.clean_transports];
 
             returnSB.AppendLine(Transport_Data.PrintOut(_version, Game_Progress.clean_transports));
 
-            //=== Economy event Queue
+            // Economy event Queue
 
             returnSB.AppendLine(Economy_event_Queue.PrintOut(_version, Economy.event_queue));
 
@@ -786,7 +777,7 @@ namespace TS_SE_Tool.Save.Items
                 returnSB.AppendLine(SiiNitems[item].PrintOut(_version, item));
             }
 
-            //=== Mail Control
+            // Mail Control
 
             Mail_Ctrl Mail_Ctrl = SiiNitems[Economy.mail_ctrl];
 
@@ -802,7 +793,7 @@ namespace TS_SE_Tool.Save.Items
                 returnSB.AppendLine(SiiNitems[item].PrintOut(_version, item));
             }
 
-            //=== Oversize offer
+            // Oversize offer
 
             Oversize_offer_Ctrl Oversize_offer_Ctrl = SiiNitems[Economy.oversize_offer_ctrl];
 
@@ -820,7 +811,7 @@ namespace TS_SE_Tool.Save.Items
                 }
             }
 
-            //=== Delivery log
+            // Delivery log
 
             Delivery_log Delivery_log = SiiNitems[Economy.delivery_log];
 
@@ -831,7 +822,7 @@ namespace TS_SE_Tool.Save.Items
                 returnSB.AppendLine(SiiNitems[item].PrintOut(_version, item));
             }
 
-            //=== Ferry log
+            // Ferry log
 
             if (SiiNitems.ContainsKey(Economy.ferry_log))
             {
@@ -845,7 +836,7 @@ namespace TS_SE_Tool.Save.Items
                 }
             }
 
-            //=== Police offence Log
+            // Police offence Log
 
             if (_version >= (byte)saveVTV.v147)
             {
@@ -859,7 +850,7 @@ namespace TS_SE_Tool.Save.Items
                 }
             }
 
-            //=== GPS Online
+            // GPS Online
 
             foreach (string item in Economy.stored_online_gps_behind_waypoints.Where(x => x != null && x != "null"))
             {
@@ -876,7 +867,7 @@ namespace TS_SE_Tool.Save.Items
                 returnSB.AppendLine(SiiNitems[item].PrintOut(_version, item));
             }
 
-            //=== Special job
+            // Special job
 
             if (Economy.stored_special_job != "null")
             {
@@ -895,11 +886,11 @@ namespace TS_SE_Tool.Save.Items
                 }
             }
 
-            //=== Police Control
+            // Police Control
 
             returnSB.AppendLine(SiiNitems[Economy.police_ctrl].PrintOut(_version, Economy.police_ctrl));
 
-            //=== GPS
+            // GPS
 
             foreach (string item in Economy.stored_gps_behind_waypoints.Where(x => x != null && x != "null"))
             {
@@ -916,19 +907,18 @@ namespace TS_SE_Tool.Save.Items
                 returnSB.AppendLine(SiiNitems[item].PrintOut(_version, item));
             }
 
-            //=== Stored Map actions
+            // Stored Map actions
 
             foreach (string item in Economy.stored_map_actions.Where(x => x != null && x != "null"))
             {
                 returnSB.AppendLine(SiiNitems[item].PrintOut(_version, item));
             }
 
-            //=== AI Drivers offer
+            // AI Drivers offer
 
             processAIDrivers(Economy.drivers_offer);
 
-            //v1.49
-            //=== Used vehicle Assortment
+            // Used vehicle Assortment
 
             if (_version >= 71)
             {
@@ -951,9 +941,8 @@ namespace TS_SE_Tool.Save.Items
                 }
             }
 
-            //v1.49
 
-            //=== AI Drivers pool
+            // AI Drivers pool
 
             processAIDrivers(Economy.driver_pool);
 
@@ -965,13 +954,11 @@ namespace TS_SE_Tool.Save.Items
 
                     returnSB.AppendLine(Driver_AI.PrintOut(_version, item));
 
-                    //
 
                     string jobNameless = Driver_AI.driver_job;
 
                     returnSB.AppendLine(SiiNitems[jobNameless].PrintOut(_version, jobNameless));
 
-                    //
 
                     string logNameless = Driver_AI.profit_log;
 
@@ -986,18 +973,18 @@ namespace TS_SE_Tool.Save.Items
                 }
             }
 
-            //=== Registry
+            // Registry
 
             returnSB.AppendLine(SiiNitems[Economy.registry].PrintOut(_version, Economy.registry));
 
-            //=== Bus stops
+            // Bus stops
 
             foreach (string item in Economy.bus_stops.Where(x => x != null && x != "null"))
             {
                 returnSB.AppendLine(SiiNitems[item].PrintOut(_version, item));
             }
 
-            //=== Bus job Log
+            // Bus job Log
 
             Bus_job_Log Bus_job_Log = SiiNitems[Economy.bus_job_log];
 
@@ -1011,7 +998,7 @@ namespace TS_SE_Tool.Save.Items
             // 记录已序列化的块，避免 NamelessControlList 中的块重复写出。
             HashSet<string> writtenBlocks = CollectWrittenBlockIds(returnSB);
 
-            //=== Unidentified blocks
+            // Unidentified blocks
 
             foreach (string item in UnidentifiedBlocks)
             {
@@ -1021,7 +1008,7 @@ namespace TS_SE_Tool.Save.Items
                 returnSB.AppendLine(SiiNitems[item].PrintOut(_version, item));
             }
 
-            //=== Print skipped blocks
+            // Print skipped blocks
 
             if (NamelessControlList.Count > 0)
             {

@@ -89,16 +89,12 @@ namespace TS_SE_Tool.Utilities
             {
                 using (ZipArchive zipArchive = new ZipArchive(zipMS, ZipArchiveMode.Create, true))
                 {
-                    //loop through files to add
                     foreach (string file in _filesToZip)
                     {
-                        //read the file bytes
                         byte[] fileToZipBytes = File.ReadAllBytes(file);
 
-                        //create the entry - this is the zipped filename
                         ZipArchiveEntry zipFileEntry = zipArchive.CreateEntry(Path.GetFileName(file));
 
-                        //add the file contents
                         using (Stream zipEntryStream = zipFileEntry.Open())
                         using (BinaryWriter zipFileBinary = new BinaryWriter(zipEntryStream))
                         {

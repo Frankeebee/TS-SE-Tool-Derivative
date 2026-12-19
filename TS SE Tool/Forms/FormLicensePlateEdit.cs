@@ -39,6 +39,7 @@ namespace TS_SE_Tool
             ToggleTagHelpText();
 
             MainForm.HelpTranslateFormMethod(this);
+            Utilities.UiFonts.Apply(this);
 
             licenseplatetext = _licenseplatetext;
 
@@ -150,7 +151,12 @@ namespace TS_SE_Tool
 
             SCS.SCSLicensePlate thisLP = new SCS.SCSLicensePlate(licenseplatetext, SCS.SCSLicensePlate.LPtype.Truck);
 
+            // Replace the preview bitmap instead of stacking a new one on the panel. The old
+            // bitmap is disposed so repeated edits do not leak GDI handles or leave stale pixels.
+            Image oldPreview = panelLicensePlatePreview.BackgroundImage;
             panelLicensePlatePreview.BackgroundImage = Utilities.Graphics_TSSET.ResizeImage(thisLP.LicensePlateIMG, MainForm.LicensePlateWidth[MainForm.GameType], 32); //ETS - 128x32 or ATS - 128x64
+            if (oldPreview != null)
+                oldPreview.Dispose();
         }
 
         private void buttonOk_Click(object sender, EventArgs e)

@@ -31,14 +31,12 @@ namespace TS_SE_Tool
     {
         private string SaveContainerNameless { get; set; } = "";
 
-        //Data
         internal SCS_String Name { get; set; } = "";
 
         public SaveNumber Time { get; set; } = 0;
         public SaveNumber FileTime { get; set; } = 0;
         public SaveNumber Version { get; set; } = 0;
 
-        //Info 
         private SaveNumber InfoVersion { get; set; } = 0;
         private SaveNumber InfoPlayersExperience { get; set; } = 0;
         private SaveNumber InfoUnlockedRecruitments { get; set; } = 0;
@@ -47,17 +45,14 @@ namespace TS_SE_Tool
         private SaveNumber InfoMoneyAccount { get; set; } = 0;
         private SCS_Float InfoExploredRatio { get; set; } = 0.0F;
 
-        //
         internal List<Dependency> Dependencies { get; set; } = new List<Dependency>();
 
-        //
         internal bool isEdited { get; set; } = false;
 
         int unsortedOrder = 0;
 
         Dictionary<int, List<string>> unsortedDataDict = new Dictionary<int, List<string>>();
 
-        //Methods
         public void ProcessData(string[] _fileLines)
         {
             string currentLine = "";
@@ -266,7 +261,6 @@ namespace TS_SE_Tool
 
             return sbResult.ToString();
 
-            //=== Help methods
 
             void writeUnsortedLines()
             {

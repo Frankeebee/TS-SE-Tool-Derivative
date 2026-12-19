@@ -38,7 +38,19 @@ namespace TS_SE_Tool
         public FormGaragesSoldContent()
         {
             InitializeComponent();
-            
+            Utilities.UiFonts.Apply(this);
+
+            // Single chevrons are too small in the UI face; use clear arrows at a larger size.
+            Font arrowFont = new Font("Segoe UI", 14F, FontStyle.Regular);
+            buttonMoveDriversOut.Font = arrowFont;
+            buttonMoveDriversOut.Text = "→";
+            buttonMoveTrucksOut.Font = arrowFont;
+            buttonMoveTrucksOut.Text = "→";
+            buttonMoveDriversIn.Font = arrowFont;
+            buttonMoveDriversIn.Text = "←";
+            buttonMoveTrucksIn.Font = arrowFont;
+            buttonMoveTrucksIn.Text = "←";
+
             PrepareForm();
         }
 
@@ -46,7 +58,7 @@ namespace TS_SE_Tool
         {
             this.Icon = Properties.Resources.MainIco;
 
-            // Clone
+            // 深拷贝车库及额外司机/车辆，取消时不污染主窗体数据。
             foreach(Garages garage in MainForm.GaragesList)
             {
                 thisGarageList.Add((Garages)garage.DeepClone());
@@ -55,7 +67,6 @@ namespace TS_SE_Tool
             thisExtraVehicles = new List<string>(MainForm.extraVehicles);
             thisExtraDrivers = new List<string>(MainForm.extraDrivers);
 
-            //dialog result
             buttonSave.DialogResult = DialogResult.OK;
             buttonCancel.DialogResult = DialogResult.Cancel;
 
@@ -98,7 +109,6 @@ namespace TS_SE_Tool
                     SpareDrvSpaces = SpareDrvSpaces + tempG.Drivers.Count - curDr;
                     TotalDrv += curDr;
 
-                    //Drivers tree
                     bool childes = false;
 
                     treeViewSavedDrivers.Nodes.Add(tempG.GarageName, "[ " + curDr + " | " + tempG.Drivers.Count + " ] " + tempG.GarageNameTranslated);
@@ -124,7 +134,6 @@ namespace TS_SE_Tool
 
             treeViewSavedDrivers.EndUpdate();
 
-            //Label
             labelSavedDrivers.Text = "Drivers [ " + TotalDrv + " | " + (SpareDrvSpaces + TotalDrv).ToString() + " ]";
 
             if (TotalDrv == (SpareDrvSpaces + TotalDrv))
@@ -163,7 +172,6 @@ namespace TS_SE_Tool
 
                     bool childes = false;
 
-                    //Trucks tree
                     childes = false;
 
                     treeViewSavedTrucks.Nodes.Add(tempG.GarageName, "[ " + curVeh + " | " + tempG.Vehicles.Count + " ] " + tempG.GarageNameTranslated);
@@ -191,7 +199,6 @@ namespace TS_SE_Tool
 
             treeViewSavedTrucks.EndUpdate();
 
-            //Label
             labelSavedTrucks.Text = "Trucks [ " + TotalVhc + " | " + (SpareVhcSpaces + TotalVhc).ToString() + " ]";
             if (TotalVhc == (SpareVhcSpaces + TotalVhc))
                 labelSavedTrucks.ForeColor = Color.Red;
@@ -215,7 +222,6 @@ namespace TS_SE_Tool
 
             treeViewSortingDrivers.EndUpdate();
 
-            //Label
             labelSortingDrivers.Text = "Drivers " + thisExtraDrivers.Count(x => x != null).ToString();
             if (SpareDrvSpaces < thisExtraDrivers.Count)
                 labelSortingDrivers.ForeColor = Color.Red;
@@ -242,7 +248,6 @@ namespace TS_SE_Tool
 
             treeViewSortingTrucks.EndUpdate();
 
-            //Label
             labelSortingTrucks.Text = "Trucks " + thisExtraVehicles.Count(x => x != null).ToString();
             if (SpareVhcSpaces < thisExtraVehicles.Count)
                 labelSortingTrucks.ForeColor = Color.Red;
@@ -254,7 +259,6 @@ namespace TS_SE_Tool
         {
             string tmpTruckName = "", TruckName = "";
 
-            //Brand
             foreach (string accLink in MainForm.UserTruckDictionary[_tmptruckname].TruckMainData.accessories)
             {
                 Type t = MainForm.SiiNunitData.SiiNitems[accLink].GetType();
@@ -300,7 +304,6 @@ namespace TS_SE_Tool
 
         private void buttonMoveDriversOut_Click(object sender, EventArgs e)
         {
-            // Get the checked nodes.
             List<TreeNode> source_nodes = CheckedNodes(treeViewSavedDrivers);
 
             if (source_nodes.Count() != 0)
@@ -351,7 +354,6 @@ namespace TS_SE_Tool
 
         private void buttonMoveTrucksOut_Click(object sender, EventArgs e)
         {
-            // Get the checked nodes.
             List<TreeNode> source_nodes = CheckedNodes(treeViewSavedTrucks);
 
             if (source_nodes.Count() != 0)
@@ -404,10 +406,8 @@ namespace TS_SE_Tool
 
         private void buttonMoveDriversIn_Click(object sender, EventArgs e)
         {
-            // Get the checked nodes.
             List<TreeNode> source_nodes = CheckedNodes(treeViewSortingDrivers);
 
-            //Target garage
             List<TreeNode> target_nodes = CheckedNodes(treeViewSavedDrivers);
 
             if (source_nodes.Count() != 0)
@@ -432,7 +432,6 @@ namespace TS_SE_Tool
 
                                         thisExtraDrivers[thisExtraDrivers.FindIndex(x => x == driverNL)] = null;
 
-                                        //==
 
                                         source_nodes.RemoveAt(0);
 
@@ -462,7 +461,6 @@ namespace TS_SE_Tool
 
                                     thisExtraDrivers[thisExtraDrivers.FindIndex(x => x == driverNL)] = null;
                                     
-                                    //==
 
                                     source_nodes.RemoveAt(0);
 
@@ -485,10 +483,8 @@ namespace TS_SE_Tool
 
         private void buttonMoveTrucksIn_Click(object sender, EventArgs e)
         {
-            // Get the checked nodes.
             List<TreeNode> source_nodes = CheckedNodes(treeViewSortingTrucks);
 
-            //Target garage
             List<TreeNode> target_nodes = CheckedNodes(treeViewSavedTrucks);
 
             if (source_nodes.Count() != 0)
@@ -560,7 +556,6 @@ namespace TS_SE_Tool
             buttonMoveTrucksIn.Enabled = false;
         }
 
-        // Return a list of the checked TreeView nodes.
         private List<TreeNode> CheckedNodes(TreeView trv)
         {
             List<TreeNode> checked_nodes = new List<TreeNode>();
@@ -579,16 +574,13 @@ namespace TS_SE_Tool
             return checked_nodes;
         }
 
-        // Return a list of the TreeNodes that are checked.
         private void FindCheckedNodes(List<TreeNode> checked_nodes, TreeNodeCollection nodes)
         {
             foreach (TreeNode node in nodes)
             {
-                // Add this node.
                 if (node.Checked)
                     checked_nodes.Add(node);
 
-                // Check the node's descendants.
                 FindCheckedNodes(checked_nodes, node.Nodes);
             }
         }
@@ -597,12 +589,10 @@ namespace TS_SE_Tool
         {
             foreach (TreeNode node in nodes)
             {
-                // Add this node.
                 if (FindParentsOrChild)
                     if (node.Checked && node.Parent == null)
                         checked_nodes.Add(node);
 
-                // Check the node's descendants.
                 if (!FindParentsOrChild)
                 {
                     if (node.Checked && node.Parent != null)
@@ -619,14 +609,12 @@ namespace TS_SE_Tool
 
         private void buttonSave_Click(object sender, EventArgs e)
         {
-            //Apply changes
             MainForm.GaragesList = thisGarageList;
 
             MainForm.extraVehicles = thisExtraVehicles;
             MainForm.extraDrivers = thisExtraDrivers;
         }
 
-        //
         private void treeView_AfterCheck(object sender, TreeViewEventArgs e)
         {
             TreeView sourceTreeView = sender as TreeView;

@@ -1,4 +1,4 @@
-﻿/*
+/*
    Copyright 2016-2022 LIPtoH <liptoh.codebase@gmail.com>
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -189,12 +189,10 @@ namespace TS_SE_Tool
 
         private void buttonSelectCustomThumbnail_Click(object sender, EventArgs e)
         {
-            // Set the file dialog to filter for graphics files.
             OpenFileDialog openFileDialogThumbnail = new OpenFileDialog();
             openFileDialogThumbnail.Filter = "Images (*.BMP;*.GIF;*.JPG;*.JPEG;*.PNG;*.TIFF)|*.BMP;*.GIF;*.JPG;*.JPEG;*.PNG;*.TIFF|" + //BMP GIF JPEG PNG TIFF
                 "All files (*.*)|*.*";
 
-            // Allow the user to select multiple images.
             openFileDialogThumbnail.Multiselect = true;
             openFileDialogThumbnail.Title = "Browse for Thumbnail (256x128 or aspect ratio 2:1)";
 
@@ -202,32 +200,26 @@ namespace TS_SE_Tool
             if (dr == DialogResult.OK)
             {
                 Array.Resize(ref Thumbnails, openFileDialogThumbnail.FileNames.Length);
-                // Read the files
 
                 int thumbCount = 0;
                 foreach (String file in openFileDialogThumbnail.FileNames)
                 {
-                    // Create a PictureBox.
                     try
                     {
                         Image loadedImage = Image.FromFile(file);
                         Bitmap temp = (Bitmap)loadedImage;
 
                         int _trgWidth = 256, _trgHeight = 128, _srcWidth, _srcHeight;
-                        //Check resolution
                         if(loadedImage.Width != _trgWidth || loadedImage.Height != _trgHeight)
                         {
-                            //Check aspect ratio
                             double aspect = (double) loadedImage.Width / loadedImage.Height;
 
                             if (aspect == 2)
                             {
-                                //Right aspect
                                 temp = new Bitmap(loadedImage, new Size(_trgWidth, _trgHeight));
                             }
                             else
                             {
-                                //Wrong aspect. Set new width and height
                                 if(aspect > 2)
                                 {
                                     _srcHeight = loadedImage.Height;
@@ -257,7 +249,6 @@ namespace TS_SE_Tool
             }
         }
 
-        //Buttons
         private void buttonSave_Click(object sender, EventArgs e)
         {
             if (listBoxLeftExistingSaves.SelectionMode == SelectionMode.None || listBoxLeftExistingSaves.SelectedIndex == -1)
@@ -276,10 +267,9 @@ namespace TS_SE_Tool
 
                 if ((byte)sI.Row[2] == 0 || (byte)sI.Row[2] == 1)
                 {
-                    string SiiSavePath = (string)sI.Row[0] + "\\game.sii"; //bool FileDecoded = false;
+                    string SiiSavePath = (string)sI.Row[0] + "\\game.sii";
                     string[] tempSavefileInMemory = null;
 
-                    //Load Base save file
                     if (!File.Exists(SiiSavePath))
                     {
                         MessageBox.Show("File does not exist in " + SiiSavePath);
@@ -365,7 +355,6 @@ namespace TS_SE_Tool
                                 string fp = Directory.GetParent(Globals.SavesHex[0]).FullName + "\\" + NewCustomFolders[iSave].ToString();
                                 Directory.CreateDirectory(fp);
 
-                                //Copy info file
                                 string[] infoSii = MainForm.NewDecodeFile(BaseSave + @"\info.sii");
 
                                 //Prepare data
@@ -373,8 +362,8 @@ namespace TS_SE_Tool
 
                                 SaveFileInfoData infoData = new SaveFileInfoData();
                                 infoData.ProcessData(infoSii);
-                                infoData.Name = entry.Value[0]; //Save name
-                                infoData.FileTime = tDT;        //File time
+                                infoData.Name = entry.Value[0];
+                                infoData.FileTime = tDT;
 
                                 //Write info file
                                 using (StreamWriter writer = new StreamWriter(fp + "\\info.sii", false))
@@ -383,14 +372,12 @@ namespace TS_SE_Tool
                                 }
 
                                 //Create thumbnail files
-                                //mat
                                 Encoding utf8WithoutBom = new UTF8Encoding(false);
                                 using (StreamWriter writer = new StreamWriter(fp + "\\preview.mat", false, utf8WithoutBom))
                                 {
                                     writer.WriteLine(preview_mat);
                                 }
 
-                                //tobj
                                 using (BinaryWriter binWriter = new BinaryWriter(File.Open(fp + "\\preview.tobj", FileMode.Create)))
                                 {
                                     binWriter.Write(preview_tobj);
@@ -455,7 +442,6 @@ namespace TS_SE_Tool
                                             continue;
                                         }
 
-                                        //EndWrite:
                                         writer.Write("\r\n" + SaveInMemLine);
                                     }
                                 }
@@ -463,7 +449,6 @@ namespace TS_SE_Tool
                                 iSave++;
                             }
 
-                            //
                             buttonSave.Enabled = false;
                             GC.Collect();
                             MessageBox.Show("Saves are created.\nNow you can close this window.");
@@ -540,7 +525,7 @@ namespace TS_SE_Tool
 
                     foreach (DataRowView Dr in listBoxRightNewSaves.SelectedItems)
                     {                        
-                        string SN = Dr.Row.ItemArray[2].ToString(); //Name
+                        string SN = Dr.Row.ItemArray[2].ToString();
                         ImportSaveNames.Add(SN);
                     }
                     object s = listBoxRightNewSaves.SelectedIndices;
@@ -553,7 +538,6 @@ namespace TS_SE_Tool
                             "Non unique save file names", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button2);
                         if (result == DialogResult.Yes)
                         {
-                            //Continue
                         }
                         else if (result == DialogResult.No)
                         {
@@ -565,16 +549,15 @@ namespace TS_SE_Tool
                     int _ti = 0;
                     foreach (DataRowView Dr in listBoxRightNewSaves.SelectedItems)
                     {
-                        string SN = Dr.Row.ItemArray[2].ToString(); //Name
-                        string ON = Dr.Row.ItemArray[1].ToString(); //Original Name
-                        string TP = Dr.Row.ItemArray[0].ToString(); //Position
+                        string SN = Dr.Row.ItemArray[2].ToString();
+                        string ON = Dr.Row.ItemArray[1].ToString();
+                        string TP = Dr.Row.ItemArray[0].ToString();
 
                         string[] _t = { SN, TP, ON };
 
                         NewSave.Add(_ti, _t);
                         _ti++;
 
-                        //Check unique
                         if (ExistingSave.ContainsValue(SN))                        
                             ExistingFlag = true;
                     }
@@ -586,10 +569,7 @@ namespace TS_SE_Tool
                             "Conflicting save file names", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button3);
                         if (result == DialogResult.Yes)
                         {
-                            //Overwriting
-                            //Creating list for cleanup
                             FoldersToClear = ExistingSave.Where(x => ImportSaveNames.Contains(x.Value)).ToDictionary(x => x.Key, x => x.Value);
-                            //Deleting from listbox and adding *new*
                         }
                         else if (result == DialogResult.No)
                         {
@@ -601,7 +581,6 @@ namespace TS_SE_Tool
                         }
                     }
 
-                    //Move to existing saves
                     DataTable combDT = ((DataTable)listBoxLeftExistingSaves.DataSource).Copy();
 
                     foreach (DataRow temp in combDT.Rows)
@@ -614,7 +593,6 @@ namespace TS_SE_Tool
 
                     foreach (KeyValuePair<int, string[]> tNS in NewSave)
                     {
-                        //Add row
                         combDT.Rows.Add(tNS.Value[1], tNS.Value[0], 2, tNS.Value[2]);
                     }
 
@@ -657,13 +635,12 @@ namespace TS_SE_Tool
                 if (listBoxRightNewSaves.DataSource != null)
                     combDT = (DataTable)listBoxRightNewSaves.DataSource;
 
-                int CustomInc = 0; //Save number
+                int CustomInc = 0;
 
                 toolStripProgressBar.Maximum = combDT.Rows.Count;
 
                 foreach (DataRow temp in combDT.Rows)
                 {
-                    //Load and scan save files for truck position
                     string[] tSF = MainForm.NewDecodeFile(temp[0].ToString() + @"\game.sii");
 
                     string[] chunkOfline;
@@ -678,12 +655,9 @@ namespace TS_SE_Tool
                             break;
                         }
                     }
-                    //Clear memory
                     tSF = null;
                     GC.Collect();
-                    //
 
-                    //Save name
                     string SaveName = "";
 
                     if (radioButtonNamesOriginal.Checked)
@@ -691,7 +665,6 @@ namespace TS_SE_Tool
                     else if (radioButtonNamesCustom.Checked)
                     {
                         SaveName = temp["NewName"].ToString();
-                        //CustomInc++;
                     }
                     else if (radioButtonNamesNone.Checked)
                         SaveName = "";
@@ -802,7 +775,6 @@ namespace TS_SE_Tool
         {
             if (listBoxRightNewSaves.SelectedItem == null) return;
 
-            //listBox2.Items
             listBoxRightNewSaves.DoDragDrop(listBoxRightNewSaves.SelectedItem, DragDropEffects.Move);
         }
 
@@ -826,20 +798,15 @@ namespace TS_SE_Tool
 
             try
             {
-                // find the row to move in the datasource
                 DataRowView rowToMove = (DataRowView)e.Data.GetData(typeof(DataRowView));
 
-                //clone it
                 DataRow oldrow = rowToMove.Row;
                 object[] test = oldrow.ItemArray;
 
-                //Remove
                 ((DataTable)listBoxRightNewSaves.DataSource).Rows.Remove(oldrow);
 
-                //Create new datasource
                 DataTable combDT = ((DataTable)listBoxRightNewSaves.DataSource).Copy();
 
-                //Add row
                 DataRow newrow = combDT.NewRow();
                 newrow.ItemArray = test;
 
@@ -864,13 +831,10 @@ namespace TS_SE_Tool
             if (pX < 0 || pX >= _lb.Width || pY < 0 || pY >= _lb.Height)
                 try
                 {
-                    //Create new datasource
                     DataTable combDT = ((DataTable)_lb.DataSource).Copy();
 
-                    //Remove
                     ((DataTable)_lb.DataSource).Rows.Remove(((DataRowView)_lb.SelectedItem).Row);
 
-                    //Clear selection
                     _lb.ClearSelected();
 
                     if( _lb.Items.Count == 0 && !exportState)
@@ -903,14 +867,11 @@ namespace TS_SE_Tool
             if (e.Index == -1)
                 return;
 
-            // Get the ListBox and the item.
             ListBox lst = sender as ListBox;
             string txt = "";
 
-            // Draw the background.
             e.DrawBackground();
 
-            // See if the item is selected.
             Brush br;
             if ((e.State & DrawItemState.Selected) == DrawItemState.Selected && lst.SelectionMode != SelectionMode.None)
                 br = SystemBrushes.HighlightText;
@@ -920,7 +881,6 @@ namespace TS_SE_Tool
                 br = new SolidBrush(ForeColor);
             }
 
-            //Draw area
             float x = e.Bounds.Left + ItemMargin;
             float y = e.Bounds.Top + ItemMargin;
             float width = e.Bounds.Width - ItemMargin * 2;
@@ -937,16 +897,15 @@ namespace TS_SE_Tool
 
             if ((byte)SaveDR["saveType"] == 2)
             {
-                NameFS = FontStyle.Bold;
+                NameFS = FontStyle.Underline;
             }
             else if((byte)SaveDR["saveType"] == 4)
             {
-                NameFS = FontStyle.Bold | FontStyle.Strikeout;
+                NameFS = FontStyle.Strikeout;
             }
 
-            Font NameFnt = new Font(Font, NameFS);          
+            Font NameFnt = new Font(Font, NameFS);
 
-            // Draw the text.
             e.Graphics.DrawString(txt, NameFnt, br, layout_rect);
 
             y = y + height + ItemMargin;
@@ -955,7 +914,6 @@ namespace TS_SE_Tool
 
             e.Graphics.DrawString(SaveDR["saveDateTime"].ToString(), NameFnt, br, layout_rect);
 
-            // Draw the focus rectangle if appropriate.
             e.DrawFocusRectangle();
         }
 
@@ -974,7 +932,6 @@ namespace TS_SE_Tool
             if (e.Index == -1)
                 return;
 
-            // Get the ListBox and the item.
             ListBox lst = sender as ListBox;
 
             DataRowView SaveDR = (DataRowView)lst.Items[e.Index];
@@ -983,17 +940,14 @@ namespace TS_SE_Tool
 
             string txt = "";
 
-            // Draw the background.
             e.DrawBackground();
 
-            // See if the item is selected.
             Brush br;
             if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
                 br = SystemBrushes.HighlightText;
             else
                 br = new SolidBrush(e.ForeColor);
             
-            //Draw area
             float x = e.Bounds.Left + ItemMargin;
             float y = e.Bounds.Top + ItemMargin;
             float width = e.Bounds.Width - ItemMargin * 2;
@@ -1005,10 +959,8 @@ namespace TS_SE_Tool
             txt = SaveDR["saveName"].ToString();
 
             Font OriginalNameFnt = new Font(Font, FontStyle.Regular);
-            // Draw the text.
             e.Graphics.DrawString(txt, OriginalNameFnt, br, layout_rect);
 
-            //New name
             string SaveName = "";
             int decimalLength = listBoxRightNewSaves.Items.Count.ToString("D").Length;
 
@@ -1043,14 +995,12 @@ namespace TS_SE_Tool
 
             txt = SaveName;
 
-            Font NewNameFnt = new Font(Font.FontFamily, Font.Size, FontStyle.Bold);
+            Font NewNameFnt = new Font(Font.FontFamily, Font.Size, FontStyle.Regular);
 
             y = e.Bounds.Top + (OriginalNameFnt.SizeInPoints + ItemMargin * 4);
             layout_rect = new RectangleF(x, y, width, height);
-            // Draw the text.
             e.Graphics.DrawString(txt, NewNameFnt, br, layout_rect);
 
-            // Draw the focus rectangle if appropriate.
             e.DrawFocusRectangle();
         }
     }

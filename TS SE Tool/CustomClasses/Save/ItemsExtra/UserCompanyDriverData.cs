@@ -1,4 +1,4 @@
-﻿/*
+/*
    Copyright 2016-2020 LIPtoH <liptoh.codebase@gmail.com>
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,13 +28,10 @@ namespace TS_SE_Tool
 
         }
 
-        //public string DriverName { get; set; } = null;
         public int DriverReadiness { get; set; } = 0;
         public bool DriverQuitWarned { get; set; } = false;
-        //
         public string AssignedTruck { get; set; }
         public string AssignedTrailer { get; set; }
-        //
         public PlayerJob DriverJob { get; set; } = new PlayerJob();
 
     }

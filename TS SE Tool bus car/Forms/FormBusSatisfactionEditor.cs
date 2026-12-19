@@ -12,27 +12,24 @@ using TS_SE_Tool.Save.Items;
 namespace TS_SE_Tool
 {
     /// <summary>
-    /// Per stop interval passenger satisfaction editor.
-    ///
-    /// One row per interval of the running bus job, read from player_bus_job.stages, so the
-    /// list always matches the task (N waypoints -> N+1 intervals). The header names the task
-    /// type (quick / company / tourist) and the interval that is currently being driven.
-    ///
-    /// Four "faces" describe how many passengers of the selected interval sit in each mood; the
-    /// counts must add up to the passenger count of that interval, and the resulting
-    /// satisfaction is the mean of the bucket values.
-    /// The faces are currently shown as matching colours plus text as placeholders; the game's
-    /// actual smiley icons are not used yet.
+    /// 按停靠区间编辑乘客满意度；四个档位的人数之和须等于该区间乘客数。
     /// </summary>
     internal sealed class FormBusSatisfactionEditor : Form
     {
         private static readonly Color[] FaceColors =
         {
-            Color.FromArgb(76, 175, 80),    // green
-            Color.FromArgb(255, 193, 7),    // yellow
-            Color.FromArgb(255, 152, 0),    // orange
-            Color.FromArgb(244, 67, 54)     // red
+            Color.FromArgb(76, 175, 80),
+            Color.FromArgb(255, 193, 7),
+            Color.FromArgb(255, 152, 0),
+            Color.FromArgb(244, 67, 54)
         };
+
+        // Quick-action buttons use flat styling so BackColor is honoured even when Windows
+        // visual styles are active (a themed Button ignores BackColor otherwise).
+        private static readonly Color AllHappyButtonBack = Color.FromArgb(144, 238, 144);
+        private static readonly Color AllHappyButtonFore = Color.FromArgb(27, 94, 32);
+        private static readonly Color AllAngryButtonBack = Color.FromArgb(244, 67, 54);
+        private static readonly Color AllAngryButtonFore = Color.White;
 
         private const int RowHeight = 34;
 
@@ -45,8 +42,7 @@ namespace TS_SE_Tool
         private const int RootPaddingVertical = 20;
         private const int FormWidth = 780;
 
-        // The dialog never grows past its designed height: translations that need more lines than
-        // the Chinese original make the content scroll instead of pushing the buttons off screen.
+        // 初始高度 620；随后按可见内容重算，超出屏幕工作区时滚动。
         private const int FormHeight = 620;
 
         // The selected row is marked with a translucent box instead of the opaque system
@@ -91,7 +87,7 @@ namespace TS_SE_Tool
         private Button _allHappyButton;
         private Button _allAngryButton;
         private Button _clearButton;
-        private Font _boldFont;
+        private Font _currentLegFont;
 
         private bool _loadingCounters;
         private bool _showChineseCities;
@@ -115,6 +111,7 @@ namespace TS_SE_Tool
             _showChineseCities = IsSimplifiedChinese(_language);
 
             BuildUi();
+            Utilities.UiFonts.Apply(this);
 
             _snapshot = BusSatisfactionService.Load(_data);
             LoadSnapshot();
@@ -171,7 +168,7 @@ namespace TS_SE_Tool
             AutoScaleMode = AutoScaleMode.None;
             Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular);
 
-            _boldFont = UiFont(9F, FontStyle.Bold);
+            _currentLegFont = UiFont(9F, FontStyle.Underline);
 
             TableLayoutPanel root = new TableLayoutPanel();
             _root = root;
@@ -182,12 +179,12 @@ namespace TS_SE_Tool
             root.ColumnCount = 1;
             root.RowCount = 6;
             root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, HeaderHeight));   // job header
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, ListHeight));     // interval list
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, CityOptionHeight)); // city names option
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, EditorHeight));   // faces of the selected interval
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, TotalsHeight));   // sum + preview
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, BottomHeight));   // legend / quick / main buttons
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, HeaderHeight));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, ListHeight));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, CityOptionHeight));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, EditorHeight));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, TotalsHeight));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, BottomHeight));
             Controls.Add(root);
 
             root.Controls.Add(BuildHeader(), 0, 0);
@@ -229,7 +226,7 @@ namespace TS_SE_Tool
             _kindLabel.Name = "labelBusSatKind";
             _kindLabel.Dock = DockStyle.Fill;
             _kindLabel.TextAlign = ContentAlignment.MiddleLeft;
-            _kindLabel.Font = UiFont(10F, FontStyle.Bold);
+            _kindLabel.Font = UiFont(10F, FontStyle.Regular);
             _kindLabel.Text = FormMain.GetLocalizedText("bcSatKindLoading", "Job type: reading...");
             panel.Controls.Add(_kindLabel, 0, 0);
 
@@ -330,7 +327,7 @@ namespace TS_SE_Tool
             _editorTitle.Name = "labelBusSatEditorTitle";
             _editorTitle.Dock = DockStyle.Fill;
             _editorTitle.TextAlign = ContentAlignment.MiddleLeft;
-            _editorTitle.Font = UiFont(9F, FontStyle.Bold);
+            _editorTitle.Font = UiFont(9F, FontStyle.Regular);
             _editorTitle.Text = FormMain.GetLocalizedText("bcSatSelectLeg", "Select a leg in the list");
             panel.Controls.Add(_editorTitle, 0, 0);
 
@@ -339,12 +336,11 @@ namespace TS_SE_Tool
             grid.Margin = new Padding(0);
             grid.ColumnCount = 4;
             grid.RowCount = 4;
-            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 30F));   // smiley icon
-            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 62F));   // face name
-            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 88F));   // counter
-            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));   // one-passenger hint
+            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 30F));
+            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 62F));
+            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 88F));
+            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
 
-            // All face rows share one height, so the red row cannot grow.
             for (int r = 0; r < 4; r++)
                 grid.RowStyles.Add(new RowStyle(SizeType.Absolute, RowHeight));
 
@@ -372,7 +368,7 @@ namespace TS_SE_Tool
                 face.TextAlign = faceIcon != null ? ContentAlignment.MiddleLeft : ContentAlignment.MiddleCenter;
                 face.Dock = DockStyle.Fill;
                 face.Margin = new Padding(0, 3, 6, 3);
-                face.Font = UiFont(9F, FontStyle.Bold);
+                face.Font = UiFont(9F, FontStyle.Regular);
 
                 if (faceIcon != null)
                 {
@@ -484,7 +480,7 @@ namespace TS_SE_Tool
             _previewLabel.Name = "labelBusSatPreview";
             _previewLabel.Dock = DockStyle.Fill;
             _previewLabel.TextAlign = ContentAlignment.MiddleLeft;
-            _previewLabel.Font = UiFont(10F, FontStyle.Bold);
+            _previewLabel.Font = UiFont(10F, FontStyle.Regular);
             _previewLabel.Text = FormMain.GetLocalizedText("bcSatPreviewZero", "Satisfaction 0.0%");
             panel.Controls.Add(_previewLabel, 0, 1);
 
@@ -557,6 +553,7 @@ namespace TS_SE_Tool
             allHappy.Width = 126;
             allHappy.Height = 30;
             allHappy.Margin = new Padding(0, 4, 6, 4);
+            StyleQuickActionButton(allHappy, AllHappyButtonBack, AllHappyButtonFore);
             allHappy.Click += buttonAllHappy_Click;
             quickButtons.Controls.Add(allHappy);
 
@@ -567,6 +564,7 @@ namespace TS_SE_Tool
             allAngry.Width = 126;
             allAngry.Height = 30;
             allAngry.Margin = new Padding(0, 4, 6, 4);
+            StyleQuickActionButton(allAngry, AllAngryButtonBack, AllAngryButtonFore);
             allAngry.Click += buttonAllAngry_Click;
             quickButtons.Controls.Add(allAngry);
 
@@ -640,6 +638,19 @@ namespace TS_SE_Tool
                 _button.Width = width;
         }
 
+        private static void StyleQuickActionButton(Button _button, Color _back, Color _fore)
+        {
+            if (_button == null)
+                return;
+
+            _button.FlatStyle = FlatStyle.Flat;
+            _button.UseVisualStyleBackColor = false;
+            _button.BackColor = _back;
+            _button.ForeColor = _fore;
+            _button.FlatAppearance.BorderColor = Color.FromArgb(120, 120, 120);
+            _button.FlatAppearance.BorderSize = 1;
+        }
+
         #endregion
 
         #region state
@@ -667,8 +678,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// A 1 interval job must not open a dialog with 6 empty rows: the list keeps room for
-        /// 3 rows and grows up to 8, after that it scrolls.
+        /// 区间列表至少显示 3 行、最多 8 行，更多区间滚动查看。
         /// </summary>
         private void FitStageListHeight()
         {
@@ -713,7 +723,6 @@ namespace TS_SE_Tool
             _bottomHeight = bottomHeight;
             _root.RowStyles[5].Height = bottomHeight;
 
-            // Content height comes from the rows that really get laid out, never from the consts.
             int content = (int)_root.Padding.Top + (int)_root.Padding.Bottom;
 
             for (int i = 0; i < _root.RowStyles.Count; i++)
@@ -725,8 +734,6 @@ namespace TS_SE_Tool
             int height = Math.Min(content, cap);
             bool scrolls = content > height;
 
-            // The table keeps its natural height and its own width (one scrollbar strip narrower
-            // when the panel scrolls, so no horizontal scrollbar appears).
             _root.Padding = new Padding(12, 10, 12, 10);
             _root.Size = new Size(FormWidth - (scrolls ? SystemInformation.VerticalScrollBarWidth : 0), content);
             _root.Location = new Point(0, 0);
@@ -734,7 +741,6 @@ namespace TS_SE_Tool
             ClientSize = new Size(FormWidth, height);
 
             // Re-assert the scroll range after the client area changed; a docked / stale child
-            // otherwise reports nothing to scroll.
             _scrollPanel.AutoScrollMinSize = scrolls ? new Size(0, content) : Size.Empty;
         }
 
@@ -828,11 +834,7 @@ namespace TS_SE_Tool
 
         private void StageListDrawItem(object sender, DrawListViewItemEventArgs e)
         {
-            // Intentionally empty. In Details view every cell (including column 0) is drawn by
-            // DrawSubItem, and Win32 fires a bare DrawItem when the hovered row changes: painting
-            // the row background here would erase the cell text that DrawSubItem already drew,
-            // which is exactly what made the labels vanish on hover. The hover case is repaired
-            // by the row-local MouseMove invalidate below instead.
+            // DrawItem 留空；单元格由 DrawSubItem 绘制，悬停时由 MouseMove 局部重绘。
         }
 
         private void StageListDrawSubItem(object sender, DrawListViewSubItemEventArgs e)
@@ -1050,7 +1052,7 @@ namespace TS_SE_Tool
             item.ToolTipText = BuildRowTooltip(_stage);
 
             if (_stage.IsCurrent)
-                item.Font = _boldFont;
+                item.Font = _currentLegFont;
 
             if (!_stage.Editable)
                 item.ForeColor = Color.FromKnownColor(KnownColor.GrayText);
@@ -1187,7 +1189,6 @@ namespace TS_SE_Tool
             foreach (NumericUpDown counter in _counters)
                 counter.Enabled = _enabled;
 
-            // the quick actions only make sense on an interval that can be written
             if (_averageButton != null) _averageButton.Enabled = _enabled;
             if (_verifyButton != null) _verifyButton.Enabled = _enabled;
             if (_allHappyButton != null) _allHappyButton.Enabled = _enabled;
@@ -1324,7 +1325,6 @@ namespace TS_SE_Tool
                 assigned += scaled[i];
             }
 
-            // put the remainder on the green bucket (visually least surprising)
             scaled[0] += _selected.PassengerCount - assigned;
 
             _loadingCounters = true;
@@ -1405,9 +1405,7 @@ namespace TS_SE_Tool
         }
 
         /// <summary>
-        /// Re-reads the save and compares every staged interval with the passengers actually on
-        /// file. The typed values are kept, so a manual correction is not thrown away by the
-        /// check itself.
+        /// 重读存档并核对当前选中区间的四档人数；暂存值和手动输入保留。
         /// </summary>
         private string VerifyCounts(out MessageBoxIcon _icon)
         {

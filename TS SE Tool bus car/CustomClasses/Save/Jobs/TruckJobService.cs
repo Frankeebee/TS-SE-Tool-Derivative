@@ -67,9 +67,6 @@ namespace TS_SE_Tool.Save.Jobs
             return cargo.Length == 0 || cargo == "null" || target.Length == 0 || target == "null";
         }
 
-        // ------------------------------------------------------------------
-        // read
-        // ------------------------------------------------------------------
 
         internal List<JobOfferRow> Rows(string _companyName, bool _includeEmpty)
         {
@@ -135,9 +132,6 @@ namespace TS_SE_Tool.Save.Jobs
             return n;
         }
 
-        // ------------------------------------------------------------------
-        // generate
-        // ------------------------------------------------------------------
 
         /// <summary>
         /// Returns a slot of <paramref name="_companyName"/> that is safe to overwrite,
@@ -220,7 +214,6 @@ namespace TS_SE_Tool.Save.Jobs
         }
     }
 
-    /// <summary>Value bag for <see cref="TruckJobService.Write"/>.</summary>
     internal sealed class JobWriteValues
     {
         internal string Target = "";

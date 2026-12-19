@@ -1,4 +1,4 @@
-﻿/*
+/*
    Copyright 2016-2022 LIPtoH <liptoh.codebase@gmail.com>
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -17,11 +17,15 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
+using System.Drawing.Text;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
 
@@ -30,13 +34,365 @@ namespace TS_SE_Tool
 {
     public partial class FormMain
     {
-        //User Company tab
+        // 列表统一使用 Segoe UI；中文由系统字体回退到微软雅黑，常规字重保持清晰。
+        private static readonly Font CompanyUiFont = new Font("Segoe UI", 9f, FontStyle.Regular);
+        private static readonly Font CompanyUiBoldFont = new Font("Segoe UI", 9f, FontStyle.Bold);
+
+        private const int CompanyListRowHeight = 48;
+
+        private TabPage tabPagePhotoPoints;
+        private TableLayoutPanel tableLayoutPanelCompanyBottomDataPhotoPoints;
+        private Panel panelPhotoPoints;
+        private Label labelUserCompanyPhotoPoints;
+        private Label labelUserCompanyPhotoPointsCurrent;
+        private Label labelUserCompanyPhotoPointsDelimetry;
+        private Label labelUserCompanyPhotoPointsTotal;
+        private ListBox listBoxPhotoPoints;
+        private TableLayoutPanel tableLayoutPanelPhotoPoints;
+        private Button buttonUserCompanyPhotoPointsUnlock;
+        private Button buttonUserCompanyPhotoPointsCancel;
+        private Button buttonUserCompanyPhotoPointsSelectAll;
+        private Button buttonUserCompanyPhotoPointsUnSelectAll;
+
+        private enum CompanyListIconKind
+        {
+            OrangeCircle,
+            GrayCircle,
+            GreenCircle,
+            PlayerStar
+        }
+
+        private static void ConfigureCompanyListGraphics(Graphics _graphics)
+        {
+            _graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            _graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
+            _graphics.CompositingQuality = CompositingQuality.HighQuality;
+            _graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
+            _graphics.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+        }
+
+        private static void DrawCompanyListIcon(Graphics _graphics, RectangleF _bounds, CompanyListIconKind _kind)
+        {
+            if (_bounds.Width <= 0f || _bounds.Height <= 0f)
+                return;
+
+            if (_kind == CompanyListIconKind.PlayerStar)
+            {
+                DrawCompanyPlayerStar(_graphics, _bounds);
+                return;
+            }
+
+            Color top, bottom, border;
+
+            switch (_kind)
+            {
+                case CompanyListIconKind.GrayCircle:
+                    top = Color.FromArgb(214, 214, 214);
+                    bottom = Color.FromArgb(145, 145, 145);
+                    border = Color.FromArgb(150, 150, 150);
+                    break;
+                case CompanyListIconKind.GreenCircle:
+                    top = Color.FromArgb(203, 243, 126);
+                    bottom = Color.FromArgb(98, 174, 48);
+                    border = Color.FromArgb(82, 148, 43);
+                    break;
+                default:
+                    top = Color.FromArgb(255, 206, 110);
+                    bottom = Color.FromArgb(255, 152, 20);
+                    border = Color.FromArgb(210, 130, 15);
+                    break;
+            }
+
+            // 描边收在图标边界内，且随图标尺寸同步加粗，16px 与 32px 都保持清晰。
+            RectangleF circleBounds = new RectangleF(
+                _bounds.X + 0.5f,
+                _bounds.Y + 0.5f,
+                Math.Max(0f, _bounds.Width - 1f),
+                Math.Max(0f, _bounds.Height - 1f));
+
+            using (LinearGradientBrush fill = new LinearGradientBrush(circleBounds, top, bottom, LinearGradientMode.Vertical))
+                _graphics.FillEllipse(fill, circleBounds);
+
+            float borderWidth = Math.Max(1f, Math.Min(_bounds.Width, _bounds.Height) / 24f);
+            using (Pen pen = new Pen(border, borderWidth))
+                _graphics.DrawEllipse(pen, circleBounds);
+        }
+
+        private static void DrawCompanyPlayerStar(Graphics _graphics, RectangleF _bounds)
+        {
+            float side = Math.Min(_bounds.Width, _bounds.Height);
+            float centerX = _bounds.X + _bounds.Width / 2f;
+            float centerY = _bounds.Y + _bounds.Height / 2f;
+            float outerRadius = side * 0.46f;
+            float innerRadius = outerRadius * 0.44f;
+
+            PointF[] points = new PointF[10];
+            for (int i = 0; i < points.Length; i++)
+            {
+                double angle = (-90d + i * 36d) * Math.PI / 180d;
+                float radius = i % 2 == 0 ? outerRadius : innerRadius;
+                points[i] = new PointF(
+                    centerX + (float)(Math.Cos(angle) * radius),
+                    centerY + (float)(Math.Sin(angle) * radius));
+            }
+
+            using (GraphicsPath starPath = new GraphicsPath(FillMode.Winding))
+            {
+                starPath.AddPolygon(points);
+
+                RectangleF gradientBounds = new RectangleF(
+                    _bounds.X,
+                    _bounds.Y + side * 0.08f,
+                    _bounds.Width,
+                    side * 0.84f);
+
+                using (LinearGradientBrush fill = new LinearGradientBrush(
+                    gradientBounds,
+                    Color.FromArgb(255, 226, 134),
+                    Color.FromArgb(236, 139, 18),
+                    LinearGradientMode.Vertical))
+                    _graphics.FillPath(fill, starPath);
+
+                float borderWidth = Math.Max(1f, side / 26f);
+                using (Pen pen = new Pen(Color.FromArgb(177, 104, 8), borderWidth))
+                {
+                    pen.LineJoin = LineJoin.Miter;
+                    _graphics.DrawPath(pen, starPath);
+                }
+            }
+        }
 
         private void CreateCompanyPanelControls()
         {
+            // 齿轮按钮仅显示图标；标记 IconOnly 可防止语言切换回写“管理”文本。
+            buttonUserCompanyGaragesManage.Tag = IconOnlyControlTag;
             buttonUserCompanyGaragesManage.Text = "";
             buttonUserCompanyGaragesManage.BackgroundImage = CustomizeImg;
             buttonUserCompanyGaragesManage.BackgroundImageLayout = ImageLayout.Center;
+
+            // 固定行高，避免滚动时重复 MeasureItem，配合窗体合成绘制减少闪烁。
+            listBoxDealerCities.DrawMode = DrawMode.OwnerDrawFixed;
+            listBoxDealerCities.ItemHeight = DealerRowHeight;
+
+            CreatePhotoPointsTab();
+        }
+
+        private void CreatePhotoPointsTab()
+        {
+            // This feature has significant uncertainties; please look forward to future improvements and iterations. For security reasons, access to the "Photo Trophies" feature has been hidden by default.
+            return;
+
+            tabPagePhotoPoints = new TabPage();
+            tableLayoutPanelCompanyBottomDataPhotoPoints = new TableLayoutPanel();
+            listBoxPhotoPoints = new ListBox();
+            tableLayoutPanelPhotoPoints = new TableLayoutPanel();
+            buttonUserCompanyPhotoPointsUnlock = new Button();
+            buttonUserCompanyPhotoPointsCancel = new Button();
+            buttonUserCompanyPhotoPointsSelectAll = new Button();
+            buttonUserCompanyPhotoPointsUnSelectAll = new Button();
+            panelPhotoPoints = new Panel();
+            labelUserCompanyPhotoPoints = new Label();
+            labelUserCompanyPhotoPointsCurrent = new Label();
+            labelUserCompanyPhotoPointsDelimetry = new Label();
+            labelUserCompanyPhotoPointsTotal = new Label();
+
+            tabPagePhotoPoints.SuspendLayout();
+            tableLayoutPanelCompanyBottomDataPhotoPoints.SuspendLayout();
+            tableLayoutPanelPhotoPoints.SuspendLayout();
+            panelPhotoPoints.SuspendLayout();
+
+            // tabPagePhotoPoints
+            tabPagePhotoPoints.Controls.Add(tableLayoutPanelCompanyBottomDataPhotoPoints);
+            tabPagePhotoPoints.Location = new Point(4, 22);
+            tabPagePhotoPoints.Name = "tabPagePhotoPoints";
+            tabPagePhotoPoints.Padding = new Padding(3);
+            tabPagePhotoPoints.Size = new Size(550, 399);
+            tabPagePhotoPoints.TabIndex = 3;
+            tabPagePhotoPoints.Text = "Photo Trophies";
+            tabPagePhotoPoints.UseVisualStyleBackColor = true;
+            tabPagePhotoPoints.Enter += new EventHandler(this.tabPagePhotoPoints_Enter);
+            tabControlCompanyBottomData.SelectedIndexChanged += new EventHandler(this.tabControlCompanyBottomData_SelectedIndexChanged);
+            // 主标签页（Profile/Company/Truck…）切换残影：主 TabControl 同样开双缓冲。
+            EnableDoubleBuffered(tabControlMain);
+            EnableDoubleBuffered(tabControlCompanyBottomData);
+
+            // tableLayoutPanelCompanyBottomDataPhotoPoints
+            tableLayoutPanelCompanyBottomDataPhotoPoints.ColumnCount = 1;
+            tableLayoutPanelCompanyBottomDataPhotoPoints.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanelCompanyBottomDataPhotoPoints.Controls.Add(listBoxPhotoPoints, 0, 1);
+            tableLayoutPanelCompanyBottomDataPhotoPoints.Controls.Add(tableLayoutPanelPhotoPoints, 0, 2);
+            tableLayoutPanelCompanyBottomDataPhotoPoints.Controls.Add(panelPhotoPoints, 0, 0);
+            tableLayoutPanelCompanyBottomDataPhotoPoints.Dock = DockStyle.Fill;
+            tableLayoutPanelCompanyBottomDataPhotoPoints.Location = new Point(3, 3);
+            tableLayoutPanelCompanyBottomDataPhotoPoints.Margin = new Padding(0);
+            tableLayoutPanelCompanyBottomDataPhotoPoints.Name = "tableLayoutPanelCompanyBottomDataPhotoPoints";
+            tableLayoutPanelCompanyBottomDataPhotoPoints.RowCount = 3;
+            tableLayoutPanelCompanyBottomDataPhotoPoints.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
+            tableLayoutPanelCompanyBottomDataPhotoPoints.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutPanelCompanyBottomDataPhotoPoints.RowStyles.Add(new RowStyle(SizeType.Absolute, 72F));
+            tableLayoutPanelCompanyBottomDataPhotoPoints.Size = new Size(544, 393);
+            tableLayoutPanelCompanyBottomDataPhotoPoints.TabIndex = 31;
+
+            // listBoxPhotoPoints
+            listBoxPhotoPoints.Dock = DockStyle.Fill;
+            listBoxPhotoPoints.DrawMode = DrawMode.OwnerDrawVariable;
+            listBoxPhotoPoints.Font = new Font("Microsoft Sans Serif", 2F, FontStyle.Regular, GraphicsUnit.Point, ((byte)(204)));
+            listBoxPhotoPoints.FormattingEnabled = true;
+            listBoxPhotoPoints.ItemHeight = 4;
+            listBoxPhotoPoints.Location = new Point(3, 43);
+            listBoxPhotoPoints.Name = "listBoxPhotoPoints";
+            listBoxPhotoPoints.SelectionMode = SelectionMode.MultiSimple;
+            listBoxPhotoPoints.Size = new Size(538, 275);
+            listBoxPhotoPoints.TabIndex = 19;
+            listBoxPhotoPoints.DrawItem += new DrawItemEventHandler(this.listBoxPhotoPoints_DrawItem);
+            listBoxPhotoPoints.MeasureItem += new MeasureItemEventHandler(this.listBoxPhotoPoints_MeasureItem);
+
+            // tableLayoutPanelPhotoPoints
+            tableLayoutPanelPhotoPoints.ColumnCount = 3;
+            tableLayoutPanelPhotoPoints.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanelPhotoPoints.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanelPhotoPoints.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 90F));
+            tableLayoutPanelPhotoPoints.Controls.Add(buttonUserCompanyPhotoPointsUnlock, 0, 0);
+            tableLayoutPanelPhotoPoints.Controls.Add(buttonUserCompanyPhotoPointsCancel, 1, 0);
+            tableLayoutPanelPhotoPoints.Controls.Add(buttonUserCompanyPhotoPointsSelectAll, 2, 0);
+            tableLayoutPanelPhotoPoints.Controls.Add(buttonUserCompanyPhotoPointsUnSelectAll, 2, 1);
+            tableLayoutPanelPhotoPoints.Dock = DockStyle.Fill;
+            tableLayoutPanelPhotoPoints.Location = new Point(0, 321);
+            tableLayoutPanelPhotoPoints.Margin = new Padding(0);
+            tableLayoutPanelPhotoPoints.Name = "tableLayoutPanelPhotoPoints";
+            tableLayoutPanelPhotoPoints.RowCount = 2;
+            tableLayoutPanelPhotoPoints.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanelPhotoPoints.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanelPhotoPoints.Size = new Size(544, 72);
+            tableLayoutPanelPhotoPoints.TabIndex = 21;
+
+            // buttonUserCompanyPhotoPointsUnlock
+            buttonUserCompanyPhotoPointsUnlock.Dock = DockStyle.Fill;
+            buttonUserCompanyPhotoPointsUnlock.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, ((byte)(204)));
+            buttonUserCompanyPhotoPointsUnlock.Location = new Point(3, 3);
+            buttonUserCompanyPhotoPointsUnlock.Name = "buttonUserCompanyPhotoPointsUnlock";
+            tableLayoutPanelPhotoPoints.SetRowSpan(buttonUserCompanyPhotoPointsUnlock, 2);
+            buttonUserCompanyPhotoPointsUnlock.Size = new Size(221, 66);
+            buttonUserCompanyPhotoPointsUnlock.TabIndex = 26;
+            buttonUserCompanyPhotoPointsUnlock.Text = "Unlock";
+            buttonUserCompanyPhotoPointsUnlock.UseVisualStyleBackColor = true;
+            buttonUserCompanyPhotoPointsUnlock.Click += new EventHandler(this.buttonPhotoPointsUnlock_Click);
+
+            // buttonUserCompanyPhotoPointsCancel
+            buttonUserCompanyPhotoPointsCancel.Dock = DockStyle.Fill;
+            buttonUserCompanyPhotoPointsCancel.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, ((byte)(204)));
+            buttonUserCompanyPhotoPointsCancel.Location = new Point(230, 3);
+            buttonUserCompanyPhotoPointsCancel.Name = "buttonUserCompanyPhotoPointsCancel";
+            tableLayoutPanelPhotoPoints.SetRowSpan(buttonUserCompanyPhotoPointsCancel, 2);
+            buttonUserCompanyPhotoPointsCancel.Size = new Size(221, 66);
+            buttonUserCompanyPhotoPointsCancel.TabIndex = 27;
+            buttonUserCompanyPhotoPointsCancel.Text = "Cancel unlock";
+            buttonUserCompanyPhotoPointsCancel.UseVisualStyleBackColor = true;
+            buttonUserCompanyPhotoPointsCancel.Click += new EventHandler(this.buttonPhotoPointsCancel_Click);
+
+            // buttonUserCompanyPhotoPointsSelectAll
+            buttonUserCompanyPhotoPointsSelectAll.Dock = DockStyle.Fill;
+            buttonUserCompanyPhotoPointsSelectAll.Location = new Point(457, 3);
+            buttonUserCompanyPhotoPointsSelectAll.Name = "buttonUserCompanyPhotoPointsSelectAll";
+            buttonUserCompanyPhotoPointsSelectAll.Size = new Size(84, 30);
+            buttonUserCompanyPhotoPointsSelectAll.TabIndex = 28;
+            buttonUserCompanyPhotoPointsSelectAll.Text = "Select All";
+            buttonUserCompanyPhotoPointsSelectAll.UseVisualStyleBackColor = true;
+            buttonUserCompanyPhotoPointsSelectAll.Click += new EventHandler(this.buttonUserCompanyPhotoPointsSelectAll_Click);
+
+            // buttonUserCompanyPhotoPointsUnSelectAll
+            buttonUserCompanyPhotoPointsUnSelectAll.Dock = DockStyle.Fill;
+            buttonUserCompanyPhotoPointsUnSelectAll.Location = new Point(457, 39);
+            buttonUserCompanyPhotoPointsUnSelectAll.Name = "buttonUserCompanyPhotoPointsUnSelectAll";
+            buttonUserCompanyPhotoPointsUnSelectAll.Size = new Size(84, 30);
+            buttonUserCompanyPhotoPointsUnSelectAll.TabIndex = 29;
+            buttonUserCompanyPhotoPointsUnSelectAll.Text = "Unselect All";
+            buttonUserCompanyPhotoPointsUnSelectAll.UseVisualStyleBackColor = true;
+            buttonUserCompanyPhotoPointsUnSelectAll.Click += new EventHandler(this.buttonUserCompanyPhotoPointsUnSelectAll_Click);
+
+            // panelPhotoPoints
+            panelPhotoPoints.Controls.Add(labelUserCompanyPhotoPointsTotal);
+            panelPhotoPoints.Controls.Add(labelUserCompanyPhotoPointsDelimetry);
+            panelPhotoPoints.Controls.Add(labelUserCompanyPhotoPointsCurrent);
+            panelPhotoPoints.Controls.Add(labelUserCompanyPhotoPoints);
+            panelPhotoPoints.Dock = DockStyle.Fill;
+            panelPhotoPoints.Location = new Point(0, 0);
+            panelPhotoPoints.Margin = new Padding(0);
+            panelPhotoPoints.Name = "panelPhotoPoints";
+            panelPhotoPoints.Size = new Size(544, 40);
+            panelPhotoPoints.TabIndex = 24;
+
+            // labelUserCompanyPhotoPointsTotal
+            labelUserCompanyPhotoPointsTotal.Anchor = AnchorStyles.Right;
+            labelUserCompanyPhotoPointsTotal.AutoSize = true;
+            labelUserCompanyPhotoPointsTotal.Location = new Point(506, 14);
+            labelUserCompanyPhotoPointsTotal.Name = "labelUserCompanyPhotoPointsTotal";
+            labelUserCompanyPhotoPointsTotal.Size = new Size(25, 13);
+            labelUserCompanyPhotoPointsTotal.TabIndex = 23;
+            labelUserCompanyPhotoPointsTotal.Text = "000";
+            labelUserCompanyPhotoPointsTotal.TextAlign = ContentAlignment.MiddleCenter;
+
+            // labelUserCompanyPhotoPointsDelimetry
+            labelUserCompanyPhotoPointsDelimetry.Anchor = AnchorStyles.Right;
+            labelUserCompanyPhotoPointsDelimetry.AutoSize = true;
+            labelUserCompanyPhotoPointsDelimetry.Location = new Point(491, 14);
+            labelUserCompanyPhotoPointsDelimetry.Name = "labelUserCompanyPhotoPointsDelimetry";
+            labelUserCompanyPhotoPointsDelimetry.Size = new Size(9, 13);
+            labelUserCompanyPhotoPointsDelimetry.TabIndex = 22;
+            labelUserCompanyPhotoPointsDelimetry.Text = "|";
+
+            // labelUserCompanyPhotoPointsCurrent
+            labelUserCompanyPhotoPointsCurrent.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
+            labelUserCompanyPhotoPointsCurrent.Location = new Point(460, 14);
+            labelUserCompanyPhotoPointsCurrent.Name = "labelUserCompanyPhotoPointsCurrent";
+            labelUserCompanyPhotoPointsCurrent.Size = new Size(25, 13);
+            labelUserCompanyPhotoPointsCurrent.TabIndex = 21;
+            labelUserCompanyPhotoPointsCurrent.Text = "000";
+            labelUserCompanyPhotoPointsCurrent.TextAlign = ContentAlignment.MiddleRight;
+
+            // labelUserCompanyPhotoPoints
+            labelUserCompanyPhotoPoints.Anchor = AnchorStyles.Left;
+            labelUserCompanyPhotoPoints.AutoSize = true;
+            labelUserCompanyPhotoPoints.Location = new Point(3, 14);
+            labelUserCompanyPhotoPoints.Name = "labelUserCompanyPhotoPoints";
+            labelUserCompanyPhotoPoints.Size = new Size(65, 13);
+            labelUserCompanyPhotoPoints.TabIndex = 20;
+            labelUserCompanyPhotoPoints.Text = "Photo Trophies";
+
+            // 注意：TabPageCollection.Insert 在当前 WinForms 实现里只把页面挂到 Controls，
+            // 不会进入 TabPages（表现为标签页不显示）。这里用“摘掉尾页再按顺序加回”的方式插入。
+            int viewpointsIndex = tabControlCompanyBottomData.TabPages.IndexOf(tabPageViewpoints);
+
+            if (viewpointsIndex >= 0 && viewpointsIndex + 1 < tabControlCompanyBottomData.TabPages.Count)
+            {
+                TabPage selectedPage = tabControlCompanyBottomData.SelectedTab;
+                List<TabPage> tailPages = new List<TabPage>();
+
+                for (int i = tabControlCompanyBottomData.TabPages.Count - 1; i > viewpointsIndex; i--)
+                {
+                    TabPage tailPage = tabControlCompanyBottomData.TabPages[i];
+                    tailPages.Insert(0, tailPage);
+                    tabControlCompanyBottomData.TabPages.RemoveAt(i);
+                }
+
+                tabControlCompanyBottomData.TabPages.Add(tabPagePhotoPoints);
+
+                foreach (TabPage tailPage in tailPages)
+                    tabControlCompanyBottomData.TabPages.Add(tailPage);
+
+                if (selectedPage != null && tabControlCompanyBottomData.TabPages.Contains(selectedPage))
+                    tabControlCompanyBottomData.SelectedTab = selectedPage;
+            }
+            else
+            {
+                tabControlCompanyBottomData.TabPages.Add(tabPagePhotoPoints);
+            }
+
+            panelPhotoPoints.ResumeLayout(false);
+            panelPhotoPoints.PerformLayout();
+            tableLayoutPanelPhotoPoints.ResumeLayout(false);
+            tableLayoutPanelCompanyBottomDataPhotoPoints.ResumeLayout(false);
+            tabPagePhotoPoints.ResumeLayout(false);
         }
 
         private void tableLayoutPanel2_EnabledChanged(object sender, EventArgs e)
@@ -75,25 +431,34 @@ namespace TS_SE_Tool
 
             textBoxUserCompanyCompanyName.Text = MainSaveFileProfileData.CompanyName.Value;
 
+            if (string.IsNullOrEmpty(MainSaveFileProfileData.CompanyName.Value))
+            {
+                if (IsCompanyNameRequired())
+                    MessageBox.Show("公司名称不能为空", "TS SE Tool", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                else
+                    // 名称只可能在允许为空的新档里为空，此情形记 info，不写错误日志。
+                    Utilities.IO_Utilities.InfoLogWriter("Company name is empty in a fresh save (not yet named in game) - allowed by game rules.");
+            }
+
             FillAccountMoneyTB();
 
             FillHQcities();
 
             FillVisitedCities(0);
+            FillDealerCities(0);
             FillViewpoints(0);
+            FillPhotoPoints(0);
             FillGaragesList(0);
             PopulateDriversList();
         }
 
         public void FillAccountMoneyTB()
         {
-            //
             decimal accountRate = (decimal)CurrencyDictConversion[Globals.CurrencyName];
             Int64 valueBefore = ((SaveNumber)Math.Floor(SiiNunitData.Bank.money_account.ClampToDecimal() * accountRate)).ClampToInt64();
 
             textBoxUserCompanyMoneyAccount.Text = String.Format(CultureInfo.CurrentCulture, "{0:N0}", valueBefore);
 
-            //
             this.ActiveControl = textBoxUserCompanyMoneyAccount;
             this.ActiveControl = null;
         }
@@ -107,9 +472,7 @@ namespace TS_SE_Tool
             dc = new DataColumn("CityName", typeof(string));
             combDT.Columns.Add(dc);
 
-            //start filling
 
-            //fill source and destination cities
             foreach (Garages garage in from x in GaragesList where x.GarageStatus != 0 && !x.IgnoreStatus select x)
             {
                 combDT.Rows.Add(garage.GarageName, garage.GarageNameTranslated);
@@ -158,7 +521,6 @@ namespace TS_SE_Tool
 
                 if (spareSlots > -1)
                 {
-                    //Move
                     newGarage.Drivers[spareSlots] = tmpDrvr;
                     newGarage.Vehicles[spareSlots] = tmpVhcl;
 
@@ -167,12 +529,10 @@ namespace TS_SE_Tool
                 }
                 else
                 {
-                    //Swap
                     prevGarage.Drivers[prevSlotIdx] = tmpDrvr;
                     prevGarage.Vehicles[prevSlotIdx] = tmpVhcl;
                 }
 
-                //Set HQ
                 SiiNunitData.Player.hq_city = newHQ;
 
                 FillGaragesList(listBoxGarages.TopIndex);
@@ -231,17 +591,43 @@ namespace TS_SE_Tool
             }
         }
 
+        /// <summary>
+        /// 公司名为空是否会使存档无效；仅在无交付记录或仅一条且无进行中任务时允许。
+        /// </summary>
+        private bool IsCompanyNameRequired()
+        {
+            if (SiiNunitData == null || SiiNunitData.Player == null || SiiNunitData.Economy == null)
+                return false;
+
+            bool hasActiveJob = !string.IsNullOrEmpty(SiiNunitData.Player.current_job) &&
+                                SiiNunitData.Player.current_job != "null";
+
+            int deliveryCount = 0;
+            string logKey = SiiNunitData.Economy.delivery_log;
+            if (!string.IsNullOrEmpty(logKey) && SiiNunitData.SiiNitems.ContainsKey(logKey))
+            {
+                Delivery_log log = SiiNunitData.SiiNitems[logKey] as Delivery_log;
+                if (log != null)
+                    deliveryCount = log.entries.Count;
+            }
+
+            bool emptyAllowed = (deliveryCount == 0) || (deliveryCount == 1 && !hasActiveJob);
+            return !emptyAllowed;
+        }
+
         private void textBoxUserCompanyCompanyName_Validating(object sender, CancelEventArgs e)
         {
             TextBox txtbx = sender as TextBox;
 
-            if (txtbx.ReadOnly == false)
-                if (txtbx.TextLength == 0)
-                {
-                    // Cancel the event and select the text to be corrected by the user.
-                    MessageBox.Show("Company name is empty." + Environment.NewLine + "It must contain at least 1 letter. ", "Company name", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    e.Cancel = true;
-                }
+            if (txtbx == null || txtbx.ReadOnly || txtbx.TextLength > 0)
+                return;
+
+            // 该存档必须填名称：提示后留住焦点，不写日志。
+            if (IsCompanyNameRequired())
+            {
+                MessageBox.Show("公司名称不能为空", "TS SE Tool", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                e.Cancel = true;
+            }
         }
 
         private void textBoxUserCompanyMoneyAccount_Enter(object sender, EventArgs e)
@@ -251,7 +637,6 @@ namespace TS_SE_Tool
 
             textBoxUserCompanyMoneyAccount.Text = String.Format(CultureInfo.CurrentCulture, "{0:N0}", valueBefore);
 
-            //
             textBoxUserCompanyMoneyAccount.KeyPress += textBoxMoneyAccount_KeyPress;
             textBoxUserCompanyMoneyAccount.TextChanged += textBoxMoneyAccount_TextChanged;
 
@@ -304,7 +689,6 @@ namespace TS_SE_Tool
             textBoxUserCompanyMoneyAccount.KeyPress -= textBoxMoneyAccount_KeyPress;
             textBoxUserCompanyMoneyAccount.TextChanged -= textBoxMoneyAccount_TextChanged;
 
-            //
             if (!Int64.TryParse(textBoxUserCompanyMoneyAccount.Text, NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign, CultureInfo.CurrentCulture, out long newValue))
                 return;
 
@@ -318,7 +702,6 @@ namespace TS_SE_Tool
                 newtext += CurrencyDictFormat[Globals.CurrencyName][0] + "-";
 
             newtext += CurrencyDictFormat[Globals.CurrencyName][1] + String.Format(CultureInfo.CurrentCulture, "{0:N0}", newValue) + ",-" + CurrencyDictFormat[Globals.CurrencyName][2];
-            //
 
             textBoxUserCompanyMoneyAccount.Text = newtext;
         }
@@ -361,7 +744,6 @@ namespace TS_SE_Tool
 
                 if (!Int64.TryParse(onlyDigits, NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign, CultureInfo.CurrentCulture, out long valueBefore))
                 {
-                    // 单独 "-" 为输入中的负号，保留原文本。
                     if (onlyDigits.Trim(new char[] { ' ', '-', ',', '.' }).Length == 0)
                         return;
 
@@ -373,12 +755,10 @@ namespace TS_SE_Tool
                 int cSpace1 = textBoxAccountMoney.Text.Substring(0, selectionStart).Count(Char.IsWhiteSpace);
                 string txtBefore = textBoxAccountMoney.Text;
 
-                //
                 textBoxUserCompanyMoneyAccount.TextChanged -= textBoxMoneyAccount_TextChanged;
                 textBoxAccountMoney.Text = newtext;
                 textBoxUserCompanyMoneyAccount.TextChanged += textBoxMoneyAccount_TextChanged;
 
-                //
                 if (selectionStart > textBoxAccountMoney.Text.Length)
                     selectionStart = textBoxAccountMoney.Text.Length;
 
@@ -411,14 +791,18 @@ namespace TS_SE_Tool
         }
 
         //Visited cities
-        //Fill
         public void FillVisitedCities(int _vindex)
         {
             listBoxVisitedCities.BeginUpdate();
             listBoxVisitedCities.Items.Clear();
 
             if (CitiesList.Count <= 0)
+            {
+                labelUserCompanyVisitedCitiesCurrent.Text = "0";
+                labelUserCompanyVisitedCitiesTotal.Text = "0";
+                listBoxVisitedCities.EndUpdate();
                 return;
+            }
 
             int vicited = 0;
             foreach (City vc in from x in CitiesList where !x.Disabled select x)
@@ -436,19 +820,16 @@ namespace TS_SE_Tool
             labelUserCompanyVisitedCitiesTotal.Text = listBoxVisitedCities.Items.Count.ToString();
         }
 
-        //Draw
         private int VisitedCitiesItemMargin = 3;
         private const float VisitedCitiesPictureHeight = 32;
 
         private void listBoxVisitedCities_MeasureItem(object sender, MeasureItemEventArgs e)
         {
-            // Get the ListBox and the item.
-            e.ItemHeight = (int)(VisitedCitiesPictureHeight + 2 * VisitedCitiesItemMargin);
+            e.ItemHeight = CompanyListRowHeight;
         }
 
         private void listBoxVisitedCities_DrawItem(object sender, DrawItemEventArgs e)
         {
-            // Get the ListBox and the item.
             ListBox lst = sender as ListBox;
 
             City vc = (City)lst.Items[e.Index];
@@ -459,21 +840,15 @@ namespace TS_SE_Tool
             StringFormat format = new StringFormat();
 
             Brush br;
-            Font RegularFont = new Font(this.Font.FontFamily, 9f),
-                 BoldFont = new Font(this.Font, FontStyle.Bold);
-
-            Image cityicon;
-            float scale, picture_width;
+            Font RegularFont = CompanyUiFont;
 
             float x, y;
-            RectangleF layout_rect, source_rect, dest_rect;
+            RectangleF layout_rect;
 
             SizeF itemSize;
 
-            // Draw the background.
             e.DrawBackground();
 
-            // See if the item is selected.
             if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
                 br = SystemBrushes.HighlightText;
             else
@@ -481,37 +856,33 @@ namespace TS_SE_Tool
 
             // Icon
 
-            if (vc.Visited)
-                cityicon = CitiesImg[1];
-            else
-                cityicon = CitiesImg[0];
+            ConfigureCompanyListGraphics(e.Graphics);
 
-            source_rect = new RectangleF(0, 0, cityicon.Width, cityicon.Height);
+            RectangleF iconRect = new RectangleF(
+                e.Bounds.Left + VisitedCitiesItemMargin,
+                e.Bounds.Top + (e.Bounds.Height - VisitedCitiesPictureHeight) / 2f,
+                VisitedCitiesPictureHeight,
+                VisitedCitiesPictureHeight);
 
-            scale = VisitedCitiesPictureHeight / cityicon.Height;
-            picture_width = scale * cityicon.Width;
+            DrawCompanyListIcon(
+                e.Graphics,
+                iconRect,
+                vc.Visited ? CompanyListIconKind.OrangeCircle : CompanyListIconKind.GrayCircle);
 
-            dest_rect = new RectangleF(e.Bounds.Left + VisitedCitiesItemMargin, e.Bounds.Top + VisitedCitiesItemMargin, picture_width, VisitedCitiesPictureHeight);
-
-            // Draw
-            e.Graphics.DrawImage(cityicon, dest_rect, source_rect, GraphicsUnit.Pixel);
-
-            //===
 
             // City
             txt = vc.CityNameTranslated;
 
             itemSize = e.Graphics.MeasureString(txt, RegularFont);
 
-            x = e.Bounds.Left + picture_width + 3 * VisitedCitiesItemMargin;
+            x = e.Bounds.Left + VisitedCitiesPictureHeight + 3 * VisitedCitiesItemMargin;
             y = e.Bounds.Top + (e.Bounds.Bottom - e.Bounds.Top - itemSize.Height) / 2;
 
             layout_rect = new RectangleF(x, y, itemSize.Width, itemSize.Height);
 
-            // Draw the text
             e.Graphics.DrawString(txt, RegularFont, br, layout_rect);
 
-            //=== Country
+            // Country
 
             if (!string.IsNullOrEmpty(countryName))
             {
@@ -529,7 +900,7 @@ namespace TS_SE_Tool
                 txt = "[ - - ]";
             }
 
-            itemSize = e.Graphics.MeasureString(txt, BoldFont);
+            itemSize = e.Graphics.MeasureString(txt, RegularFont);
 
             x = e.Bounds.Right - itemSize.Width - GarageItemMargin;
             y = e.Bounds.Top + (e.Bounds.Bottom - e.Bounds.Top - itemSize.Height) / 2 + 1;
@@ -538,14 +909,11 @@ namespace TS_SE_Tool
 
             format.Alignment = StringAlignment.Far;
 
-            // Draw
-            e.Graphics.DrawString(txt, BoldFont, br, layout_rect, format);
+            e.Graphics.DrawString(txt, RegularFont, br, layout_rect, format);
 
 
-            // Draw the focus rectangle if appropriate.
             e.DrawFocusRectangle();
         }
-        //Buttons
         private void buttonCitiesVisit_Click(object sender, EventArgs e)
         {
             if (listBoxVisitedCities.SelectedItems.Count == 0)
@@ -587,8 +955,186 @@ namespace TS_SE_Tool
             FillVisitedCities(listBoxVisitedCities.TopIndex);
         }
 
+        //Dealer cities
+        public void FillDealerCities(int _vindex)
+        {
+            if (listBoxDealerCities == null)
+                return;
+
+            listBoxDealerCities.BeginUpdate();
+            listBoxDealerCities.Items.Clear();
+
+            if (DealerCitiesList == null || DealerCitiesList.Count == 0)
+            {
+                labelUserCompanyDealersCurrent.Text = "0";
+                labelUserCompanyDealersTotal.Text = "0";
+                listBoxDealerCities.EndUpdate();
+                return;
+            }
+
+            int unlocked = 0;
+            foreach (DealerCity dealer in DealerCitiesList)
+            {
+                if (dealer.Unlocked)
+                    unlocked++;
+
+                listBoxDealerCities.Items.Add(dealer);
+            }
+
+            if (_vindex >= 0 && _vindex < listBoxDealerCities.Items.Count)
+                listBoxDealerCities.TopIndex = _vindex;
+            listBoxDealerCities.EndUpdate();
+
+            labelUserCompanyDealersCurrent.Text = unlocked.ToString();
+            labelUserCompanyDealersTotal.Text = listBoxDealerCities.Items.Count.ToString();
+        }
+
+        private const int DealerRowHeight = CompanyListRowHeight;
+        private const int DealerLogoWidth = 88;
+        private const int DealerLogoHeight = 36;
+        private const int DealerStatusDotSize = (int)VisitedCitiesPictureHeight;
+        private const int DealerStatusDotGap = 8;
+
+        private void listBoxDealerCities_DrawItem(object sender, DrawItemEventArgs e)
+        {
+            if (e.Index < 0 || e.Index >= listBoxDealerCities.Items.Count)
+                return;
+
+            ListBox lst = sender as ListBox;
+            DealerCity dealer = (DealerCity)lst.Items[e.Index];
+
+            e.DrawBackground();
+
+            bool selected = (e.State & DrawItemState.Selected) == DrawItemState.Selected;
+            Color textColor = selected ? SystemColors.HighlightText : e.ForeColor;
+            Color statusColor = selected
+                ? SystemColors.HighlightText
+                : (dealer.Unlocked ? Color.FromArgb(196, 126, 24) : Color.FromArgb(110, 110, 110));
+
+            Graphics g = e.Graphics;
+            ConfigureCompanyListGraphics(g);
+
+            // 与“已访问城市/司机/观光点”使用同样的 32px 状态圆点；
+            // 图标变大后，品牌牌匾和文字整体右移，保持间距不挤压。
+            float dotLeft = e.Bounds.Left + VisitedCitiesItemMargin;
+            float dotTop = e.Bounds.Top + (e.Bounds.Height - DealerStatusDotSize) / 2f;
+            RectangleF dotRect = new RectangleF(dotLeft, dotTop, DealerStatusDotSize, DealerStatusDotSize);
+            DrawCompanyListIcon(
+                g,
+                dotRect,
+                dealer.Unlocked ? CompanyListIconKind.OrangeCircle : CompanyListIconKind.GrayCircle);
+
+            int logoX = (int)Math.Round(dotRect.Right) + DealerStatusDotGap;
+            int logoY = e.Bounds.Top + (e.Bounds.Height - DealerLogoHeight) / 2;
+            Rectangle logoRect = new Rectangle(logoX, logoY, DealerLogoWidth, DealerLogoHeight);
+            using (GraphicsPath tilePath = CreateDealerRoundedRect(logoRect, 4))
+            {
+                using (SolidBrush tileBrush = new SolidBrush(Color.FromArgb(42, 52, 61)))
+                    g.FillPath(tileBrush, tilePath);
+
+                Image logo = null;
+                if (DealerBrandImg != null && !string.IsNullOrEmpty(dealer.Brand))
+                    DealerBrandImg.TryGetValue(dealer.Brand, out logo);
+
+                if (logo != null)
+                {
+                    int destX = logoX + (DealerLogoWidth - logo.Width) / 2;
+                    int destY = logoY + (DealerLogoHeight - logo.Height) / 2;
+                    g.DrawImageUnscaled(logo, destX, destY);
+                }
+                else
+                {
+                    string brandText = string.IsNullOrEmpty(dealer.BrandName) ? dealer.Brand : dealer.BrandName;
+                    using (Font brandFont = new Font(CompanyUiBoldFont.FontFamily, brandText.Length > 10 ? 7.5f : 9f, FontStyle.Bold))
+                    using (StringFormat sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter })
+                    using (SolidBrush brandBrush = new SolidBrush(Color.FromArgb(240, 243, 246)))
+                        g.DrawString(brandText, brandFont, brandBrush, new RectangleF(logoRect.Left + 2, logoRect.Top, logoRect.Width - 4, logoRect.Height), sf);
+                }
+            }
+
+            string countryTxt = string.IsNullOrEmpty(dealer.CountryCode) ? "[ - ]" : "[ " + dealer.CountryCode + " ]";
+            SizeF countrySize = g.MeasureString(countryTxt, CompanyUiFont);
+            float rightPad = 8f;
+            float countryX = e.Bounds.Right - countrySize.Width - rightPad;
+            float firstLineY = e.Bounds.Top + 6f;
+
+            using (SolidBrush textBrush = new SolidBrush(textColor))
+            using (SolidBrush statusBrush = new SolidBrush(statusColor))
+            {
+                g.DrawString(countryTxt, CompanyUiFont, textBrush, countryX, firstLineY);
+
+                string cityTxt = !string.IsNullOrEmpty(dealer.CityNameTranslated)
+                    ? dealer.CityNameTranslated
+                    : (!string.IsNullOrEmpty(dealer.CityName) ? dealer.CityName : dealer.Token);
+                float textX = logoRect.Right + 10f;
+                float maxCityWidth = Math.Max(10f, countryX - textX - 8f);
+                using (StringFormat cityFormat = new StringFormat { Trimming = StringTrimming.EllipsisCharacter, FormatFlags = StringFormatFlags.NoWrap })
+                    g.DrawString(cityTxt, CompanyUiFont, textBrush, new RectangleF(textX, firstLineY, maxCityWidth, CompanyUiFont.GetHeight(g) + 2f), cityFormat);
+
+                string statusTxt = dealer.Unlocked
+                    ? (HelpTranslateString("DealerUnlocked") ?? "Unlocked")
+                    : (HelpTranslateString("DealerLocked") ?? "Locked");
+                g.DrawString(statusTxt, CompanyUiFont, statusBrush, textX, e.Bounds.Top + 25f);
+            }
+
+            e.DrawFocusRectangle();
+        }
+
+        private static GraphicsPath CreateDealerRoundedRect(Rectangle rect, int radius)
+        {
+            GraphicsPath path = new GraphicsPath();
+            int d = radius * 2;
+            path.AddArc(rect.Left, rect.Top, d, d, 180, 90);
+            path.AddArc(rect.Right - d, rect.Top, d, d, 270, 90);
+            path.AddArc(rect.Right - d, rect.Bottom - d, d, d, 0, 90);
+            path.AddArc(rect.Left, rect.Bottom - d, d, d, 90, 90);
+            path.CloseFigure();
+            return path;
+        }
+
+        private void buttonUserCompanyDealersUnlock_Click(object sender, EventArgs e)
+        {
+            if (listBoxDealerCities.SelectedItems.Count == 0)
+            {
+                foreach (DealerCity dealer in listBoxDealerCities.Items)
+                    dealer.Unlocked = true;
+            }
+            else
+            {
+                foreach (DealerCity dealer in listBoxDealerCities.SelectedItems)
+                    dealer.Unlocked = true;
+            }
+
+            FillDealerCities(listBoxDealerCities.TopIndex);
+        }
+
+        private void buttonUserCompanyDealersLock_Click(object sender, EventArgs e)
+        {
+            if (listBoxDealerCities.SelectedItems.Count == 0)
+            {
+                foreach (DealerCity dealer in listBoxDealerCities.Items)
+                    dealer.Unlocked = false;
+            }
+            else
+            {
+                foreach (DealerCity dealer in listBoxDealerCities.SelectedItems)
+                    dealer.Unlocked = false;
+            }
+
+            FillDealerCities(listBoxDealerCities.TopIndex);
+        }
+
+        private void buttonUserCompanyDealersSelectAll_Click(object sender, EventArgs e)
+        {
+            ChangeSelectionUserCompanyListboxes(listBoxDealerCities, true);
+        }
+
+        private void buttonUserCompanyDealersUnSelectAll_Click(object sender, EventArgs e)
+        {
+            ChangeSelectionUserCompanyListboxes(listBoxDealerCities, false);
+        }
+
         //Viewpoints
-        //Fill
         public void FillViewpoints(int _vindex)
         {
             listBoxViewpoints.BeginUpdate();
@@ -618,10 +1164,9 @@ namespace TS_SE_Tool
             labelUserCompanyViewpointsTotal.Text = listBoxViewpoints.Items.Count.ToString();
         }
 
-        //Draw
         private void listBoxViewpoints_MeasureItem(object sender, MeasureItemEventArgs e)
         {
-            e.ItemHeight = (int)(VisitedCitiesPictureHeight + 2 * VisitedCitiesItemMargin);
+            e.ItemHeight = CompanyListRowHeight;
         }
 
         private void listBoxViewpoints_DrawItem(object sender, DrawItemEventArgs e)
@@ -634,8 +1179,7 @@ namespace TS_SE_Tool
 
             StringFormat format = new StringFormat();
             Brush br;
-            Font regularFont = new Font(this.Font.FontFamily, 9f);
-            Font boldFont = new Font(this.Font, FontStyle.Bold);
+            Font regularFont = CompanyUiFont;
 
             e.DrawBackground();
 
@@ -644,13 +1188,18 @@ namespace TS_SE_Tool
             else
                 br = new SolidBrush(e.ForeColor);
 
-            Image icon = viewpoint.Visited ? CitiesImg[1] : CitiesImg[0];
-            RectangleF sourceRect = new RectangleF(0, 0, icon.Width, icon.Height);
-            float scale = VisitedCitiesPictureHeight / icon.Height;
-            float pictureWidth = scale * icon.Width;
-            RectangleF destRect = new RectangleF(e.Bounds.Left + VisitedCitiesItemMargin, e.Bounds.Top + VisitedCitiesItemMargin, pictureWidth, VisitedCitiesPictureHeight);
+            ConfigureCompanyListGraphics(e.Graphics);
 
-            e.Graphics.DrawImage(icon, destRect, sourceRect, GraphicsUnit.Pixel);
+            RectangleF iconRect = new RectangleF(
+                e.Bounds.Left + VisitedCitiesItemMargin,
+                e.Bounds.Top + (e.Bounds.Height - VisitedCitiesPictureHeight) / 2f,
+                VisitedCitiesPictureHeight,
+                VisitedCitiesPictureHeight);
+
+            DrawCompanyListIcon(
+                e.Graphics,
+                iconRect,
+                viewpoint.Visited ? CompanyListIconKind.OrangeCircle : CompanyListIconKind.GrayCircle);
 
             // 按界面语言选名字，空值回退另一列。
             bool chinese = IsSimplifiedChineseUI();
@@ -659,29 +1208,32 @@ namespace TS_SE_Tool
                 name = chinese ? viewpoint.NameEn : viewpoint.Name;
 
             SizeF itemSize = e.Graphics.MeasureString(name, regularFont);
-            float x = e.Bounds.Left + pictureWidth + 3 * VisitedCitiesItemMargin;
+            float x = e.Bounds.Left + VisitedCitiesPictureHeight + 3 * VisitedCitiesItemMargin;
             float y = e.Bounds.Top + (e.Bounds.Height - itemSize.Height) / 2;
             e.Graphics.DrawString(name, regularFont, br, new RectangleF(x, y, itemSize.Width, itemSize.Height));
 
-            // 右侧地区 / DLC 标签按语言选，空值回退。
+            // 右侧国家标签按语言选；目录没有国家列时回退到地区 / DLC。
+            string country = chinese ? viewpoint.Country : viewpoint.CountryEn;
+            if (string.IsNullOrEmpty(country))
+                country = chinese ? viewpoint.CountryEn : viewpoint.Country;
             string region = chinese ? viewpoint.Region : viewpoint.RegionEn;
             if (string.IsNullOrEmpty(region))
                 region = chinese ? viewpoint.RegionEn : viewpoint.Region;
-            string tag = string.IsNullOrEmpty(region) ? viewpoint.Dlc : region;
+            string tag = !string.IsNullOrEmpty(country) ? country :
+                (string.IsNullOrEmpty(region) ? viewpoint.Dlc : region);
             if (!string.IsNullOrEmpty(tag))
             {
                 string txt = "[ " + tag + " ]";
-                itemSize = e.Graphics.MeasureString(txt, boldFont);
+                itemSize = e.Graphics.MeasureString(txt, regularFont);
                 x = e.Bounds.Right - itemSize.Width - GarageItemMargin;
                 y = e.Bounds.Top + (e.Bounds.Height - itemSize.Height) / 2 + 1;
                 format.Alignment = StringAlignment.Far;
-                e.Graphics.DrawString(txt, boldFont, br, new RectangleF(x, y, itemSize.Width, itemSize.Height), format);
+                e.Graphics.DrawString(txt, regularFont, br, new RectangleF(x, y, itemSize.Width, itemSize.Height), format);
             }
 
             e.DrawFocusRectangle();
         }
 
-        //Buttons
         private void buttonViewpointsUnlock_Click(object sender, EventArgs e)
         {
             if (listBoxViewpoints.SelectedItems.Count == 0)
@@ -724,15 +1276,366 @@ namespace TS_SE_Tool
             ChangeSelectionUserCompanyListboxes(listBoxViewpoints, false);
         }
 
+        //Photo points
+        public void FillPhotoPoints(int _vindex)
+        {
+            if (listBoxPhotoPoints == null)
+                return;
+
+            listBoxPhotoPoints.BeginUpdate();
+            listBoxPhotoPoints.Items.Clear();
+
+            if (PhotoPointsList == null)
+            {
+                listBoxPhotoPoints.EndUpdate();
+                labelUserCompanyPhotoPointsCurrent.Text = "0";
+                labelUserCompanyPhotoPointsTotal.Text = "0";
+                SetPhotoPointsEditingEnabled(false);
+                return;
+            }
+
+            int taken = 0;
+            foreach (PhotoPoint photoPoint in PhotoPointsList)
+            {
+                if (photoPoint.Taken)
+                    taken++;
+
+                listBoxPhotoPoints.Items.Add(photoPoint);
+            }
+
+            listBoxPhotoPoints.TopIndex = _vindex;
+            listBoxPhotoPoints.EndUpdate();
+
+            labelUserCompanyPhotoPointsCurrent.Text = taken.ToString();
+            labelUserCompanyPhotoPointsTotal.Text = listBoxPhotoPoints.Items.Count.ToString();
+            SetPhotoPointsEditingEnabled(PhotoPointsList.Count > 0 && PhotoAlbum != null && PhotoAlbum.Editable);
+        }
+
+        private void SetPhotoPointsEditingEnabled(bool _enabled)
+        {
+            if (listBoxPhotoPoints != null)
+                listBoxPhotoPoints.Enabled = _enabled;
+
+            if (buttonUserCompanyPhotoPointsUnlock != null)
+                buttonUserCompanyPhotoPointsUnlock.Enabled = _enabled;
+
+            if (buttonUserCompanyPhotoPointsCancel != null)
+                buttonUserCompanyPhotoPointsCancel.Enabled = _enabled;
+
+            if (buttonUserCompanyPhotoPointsSelectAll != null)
+                buttonUserCompanyPhotoPointsSelectAll.Enabled = _enabled;
+
+            if (buttonUserCompanyPhotoPointsUnSelectAll != null)
+                buttonUserCompanyPhotoPointsUnSelectAll.Enabled = _enabled;
+        }
+
+        // 进入拍照点标签页时检查游戏进程；游戏未完全退出时相册数据在游戏内存里，
+        // 修改 landmarks.sii 后游戏不会重载，统计与画廊不会生效。
+        // 提示确定后自动返回上一个标签页，避免用户被留在一个只会报警的页面上。
+        private TabPage _photoPointsPreviousTab;
+
+        private void tabPagePhotoPoints_Enter(object sender, EventArgs e)
+        {
+            if (!IsTruckGameProcessRunning())
+                return;
+
+            string caption = HelpTranslateString("PhotoPointsGameRunningCaption") ?? "Game is running";
+            string text = HelpTranslateString("PhotoPointsGameRunningText") ??
+                "Photo Trophy changes may not take effect while the game is running. Please exit the game completely and try again.";
+
+            DialogResult result = MessageBox.Show(this, text, caption,
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning);
+
+            if (result != DialogResult.OK)
+                return;
+
+            if (_photoPointsPreviousTab != null &&
+                tabControlCompanyBottomData.TabPages.Contains(_photoPointsPreviousTab) &&
+                tabControlCompanyBottomData.SelectedTab == tabPagePhotoPoints)
+            {
+                tabControlCompanyBottomData.SelectedTab = _photoPointsPreviousTab;
+            }
+        }
+
+        private void tabControlCompanyBottomData_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            // 记录进入“纪念照”页之前的标签页，供提示确定后自动返回。
+            if (tabControlCompanyBottomData.SelectedTab != tabPagePhotoPoints)
+                _photoPointsPreviousTab = tabControlCompanyBottomData.SelectedTab;
+        }
+
+        // TabControl 默认不走双缓冲，切换标签页时内容区会出现残影；
+        // 通过反射打开内部 DoubleBuffered，与 ListBox 的 WS_EX_COMPOSITED 同理。
+        private static void EnableDoubleBuffered(Control control)
+        {
+            if (control == null)
+                return;
+
+            try
+            {
+                PropertyInfo property = typeof(Control).GetProperty("DoubleBuffered",
+                    BindingFlags.Instance | BindingFlags.NonPublic);
+
+                if (property != null && property.CanWrite)
+                    property.SetValue(control, true, null);
+            }
+            catch
+            {
+                // 双缓冲设置失败时保持默认渲染，不阻断界面。
+            }
+        }
+
+        private static bool IsTruckGameProcessRunning()
+        {
+            string[] gameProcessNames = { "eurotrucks2", "amtrucks" };
+
+            foreach (string gameProcessName in gameProcessNames)
+            {
+                try
+                {
+                    if (Process.GetProcessesByName(gameProcessName).Length > 0)
+                        return true;
+                }
+                catch
+                {
+                    // 进程查询失败时按未运行处理，不阻断界面。
+                }
+            }
+
+            return false;
+        }
+
+        private void listBoxPhotoPoints_MeasureItem(object sender, MeasureItemEventArgs e)
+        {
+            e.ItemHeight = CompanyListRowHeight;
+        }
+
+        private void listBoxPhotoPoints_DrawItem(object sender, DrawItemEventArgs e)
+        {
+            if (e.Index < 0)
+                return;
+
+            ListBox lst = sender as ListBox;
+            PhotoPoint photoPoint = (PhotoPoint)lst.Items[e.Index];
+
+            StringFormat format = new StringFormat();
+            Brush br;
+
+            e.DrawBackground();
+
+            if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
+                br = SystemBrushes.HighlightText;
+            else
+                br = new SolidBrush(e.ForeColor);
+
+            ConfigureCompanyListGraphics(e.Graphics);
+
+            RectangleF iconRect = new RectangleF(
+                e.Bounds.Left + VisitedCitiesItemMargin,
+                e.Bounds.Top + (e.Bounds.Height - VisitedCitiesPictureHeight) / 2f,
+                VisitedCitiesPictureHeight,
+                VisitedCitiesPictureHeight);
+
+            DrawCompanyListIcon(
+                e.Graphics,
+                iconRect,
+                photoPoint.Taken ? CompanyListIconKind.OrangeCircle : CompanyListIconKind.GrayCircle);
+
+            bool chinese = IsSimplifiedChineseUI();
+            string name = chinese ? photoPoint.Name : photoPoint.NameEn;
+            if (string.IsNullOrEmpty(name))
+                name = chinese ? photoPoint.NameEn : photoPoint.Name;
+
+            SizeF itemSize = e.Graphics.MeasureString(name, CompanyUiFont);
+            float x = e.Bounds.Left + VisitedCitiesPictureHeight + 3 * VisitedCitiesItemMargin;
+            float y = e.Bounds.Top + (e.Bounds.Height - itemSize.Height) / 2;
+            e.Graphics.DrawString(name, CompanyUiFont, br, new RectangleF(x, y, itemSize.Width, itemSize.Height));
+
+            string region = chinese ? photoPoint.Region : photoPoint.RegionEn;
+            if (string.IsNullOrEmpty(region))
+                region = chinese ? photoPoint.RegionEn : photoPoint.Region;
+
+            string tag = string.IsNullOrEmpty(region) ? photoPoint.Dlc : region;
+            if (photoPoint.Hidden)
+                tag += chinese ? " · 隐藏" : " · hidden";
+
+            if (!string.IsNullOrEmpty(tag))
+            {
+                string txt = "[ " + tag + " ]";
+                itemSize = e.Graphics.MeasureString(txt, CompanyUiFont);
+                x = e.Bounds.Right - itemSize.Width - GarageItemMargin;
+                y = e.Bounds.Top + (e.Bounds.Height - itemSize.Height) / 2 + 1;
+                format.Alignment = StringAlignment.Far;
+                e.Graphics.DrawString(txt, CompanyUiFont, br, new RectangleF(x, y, itemSize.Width, itemSize.Height), format);
+            }
+
+            e.DrawFocusRectangle();
+        }
+
+        private List<PhotoPoint> GetPhotoPointTargets()
+        {
+            List<PhotoPoint> targets = new List<PhotoPoint>();
+
+            if (listBoxPhotoPoints.SelectedItems.Count == 0)
+            {
+                foreach (PhotoPoint photoPoint in listBoxPhotoPoints.Items)
+                    targets.Add(photoPoint);
+            }
+            else
+            {
+                foreach (PhotoPoint photoPoint in listBoxPhotoPoints.SelectedItems)
+                    targets.Add(photoPoint);
+            }
+
+            return targets;
+        }
+
+        private void buttonPhotoPointsUnlock_Click(object sender, EventArgs e)
+        {
+            if (PhotoPointsList == null || PhotoAlbum == null || !PhotoAlbum.Editable)
+                return;
+
+            List<PhotoPoint> targets = GetPhotoPointTargets();
+
+            if (targets.Count == 0)
+                return;
+
+            // 只对本次真正新增的已拍点做“无图”确认；已经存在的记录不会重复提示。
+            List<PhotoPoint> withoutImages = new List<PhotoPoint>();
+
+            foreach (PhotoPoint photoPoint in targets)
+            {
+                if (photoPoint.Taken)
+                    continue;
+
+                AlbumLandmarkEntry entry = PhotoAlbum.FindEntry(photoPoint.Id);
+                string screenshotFile = entry != null ? entry.ScreenshotFile : photoPoint.ScreenshotFile;
+
+                if (!PhotoAlbum.HasPhotoImage(Globals.SelectedProfilePath, photoPoint.Id, screenshotFile))
+                    withoutImages.Add(photoPoint);
+            }
+
+            if (withoutImages.Count > 0 && !ConfirmPhotoPointsWithoutImages(withoutImages))
+                return;
+
+            foreach (PhotoPoint photoPoint in targets)
+                photoPoint.Taken = true;
+
+            FillPhotoPoints(listBoxPhotoPoints.TopIndex);
+        }
+
+        private bool ConfirmPhotoPointsWithoutImages(List<PhotoPoint> _missing)
+        {
+            bool chinese = IsSimplifiedChineseUI();
+            string caption = HelpTranslateString("PhotoPointsNoImageCaption");
+            if (string.IsNullOrEmpty(caption))
+                caption = chinese ? "解锁拍照点" : "Unlock photo points";
+
+            string template = HelpTranslateString("PhotoPointsNoImageText");
+            if (string.IsNullOrEmpty(template))
+                template = chinese
+                    ? "以下 {0} 个所选的拍照点在当前档案中没有对应图片：{2}{2}{1}{2}{2}本工具不会生成图片。继续后仅把这些拍照点写入 album\\landmarks.sii 的已拍记录，使画廊纪念照显示为已拍、统计界面计数增加；游戏里这些条目可能显示占位图或黑图。{2}{2}你自己拍摄的图片不会被修改或删除。{2}{2}是否继续解锁？"
+                    : "The following {0} selected photo point(s) have no image in this profile:{2}{2}{1}{2}{2}This tool will not generate images. It will only add/keep the landmark record in album\\landmarks.sii so the gallery shows the landmark as photographed and the statistics count increases. In game, these entries may show a placeholder/black image.{2}{2}Images you took yourself will not be modified or deleted.{2}{2}Continue unlocking?";
+
+            List<string> names = new List<string>();
+            int shown = Math.Min(_missing.Count, 10);
+
+            for (int i = 0; i < shown; i++)
+            {
+                PhotoPoint photoPoint = _missing[i];
+                string name = chinese ? photoPoint.Name : photoPoint.NameEn;
+                if (string.IsNullOrEmpty(name))
+                    name = chinese ? photoPoint.NameEn : photoPoint.Name;
+                names.Add("• " + name);
+            }
+
+            if (_missing.Count > shown)
+                names.Add(chinese ? "• … 还有 " + (_missing.Count - shown).ToString() + " 个" : "• … and " + (_missing.Count - shown).ToString() + " more");
+
+            string text = string.Format(template, _missing.Count, string.Join(Environment.NewLine, names), Environment.NewLine);
+
+            return MessageBox.Show(this, text, caption, MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+        }
+
+        private void buttonPhotoPointsCancel_Click(object sender, EventArgs e)
+        {
+            if (PhotoPointsList == null || PhotoAlbum == null || !PhotoAlbum.Editable)
+                return;
+
+            List<PhotoPoint> targets = GetPhotoPointTargets();
+
+            foreach (PhotoPoint photoPoint in targets)
+                photoPoint.Taken = false;
+
+            FillPhotoPoints(listBoxPhotoPoints.TopIndex);
+        }
+
+        private void buttonUserCompanyPhotoPointsSelectAll_Click(object sender, EventArgs e)
+        {
+            ChangeSelectionUserCompanyListboxes(listBoxPhotoPoints, true);
+        }
+
+        private void buttonUserCompanyPhotoPointsUnSelectAll_Click(object sender, EventArgs e)
+        {
+            ChangeSelectionUserCompanyListboxes(listBoxPhotoPoints, false);
+        }
+
+        /// <summary>
+        /// 重建观光点/拍照点/已访问城市/车库等自绘列表并立即重绘，供启动和语言切换调用。
+        /// </summary>
+        internal void RefreshCompanyListsLocalization()
+        {
+            try
+            {
+                if (listBoxVisitedCities != null)
+                {
+                    FillVisitedCities(listBoxVisitedCities.TopIndex);
+                    listBoxVisitedCities.Invalidate();
+                }
+
+                if (listBoxDealerCities != null)
+                {
+                    FillDealerCities(listBoxDealerCities.TopIndex);
+                    listBoxDealerCities.Invalidate();
+                }
+
+                if (listBoxGarages != null)
+                {
+                    FillGaragesList(listBoxGarages.TopIndex);
+                    listBoxGarages.Invalidate();
+                }
+
+                if (listBoxViewpoints != null && ViewpointsList != null)
+                {
+                    FillViewpoints(listBoxViewpoints.TopIndex);
+                    listBoxViewpoints.Invalidate();
+                }
+
+                if (listBoxPhotoPoints != null && PhotoPointsList != null)
+                {
+                    FillPhotoPoints(listBoxPhotoPoints.TopIndex);
+                    listBoxPhotoPoints.Invalidate();
+                }
+            }
+            catch
+            { }
+        }
+
         //Garages
-        //Fill
         public void FillGaragesList(int _vindex)
         {
             listBoxGarages.BeginUpdate();
             listBoxGarages.Items.Clear();
 
             if (GaragesList.Count <= 0)
+            {
+                labelUserCompanyGaragesCurrent.Text = "0";
+                labelUserCompanyGaragesTotal.Text = "0";
+                listBoxGarages.EndUpdate();
                 return;
+            }
 
             int grgs = 0;
             foreach (Garages garage in from x in GaragesList where !x.IgnoreStatus select x)
@@ -750,14 +1653,13 @@ namespace TS_SE_Tool
             labelUserCompanyGaragesTotal.Text = listBoxGarages.Items.Count.ToString();
         }
 
-        //Draw
         private int GarageItemMargin = 3;
         private const float GaragePictureHeight = 32;
 
         private void listBoxGarages_MeasureItem(object sender, MeasureItemEventArgs e)
         {
-            // Get the ListBox and the item.
-            e.ItemHeight = (int)(GaragePictureHeight + 2 * GarageItemMargin);
+            // Two text lines: the taller Segoe UI / YaHei line spacing needs 44 px.
+            e.ItemHeight = 44;
         }
 
         private void listBoxGarages_DrawItem(object sender, DrawItemEventArgs e)
@@ -765,7 +1667,6 @@ namespace TS_SE_Tool
             if (e.Index == -1)
                 return;
 
-            // Get the ListBox and the item.
             ListBox lst = sender as ListBox;
 
             Garages grg = (Garages)lst.Items[e.Index];
@@ -778,8 +1679,8 @@ namespace TS_SE_Tool
             StringFormat format = new StringFormat();
 
             Brush brush;
-            Font RegularFontSized = new Font(this.Font.FontFamily, 10f),
-                 BoldFont = new Font(this.Font, FontStyle.Bold);
+            Font nameFont = CompanyUiFont,
+                 detailFont = CompanyUiFont;
 
             Image grgicon;
             float scale, picture_width;
@@ -789,17 +1690,14 @@ namespace TS_SE_Tool
             float x, y;
             RectangleF layout_rect, source_rect, dest_rect;
 
-            // Brush if the item is selected
-
             if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
                 brush = SystemBrushes.HighlightText;
             else
                 brush = new SolidBrush(e.ForeColor);
 
-            // Draw the background
             e.DrawBackground();
 
-            //=== Icon status
+            // Icon status
 
             if (grg.GarageName != SiiNunitData.Player.hq_city)
                 grgicon = GaragesImg[grg.GarageStatus.ClampToInt32()];
@@ -811,30 +1709,26 @@ namespace TS_SE_Tool
             scale = GaragePictureHeight / grgicon.Height;
             picture_width = scale * grgicon.Width;
 
-            dest_rect = new RectangleF(e.Bounds.Left + GarageItemMargin, e.Bounds.Top + GarageItemMargin, picture_width, GaragePictureHeight);
+            dest_rect = new RectangleF(e.Bounds.Left + GarageItemMargin, e.Bounds.Top + (e.Bounds.Height - GaragePictureHeight) / 2, picture_width, GaragePictureHeight);
 
-            // Draw
             e.Graphics.DrawImage(grgicon, dest_rect, source_rect, GraphicsUnit.Pixel);
 
-            //===
 
-            //=== City
+            // City
 
             txt = grg.GarageNameTranslated;
 
-            itemSize = e.Graphics.MeasureString(txt, BoldFont);
+            itemSize = e.Graphics.MeasureString(txt, nameFont);
 
             x = e.Bounds.Left + picture_width + GarageItemMargin * 3;
-            y = e.Bounds.Top + GarageItemMargin * 2;
+            y = e.Bounds.Top + GarageItemMargin;
 
             layout_rect = new RectangleF(x, y, itemSize.Width, itemSize.Height);
 
-            // Draw the text.
-            e.Graphics.DrawString(txt, BoldFont, brush, layout_rect);
+            e.Graphics.DrawString(txt, nameFont, brush, layout_rect);
 
-            //===
 
-            //=== Country
+            // Country
 
             if (!string.IsNullOrEmpty(countryName))
             {
@@ -853,7 +1747,7 @@ namespace TS_SE_Tool
                 txt = "[ - - ]";
             }
 
-            itemSize = e.Graphics.MeasureString(txt, BoldFont);
+            itemSize = e.Graphics.MeasureString(txt, detailFont);
 
             x = e.Bounds.Right - itemSize.Width - GarageItemMargin;
 
@@ -861,28 +1755,24 @@ namespace TS_SE_Tool
 
             format.Alignment = StringAlignment.Far;
 
-            // Draw
-            e.Graphics.DrawString(txt, BoldFont, brush, layout_rect, format);
+            e.Graphics.DrawString(txt, detailFont, brush, layout_rect, format);
 
-            //===
 
             // Garage status
 
             txt = grg.GetStatusString();
 
-            itemSize = e.Graphics.MeasureString(txt, this.Font);
+            itemSize = e.Graphics.MeasureString(txt, detailFont);
 
             x = e.Bounds.Left + picture_width + GarageItemMargin * 3;
             y = e.Bounds.Bottom - itemSize.Height - GarageItemMargin * 1;
 
             layout_rect = new RectangleF(x, y, itemSize.Width, itemSize.Height);
 
-            // Draw the text.
-            e.Graphics.DrawString(txt, this.Font, brush, layout_rect);
+            e.Graphics.DrawString(txt, detailFont, brush, layout_rect);
 
-            //===
 
-            //=== Vehicles & Drivers
+            // Vehicles & Drivers
 
             if (grg.GarageStatus != 0)
             {
@@ -904,7 +1794,7 @@ namespace TS_SE_Tool
 
                 txt = String.Format("{0}: {1} / {2} {3}: {4} / {5} {6}: {7}", stringV, curVeh, grg.Vehicles.Count, stringD, curDr, grg.Drivers.Count, stringT, grg.Trailers.Count);
 
-                itemSize = e.Graphics.MeasureString(txt, this.Font);
+                itemSize = e.Graphics.MeasureString(txt, detailFont);
 
                 x = e.Bounds.Right - itemSize.Width - GarageItemMargin * 1;
 
@@ -912,17 +1802,13 @@ namespace TS_SE_Tool
 
                 format.Alignment = StringAlignment.Far;
 
-                // Draw
-                e.Graphics.DrawString(txt, this.Font, brush, layout_rect, format);
+                e.Graphics.DrawString(txt, detailFont, brush, layout_rect, format);
             }
 
-            //===
 
-            // Draw the focus rectangle if appropriate.
             e.DrawFocusRectangle();
         }
 
-        //Buttons
         private void buttonUserCompanyGaragesManage_Click(object sender, EventArgs e)
         {
             PrepareGarages();
@@ -1082,6 +1968,26 @@ namespace TS_SE_Tool
         // Populate
         private void PopulateDriversList()
         {
+            // 司机模组防御：司机总数超过原版上限时整页停用，不构建列表。
+            // 该情形下保存会按车库容量裁剪司机并退回司机池，且平行数组可能错位，
+            // 因此这里既不给可编辑入口，也不让后续写回触碰司机数据。
+            if (DriverModGuard.DriversTabLocked)
+            {
+                listBoxUserCompanyDrivers.BeginUpdate();
+                listBoxUserCompanyDrivers.Items.Clear();
+                listBoxUserCompanyDrivers.SelectedIndex = -1;
+                listBoxUserCompanyDrivers.EndUpdate();
+
+                labelUserCompanyDriversCurrent.Text = "0";
+                labelUserCompanyDriversTotal.Text = "0";
+
+                SetDriversTabEnabled(false);
+
+                return;
+            }
+
+            SetDriversTabEnabled(true);
+
             List<Driver> driversList = new List<Driver>();
 
             // Staff
@@ -1185,16 +2091,37 @@ namespace TS_SE_Tool
             labelUserCompanyDriversTotal.Text = (SiiNunitData.Player.drivers.Count + SiiNunitData.Economy.driver_pool.Count).ToString();
         }
 
-        // Draw
+        /// <summary>
+        /// 司机模组防御：停用/恢复司机标签页。
+        /// 停用时若正停在司机页，先切到其它可用页，否则 TabControl 会停在不可用页上。
+        /// </summary>
+        private void SetDriversTabEnabled(bool _state)
+        {
+            if (tabPageDrivers.Enabled == _state)
+                return;
+
+            if (!_state && tabControlCompanyBottomData.SelectedTab == tabPageDrivers)
+            {
+                foreach (TabPage tp in tabControlCompanyBottomData.TabPages)
+                {
+                    if (tp != tabPageDrivers && tp.Enabled)
+                    {
+                        tabControlCompanyBottomData.SelectedTab = tp;
+                        break;
+                    }
+                }
+            }
+
+            tabPageDrivers.Enabled = _state;
+        }
+
         private void listBoxUserCompanyDrivers_MeasureItem(object sender, MeasureItemEventArgs e)
         {
-            // Get the ListBox and the item.
-            e.ItemHeight = (int)(GaragePictureHeight + 2 * GarageItemMargin);
+            e.ItemHeight = CompanyListRowHeight;
         }
 
         private void listBoxUserCompanyDrivers_DrawItem(object sender, DrawItemEventArgs e)
         {
-            // Get the ListBox and the item.
             ListBox lst = sender as ListBox;
 
             Driver driver = (Driver)lst.Items[e.Index];
@@ -1204,21 +2131,19 @@ namespace TS_SE_Tool
             StringFormat format = new StringFormat();
 
             Brush br;
-            Font RegularFont = new Font(this.Font.FontFamily, 9f),
-                 BoldFont = new Font(this.Font.FontFamily, 9f, FontStyle.Bold);
+            Font RegularFont = CompanyUiFont,
+                 BoldFont = CompanyUiBoldFont;
 
-            Image itemIcon = new Bitmap(1, 1);
-            float scale, scale2, picture_width;
+            Image itemIcon;
+            float scale, scale2;
 
             float x, y;
             RectangleF layout_rect, source_rect, dest_rect;
 
             SizeF itemSize;
 
-            // Draw the background.
             e.DrawBackground();
 
-            // See if the item is selected.
             if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
                 br = SystemBrushes.HighlightText;
             else
@@ -1226,11 +2151,13 @@ namespace TS_SE_Tool
 
             // Icon
 
+            CompanyListIconKind iconKind;
+
             switch(driver.state)
             {
                 case Driver.driverState.Player:
                     {
-                        itemIcon = CitiesImg[3];
+                        iconKind = CompanyListIconKind.PlayerStar;
 
                         driverName += "=> ";
 
@@ -1239,37 +2166,36 @@ namespace TS_SE_Tool
 
                 case Driver.driverState.Driver:
                     {
-                        itemIcon = CitiesImg[1];
+                        iconKind = CompanyListIconKind.OrangeCircle;
                         break;
                     }
 
                 case Driver.driverState.DismissedDriver:
                     {
-                        itemIcon = CitiesImg[2];
+                        iconKind = CompanyListIconKind.GreenCircle;
 
                         driverName += "[X] ";
 
                         break;
                     }
 
-                case Driver.driverState.FreeDriver:
+                default:
                     {
-                        itemIcon = CitiesImg[0];
+                        iconKind = CompanyListIconKind.GrayCircle;
                         break;
                     }
             }
 
-            source_rect = new RectangleF(0, 0, itemIcon.Width, itemIcon.Height);
+            ConfigureCompanyListGraphics(e.Graphics);
 
-            scale = VisitedCitiesPictureHeight / itemIcon.Height;
-            picture_width = scale * itemIcon.Width;
+            dest_rect = new RectangleF(
+                e.Bounds.Left + VisitedCitiesItemMargin,
+                e.Bounds.Top + (e.Bounds.Height - VisitedCitiesPictureHeight) / 2f,
+                VisitedCitiesPictureHeight,
+                VisitedCitiesPictureHeight);
 
-            dest_rect = new RectangleF(e.Bounds.Left + VisitedCitiesItemMargin, e.Bounds.Top + VisitedCitiesItemMargin, picture_width, VisitedCitiesPictureHeight);
+            DrawCompanyListIcon(e.Graphics, dest_rect, iconKind);
 
-            // Draw
-            e.Graphics.DrawImage(itemIcon, dest_rect, source_rect, GraphicsUnit.Pixel);
-
-            //===
 
             // Driver name
 
@@ -1277,12 +2203,11 @@ namespace TS_SE_Tool
 
             itemSize = e.Graphics.MeasureString(txt, RegularFont);
 
-            x = e.Bounds.Left + picture_width + 3 * VisitedCitiesItemMargin;
+            x = e.Bounds.Left + VisitedCitiesPictureHeight + 3 * VisitedCitiesItemMargin;
             y = e.Bounds.Top + (e.Bounds.Bottom - e.Bounds.Top - itemSize.Height) / 2;
 
             layout_rect = new RectangleF(x, y, itemSize.Width, itemSize.Height);
 
-            // Draw the text
             e.Graphics.DrawString(txt, RegularFont, br, layout_rect);
 
             // Skill icons
@@ -1307,11 +2232,10 @@ namespace TS_SE_Tool
                     scale = VisitedCitiesPictureHeight / (itemIcon.Height + 4);
 
                     x = e.Bounds.Right - (itemIcon.Width * scale2 + GarageItemMargin) * (iconPos);
-                    y = e.Bounds.Top + GarageItemMargin;
+                    y = e.Bounds.Top + (e.Bounds.Height - itemIcon.Height * scale2) / 2f;
 
                     dest_rect = new RectangleF(x + 2, y, itemIcon.Width * scale2, itemIcon.Height * scale2);
 
-                    // Draw
                     e.Graphics.DrawImage(itemIcon, dest_rect, source_rect, GraphicsUnit.Pixel);
 
                     itemIcon = SkillImgSBG[3];
@@ -1320,22 +2244,18 @@ namespace TS_SE_Tool
                     scale = 0.4f;
                     dest_rect = new RectangleF(x - 3, y + 14, itemIcon.Width * scale, itemIcon.Height * scale);
 
-                    // Draw
                     e.Graphics.DrawImage(itemIcon, dest_rect, source_rect, GraphicsUnit.Pixel);
 
-                    // Draw the text
                     e.Graphics.DrawString(_lvl.ToString(), BoldFont, new SolidBrush(Color.FromArgb(0xff, 0x11, 0x11, 0x11)), x, y + 15);
 
-                    //
                     iconPos++;
                 }
-                //
                 idx--;
             }
 
             int numberOfSetBits(byte v)
             {
-                int i = 0; // store the total here
+                int i = 0;
 
                 i = (v & 0x55555555) + ((v >> 1) & 0x55555555);
                 i = (i & 0x33333333) + ((i >> 2) & 0x33333333);
@@ -1343,10 +2263,9 @@ namespace TS_SE_Tool
                 i = (i & 0x00FF00FF) + ((i >> 8) & 0x00FF00FF);
                 i = (i & 0x0000FFFF) + ((i >> 16) & 0x0000FFFF);
 
-                return i;          // horizontal sum of bytes
+                return i;
             }
 
-            // Draw the focus rectangle if appropriate.
             e.DrawFocusRectangle();
         }
 
@@ -1416,7 +2335,7 @@ namespace TS_SE_Tool
 
         // Events
 
-        // 雇佣/解雇入口仅显示提示，不改动存档；原保留作参考实现。
+        // 雇佣/解雇入口只显示提示，不改动存档。
         private const string DriverHireFireUnavailableText =
             "由于游戏新版本微调了部分存档字段，当前工具无法处理雇佣、解雇。请期待后续版本完善此功能。";
 
@@ -1427,133 +2346,6 @@ namespace TS_SE_Tool
                 "TS SE Tool",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
-        }
-
-        // Legacy driver hire/fire routine. Not reachable from the UI any more: every hire/fire entry
-        // point calls ShowDriverHireFireUnavailableNotice() instead (text in
-        // DriverHireFireUnavailableText). Kept so a later version that adapts the new driver
-        // fields can re-enable it.
-        private void CompanyDriverHireEvent()
-        {
-            List<Driver> tmpList;
-
-            ListBox sourceLB = listBoxUserCompanyDrivers;
-
-            if (sourceLB.SelectedItems.Count == 0)
-                tmpList = sourceLB.Items.Cast<Driver>().ToList();
-            else
-                tmpList = sourceLB.SelectedItems.Cast<Driver>().ToList();
-
-            foreach (Driver item in tmpList)
-            {
-                if (item.state == Driver.driverState.FreeDriver || item.state == Driver.driverState.DismissedDriver)
-                {
-                    if (!extraDrivers.Contains(item.driverNameless))
-                    {
-                        extraDrivers.Add(item.driverNameless);
-                        extraVehicles.Add(null);
-                    }
-
-                    SiiNunitData.Player.drivers.Add(item.driverNameless);
-                    SiiNunitData.Player.driver_quit_warned.Add(false);
-                    SiiNunitData.Player.driver_readiness_timer.Add(0);
-
-                    if (item.state == Driver.driverState.FreeDriver)
-                        SiiNunitData.Economy.driver_pool.Remove(item.driverNameless);
-
-                    if (item.state == Driver.driverState.DismissedDriver)
-                        SiiNunitData.Player.dismissed_drivers.Remove(item.driverNameless);
-
-                    item.state = Driver.driverState.Driver;
-
-                }
-            }
-
-            UpdateDriverListTotals(sourceLB);
-        }
-
-        // Legacy driver hire/fire routine. Not reachable from the UI any more: every hire/fire entry
-        // point calls ShowDriverHireFireUnavailableNotice() instead (text in
-        // DriverHireFireUnavailableText). Kept so a later version that adapts the new driver
-        // fields can re-enable it.
-        private void CompanyDriverFireEvent()
-        {
-            List<Driver> tmpList;
-
-            ListBox sourceLB = listBoxUserCompanyDrivers;
-
-            if (sourceLB.SelectedItems.Count == 0)
-                tmpList = sourceLB.Items.Cast<Driver>().ToList();
-            else
-                tmpList = sourceLB.SelectedItems.Cast<Driver>().ToList();
-
-            foreach (Driver item in tmpList)
-            {
-                if (item.state == Driver.driverState.Driver)
-                {
-                    if (extraDrivers.Contains(item.driverNameless))
-                    {
-                        int idx = extraDrivers.IndexOf(item.driverNameless);
-
-                        extraDrivers.RemoveAt(idx);
-                        extraVehicles.RemoveAt(idx);
-                    }
-
-                    Garages tmpGarage = GaragesList.Where(x => x.Drivers.Contains(item.driverNameless)).SingleOrDefault();
-
-                    if (tmpGarage != null)
-                    {
-                        List<string> tmpDrvrs = tmpGarage.Drivers;
-
-                        int tmpIdx = tmpDrvrs.IndexOf(item.driverNameless);
-
-                        tmpGarage.Drivers[tmpIdx] = null;
-                    }
-
-                    // Get driver job
-                    string driverJobNameless = ((Save.Items.Driver_AI)SiiNunitData.SiiNitems[item.driverNameless]).driver_job;
-                    Save.Items.Job_Info driverJobInfo = (Save.Items.Job_Info)SiiNunitData.SiiNitems[driverJobNameless];
-
-                    // Check if job is active
-
-                    if (driverJobInfo.cargo == "null")
-                    {
-                        int drvrIdx = SiiNunitData.Player.drivers.IndexOf(item.driverNameless);
-
-                        SiiNunitData.Player.drivers.RemoveAt(drvrIdx);
-                        SiiNunitData.Player.driver_quit_warned.RemoveAt(drvrIdx);
-                        SiiNunitData.Player.driver_readiness_timer.RemoveAt(drvrIdx);
-
-                        SiiNunitData.Economy.driver_pool.Add(item.driverNameless);
-
-                        item.state = Driver.driverState.FreeDriver;
-                    }
-                    else
-                    {
-                        SiiNunitData.Player.dismissed_drivers.Add(item.driverNameless);
-
-                        item.state = Driver.driverState.DismissedDriver;
-                    }
-                }
-            }
-
-            UpdateDriverListTotals(sourceLB);
-        }
-
-        private void UpdateDriverListTotals(ListBox sourceLB)
-        {
-            List<Driver> tmpList = sourceLB.Items.Cast<Driver>().ToList();
-
-            int currentStaff = tmpList.Count(x => x.state < Driver.driverState.FreeDriver);
-
-            // Totals
-            labelUserCompanyDriversCurrent.Text = currentStaff.ToString();
-
-            sourceLB.SelectedIndex = -1;
-            sourceLB.Invalidate();
-
-            PrepareGarages();
-            FillGaragesList(listBoxGarages.TopIndex);
         }
 
         private void buttonUserCompanyDriversHire_Click(object sender, EventArgs e)
@@ -1578,12 +2370,10 @@ namespace TS_SE_Tool
 
                 if (driverEditor.ShowDialog(this) == DialogResult.OK)
                 {
-                    // Update listbox
 
                     Driver tmpDriver = driverEditor.driverData;
                     selectedItem = tmpDriver;
 
-                    // Save changes
                     Save.Items.Driver_AI saveDriver = (Save.Items.Driver_AI)SiiNunitData.SiiNitems[driverEditor.driverData.driverNameless];
 
                     saveDriver.adr = tmpDriver.adr;

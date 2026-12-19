@@ -342,7 +342,6 @@ namespace TS_SE_Tool
             selectZipFileForExport();
         }
 
-        //
         private void selectZipFileForImport()
         {
             //Set the file dialog to filter for graphics files.
@@ -357,10 +356,8 @@ namespace TS_SE_Tool
             if (dr == DialogResult.OK)
             {
                 setVisualsBeforeFileSetlect();
-                //
                 zipFilePath = openFileDialog.FileName;
                 checkConfigsExistZip(zipFilePath);
-                //
                 setVisualsAfterFileSetlect();
             }
         }
@@ -381,9 +378,7 @@ namespace TS_SE_Tool
             {
                 //Visuals
                 listBoxProfileList.SelectedIndex = -1;
-                //
                 zipFilePath = saveFileDialog.FileName;
-                //
                 setVisualsAfterFileSetlect();
 
                 if (zipFilePath != "")
@@ -449,11 +444,9 @@ namespace TS_SE_Tool
             tableLayoutPanelUseFile.ColumnStyles[0].Width = 80;
             tableLayoutPanelUseFile.ColumnStyles[1].SizeType = SizeType.Percent;
             tableLayoutPanelUseFile.ColumnStyles[1].Width = 20;
-            //
             buttonSelectFile.Text = "Reset";
             checkBoxChooseFileOption.Text = Path.GetFileName(zipFilePath);
             toolTipThis.SetToolTip(checkBoxChooseFileOption, zipFilePath);
-            //
             checkBoxChooseFileOption.Checked = true;
             checkBoxChooseFileOption.Select();
         }

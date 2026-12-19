@@ -55,7 +55,6 @@ namespace TS_SE_Tool
             // "ATS version" label would display the ETS2 version range.
             labelATSversion.Text = String.Join(" - ", MainForm.SupportedSavefileVersionATS.Select(p => p.ToString()).ToArray()) + " (" + MainForm.SupportedGameVersionATS + ")";
 
-            //
             string[][] referencies = { 
                 new string[] {"SII Decrypt", "https://github.com/TheLazyTomcat/SII_Decrypt"},
                 new string[] {"PsColorPicker", "https://github.com/exectails/PsColorPicker"},
@@ -72,12 +71,10 @@ namespace TS_SE_Tool
             {
                 referenciesText += tmp[0] + Environment.NewLine + tmp[1] + Environment.NewLine + Environment.NewLine;
             }
-            //
             textBoxDescription.Text = string.Format(MainForm.HelpTranslateString(this.Name + textBoxDescription.Name),
                                                      Utilities.Web_Utilities.External.linkMailDeveloper, Utilities.Web_Utilities.External.linkGithub);
 
             textBoxDescription.Text += referenciesText;
-            //
         }
 
         private void TranslateForm()

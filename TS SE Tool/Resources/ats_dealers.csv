@@ -1,0 +1,128 @@
+token,city_name,country,country_code,brand,brand_name
+aberdeen_sd,Aberdeen,south_dakota,SD,intnational,International
+abilene,Abilene,texas,TX,kenworth,Kenworth
+alamogordo,Alamogordo,new_mexico,NM,intnational,International
+alamosa,Alamosa,colorado,CO,westernstar,Western Star
+albuquerque,Albuquerque,new_mexico,NM,peterbilt,Peterbilt
+amarillo,Amarillo,texas,TX,volvo,Volvo
+ardmore,Ardmore,oklahoma,OK,kenworth,Kenworth
+austin,Austin,texas,TX,volvo,Volvo
+bakersfield,Bakersfield,california,CA,peterbilt,Peterbilt
+baton_rouge,Baton Rouge,louisiana,LA,westernstar,Western Star
+bellingham,Bellingham,washington,WA,intnational,International
+billings,Billings,montana,MT,peterbilt,Peterbilt
+bloomington,Bloomington,illinois,IL,volvo,Volvo
+boise,Boise,idaho,ID,intnational,International
+brookings,Brookings,south_dakota,SD,mack,Mack
+burlingto_ia,Burlington,iowa,IA,intnational,International
+cape_girarde,Cape Girardeau,missouri,MO,mack,Mack
+casper,Casper,wyoming,WY,peterbilt,Peterbilt
+cedar_rapids,Cedar Rapids,iowa,IA,kenworth,Kenworth
+cheyenne,Cheyenne,wyoming,WY,volvo,Volvo
+chicago,Chicago,illinois,IL,intnational,International
+colorado_spr,Colorado Springs,colorado,CO,mack,Mack
+columbia,Columbia,missouri,MO,intnational,International
+corpus_chris,Corpus Christi,texas,TX,westernstar,Western Star
+dallas,Dallas,texas,TX,freightliner,Freightliner
+denver,Denver,colorado,CO,intnational,International
+des_moines,Des Moines,iowa,IA,peterbilt,Peterbilt
+dodge_city,Dodge City,kansas,KS,intnational,International
+dubuque,Dubuque,iowa,IA,westernstar,Western Star
+east_st_loui,East St. Louis ,illinois,IL,peterbilt,Peterbilt
+effingham,Effingham,illinois,IL,kenworth,Kenworth
+el_dorado,El Dorado,arkansas,AR,volvo,Volvo
+el_paso,El Paso,texas,TX,westernstar,Western Star
+elko,Elko,nevada,NV,kenworth,Kenworth
+emporia,Emporia,kansas,KS,kenworth,Kenworth
+enid,Enid,oklahoma,OK,intnational,International
+eugene,Eugene,oregon,OR,volvo,Volvo
+farmington,Farmington,new_mexico,NM,volvo,Volvo
+flagstaff,Flagstaff,arizona,AZ,intnational,International
+fort_collins,Fort Collins,colorado,CO,freightliner,Freightliner
+fort_pierre,Fort Pierre,south_dakota,SD,westernstar,Western Star
+fort_smith,Fort Smith,arkansas,AR,freightliner,Freightliner
+fort_worth,Fort Worth,texas,TX,peterbilt,Peterbilt
+fresno,Fresno,california,CA,mack,Mack
+garden_city,Garden City,kansas,KS,peterbilt,Peterbilt
+gillette,Gillette,wyoming,WY,freightliner,Freightliner
+grand_island,Grand Island,nebraska,NE,peterbilt,Peterbilt
+grand_juncti,Grand Junction,colorado,CO,volvo,Volvo
+great_falls,Great Falls,montana,MT,volvo,Volvo
+hays,Hays,kansas,KS,volvo,Volvo
+helena,Helena,montana,MT,westernstar,Western Star
+hobbs,Hobbs,new_mexico,NM,kenworth,Kenworth
+houma,Houma,louisiana,LA,kenworth,Kenworth
+houston,Houston,texas,TX,freightliner,Freightliner
+idaho_falls,Idaho Falls,idaho,ID,peterbilt,Peterbilt
+jonesboro,Jonesboro,arkansas,AR,kenworth,Kenworth
+joplin,Joplin,missouri,MO,peterbilt,Peterbilt
+kalispell,Kalispell,montana,MT,freightliner,Freightliner
+kansas_ci_ks,Kansas City,kansas,KS,mack,Mack
+kansas_ci_mo,Kansas City,missouri,MO,mack,Mack
+kingman,Kingman,arizona,AZ,freightliner,Freightliner
+kirksville,Kirksville,missouri,MO,volvo,Volvo
+lake_charles,Lake Charles,louisiana,LA,freightliner,Freightliner
+laredo,Laredo,texas,TX,mack,Mack
+las_vegas,Las Vegas,nevada,NV,volvo,Volvo
+lewiston,Lewiston,idaho,ID,westernstar,Western Star
+lincoln,Lincoln,nebraska,NE,kenworth,Kenworth
+little_rock,Little Rock,arkansas,AR,intnational,International
+longview_tx,Longview,texas,TX,intnational,International
+los_angeles,Los Angeles,california,CA,kenworth,Kenworth
+lubbock,Lubbock,texas,TX,peterbilt,Peterbilt
+mason_city,Mason City,iowa,IA,freightliner,Freightliner
+mcallen,McAllen,texas,TX,freightliner,Freightliner
+medford,Medford,oregon,OR,peterbilt,Peterbilt
+missoula,Missoula,montana,MT,kenworth,Kenworth
+modesto,Modesto,california,CA,intnational,International
+montrose,Montrose,colorado,CO,peterbilt,Peterbilt
+new_orleans,New Orleans,louisiana,LA,peterbilt,Peterbilt
+north_platte,North Platte,nebraska,NE,intnational,International
+odessa,Odessa,texas,TX,mack,Mack
+ogden,Ogden,utah,UT,kenworth,Kenworth
+oklahoma_cit,Oklahoma City,oklahoma,OK,freightliner,Freightliner
+omaha,Omaha,nebraska,NE,freightliner,Freightliner
+oxnard,Oxnard,california,CA,freightliner,Freightliner
+pendleton,Pendleton,oregon,OR,mack,Mack
+peoria,Peoria,illinois,IL,freightliner,Freightliner
+phoenix,Phoenix,arizona,AZ,kenworth,Kenworth
+portland,Portland,oregon,OR,kenworth,Kenworth
+price,Price,utah,UT,kenworth,Kenworth
+provo,Provo,utah,UT,intnational,International
+pueblo,Pueblo,colorado,CO,kenworth,Kenworth
+rapid_city,Rapid City,south_dakota,SD,freightliner,Freightliner
+redding,Redding,california,CA,freightliner,Freightliner
+reno,Reno,nevada,NV,peterbilt,Peterbilt
+rock_springs,Rock Springs,wyoming,WY,kenworth,Kenworth
+rockford,Rockford,illinois,IL,mack,Mack
+sacramento,Sacramento,california,CA,mack,Mack
+salem,Salem,oregon,OR,intnational,International
+salina,Salina,utah,UT,westernstar,Western Star
+salina_ks,Salina,kansas,KS,westernstar,Western Star
+salt_lake,Salt Lake City,utah,UT,volvo,Volvo
+san_angelo,San Angelo,texas,TX,freightliner,Freightliner
+san_antonio,San Antonio,texas,TX,kenworth,Kenworth
+san_diego,San Diego,california,CA,peterbilt,Peterbilt
+san_francisc,San Francisco,california,CA,volvo,Volvo
+santa_cruz,Santa Cruz,california,CA,intnational,International
+seattle,Seattle,washington,WA,kenworth,Kenworth
+sidney_ne,Sidney,nebraska,NE,westernstar,Western Star
+sioux_city,Sioux City,iowa,IA,peterbilt,Peterbilt
+sioux_falls,Sioux Falls,south_dakota,SD,peterbilt,Peterbilt
+spokane,Spokane,washington,WA,volvo,Volvo
+springdale,Springdale,arkansas,AR,westernstar,Western Star
+springfie_il,Springfield,illinois,IL,westernstar,Western Star
+springfield,Springfield,missouri,MO,freightliner,Freightliner
+st_george,St. George,utah,UT,freightliner,Freightliner
+st_joseph,St. Joseph,missouri,MO,kenworth,Kenworth
+st_louis,St. Louis,missouri,MO,westernstar,Western Star
+stockton,Stockton,california,CA,westernstar,Western Star
+tacoma,Tacoma,washington,WA,peterbilt,Peterbilt
+tucson,Tucson,arizona,AZ,volvo,Volvo
+twin_falls,Twin Falls,idaho,ID,mack,Mack
+vernal,Vernal,utah,UT,peterbilt,Peterbilt
+waco,Waco,texas,TX,intnational,International
+watertown,Watertown,south_dakota,SD,kenworth,Kenworth
+wichita,Wichita,kansas,KS,freightliner,Freightliner
+yakima,Yakima,washington,WA,mack,Mack
+yuma,Yuma,arizona,AZ,peterbilt,Peterbilt

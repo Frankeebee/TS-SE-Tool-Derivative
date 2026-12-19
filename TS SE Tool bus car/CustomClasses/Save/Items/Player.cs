@@ -82,13 +82,12 @@ namespace TS_SE_Tool.Save.Items
 
         internal List<bool> driver_quit_warned { get; set; } = new List<bool>();
 
-        //v1.49
 
         internal List<SaveNumber> driver_flags { get; set; } = new List<SaveNumber>();
 
         internal List<SaveNumber> driver_undrivable_truck_timers { get; set; } = new List<SaveNumber>();
 
-        //v1.62 (bus mode)
+        // 已拥有车辆的模式字段。
 
         internal string my_vehicles_mode { get; set; } = "";
 
@@ -108,7 +107,6 @@ namespace TS_SE_Tool.Save.Items
 
         internal SaveNumber vehicle_mode_flags { get; set; } = 0;
 
-        //v1.62
 
         #endregion
         internal Player()
@@ -479,7 +477,6 @@ namespace TS_SE_Tool.Save.Items
                                 break;
                             }
 
-                        //v1.49
 
                         case "driver_flags":
                             {
@@ -505,7 +502,6 @@ namespace TS_SE_Tool.Save.Items
                                 break;
                             }
 
-                        //v1.49
 
                         default:
                             {

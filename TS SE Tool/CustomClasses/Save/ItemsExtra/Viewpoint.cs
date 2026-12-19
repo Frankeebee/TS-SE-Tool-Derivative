@@ -30,6 +30,8 @@ namespace TS_SE_Tool
         internal string Dlc { get; set; } = "";
         internal string Region { get; set; } = "";
         internal string RegionEn { get; set; } = "";
+        internal string Country { get; set; } = "";
+        internal string CountryEn { get; set; } = "";
         internal string Id { get; set; } = "";
         internal string Uid { get; set; } = "";
         internal string Name { get; set; } = "";
@@ -83,6 +85,8 @@ namespace TS_SE_Tool
                             Dlc = CleanName(row[0]),
                             Region = CleanName(row[2]),
                             RegionEn = row.Length > 1 ? CleanName(row[1]) : "",
+                            Country = row.Length > 9 ? CleanName(row[9]) : "",
+                            CountryEn = row.Length > 10 ? CleanName(row[10]) : "",
                             Id = CleanName(row[3]),
                             Uid = CleanName(row[4]),
                             Name = CleanName(row[6]),

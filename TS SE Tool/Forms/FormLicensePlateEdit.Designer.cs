@@ -73,6 +73,7 @@
             // 
             // panelLicensePlatePreview
             // 
+            this.panelLicensePlatePreview.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.panelLicensePlatePreview.Location = new System.Drawing.Point(329, 49);
             this.panelLicensePlatePreview.Name = "panelLicensePlatePreview";
             this.panelLicensePlatePreview.Size = new System.Drawing.Size(128, 32);

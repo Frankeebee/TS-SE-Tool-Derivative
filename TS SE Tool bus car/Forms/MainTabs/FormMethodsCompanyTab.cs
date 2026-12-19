@@ -1,4 +1,4 @@
-﻿/*
+/*
    Copyright 2016-2022 LIPtoH <liptoh.codebase@gmail.com>
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -18,7 +18,9 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
+using System.Drawing.Text;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -32,11 +34,123 @@ namespace TS_SE_Tool
     {
         //User Company tab
 
+        // 列表统一使用 Segoe UI；中文由系统字体回退到微软雅黑，常规字重保持清晰。
+        private static readonly Font CompanyUiFont = new Font("Segoe UI", 9f, FontStyle.Regular);
+        private static readonly Font CompanyUiBoldFont = new Font("Segoe UI", 9f, FontStyle.Bold);
+
         private void CreateCompanyPanelControls()
         {
             buttonUserCompanyGaragesManage.Text = "";
             buttonUserCompanyGaragesManage.BackgroundImage = CustomizeImg;
             buttonUserCompanyGaragesManage.BackgroundImageLayout = ImageLayout.Center;
+        }
+
+        // 已访问城市的状态圆点统一用矢量绘制，避免 32px 位图放大后发虚。
+        private enum CompanyListIconKind
+        {
+            OrangeCircle,
+            GrayCircle,
+            GreenCircle,
+            PlayerStar
+        }
+
+        private static void ConfigureCompanyListGraphics(Graphics _graphics)
+        {
+            _graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            _graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
+            _graphics.CompositingQuality = CompositingQuality.HighQuality;
+            _graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
+            _graphics.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+        }
+
+        private static void DrawCompanyListIcon(Graphics _graphics, RectangleF _bounds, CompanyListIconKind _kind)
+        {
+            if (_bounds.Width <= 0f || _bounds.Height <= 0f)
+                return;
+
+            if (_kind == CompanyListIconKind.PlayerStar)
+            {
+                DrawCompanyPlayerStar(_graphics, _bounds);
+                return;
+            }
+
+            Color top, bottom, border;
+
+            switch (_kind)
+            {
+                case CompanyListIconKind.GrayCircle:
+                    top = Color.FromArgb(214, 214, 214);
+                    bottom = Color.FromArgb(145, 145, 145);
+                    border = Color.FromArgb(150, 150, 150);
+                    break;
+                case CompanyListIconKind.GreenCircle:
+                    top = Color.FromArgb(203, 243, 126);
+                    bottom = Color.FromArgb(98, 174, 48);
+                    border = Color.FromArgb(82, 148, 43);
+                    break;
+                default:
+                    top = Color.FromArgb(255, 206, 110);
+                    bottom = Color.FromArgb(255, 152, 20);
+                    border = Color.FromArgb(210, 130, 15);
+                    break;
+            }
+
+            RectangleF circleBounds = new RectangleF(
+                _bounds.X + 0.5f,
+                _bounds.Y + 0.5f,
+                Math.Max(0f, _bounds.Width - 1f),
+                Math.Max(0f, _bounds.Height - 1f));
+
+            using (LinearGradientBrush fill = new LinearGradientBrush(circleBounds, top, bottom, LinearGradientMode.Vertical))
+                _graphics.FillEllipse(fill, circleBounds);
+
+            float borderWidth = Math.Max(1f, Math.Min(_bounds.Width, _bounds.Height) / 24f);
+            using (Pen pen = new Pen(border, borderWidth))
+                _graphics.DrawEllipse(pen, circleBounds);
+        }
+
+        private static void DrawCompanyPlayerStar(Graphics _graphics, RectangleF _bounds)
+        {
+            float side = Math.Min(_bounds.Width, _bounds.Height);
+            float centerX = _bounds.X + _bounds.Width / 2f;
+            float centerY = _bounds.Y + _bounds.Height / 2f;
+            float outerRadius = side * 0.46f;
+            float innerRadius = outerRadius * 0.44f;
+
+            PointF[] points = new PointF[10];
+            for (int i = 0; i < points.Length; i++)
+            {
+                double angle = (-90d + i * 36d) * Math.PI / 180d;
+                float radius = i % 2 == 0 ? outerRadius : innerRadius;
+                points[i] = new PointF(
+                    centerX + (float)(Math.Cos(angle) * radius),
+                    centerY + (float)(Math.Sin(angle) * radius));
+            }
+
+            using (GraphicsPath starPath = new GraphicsPath(FillMode.Winding))
+            {
+                starPath.AddPolygon(points);
+
+                RectangleF gradientBounds = new RectangleF(
+                    _bounds.X,
+                    _bounds.Y + side * 0.08f,
+                    _bounds.Width,
+                    side * 0.84f);
+
+                using (LinearGradientBrush fill = new LinearGradientBrush(
+                    gradientBounds,
+                    Color.FromArgb(255, 226, 134),
+                    Color.FromArgb(236, 139, 18),
+                    LinearGradientMode.Vertical))
+                    _graphics.FillPath(fill, starPath);
+
+                float borderWidth = Math.Max(1f, side / 26f);
+                using (Pen pen = new Pen(Color.FromArgb(177, 104, 8), borderWidth))
+                {
+                    pen.LineJoin = LineJoin.Miter;
+                    _graphics.DrawPath(pen, starPath);
+                }
+            }
         }
 
         private void tableLayoutPanel2_EnabledChanged(object sender, EventArgs e)
@@ -75,6 +189,15 @@ namespace TS_SE_Tool
 
             textBoxUserCompanyCompanyName.Text = MainSaveFileProfileData.CompanyName.Value;
 
+            if (string.IsNullOrEmpty(MainSaveFileProfileData.CompanyName.Value))
+            {
+                if (IsCompanyNameRequired())
+                    MessageBox.Show("公司名称不能为空", "TS SE Tool", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                else
+                    // 名称只可能在允许为空的新档里为空，此情形记 info，不写错误日志。
+                    Utilities.IO_Utilities.InfoLogWriter("Company name is empty in a fresh save (not yet named in game) - allowed by game rules.");
+            }
+
             FillAccountMoneyTB();
 
             FillHQcities();
@@ -86,13 +209,11 @@ namespace TS_SE_Tool
 
         public void FillAccountMoneyTB()
         {
-            //
             decimal accountRate = (decimal)CurrencyDictConversion[Globals.CurrencyName];
             Int64 valueBefore = ((SaveNumber)Math.Floor(SiiNunitData.Bank.money_account.ClampToDecimal() * accountRate)).ClampToInt64();
 
             textBoxUserCompanyMoneyAccount.Text = String.Format(CultureInfo.CurrentCulture, "{0:N0}", valueBefore);
 
-            //
             this.ActiveControl = textBoxUserCompanyMoneyAccount;
             this.ActiveControl = null;
         }
@@ -106,9 +227,7 @@ namespace TS_SE_Tool
             dc = new DataColumn("CityName", typeof(string));
             combDT.Columns.Add(dc);
 
-            //start filling
 
-            //fill source and destination cities
             foreach (Garages garage in from x in GaragesList where x.GarageStatus != 0 && !x.IgnoreStatus select x)
             {
                 combDT.Rows.Add(garage.GarageName, garage.GarageNameTranslated);
@@ -157,7 +276,6 @@ namespace TS_SE_Tool
 
                 if (spareSlots > -1)
                 {
-                    //Move
                     newGarage.Drivers[spareSlots] = tmpDrvr;
                     newGarage.Vehicles[spareSlots] = tmpVhcl;
 
@@ -166,12 +284,10 @@ namespace TS_SE_Tool
                 }
                 else
                 {
-                    //Swap
                     prevGarage.Drivers[prevSlotIdx] = tmpDrvr;
                     prevGarage.Vehicles[prevSlotIdx] = tmpVhcl;
                 }
 
-                //Set HQ
                 SiiNunitData.Player.hq_city = newHQ;
 
                 FillGaragesList(listBoxGarages.TopIndex);
@@ -230,17 +346,43 @@ namespace TS_SE_Tool
             }
         }
 
+        /// <summary>
+        /// 公司名为空是否会使存档无效；仅在无交付记录或仅一条且无进行中任务时允许。
+        /// </summary>
+        private bool IsCompanyNameRequired()
+        {
+            if (SiiNunitData == null || SiiNunitData.Player == null || SiiNunitData.Economy == null)
+                return false;
+
+            bool hasActiveJob = !string.IsNullOrEmpty(SiiNunitData.Player.current_job) &&
+                                SiiNunitData.Player.current_job != "null";
+
+            int deliveryCount = 0;
+            string logKey = SiiNunitData.Economy.delivery_log;
+            if (!string.IsNullOrEmpty(logKey) && SiiNunitData.SiiNitems.ContainsKey(logKey))
+            {
+                Delivery_log log = SiiNunitData.SiiNitems[logKey] as Delivery_log;
+                if (log != null)
+                    deliveryCount = log.entries.Count;
+            }
+
+            bool emptyAllowed = (deliveryCount == 0) || (deliveryCount == 1 && !hasActiveJob);
+            return !emptyAllowed;
+        }
+
         private void textBoxUserCompanyCompanyName_Validating(object sender, CancelEventArgs e)
         {
             TextBox txtbx = sender as TextBox;
 
-            if (txtbx.ReadOnly == false)
-                if (txtbx.TextLength == 0)
-                {
-                    // Cancel the event and select the text to be corrected by the user.
-                    MessageBox.Show("Company name is empty." + Environment.NewLine + "It must contain at least 1 letter. ", "Company name", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    e.Cancel = true;
-                }
+            if (txtbx == null || txtbx.ReadOnly || txtbx.TextLength > 0)
+                return;
+
+            // 该存档必须填名称：提示后留住焦点，不写日志。
+            if (IsCompanyNameRequired())
+            {
+                MessageBox.Show("公司名称不能为空", "TS SE Tool", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                e.Cancel = true;
+            }
         }
 
         private void textBoxUserCompanyMoneyAccount_Enter(object sender, EventArgs e)
@@ -250,7 +392,6 @@ namespace TS_SE_Tool
 
             textBoxUserCompanyMoneyAccount.Text = String.Format(CultureInfo.CurrentCulture, "{0:N0}", valueBefore);
 
-            //
             textBoxUserCompanyMoneyAccount.KeyPress += textBoxMoneyAccount_KeyPress;
             textBoxUserCompanyMoneyAccount.TextChanged += textBoxMoneyAccount_TextChanged;
 
@@ -298,7 +439,6 @@ namespace TS_SE_Tool
             textBoxUserCompanyMoneyAccount.KeyPress -= textBoxMoneyAccount_KeyPress;
             textBoxUserCompanyMoneyAccount.TextChanged -= textBoxMoneyAccount_TextChanged;
 
-            //
             if (!Int64.TryParse(textBoxUserCompanyMoneyAccount.Text, NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign, CultureInfo.CurrentCulture, out long newValue))
                 return;
 
@@ -312,7 +452,6 @@ namespace TS_SE_Tool
                 newtext += CurrencyDictFormat[Globals.CurrencyName][0] + "-";
 
             newtext += CurrencyDictFormat[Globals.CurrencyName][1] + String.Format(CultureInfo.CurrentCulture, "{0:N0}", newValue) + ",-" + CurrencyDictFormat[Globals.CurrencyName][2];
-            //
 
             textBoxUserCompanyMoneyAccount.Text = newtext;
         }
@@ -363,12 +502,10 @@ namespace TS_SE_Tool
                 int cSpace1 = textBoxAccountMoney.Text.Substring(0, selectionStart).Count(Char.IsWhiteSpace);
                 string txtBefore = textBoxAccountMoney.Text;
 
-                //
                 textBoxUserCompanyMoneyAccount.TextChanged -= textBoxMoneyAccount_TextChanged;
                 textBoxAccountMoney.Text = newtext;
                 textBoxUserCompanyMoneyAccount.TextChanged += textBoxMoneyAccount_TextChanged;
 
-                //
                 if (selectionStart > textBoxAccountMoney.Text.Length)
                     selectionStart = textBoxAccountMoney.Text.Length;
 
@@ -401,14 +538,18 @@ namespace TS_SE_Tool
         }
 
         //Visited cities
-        //Fill
         public void FillVisitedCities(int _vindex)
         {
             listBoxVisitedCities.BeginUpdate();
             listBoxVisitedCities.Items.Clear();
 
             if (CitiesList.Count <= 0)
+            {
+                labelUserCompanyVisitedCitiesCurrent.Text = "0";
+                labelUserCompanyVisitedCitiesTotal.Text = "0";
+                listBoxVisitedCities.EndUpdate();
                 return;
+            }
 
             int vicited = 0;
             foreach (City vc in from x in CitiesList where !x.Disabled select x)
@@ -426,19 +567,16 @@ namespace TS_SE_Tool
             labelUserCompanyVisitedCitiesTotal.Text = listBoxVisitedCities.Items.Count.ToString();
         }
 
-        //Draw
         private int VisitedCitiesItemMargin = 3;
         private const float VisitedCitiesPictureHeight = 32;
 
         private void listBoxVisitedCities_MeasureItem(object sender, MeasureItemEventArgs e)
         {
-            // Get the ListBox and the item.
             e.ItemHeight = (int)(VisitedCitiesPictureHeight + 2 * VisitedCitiesItemMargin);
         }
 
         private void listBoxVisitedCities_DrawItem(object sender, DrawItemEventArgs e)
         {
-            // Get the ListBox and the item.
             ListBox lst = sender as ListBox;
 
             City vc = (City)lst.Items[e.Index];
@@ -449,21 +587,15 @@ namespace TS_SE_Tool
             StringFormat format = new StringFormat();
 
             Brush br;
-            Font RegularFont = new Font(this.Font.FontFamily, 9f),
-                 BoldFont = new Font(this.Font, FontStyle.Bold);
-
-            Image cityicon;
-            float scale, picture_width;
+            Font RegularFont = CompanyUiFont;
 
             float x, y;
-            RectangleF layout_rect, source_rect, dest_rect;
+            RectangleF layout_rect;
 
             SizeF itemSize;
 
-            // Draw the background.
             e.DrawBackground();
 
-            // See if the item is selected.
             if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
                 br = SystemBrushes.HighlightText;
             else
@@ -471,37 +603,33 @@ namespace TS_SE_Tool
 
             // Icon
 
-            if (vc.Visited)
-                cityicon = CitiesImg[1];
-            else
-                cityicon = CitiesImg[0];
+            ConfigureCompanyListGraphics(e.Graphics);
 
-            source_rect = new RectangleF(0, 0, cityicon.Width, cityicon.Height);
+            RectangleF iconRect = new RectangleF(
+                e.Bounds.Left + VisitedCitiesItemMargin,
+                e.Bounds.Top + (e.Bounds.Height - VisitedCitiesPictureHeight) / 2f,
+                VisitedCitiesPictureHeight,
+                VisitedCitiesPictureHeight);
 
-            scale = VisitedCitiesPictureHeight / cityicon.Height;
-            picture_width = scale * cityicon.Width;
+            DrawCompanyListIcon(
+                e.Graphics,
+                iconRect,
+                vc.Visited ? CompanyListIconKind.OrangeCircle : CompanyListIconKind.GrayCircle);
 
-            dest_rect = new RectangleF(e.Bounds.Left + VisitedCitiesItemMargin, e.Bounds.Top + VisitedCitiesItemMargin, picture_width, VisitedCitiesPictureHeight);
-
-            // Draw
-            e.Graphics.DrawImage(cityicon, dest_rect, source_rect, GraphicsUnit.Pixel);
-
-            //===
 
             // City
             txt = vc.CityNameTranslated;
 
             itemSize = e.Graphics.MeasureString(txt, RegularFont);
 
-            x = e.Bounds.Left + picture_width + 3 * VisitedCitiesItemMargin;
+            x = e.Bounds.Left + VisitedCitiesPictureHeight + 3 * VisitedCitiesItemMargin;
             y = e.Bounds.Top + (e.Bounds.Bottom - e.Bounds.Top - itemSize.Height) / 2;
 
             layout_rect = new RectangleF(x, y, itemSize.Width, itemSize.Height);
 
-            // Draw the text
             e.Graphics.DrawString(txt, RegularFont, br, layout_rect);
 
-            //=== Country
+            // Country
 
             if (!string.IsNullOrEmpty(countryName))
             {
@@ -519,7 +647,7 @@ namespace TS_SE_Tool
                 txt = "[ - - ]";
             }
 
-            itemSize = e.Graphics.MeasureString(txt, BoldFont);
+            itemSize = e.Graphics.MeasureString(txt, RegularFont);
 
             x = e.Bounds.Right - itemSize.Width - GarageItemMargin;
             y = e.Bounds.Top + (e.Bounds.Bottom - e.Bounds.Top - itemSize.Height) / 2 + 1;
@@ -528,14 +656,11 @@ namespace TS_SE_Tool
 
             format.Alignment = StringAlignment.Far;
 
-            // Draw
-            e.Graphics.DrawString(txt, BoldFont, br, layout_rect, format);
+            e.Graphics.DrawString(txt, RegularFont, br, layout_rect, format);
 
 
-            // Draw the focus rectangle if appropriate.
             e.DrawFocusRectangle();
         }
-        //Buttons
         private void buttonCitiesVisit_Click(object sender, EventArgs e)
         {
             if (listBoxVisitedCities.SelectedItems.Count == 0)
@@ -578,7 +703,6 @@ namespace TS_SE_Tool
         }
 
         //Garages
-        //Fill
         public void FillGaragesList(int _vindex)
         {
             // Car (ATS) profiles do not buy / sell garages either: the same flat list shows the
@@ -600,7 +724,12 @@ namespace TS_SE_Tool
             listBoxGarages.Items.Clear();
 
             if (GaragesList.Count <= 0)
+            {
+                labelUserCompanyGaragesCurrent.Text = "0";
+                labelUserCompanyGaragesTotal.Text = "0";
+                listBoxGarages.EndUpdate();
                 return;
+            }
 
             int grgs = 0;
             foreach (Garages garage in from x in GaragesList where !x.IgnoreStatus select x)
@@ -618,13 +747,34 @@ namespace TS_SE_Tool
             labelUserCompanyGaragesTotal.Text = listBoxGarages.Items.Count.ToString();
         }
 
-        //Draw
+        /// <summary>
+        /// 重建公司页列表并立即重绘，供启动和语言切换调用。
+        /// </summary>
+        internal void RefreshCompanyListsLocalization()
+        {
+            try
+            {
+                if (listBoxVisitedCities != null)
+                {
+                    FillVisitedCities(listBoxVisitedCities.TopIndex);
+                    listBoxVisitedCities.Invalidate();
+                }
+
+                if (listBoxGarages != null)
+                {
+                    FillGaragesList(listBoxGarages.TopIndex);
+                    listBoxGarages.Invalidate();
+                }
+            }
+            catch
+            { }
+        }
+
         private int GarageItemMargin = 3;
         private const float GaragePictureHeight = 32;
 
         private void listBoxGarages_MeasureItem(object sender, MeasureItemEventArgs e)
         {
-            // Get the ListBox and the item.
             e.ItemHeight = (int)(GaragePictureHeight + 2 * GarageItemMargin);
         }
 
@@ -633,7 +783,6 @@ namespace TS_SE_Tool
             if (e.Index == -1)
                 return;
 
-            // Get the ListBox and the item.
             ListBox lst = sender as ListBox;
 
             Garages grg = (Garages)lst.Items[e.Index];
@@ -646,8 +795,8 @@ namespace TS_SE_Tool
             StringFormat format = new StringFormat();
 
             Brush brush;
-            Font RegularFontSized = new Font(this.Font.FontFamily, 10f),
-                 BoldFont = new Font(this.Font, FontStyle.Bold);
+            Font nameFont = CompanyUiFont,
+                 detailFont = CompanyUiFont;
 
             Image grgicon;
             float scale, picture_width;
@@ -657,17 +806,15 @@ namespace TS_SE_Tool
             float x, y;
             RectangleF layout_rect, source_rect, dest_rect;
 
-            // Brush if the item is selected
 
             if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
                 brush = SystemBrushes.HighlightText;
             else
                 brush = new SolidBrush(e.ForeColor);
 
-            // Draw the background
             e.DrawBackground();
 
-            //=== Icon status
+            // Icon status
 
             if (grg.GarageName != SiiNunitData.Player.hq_city)
                 grgicon = GaragesImg[grg.GarageStatus.ClampToInt32()];
@@ -681,28 +828,24 @@ namespace TS_SE_Tool
 
             dest_rect = new RectangleF(e.Bounds.Left + GarageItemMargin, e.Bounds.Top + GarageItemMargin, picture_width, GaragePictureHeight);
 
-            // Draw
             e.Graphics.DrawImage(grgicon, dest_rect, source_rect, GraphicsUnit.Pixel);
 
-            //===
 
-            //=== City
+            // City
 
             txt = grg.GarageNameTranslated;
 
-            itemSize = e.Graphics.MeasureString(txt, BoldFont);
+            itemSize = e.Graphics.MeasureString(txt, nameFont);
 
             x = e.Bounds.Left + picture_width + GarageItemMargin * 3;
             y = e.Bounds.Top + GarageItemMargin * 2;
 
             layout_rect = new RectangleF(x, y, itemSize.Width, itemSize.Height);
 
-            // Draw the text.
-            e.Graphics.DrawString(txt, BoldFont, brush, layout_rect);
+            e.Graphics.DrawString(txt, nameFont, brush, layout_rect);
 
-            //===
 
-            //=== Country
+            // Country
 
             if (!string.IsNullOrEmpty(countryName))
             {
@@ -721,7 +864,7 @@ namespace TS_SE_Tool
                 txt = "[ - - ]";
             }
 
-            itemSize = e.Graphics.MeasureString(txt, BoldFont);
+            itemSize = e.Graphics.MeasureString(txt, detailFont);
 
             x = e.Bounds.Right - itemSize.Width - GarageItemMargin;
 
@@ -729,28 +872,24 @@ namespace TS_SE_Tool
 
             format.Alignment = StringAlignment.Far;
 
-            // Draw
-            e.Graphics.DrawString(txt, BoldFont, brush, layout_rect, format);
+            e.Graphics.DrawString(txt, detailFont, brush, layout_rect, format);
 
-            //===
 
             // Garage status
 
             txt = grg.GetStatusString();
 
-            itemSize = e.Graphics.MeasureString(txt, this.Font);
+            itemSize = e.Graphics.MeasureString(txt, detailFont);
 
             x = e.Bounds.Left + picture_width + GarageItemMargin * 3;
             y = e.Bounds.Bottom - itemSize.Height - GarageItemMargin * 1;
 
             layout_rect = new RectangleF(x, y, itemSize.Width, itemSize.Height);
 
-            // Draw the text.
-            e.Graphics.DrawString(txt, this.Font, brush, layout_rect);
+            e.Graphics.DrawString(txt, detailFont, brush, layout_rect);
 
-            //===
 
-            //=== Vehicles & Drivers
+            // Vehicles & Drivers
 
             if (grg.GarageStatus != 0)
             {
@@ -772,7 +911,7 @@ namespace TS_SE_Tool
 
                 txt = String.Format("{0}: {1} / {2} {3}: {4} / {5} {6}: {7}", stringV, curVeh, grg.Vehicles.Count, stringD, curDr, grg.Drivers.Count, stringT, grg.Trailers.Count);
 
-                itemSize = e.Graphics.MeasureString(txt, this.Font);
+                itemSize = e.Graphics.MeasureString(txt, detailFont);
 
                 x = e.Bounds.Right - itemSize.Width - GarageItemMargin * 1;
 
@@ -780,17 +919,13 @@ namespace TS_SE_Tool
 
                 format.Alignment = StringAlignment.Far;
 
-                // Draw
-                e.Graphics.DrawString(txt, this.Font, brush, layout_rect, format);
+                e.Graphics.DrawString(txt, detailFont, brush, layout_rect, format);
             }
 
-            //===
 
-            // Draw the focus rectangle if appropriate.
             e.DrawFocusRectangle();
         }
 
-        //Buttons
         private void buttonUserCompanyGaragesManage_Click(object sender, EventArgs e)
         {
             PrepareGarages();
@@ -1053,16 +1188,13 @@ namespace TS_SE_Tool
             labelUserCompanyDriversTotal.Text = (SiiNunitData.Player.drivers.Count + SiiNunitData.Economy.driver_pool.Count).ToString();
         }
 
-        // Draw
         private void listBoxUserCompanyDrivers_MeasureItem(object sender, MeasureItemEventArgs e)
         {
-            // Get the ListBox and the item.
             e.ItemHeight = (int)(GaragePictureHeight + 2 * GarageItemMargin);
         }
 
         private void listBoxUserCompanyDrivers_DrawItem(object sender, DrawItemEventArgs e)
         {
-            // Get the ListBox and the item.
             ListBox lst = sender as ListBox;
 
             Driver driver = (Driver)lst.Items[e.Index];
@@ -1072,8 +1204,8 @@ namespace TS_SE_Tool
             StringFormat format = new StringFormat();
 
             Brush br;
-            Font RegularFont = new Font(this.Font.FontFamily, 9f),
-                 BoldFont = new Font(this.Font.FontFamily, 9f, FontStyle.Bold);
+            Font RegularFont = CompanyUiFont,
+                 BoldFont = CompanyUiBoldFont;
 
             Image itemIcon = new Bitmap(1, 1);
             float scale, scale2, picture_width;
@@ -1083,10 +1215,8 @@ namespace TS_SE_Tool
 
             SizeF itemSize;
 
-            // Draw the background.
             e.DrawBackground();
 
-            // See if the item is selected.
             if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
                 br = SystemBrushes.HighlightText;
             else
@@ -1134,10 +1264,8 @@ namespace TS_SE_Tool
 
             dest_rect = new RectangleF(e.Bounds.Left + VisitedCitiesItemMargin, e.Bounds.Top + VisitedCitiesItemMargin, picture_width, VisitedCitiesPictureHeight);
 
-            // Draw
             e.Graphics.DrawImage(itemIcon, dest_rect, source_rect, GraphicsUnit.Pixel);
 
-            //===
 
             // Driver name
 
@@ -1150,7 +1278,6 @@ namespace TS_SE_Tool
 
             layout_rect = new RectangleF(x, y, itemSize.Width, itemSize.Height);
 
-            // Draw the text
             e.Graphics.DrawString(txt, RegularFont, br, layout_rect);
 
             // Skill icons
@@ -1179,7 +1306,6 @@ namespace TS_SE_Tool
 
                     dest_rect = new RectangleF(x + 2, y, itemIcon.Width * scale2, itemIcon.Height * scale2);
 
-                    // Draw
                     e.Graphics.DrawImage(itemIcon, dest_rect, source_rect, GraphicsUnit.Pixel);
 
                     itemIcon = SkillImgSBG[3];
@@ -1188,22 +1314,18 @@ namespace TS_SE_Tool
                     scale = 0.4f;
                     dest_rect = new RectangleF(x - 3, y + 14, itemIcon.Width * scale, itemIcon.Height * scale);
 
-                    // Draw
                     e.Graphics.DrawImage(itemIcon, dest_rect, source_rect, GraphicsUnit.Pixel);
 
-                    // Draw the text
                     e.Graphics.DrawString(_lvl.ToString(), BoldFont, new SolidBrush(Color.FromArgb(0xff, 0x11, 0x11, 0x11)), x, y + 15);
 
-                    //
                     iconPos++;
                 }
-                //
                 idx--;
             }
 
             int numberOfSetBits(byte v)
             {
-                int i = 0; // store the total here
+                int i = 0;
 
                 i = (v & 0x55555555) + ((v >> 1) & 0x55555555);
                 i = (i & 0x33333333) + ((i >> 2) & 0x33333333);
@@ -1211,10 +1333,9 @@ namespace TS_SE_Tool
                 i = (i & 0x00FF00FF) + ((i >> 8) & 0x00FF00FF);
                 i = (i & 0x0000FFFF) + ((i >> 16) & 0x0000FFFF);
 
-                return i;          // horizontal sum of bytes
+                return i;
             }
 
-            // Draw the focus rectangle if appropriate.
             e.DrawFocusRectangle();
         }
 
@@ -1425,12 +1546,10 @@ namespace TS_SE_Tool
 
                 if (driverEditor.ShowDialog(this) == DialogResult.OK)
                 {
-                    // Update listbox
 
                     Driver tmpDriver = driverEditor.driverData;
                     selectedItem = tmpDriver;
 
-                    // Save changes
                     Save.Items.Driver_AI saveDriver = (Save.Items.Driver_AI)SiiNunitData.SiiNitems[driverEditor.driverData.driverNameless];
 
                     saveDriver.adr = tmpDriver.adr;

@@ -871,3 +871,34 @@ bcJobCarNotInSave;Veicolo non nel salvataggio attuale: {0}
 bcJobCargoJobNotInSave;Le combinazioni merci/compiti non sono presenti nell'attuale salvataggo: {0} {1}
 bcJobNoFreeSlot;Nessun slot disponibile (il gioco mantiene 1000 blocchi di quotazioni a tariffa fissa)
 bcJobReusedExpired;Riutilizzare lo slot scaduto {0}
+stringSwitchingGameCaption;
+stringSwitchGameUnsavedText;
+stringRestoreSaveBackupCaption;
+stringRestoreSaveBackupText;
+stringRestoreProfileBackupCaption;
+stringRestoreProfileBackupText;
+stringCloseApplicationCaption;
+stringCloseApplicationText;
+stringCloseApplicationUnsavedCaption;
+stringCloseApplicationUnsavedText;
+dialogCaptionDependenciesConflict;
+dialogTextDependenciesConflict;
+stringDependenciesOnlyInDatabase;
+stringDependenciesOnlyInSaveFile;
+errorDialogClose;
+errorDialogCaptionUI;
+errorDialogCaptionNonUI;
+errorDialogMessage;
+errorDialogGithubIssues;
+errorDialogDetails;
+errorDialogFeedbackHint;
+errorDialogFeedback;
+stringCustomPathAdded;
+stringCustomPathCaption;
+stringCustomPathAlreadyAdded;
+stringCustomPathExistCaption;
+stringCustomPathChooseFolder;
+stringCustomPathUnsavedText;
+stringCustomPathUnsavedCaption;
+stringCustomPathColumnPath;
+stringCustomPathColumnDelete;

@@ -1,4 +1,4 @@
-﻿/*
+/*
    Copyright 2016-2020 LIPtoH <liptoh.codebase@gmail.com>
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,19 +38,15 @@ namespace TS_SE_Tool
         {
             if (Object.ReferenceEquals(obj1, null) || Object.ReferenceEquals(obj2, null))
                 return false;
-            //if (ReferenceEquals(null, obj2)) return false;
 
             if (ReferenceEquals(obj1, obj2)) return true;
 
-            //if (obj1.GetType() != obj2.GetType()) return false;
 
             return Equals2(obj1, obj2);
         }
 
         public bool Equals2(CompanyTruck Cargo1, CompanyTruck Cargo2)
         {
-            //if (Cargo1 == null || Cargo2 == null) return false;
-            //else 
             if (Cargo1 == null && Cargo2 == null) return true;
 
             return Cargo1.TruckName == Cargo2.TruckName && Cargo1.Type == Cargo2.Type;

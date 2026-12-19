@@ -4812,7 +4812,7 @@ namespace TGASharpLib
                 return false;
             }
 
-            uint Offset = TgaHeader.Size; // Virtual Offset
+            uint Offset = TgaHeader.Size;
 
             #region Header
             if (ImageOrColorMapArea.ImageID != null)
@@ -5483,7 +5483,7 @@ namespace TGASharpLib
                         bmp.UnlockBits(BmpData);
                         BmpData = null;
 
-                        if (PaddingBytes > 0) //Need delete bytes align
+                        if (PaddingBytes > 0)
                         {
                             ImageOrColorMapArea.ImageData = new byte[StrideBytes * bmp.Height];
                             for (int i = 0; i < bmp.Height; i++)
@@ -5819,7 +5819,7 @@ namespace TGASharpLib
                 int StrideBytes = BMP.Width * BytesPerPixel;
                 int PaddingBytes = (int)Math.Ceiling(StrideBytes / 4.0) * 4 - StrideBytes;
 
-                if (PaddingBytes > 0) //Need bytes align
+                if (PaddingBytes > 0)
                 {
                     ImageData = new byte[(StrideBytes + PaddingBytes) * BMP.Height];
                     for (int i = 0; i < BMP.Height; i++)
