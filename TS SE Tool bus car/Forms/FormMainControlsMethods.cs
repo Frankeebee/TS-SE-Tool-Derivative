@@ -73,6 +73,10 @@ namespace TS_SE_Tool
 
         private void ChangeLanguage()
         {
+            if (ResourceManagerMain != null)
+                ResourceManagerMain.Reload();
+            Program.ResetErrorDialogTexts();
+
             string effectiveLanguage = ProgSettingsV.EffectiveLanguage;
 
             try
@@ -640,7 +644,7 @@ namespace TS_SE_Tool
 
                 if (!Directory.Exists(MyDocumentsPath))
                 {
-                    MyDocError = "Folder in \"My documents\" for - " + GameType + " game does not exist.";
+                    MyDocError = string.Format(GetLocalizedText("ui_my_documents_folder_not_exist", "Folder in \"My documents\" for - {0} game does not exist."), GameType);
                     MyDocFolderExist = false;
                     IO_Utilities.LogWriter(MyDocError);
                 }
@@ -765,9 +769,9 @@ namespace TS_SE_Tool
                     comboBoxProfiles.Enabled = false;
                     comboBoxSaves.Enabled = false;
 
-                    MessageBox.Show("Standart Save folders does not exist for this game - " + GameType + "." + Environment.NewLine + 
+                    MessageBox.Show(string.Format(GetLocalizedText("ui_standart_save_folders_not_exist", "Standart Save folders does not exist for this game - {0}."), GameType) + Environment.NewLine +
                                     MyDocError + Environment.NewLine + SteamError + Environment.NewLine +
-                                    "Check game installation, Start game and Refresh profiles list or Add Custom paths.");
+                                    GetLocalizedText("ui_check_game_installation_hint", "Check game installation, Start game and Refresh profiles list or Add Custom paths."));
                 }
             }
             catch
@@ -834,7 +838,8 @@ namespace TS_SE_Tool
                 combDT.Columns.Add(dc);
 
                 DataColumn dcDisplay = new DataColumn("DisplayMember");
-                dcDisplay.Expression = string.Format("IIF(ProfilePath <> 'null', {1}, '-- not found --')", "ProfilePath", "ProfileName");
+                string notFoundText = GetLocalizedText("ui_not_found_placeholder", "-- not found --").Replace("'", "''");
+                dcDisplay.Expression = string.Format("IIF(ProfilePath <> 'null', {1}, '{2}')", "ProfilePath", "ProfileName", notFoundText);
                 combDT.Columns.Add(dcDisplay);
 
                 //Filter Profile folders
@@ -1001,7 +1006,8 @@ namespace TS_SE_Tool
                 combDT.Columns.Add(dc);
 
                 DataColumn dcDisplay = new DataColumn("DisplayMember");
-                dcDisplay.Expression = string.Format("IIF(savePath <> 'null', {1}, '-- not found --')", "savePath", "saveName");
+                string notFoundText = GetLocalizedText("ui_not_found_placeholder", "-- not found --").Replace("'", "''");
+                dcDisplay.Expression = string.Format("IIF(savePath <> 'null', {1}, '{2}')", "savePath", "saveName", notFoundText);
                 combDT.Columns.Add(dcDisplay);
 
                 if (Globals.SavesHex.Length > 0)

@@ -81,7 +81,7 @@ namespace TS_SE_Tool.Save.Items
                     
                          default:
                              {
-                                 // [fallback] keep the line so writing back does not drop newer attributes
+                                 // unknown attribute: keep the line so writing back does not drop it
                                  UnidentifiedLines.Add(currentLine);
                                  break;
                              }
@@ -91,7 +91,7 @@ namespace TS_SE_Tool.Save.Items
                 {
                     UnidentifiedLines.Add(currentLine);
                     Utilities.IO_Utilities.ErrorLogWriter(ex.Message + Environment.NewLine + this.GetType().Name.ToLower() + " | " + tagLine + " = " + dataLine);
-                    continue;   // [fix] do not abandon the rest of the block on one bad attribute
+                    continue;   // one bad attribute must not abort the rest of the block
                 }
             }
         }
@@ -114,7 +114,7 @@ namespace TS_SE_Tool.Save.Items
 
             returnSB.AppendLine(" history_age: " + (history_age == null ? "nil" : history_age.ToString()));
 
-            // [fallback] append attributes that were not recognised on load
+            // write back the attributes that were not recognised on load
             string unidentified = WriteUnidentifiedLines();
             if (unidentified.Length > 0) returnSB.AppendLine(unidentified);
             returnSB.AppendLine("}");

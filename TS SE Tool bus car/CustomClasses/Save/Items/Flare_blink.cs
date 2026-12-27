@@ -66,7 +66,7 @@ namespace TS_SE_Tool.Save.Items
                 {
                     UnidentifiedLines.Add(currentLine);
                     IO_Utilities.ErrorLogWriter(WriteErrorMsg(ex.Message, tagLine, dataLine));
-                    continue;   // [fix] do not abandon the rest of the block on one bad attribute
+                    continue;   // one bad attribute must not abort the rest of the block
                 }
             }
         }

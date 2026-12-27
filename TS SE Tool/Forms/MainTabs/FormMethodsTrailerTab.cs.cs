@@ -830,8 +830,6 @@ namespace TS_SE_Tool
             return pnlText;
         }
 
-        /// <summary>
-        /// </summary>
         private bool IsSpecialTransportJob()
         {
             if (SiiNunitData == null || SiiNunitData.Player_Job == null)

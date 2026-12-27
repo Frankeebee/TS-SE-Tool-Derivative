@@ -902,3 +902,18 @@ stringCustomPathUnsavedText;存在未保存的更改。\r\n确定要在不保存
 stringCustomPathUnsavedCaption;关闭对话框
 stringCustomPathColumnPath;路径
 stringCustomPathColumnDelete;删除
+ui_standart_save_folders_not_exist;该游戏的标准存档文件夹不存在 - {0}。
+ui_my_documents_folder_not_exist;“我的文档”中 - {0} 游戏的文件夹不存在。
+ui_check_game_installation_hint;请检查游戏安装，启动游戏后刷新档案列表，或添加自定义路径。
+ui_not_found_placeholder;-- 未找到 --
+labelHelpText;[ 帮助 ? ]
+error_No Save file folders found;未找到存档文件夹
+
+ui_restart_tool;重新启动工具
+
+buttonDriverAgency;司机介绍所\r\n(一键查看和解锁)
+buttonDriverEditor;司机编辑器\r\n(分配卡车/车库)
+
+formDriverAgencyCaption;司机介绍所
+formDriverAgencyUnlock;解锁
+formDriverAgencyCancelUnlock;取消解锁

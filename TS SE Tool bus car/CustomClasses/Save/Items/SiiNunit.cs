@@ -17,7 +17,7 @@ namespace TS_SE_Tool.Save.Items
 
         internal List<string> UnidentifiedBlocks = new List<string>();
 
-        // [diagnostics] distinct tags of blocks that have no parser. Only tags that are not on
+        // distinct tags of blocks that have no parser. Only tags that are not on
         // the KnownRawTags whitelist end up here, and this list drives the user-facing
         // "unidentified blocks" warning.
         internal List<string> UnidentifiedTags = new List<string>();
@@ -37,7 +37,7 @@ namespace TS_SE_Tool.Save.Items
 
         internal List<string> NamelessIgnoreList = new List<string>();
 
-        // [fallback] raw body text of every block exactly as it was read from the savefile.
+        // raw body text of every block exactly as it was read from the savefile.
         // Used by OriginalBlockMerge to keep attributes this tool does not know about.
         internal Dictionary<string, List<string>> OriginalBlockBodies = new Dictionary<string, List<string>>();
 
@@ -100,7 +100,7 @@ namespace TS_SE_Tool.Save.Items
 
                 string[] blockLines = GetLines().ToArray();
 
-                // [fallback] remember the untouched original body of the block
+                // remember the untouched original body of the block
                 if (blockLines.Length > 2 && !OriginalBlockBodies.ContainsKey(nameless))
                 {
                     OriginalBlockBodies.Add(nameless, blockLines.Skip(1).Take(blockLines.Length - 2).ToList());
@@ -1085,7 +1085,7 @@ namespace TS_SE_Tool.Save.Items
 
             returnString = returnSB.ToString();
 
-            // [fallback] keep every attribute / element that this tool does not understand.
+            // keep every attribute / element that this tool does not understand.
             // Without this a savefile written by a newer game version loses fields and breaks.
             returnString = OriginalBlockMerge.Apply(returnString, OriginalBlockBodies);
 

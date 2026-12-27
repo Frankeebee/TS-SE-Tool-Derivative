@@ -35,6 +35,17 @@ namespace TS_SE_Tool
             MyResourceSets = new Hashtable();
         }
 
+        internal void Reload()
+        {
+            try
+            {
+                ReleaseAllResources();
+            }
+            catch
+            { }
+            MyResourceSets.Clear();
+        }
+
         protected override ResourceSet InternalGetResourceSet(CultureInfo culture, bool createIfNotExists, bool tryParents)
         {
             PlainTXTResourceSet rs = null;

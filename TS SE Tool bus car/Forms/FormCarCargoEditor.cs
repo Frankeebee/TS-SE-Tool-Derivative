@@ -207,8 +207,6 @@ namespace TS_SE_Tool
             DialogResult = DialogResult.OK;
         }
 
-        /// <summary>
-        /// </summary>
         private List<string> GetCurrentCarJobLines()
         {
             try

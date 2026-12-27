@@ -189,6 +189,14 @@ namespace TS_SE_Tool
             return "";
         }
 
+        internal static void ResetErrorDialogTexts()
+        {
+            lock (errorDialogTextsLock)
+            {
+                errorDialogTexts = null;
+            }
+        }
+
         /// <summary>
         /// 只加载一次 lang 文案；加载失败时字典为空，取文本自动回退英文。
         /// </summary>

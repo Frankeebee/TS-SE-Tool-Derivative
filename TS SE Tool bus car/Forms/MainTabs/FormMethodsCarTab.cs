@@ -1158,8 +1158,8 @@ namespace TS_SE_Tool
 
             listViewCarRecords.DoubleClick += listViewCarRecords_DoubleClick;
 
-            // 连贯效果由 BusCarTableListView 统一负责；这里只声明原表的居中和星号字体，
-            // 不再挂接另一套 Draw/MouseMove，避免两套绘制相互覆盖。
+            // 绘制统一由 BusCarTableListView 负责；这里只声明居中和星号字体，
+            // 另挂一套 Draw/MouseMove 会与它相互覆盖。
             BusCarTableListView recordsTable = (BusCarTableListView)listViewCarRecords;
             recordsTable.CenterAllCells = true;
             recordsTable.FirstColumnFont = carRecordStarFont;

@@ -360,7 +360,7 @@ namespace TS_SE_Tool
 
             // Truck & Trailer tab
 
-            // [car] In ATS mode the powertrain / chassis / tyre part icons still reuse the bus
+            // In ATS mode the powertrain / chassis / tyre part icons still reuse the bus
             // (ETS2) art as placeholders; cargo and cabin have dedicated ATS artwork (loaded
             // below). Non-vehicle icons keep the selected game.
             string vehicleIcons = GameType == "ATS" ? "ETS2" : GameType;
@@ -402,7 +402,7 @@ namespace TS_SE_Tool
             BusPassengerIconActive = busButtonArray[0];
             BusPassengerIconIdle = busButtonArray[1];
 
-            // [bus-car] in 小车 mode the same button becomes the cargo-info entry point and
+            // in 小车 mode the same button becomes the cargo-info entry point and
             // the cabin part swaps its ETS2 placeholder for a dedicated car cabin icon.
             CarCargoIcon = Graphics_TSSET.ddsImgLoader(new[] { @"img\ATS\cargo.dds" }, 64, 64).images[0];
             CarCabinIcon = Graphics_TSSET.ddsImgLoader(new[] { @"img\ATS\car_cabin.dds" }, 64, 64).images[0];

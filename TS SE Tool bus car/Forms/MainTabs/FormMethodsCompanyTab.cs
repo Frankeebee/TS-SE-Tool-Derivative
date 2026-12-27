@@ -484,57 +484,36 @@ namespace TS_SE_Tool
         {
             TextBox textBoxAccountMoney = sender as TextBox;
 
-            string newtext = "";
+            if (string.IsNullOrEmpty(textBoxAccountMoney.Text))
+                return;
 
-            if (!string.IsNullOrEmpty(textBoxAccountMoney.Text))
+            int selectionStart = textBoxAccountMoney.SelectionStart;
+            int digitsBeforeCursor = textBoxAccountMoney.Text.Substring(0, selectionStart).Count(Char.IsDigit);
+
+            string onlyDigits = textBoxAccountMoney.Text;
+            if (!Int64.TryParse(onlyDigits, NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign, CultureInfo.CurrentCulture, out long valueBefore))
             {
-                int selectionStart = textBoxAccountMoney.SelectionStart;
+                if (!onlyDigits.Any(Char.IsDigit))
+                    return;
 
-                string onlyDigits = textBoxAccountMoney.Text;
-
-                if (!Int64.TryParse(onlyDigits, NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign, CultureInfo.CurrentCulture, out long valueBefore))
-                {
-                    valueBefore = 0;
-                }
-
-                newtext = String.Format(CultureInfo.CurrentCulture, "{0:N0}", valueBefore);
-
-                int cSpace1 = textBoxAccountMoney.Text.Substring(0, selectionStart).Count(Char.IsWhiteSpace);
-                string txtBefore = textBoxAccountMoney.Text;
-
-                textBoxUserCompanyMoneyAccount.TextChanged -= textBoxMoneyAccount_TextChanged;
-                textBoxAccountMoney.Text = newtext;
-                textBoxUserCompanyMoneyAccount.TextChanged += textBoxMoneyAccount_TextChanged;
-
-                if (selectionStart > textBoxAccountMoney.Text.Length)
-                    selectionStart = textBoxAccountMoney.Text.Length;
-
-                int cSpace2 = textBoxAccountMoney.Text.Substring(0, selectionStart).Count(Char.IsWhiteSpace);
-                string txtAfter = textBoxAccountMoney.Text;
-
-                int cSpaceDiff = 0, txtDiff = txtBefore.Length - txtAfter.Length;
-
-                if (txtDiff <= 0)
-                {
-                    if (cSpace1 >= cSpace2)
-                        cSpaceDiff = cSpace1 - cSpace2;
-                    else
-                        cSpaceDiff = cSpace2 - cSpace1;
-                }
-                else
-                {
-                    if (cSpace1 <= cSpace2)
-                        cSpaceDiff = cSpace1 - cSpace2;
-                    else
-                        cSpaceDiff = cSpace2 - cSpace1;
-                }
-
-                textBoxAccountMoney.SelectionStart = selectionStart + cSpaceDiff;
+                valueBefore = 0;
             }
-            else
+
+            string newtext = String.Format(CultureInfo.CurrentCulture, "{0:N0}", valueBefore);
+
+            textBoxUserCompanyMoneyAccount.TextChanged -= textBoxMoneyAccount_TextChanged;
+            textBoxAccountMoney.Text = newtext;
+            textBoxUserCompanyMoneyAccount.TextChanged += textBoxMoneyAccount_TextChanged;
+
+            int newSelection = 0;
+            while (newSelection < newtext.Length && digitsBeforeCursor > 0)
             {
-                textBoxAccountMoney.Text = "0";
+                if (Char.IsDigit(newtext[newSelection]))
+                    digitsBeforeCursor--;
+                newSelection++;
             }
+
+            textBoxAccountMoney.SelectionStart = newSelection;
         }
 
         //Visited cities

@@ -20,6 +20,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
@@ -38,13 +39,13 @@ namespace TS_SE_Tool
     }
     internal class TSSET_Help
     {
-        // [testability] when no FormMain is open (headless / automated checks) the parsed
+        // when no FormMain is open (headless / automated checks) the parsed
         // SiiNunit is registered here so PrintOut still gets its written-block bookkeeping.
         internal static Save.Items.SiiNunit HeadlessData;
 
         internal static void fmRemoveWritenBlock(string _input)
         {
-            // [robustness] Single() throws when no FormMain is open (headless use / tests),
+            // Single() throws when no FormMain is open (headless use / tests),
             // so FirstOrDefault() + null check is used instead.
             FormMain formMain = Application.OpenForms.OfType<FormMain>().FirstOrDefault();
             if (formMain != null && formMain.SiiNunitData != null)
@@ -159,7 +160,98 @@ namespace TS_SE_Tool
                     toolTipText += " (" + _option + ")";
 
                 toolStripStatusMessages.Text = toolTipText;
+
+                if (_message == "error_No Save file folders found")
+                    ShowSteamCloudHelp();
             }
+        }
+
+        private Form steamCloudHelpForm;
+
+        private void ShowSteamCloudHelp()
+        {
+            try
+            {
+                if (steamCloudHelpForm != null && !steamCloudHelpForm.IsDisposed)
+                {
+                    if (!steamCloudHelpForm.Visible)
+                        steamCloudHelpForm.Show(this);
+                    steamCloudHelpForm.BringToFront();
+                    return;
+                }
+
+                string imagePath = Path.Combine(Directory.GetCurrentDirectory(), "img", "UI", "disabled_Steam_cloud.png");
+
+                if (!File.Exists(imagePath))
+                    return;
+
+                Image helpImage = Image.FromFile(imagePath);
+
+                Rectangle workArea = Screen.PrimaryScreen.WorkingArea;
+                int maxWidth = Math.Min(960, workArea.Width - 80);
+                int maxHeight = Math.Min(540, workArea.Height - 120);
+                double scale = Math.Min((double)maxWidth / helpImage.Width, (double)maxHeight / helpImage.Height);
+                Size imageSize = new Size(Math.Max(1, (int)(helpImage.Width * scale)), Math.Max(1, (int)(helpImage.Height * scale)));
+
+                Form dialog = new Form();
+                dialog.Text = GetLocalizedText("buttonMainLoadSaveSteamCloud", "Disable Steam Cloud");
+                dialog.FormBorderStyle = FormBorderStyle.FixedDialog;
+                dialog.StartPosition = FormStartPosition.CenterParent;
+                dialog.MaximizeBox = false;
+                dialog.MinimizeBox = false;
+                dialog.ShowInTaskbar = false;
+                dialog.ClientSize = new Size(imageSize.Width, imageSize.Height + 38);
+
+                PictureBox picture = new PictureBox();
+                picture.Image = helpImage;
+                picture.SizeMode = PictureBoxSizeMode.Zoom;
+                picture.Location = new Point(0, 0);
+                picture.Size = imageSize;
+                dialog.Controls.Add(picture);
+
+                Button okButton = new Button();
+                okButton.Text = GetLocalizedText("ui_restart_tool", "Restart Tool");
+                okButton.Size = new Size(140, 26);
+                okButton.Location = new Point(imageSize.Width - okButton.Width - 10, imageSize.Height + 6);
+                okButton.Click += (s, e) => RestartTool();
+                dialog.Controls.Add(okButton);
+                dialog.AcceptButton = okButton;
+                dialog.CancelButton = okButton;
+
+                steamCloudHelpForm = dialog;
+                dialog.Show(this);
+            }
+            catch
+            { }
+        }
+
+        private void RestartTool()
+        {
+            try
+            {
+                if (ProgSettingsV != null)
+                    ProgSettingsV.WriteConfigToFile();
+
+                string arguments = "";
+                string[] args = Environment.GetCommandLineArgs();
+                for (int i = 1; i < args.Length; i++)
+                {
+                    if (args[i].IndexOf(' ') >= 0)
+                        arguments += " \"" + args[i].Replace("\"", "\\\"") + "\"";
+                    else
+                        arguments += " " + args[i];
+                }
+
+                ProcessStartInfo startInfo = new ProcessStartInfo();
+                startInfo.FileName = Application.ExecutablePath;
+                startInfo.WorkingDirectory = Directory.GetCurrentDirectory();
+                startInfo.Arguments = arguments.TrimStart();
+                Process.Start(startInfo);
+                ForseExit = true;
+                Application.Exit();
+            }
+            catch
+            { }
         }
 
         DialogResult ShowMessageBox_OnNewMessageBox(FormMain _this, string _text, string _caption, MessageBoxButtons _buttons, MessageBoxIcon _icon)

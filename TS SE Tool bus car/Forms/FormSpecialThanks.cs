@@ -20,8 +20,6 @@ using System.Windows.Forms;
 
 namespace TS_SE_Tool
 {
-    /// <summary>
-    /// </summary>
     internal class FormSpecialThanks : Form
     {
         private const int ContentWidth = 424;

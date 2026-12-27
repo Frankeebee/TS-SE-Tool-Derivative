@@ -35,10 +35,10 @@ namespace TS_SE_Tool
     public partial class FormMain
     {
         // 列表统一使用 Segoe UI；中文由系统字体回退到微软雅黑，常规字重保持清晰。
-        private static readonly Font CompanyUiFont = new Font("Segoe UI", 9f, FontStyle.Regular);
+        internal static readonly Font CompanyUiFont = new Font("Segoe UI", 9f, FontStyle.Regular);
         private static readonly Font CompanyUiBoldFont = new Font("Segoe UI", 9f, FontStyle.Bold);
 
-        private const int CompanyListRowHeight = 48;
+        internal const int CompanyListRowHeight = 48;
 
         private TabPage tabPagePhotoPoints;
         private TableLayoutPanel tableLayoutPanelCompanyBottomDataPhotoPoints;
@@ -54,7 +54,7 @@ namespace TS_SE_Tool
         private Button buttonUserCompanyPhotoPointsSelectAll;
         private Button buttonUserCompanyPhotoPointsUnSelectAll;
 
-        private enum CompanyListIconKind
+        internal enum CompanyListIconKind
         {
             OrangeCircle,
             GrayCircle,
@@ -62,7 +62,7 @@ namespace TS_SE_Tool
             PlayerStar
         }
 
-        private static void ConfigureCompanyListGraphics(Graphics _graphics)
+        internal static void ConfigureCompanyListGraphics(Graphics _graphics)
         {
             _graphics.SmoothingMode = SmoothingMode.AntiAlias;
             _graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
@@ -71,7 +71,7 @@ namespace TS_SE_Tool
             _graphics.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
         }
 
-        private static void DrawCompanyListIcon(Graphics _graphics, RectangleF _bounds, CompanyListIconKind _kind)
+        internal static void DrawCompanyListIcon(Graphics _graphics, RectangleF _bounds, CompanyListIconKind _kind)
         {
             if (_bounds.Width <= 0f || _bounds.Height <= 0f)
                 return;
@@ -179,9 +179,6 @@ namespace TS_SE_Tool
 
         private void CreatePhotoPointsTab()
         {
-            // This feature has significant uncertainties; please look forward to future improvements and iterations. For security reasons, access to the "Photo Trophies" feature has been hidden by default.
-            return;
-
             tabPagePhotoPoints = new TabPage();
             tableLayoutPanelCompanyBottomDataPhotoPoints = new TableLayoutPanel();
             listBoxPhotoPoints = new ListBox();
@@ -734,60 +731,37 @@ namespace TS_SE_Tool
         {
             TextBox textBoxAccountMoney = sender as TextBox;
 
-            string newtext = "";
+            // 按光标前的数字位数重定位光标，千分位格式化后插入点不跑偏。
+            if (string.IsNullOrEmpty(textBoxAccountMoney.Text))
+                return;
 
-            if (!string.IsNullOrEmpty(textBoxAccountMoney.Text))
+            int selectionStart = textBoxAccountMoney.SelectionStart;
+            int digitsBeforeCursor = textBoxAccountMoney.Text.Substring(0, selectionStart).Count(Char.IsDigit);
+
+            string onlyDigits = textBoxAccountMoney.Text;
+            if (!Int64.TryParse(onlyDigits, NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign, CultureInfo.CurrentCulture, out long valueBefore))
             {
-                int selectionStart = textBoxAccountMoney.SelectionStart;
+                if (!onlyDigits.Any(Char.IsDigit))
+                    return;
 
-                string onlyDigits = textBoxAccountMoney.Text;
-
-                if (!Int64.TryParse(onlyDigits, NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign, CultureInfo.CurrentCulture, out long valueBefore))
-                {
-                    if (onlyDigits.Trim(new char[] { ' ', '-', ',', '.' }).Length == 0)
-                        return;
-
-                    valueBefore = 0;
-                }
-
-                newtext = String.Format(CultureInfo.CurrentCulture, "{0:N0}", valueBefore);
-
-                int cSpace1 = textBoxAccountMoney.Text.Substring(0, selectionStart).Count(Char.IsWhiteSpace);
-                string txtBefore = textBoxAccountMoney.Text;
-
-                textBoxUserCompanyMoneyAccount.TextChanged -= textBoxMoneyAccount_TextChanged;
-                textBoxAccountMoney.Text = newtext;
-                textBoxUserCompanyMoneyAccount.TextChanged += textBoxMoneyAccount_TextChanged;
-
-                if (selectionStart > textBoxAccountMoney.Text.Length)
-                    selectionStart = textBoxAccountMoney.Text.Length;
-
-                int cSpace2 = textBoxAccountMoney.Text.Substring(0, selectionStart).Count(Char.IsWhiteSpace);
-                string txtAfter = textBoxAccountMoney.Text;
-
-                int cSpaceDiff = 0, txtDiff = txtBefore.Length - txtAfter.Length;
-
-                if (txtDiff <= 0)
-                {
-                    if (cSpace1 >= cSpace2)
-                        cSpaceDiff = cSpace1 - cSpace2;
-                    else
-                        cSpaceDiff = cSpace2 - cSpace1;
-                }
-                else
-                {
-                    if (cSpace1 <= cSpace2)
-                        cSpaceDiff = cSpace1 - cSpace2;
-                    else
-                        cSpaceDiff = cSpace2 - cSpace1;
-                }
-
-                textBoxAccountMoney.SelectionStart = Math.Max(0, selectionStart + cSpaceDiff);
+                valueBefore = 0;
             }
-            else
+
+            string newtext = String.Format(CultureInfo.CurrentCulture, "{0:N0}", valueBefore);
+
+            textBoxUserCompanyMoneyAccount.TextChanged -= textBoxMoneyAccount_TextChanged;
+            textBoxAccountMoney.Text = newtext;
+            textBoxUserCompanyMoneyAccount.TextChanged += textBoxMoneyAccount_TextChanged;
+
+            int newSelection = 0;
+            while (newSelection < newtext.Length && digitsBeforeCursor > 0)
             {
-                textBoxAccountMoney.Text = "0";
+                if (Char.IsDigit(newtext[newSelection]))
+                    digitsBeforeCursor--;
+                newSelection++;
             }
+
+            textBoxAccountMoney.SelectionStart = newSelection;
         }
 
         //Visited cities
@@ -1363,6 +1337,10 @@ namespace TS_SE_Tool
             // 记录进入“纪念照”页之前的标签页，供提示确定后自动返回。
             if (tabControlCompanyBottomData.SelectedTab != tabPagePhotoPoints)
                 _photoPointsPreviousTab = tabControlCompanyBottomData.SelectedTab;
+
+            // 回到司机页时重载介绍所：切游戏/清存档会清空列表，面板自身不会恢复。
+            if (tabControlCompanyBottomData.SelectedTab == tabPageDrivers)
+                RefreshDriverAgencyViewOnShow();
         }
 
         // TabControl 默认不走双缓冲，切换标签页时内容区会出现残影；
@@ -1535,8 +1513,8 @@ namespace TS_SE_Tool
             string template = HelpTranslateString("PhotoPointsNoImageText");
             if (string.IsNullOrEmpty(template))
                 template = chinese
-                    ? "以下 {0} 个所选的拍照点在当前档案中没有对应图片：{2}{2}{1}{2}{2}本工具不会生成图片。继续后仅把这些拍照点写入 album\\landmarks.sii 的已拍记录，使画廊纪念照显示为已拍、统计界面计数增加；游戏里这些条目可能显示占位图或黑图。{2}{2}你自己拍摄的图片不会被修改或删除。{2}{2}是否继续解锁？"
-                    : "The following {0} selected photo point(s) have no image in this profile:{2}{2}{1}{2}{2}This tool will not generate images. It will only add/keep the landmark record in album\\landmarks.sii so the gallery shows the landmark as photographed and the statistics count increases. In game, these entries may show a placeholder/black image.{2}{2}Images you took yourself will not be modified or deleted.{2}{2}Continue unlocking?";
+                    ? "以下 {0} 个所选的拍照点在当前档案中没有对应图片：{2}{2}{1}{2}{2}本工具不会生成图片。继续后仅把这些拍照点写入 album\\landmarks.sii 的已拍记录，使画廊纪念照显示为已拍、统计界面计数增加；游戏里这些条目可能显示占位图或黑图。{2}{2}你自己拍摄的图片不会被修改或删除。{2}{2}您随时可以在游戏中的拍照点进行拍照并替换成您自己的照片。步骤：在游戏中拍照后，打开画廊（Gallery）界面，接着在我的照片（My Images）中选中图片，点击角落的三个点，点击替换纪念照（Replace PhotoTrophy）。{2}{2}是否继续解锁？"
+                    : "The following {0} selected photo point(s) have no image in this profile:{2}{2}{1}{2}{2}This tool will not generate images. It will only add/keep the landmark record in album\\landmarks.sii so the gallery shows the landmark as photographed and the statistics count increases. In game, these entries may show a placeholder/black image.{2}{2}Images you took yourself will not be modified or deleted.{2}{2}You can always take your own photo at a photo point in game and replace it later. Steps: take a screenshot in game, open the Gallery, select the image under My Images, click the three dots in the corner, then click Replace PhotoTrophy.{2}{2}Continue unlocking?";
 
             List<string> names = new List<string>();
             int shown = Math.Min(_missing.Count, 10);
@@ -2335,69 +2313,373 @@ namespace TS_SE_Tool
 
         // Events
 
-        // 雇佣/解雇入口只显示提示，不改动存档。
-        private const string DriverHireFireUnavailableText =
-            "由于游戏新版本微调了部分存档字段，当前工具无法处理雇佣、解雇。请期待后续版本完善此功能。";
-
-        private static void ShowDriverHireFireUnavailableNotice()
+        // 雇佣/解雇走原有逻辑，与 bus/car 版本一致。
+        private void CompanyDriverHireEvent()
         {
-            MessageBox.Show(
-                DriverHireFireUnavailableText,
-                "TS SE Tool",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            List<Driver> tmpList;
+
+            ListBox sourceLB = listBoxUserCompanyDrivers;
+
+            if (sourceLB.SelectedItems.Count == 0)
+                tmpList = sourceLB.Items.Cast<Driver>().ToList();
+            else
+                tmpList = sourceLB.SelectedItems.Cast<Driver>().ToList();
+
+            foreach (Driver item in tmpList)
+            {
+                if (item.state == Driver.driverState.FreeDriver || item.state == Driver.driverState.DismissedDriver)
+                {
+                    if (!extraDrivers.Contains(item.driverNameless))
+                    {
+                        extraDrivers.Add(item.driverNameless);
+                        extraVehicles.Add(null);
+                    }
+
+                    SiiNunitData.Player.drivers.Add(item.driverNameless);
+                    SiiNunitData.Player.driver_quit_warned.Add(false);
+                    SiiNunitData.Player.driver_readiness_timer.Add(0);
+
+                    if (item.state == Driver.driverState.FreeDriver)
+                        SiiNunitData.Economy.driver_pool.Remove(item.driverNameless);
+
+                    if (item.state == Driver.driverState.DismissedDriver)
+                        SiiNunitData.Player.dismissed_drivers.Remove(item.driverNameless);
+
+                    item.state = Driver.driverState.Driver;
+
+                }
+            }
+
+            UpdateDriverListTotals(sourceLB);
         }
 
-        private void buttonUserCompanyDriversHire_Click(object sender, EventArgs e)
+        private void CompanyDriverFireEvent()
         {
-            ShowDriverHireFireUnavailableNotice();
+            List<Driver> tmpList;
+
+            ListBox sourceLB = listBoxUserCompanyDrivers;
+
+            if (sourceLB.SelectedItems.Count == 0)
+                tmpList = sourceLB.Items.Cast<Driver>().ToList();
+            else
+                tmpList = sourceLB.SelectedItems.Cast<Driver>().ToList();
+
+            foreach (Driver item in tmpList)
+            {
+                if (item.state == Driver.driverState.Driver)
+                {
+                    if (extraDrivers.Contains(item.driverNameless))
+                    {
+                        int idx = extraDrivers.IndexOf(item.driverNameless);
+
+                        extraDrivers.RemoveAt(idx);
+                        extraVehicles.RemoveAt(idx);
+                    }
+
+                    Garages tmpGarage = GaragesList.Where(x => x.Drivers.Contains(item.driverNameless)).SingleOrDefault();
+
+                    if (tmpGarage != null)
+                    {
+                        List<string> tmpDrvrs = tmpGarage.Drivers;
+
+                        int tmpIdx = tmpDrvrs.IndexOf(item.driverNameless);
+
+                        tmpGarage.Drivers[tmpIdx] = null;
+                    }
+
+                    // Get driver job
+                    string driverJobNameless = ((Save.Items.Driver_AI)SiiNunitData.SiiNitems[item.driverNameless]).driver_job;
+                    Save.Items.Job_Info driverJobInfo = (Save.Items.Job_Info)SiiNunitData.SiiNitems[driverJobNameless];
+
+                    // Check if job is active
+
+                    if (driverJobInfo.cargo == "null")
+                    {
+                        int drvrIdx = SiiNunitData.Player.drivers.IndexOf(item.driverNameless);
+
+                        SiiNunitData.Player.drivers.RemoveAt(drvrIdx);
+                        SiiNunitData.Player.driver_quit_warned.RemoveAt(drvrIdx);
+                        SiiNunitData.Player.driver_readiness_timer.RemoveAt(drvrIdx);
+
+                        SiiNunitData.Economy.driver_pool.Add(item.driverNameless);
+
+                        item.state = Driver.driverState.FreeDriver;
+                    }
+                    else
+                    {
+                        SiiNunitData.Player.dismissed_drivers.Add(item.driverNameless);
+
+                        item.state = Driver.driverState.DismissedDriver;
+                    }
+                }
+            }
+
+            UpdateDriverListTotals(sourceLB);
         }
 
-        private void buttonUserCompanyDriversFire_Click(object sender, EventArgs e)
+        private void UpdateDriverListTotals(ListBox sourceLB)
         {
-            ShowDriverHireFireUnavailableNotice();
+            List<Driver> tmpList = sourceLB.Items.Cast<Driver>().ToList();
+
+            int currentStaff = tmpList.Count(x => x.state < Driver.driverState.FreeDriver);
+
+            // Totals
+            labelUserCompanyDriversCurrent.Text = currentStaff.ToString();
+
+            sourceLB.SelectedIndex = -1;
+            sourceLB.Invalidate();
+
+            PrepareGarages();
+            FillGaragesList(listBoxGarages.TopIndex);
+        }
+
+        private void buttonDriverAgency_Click(object sender, EventArgs e)
+        {
+            ShowDriverAgencyView();
+        }
+
+        internal void InitDriverAgencyPanel()
+        {
+            panelDriverAgency.UnlockRequested += (s, e) => ChangeDriverAgencyUnlock(true);
+            panelDriverAgency.CancelUnlockRequested += (s, e) => ChangeDriverAgencyUnlock(false);
+            panelDriverAgency.DriverListRequested += (s, e) => ShowDriverListView();
+            panelDriverAgency.DriverEditorRequested += (s, e) => ShowDriverEditorComingSoon();
+
+            // 从其他主标签页回到公司页时同样要重载介绍所列表。
+            tabPageCompany.Enter += (s, e) => RefreshDriverAgencyViewOnShow();
+        }
+
+        private void ChangeDriverAgencyUnlock(bool _unlock)
+        {
+            if (SiiNunitData == null || SiiNunitData.Economy == null)
+                return;
+
+            List<DriverAgencyEntry> targets = panelDriverAgency.GetTargetEntries();
+            if (targets.Count == 0)
+                return;
+
+            List<string> unlockedList = SiiNunitData.Economy.unlocked_recruitments;
+            if (unlockedList == null)
+            {
+                unlockedList = new List<string>();
+                SiiNunitData.Economy.unlocked_recruitments = unlockedList;
+            }
+
+            HashSet<string> targetTokens = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (DriverAgencyEntry entry in targets)
+            {
+                string token = DealerCatalog.NormalizeToken(entry.CityID);
+                if (!string.IsNullOrEmpty(token))
+                    targetTokens.Add(token);
+            }
+
+            // 与经销商解锁使用同一套引号风格，未知/模组条目保持原样。
+            bool useQuotes = true;
+            if (unlockedList.Count > 0)
+                useQuotes = unlockedList[0].TrimStart().StartsWith("\"");
+
+            if (_unlock)
+            {
+                HashSet<string> present = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (string raw in unlockedList)
+                {
+                    string token = DealerCatalog.NormalizeToken(raw);
+                    if (!string.IsNullOrEmpty(token))
+                        present.Add(token);
+                }
+
+                foreach (DriverAgencyEntry entry in targets)
+                {
+                    string token = DealerCatalog.NormalizeToken(entry.CityID);
+                    if (string.IsNullOrEmpty(token))
+                        continue;
+
+                    if (!present.Contains(token))
+                    {
+                        unlockedList.Add(useQuotes ? "\"" + token + "\"" : token);
+                        present.Add(token);
+                    }
+
+                    entry.Unlocked = true;
+                }
+            }
+            else
+            {
+                for (int i = unlockedList.Count - 1; i >= 0; i--)
+                {
+                    string token = DealerCatalog.NormalizeToken(unlockedList[i]);
+                    if (!string.IsNullOrEmpty(token) && targetTokens.Contains(token))
+                        unlockedList.RemoveAt(i);
+                }
+
+                foreach (DriverAgencyEntry entry in targets)
+                    entry.Unlocked = false;
+            }
+
+            if (MainSaveFileInfoData != null)
+                MainSaveFileInfoData.SetUnlockedRecruitmentsCount(unlockedList.Count);
+
+            panelDriverAgency.RefreshUnlockedState();
+
+            Utilities.IO_Utilities.LogWriter("Driver agencies " + (_unlock ? "unlocked" : "locked") + ": "
+                + targets.Count + " item(s), unlocked_recruitments=" + unlockedList.Count);
+        }
+
+        // 当前是否停在司机介绍所页。面板 Visible 受父标签页影响，不能用来判断。
+        private bool driverAgencyViewActive;
+
+        private void ShowDriverAgencyView()
+        {
+            driverAgencyViewActive = true;
+            LoadDriverAgencyViewData();
+
+            panel1.Visible = false;
+            listBoxUserCompanyDrivers.Visible = false;
+            tableLayoutPanelCompanyBottomDataDriversControls.Visible = false;
+            panelDriverAgency.Visible = true;
+            panelDriverAgency.Refresh();
+            panelDriverAgency.FocusList();
+        }
+
+        // 介绍所页重新显示时重载数据：清存档/切游戏会清空列表，但面板不会自己恢复。
+        // 不检查 Visible：标签页切换事件早于可见性更新，按可见性判断会漏刷。
+        private void RefreshDriverAgencyViewOnShow()
+        {
+            if (!driverAgencyViewActive || panelDriverAgency == null)
+                return;
+
+            LoadDriverAgencyViewData();
+            panelDriverAgency.Refresh();
+            panelDriverAgency.FocusList();
+        }
+
+        private void LoadDriverAgencyViewData()
+        {
+            List<string> unlockedRecruitments = SiiNunitData != null && SiiNunitData.Economy != null
+                ? SiiNunitData.Economy.unlocked_recruitments
+                : new List<string>();
+
+            panelDriverAgency.LoadAgencies(GameType, unlockedRecruitments, CitiesLngDict, CountriesLngDict);
+            panelDriverAgency.RefreshTexts();
+        }
+
+        /// <summary>
+        /// 存档加载完成后，如果当前停在司机介绍所页，重新载入该页数据。
+        /// </summary>
+        internal void RefreshDriverAgencyViewIfVisible()
+        {
+            if (panelDriverAgency != null && driverAgencyViewActive)
+            {
+                LoadDriverAgencyViewData();
+                panelDriverAgency.FocusList();
+            }
+        }
+
+        private void ShowDriverListView()
+        {
+            driverAgencyViewActive = false;
+            panelDriverAgency.Visible = false;
+            panel1.Visible = true;
+            listBoxUserCompanyDrivers.Visible = true;
+            tableLayoutPanelCompanyBottomDataDriversControls.Visible = true;
+
+            if (IsHandleCreated)
+            {
+                BeginInvoke((Action)(() =>
+                {
+                    if (listBoxUserCompanyDrivers.CanFocus)
+                        listBoxUserCompanyDrivers.Focus();
+                }));
+            }
+        }
+
+        private void buttonDriverEditor_Click(object sender, EventArgs e)
+        {
+            ShowDriverEditorComingSoon();
         }
 
         private void contextMenuStripCompanyDriversEdit_Click(object sender, EventArgs e)
         {
-            Driver selectedItem = (Driver)listBoxUserCompanyDrivers.SelectedItem;
+            // 司机页右键编辑入口同样只提示开发中。
+            ShowDriverEditorComingSoon();
+        }
 
-            if (selectedItem.state == Driver.driverState.Player)
-                tabControlMain.SelectedIndex = 0;
-            else
+        // 司机编辑器入口暂未开放时的统一提示。
+        private void ShowDriverEditorComingSoon()
+        {
+            MessageBox.Show(this, DriverEditorComingSoonMessage, Text,
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void OpenDriverEditor()
+        {
+            if (DriverModGuard.DriversTabLocked || SiiNunitData == null
+                || SiiNunitData.Economy == null || SiiNunitData.Player == null)
+                return;
+
+            DriverEditorDocument document = DriverEditorSaveAdapter.Create(
+                SiiNunitData, GaragesList, DriverNames, TruckBrandsLngDict,
+                CitiesLngDict, CompaniesLngDict, CargoLngDict);
+            if (document.Drivers.Count == 0)
             {
-                FormAIDriverEditor driverEditor = new FormAIDriverEditor(selectedItem);
+                MessageBox.Show(this, GetLocalizedText("driverEditorNoDriver",
+                    "No editable AI driver was found in this save."), Text,
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
 
-                if (driverEditor.ShowDialog(this) == DialogResult.OK)
+            using (FormDriverEditorNew editor = new FormDriverEditorNew(this, document))
+            {
+                if (editor.ShowDialog(this) != DialogResult.OK)
+                    return; // 取消或关闭窗口时不写回任何技能或分配修改。
+
+                List<DriverEditorAssignmentTarget> assignments = editor.GetPendingAssignments().ToList();
+                List<DriverEditorTruckAssignmentTarget> truckAssignments =
+                    editor.GetPendingTruckAssignments().ToList();
+                if (assignments.Count > 0 || truckAssignments.Count > 0)
                 {
-
-                    Driver tmpDriver = driverEditor.driverData;
-                    selectedItem = tmpDriver;
-
-                    Save.Items.Driver_AI saveDriver = (Save.Items.Driver_AI)SiiNunitData.SiiNitems[driverEditor.driverData.driverNameless];
-
-                    saveDriver.adr = tmpDriver.adr;
-                    saveDriver.long_dist = tmpDriver.long_dist;
-                    saveDriver.heavy = tmpDriver.heavy;
-                    saveDriver.fragile = tmpDriver.fragile;
-                    saveDriver.urgent = tmpDriver.urgent;
-                    saveDriver.mechanical = tmpDriver.mechanical;
-
-                    listBoxUserCompanyDrivers.Invalidate();
+                    string assignmentError;
+                    if (!DriverEditorSaveAdapter.TryApplyAssignments(
+                        SiiNunitData, GaragesList, assignments, truckAssignments, out assignmentError))
+                    {
+                        MessageBox.Show(this, String.Format(GetLocalizedText("driverEditorApplyFailed",
+                            "The assignment change could not be applied: {0}"), assignmentError),
+                            Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
                 }
 
-                driverEditor.Dispose();
+                // 技能写回 driver_ai（含司机池/已解雇司机），雇佣关系不变。
+                // 库位分配由上面的 TryApplyAssignments 写回内存；实际写盘靠主界面“保存”。
+                foreach (DriverEditorDriver original in document.Drivers)
+                {
+                    if (!SiiNunitData.SiiNitems.ContainsKey(original.Id))
+                        continue;
+                    Save.Items.Driver_AI saveDriver = SiiNunitData.SiiNitems[original.Id] as Save.Items.Driver_AI;
+                    DriverEditorDriver edited = editor.GetPendingDriver(original.Id);
+                    if (saveDriver == null || edited == null || DriverEditorDocument.SameSkills(original, edited))
+                        continue;
+
+                    saveDriver.adr = edited.AdrMask;
+                    saveDriver.long_dist = edited.Skills[0];
+                    saveDriver.heavy = edited.Skills[1];
+                    saveDriver.fragile = edited.Skills[2];
+                    saveDriver.urgent = edited.Skills[3];
+                    saveDriver.mechanical = edited.Skills[4];
+                }
             }
+            PopulateDriversList();
+            listBoxUserCompanyDrivers.Invalidate();
         }
 
         private void contextMenuStripCompanyDriversHire_Click(object sender, EventArgs e)
         {
-            ShowDriverHireFireUnavailableNotice();
+            CompanyDriverHireEvent();
         }
 
         private void contextMenuStripCompanyDriversFire_Click(object sender, EventArgs e)
         {
-            ShowDriverHireFireUnavailableNotice();
+            CompanyDriverFireEvent();
         }
 
         //end User Company tab

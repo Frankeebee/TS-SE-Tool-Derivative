@@ -103,7 +103,7 @@ namespace TS_SE_Tool.Save.Items
             returnSB.AppendLine(" parent_trajectory_uid: " + parent_trajectory_uid.ToString());
             returnSB.AppendLine(" parent_trajectory_idx: " + parent_trajectory_idx.ToString());
 
-            // [fallback] append attributes that were not recognised on load
+            // write back the attributes that were not recognised on load
             string unidentified = WriteUnidentifiedLines();
             if (unidentified.Length > 0) returnSB.AppendLine(unidentified);
             returnSB.AppendLine("}");

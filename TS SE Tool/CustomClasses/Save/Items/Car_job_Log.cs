@@ -112,7 +112,7 @@ namespace TS_SE_Tool.Save.Items
 
             returnSB.AppendLine(" cached_jobs_count: " + cached_jobs_count.ToString());
 
-            // [fallback] append attributes that were not recognised on load
+            // write back the attributes that were not recognised on load
             string unidentified = WriteUnidentifiedLines();
             if (unidentified.Length > 0) returnSB.AppendLine(unidentified);
             returnSB.AppendLine("}");

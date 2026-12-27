@@ -1,0 +1,218 @@
+﻿GameType,CityID,CityEN,CityZH,RegionKey,RegionEN,RegionZH,Source
+ATS,phoenix,Phoenix,凤凰城,arizona,Arizona,亚利桑那州,dlc_arizona
+ATS,sierra_vista,Sierra Vista,谢拉维斯塔,arizona,Arizona,亚利桑那州,dlc_arizona
+ATS,tucson,Tucson,图森,arizona,Arizona,亚利桑那州,dlc_arizona
+ATS,little_rock,Little Rock,小石城,arkansas,Arkansas,阿肯色州,dlc_ar
+ATS,pine_bluff,Pine Bluff,派恩布拉夫,arkansas,Arkansas,阿肯色州,dlc_ar
+ATS,texarkana_ar,Texarkana,特克萨卡纳,arkansas,Arkansas,阿肯色州,dlc_ar
+ATS,fresno,Fresno,弗雷斯诺,california,California,加利福尼亚州,基础游戏定义
+ATS,los_angeles,Los Angeles,洛杉矶,california,California,加利福尼亚州,基础游戏定义
+ATS,oakland,Oakland,奥克兰,california,California,加利福尼亚州,基础游戏定义
+ATS,redding,Redding,雷丁,california,California,加利福尼亚州,基础游戏定义
+ATS,san_francisc,San Francisco,旧金山,california,California,加利福尼亚州,基础游戏定义
+ATS,santa_maria,Santa Maria,圣玛丽亚,california,California,加利福尼亚州,基础游戏定义
+ATS,stockton,Stockton,斯托克顿,california,California,加利福尼亚州,基础游戏定义
+ATS,alamosa,Alamosa,阿拉莫萨,colorado,Colorado,科罗拉多州,dlc_co
+ATS,denver,Denver,丹佛,colorado,Colorado,科罗拉多州,dlc_co
+ATS,fort_collins,Fort Collins,科林斯堡,colorado,Colorado,科罗拉多州,dlc_co
+ATS,boise,Boise,博伊西,idaho,Idaho,爱达荷州,dlc_id
+ATS,coeur_dalene,Coeur d'Alene,科达伦,idaho,Idaho,爱达荷州,dlc_id
+ATS,idaho_falls,Idaho Falls,爱达荷福尔斯,idaho,Idaho,爱达荷州,dlc_id
+ATS,twin_falls,Twin Falls,特温福尔斯,idaho,Idaho,爱达荷州,dlc_id
+ATS,bloomington,Bloomington,布卢明顿,illinois,Illinois,伊利诺伊州,dlc_il
+ATS,chicago,Chicago,芝加哥,illinois,Illinois,伊利诺伊州,dlc_il
+ATS,east_st_loui,East St. Louis,东圣路易斯,illinois,Illinois,伊利诺伊州,dlc_il
+ATS,effingham,Effingham,埃芬汉,illinois,Illinois,伊利诺伊州,dlc_il
+ATS,marion,Marion,马里恩,illinois,Illinois,伊利诺伊州,dlc_il
+ATS,rockford,Rockford,罗克福德,illinois,Illinois,伊利诺伊州,dlc_il
+ATS,davenport,Davenport,达文波特,iowa,Iowa,艾奥瓦州,dlc_ia
+ATS,des_moines,Des Moines,得梅因,iowa,Iowa,艾奥瓦州,dlc_ia
+ATS,dubuque,Dubuque,迪比克,iowa,Iowa,艾奥瓦州,dlc_ia
+ATS,hays,Hays,海斯,kansas,Kansas,堪萨斯州,dlc_ks
+ATS,kansas_ci_ks,Kansas City,堪萨斯城,kansas,Kansas,堪萨斯州,dlc_ks
+ATS,salina_ks,Salina,萨林纳,kansas,Kansas,堪萨斯州,dlc_ks
+ATS,topeka,Topeka,托皮卡,kansas,Kansas,堪萨斯州,dlc_ks
+ATS,wichita,Wichita,威奇托,kansas,Kansas,堪萨斯州,dlc_ks
+ATS,houma,Houma,霍马,louisiana,Louisiana,路易斯安那州,dlc_la
+ATS,columbia,Columbia,哥伦比亚,missouri,Missouri,密苏里州,dlc_mo
+ATS,springfield,Springfield,斯普林菲尔德,missouri,Missouri,密苏里州,dlc_mo
+ATS,st_louis,St. Louis,圣路易斯,missouri,Missouri,密苏里州,dlc_mo
+ATS,great_falls,Great Falls,大瀑布城,montana,Montana,蒙大拿州,dlc_mt
+ATS,havre,Havre,哈佛,montana,Montana,蒙大拿州,dlc_mt
+ATS,helena,Helena,海伦娜,montana,Montana,蒙大拿州,dlc_mt
+ATS,kalispell,Kalispell,卡利斯佩尔,montana,Montana,蒙大拿州,dlc_mt
+ATS,grand_island,Grand Island,格兰德艾兰,nebraska,Nebraska,内布拉斯加州,dlc_ne
+ATS,lincoln,Lincoln,林肯,nebraska,Nebraska,内布拉斯加州,dlc_ne
+ATS,omaha,Omaha,奥马哈,nebraska,Nebraska,内布拉斯加州,dlc_ne
+ATS,carson_city,Carson City,卡森城,nevada,Nevada,内华达州,dlc_nevada
+ATS,las_vegas,Las Vegas,拉斯维加斯,nevada,Nevada,内华达州,dlc_nevada
+ATS,albuquerque,Albuquerque,阿尔伯克基,new_mexico,New Mexico,新墨西哥州,dlc_nm
+ATS,carlsbad_nm,Carlsbad,卡尔斯巴德,new_mexico,New Mexico,新墨西哥州,dlc_nm
+ATS,farmington,Farmington,法明顿,new_mexico,New Mexico,新墨西哥州,dlc_nm
+ATS,roswell,Roswell,罗斯韦尔,new_mexico,New Mexico,新墨西哥州,dlc_nm
+ATS,santa_fe,Santa Fe,圣菲,new_mexico,New Mexico,新墨西哥州,dlc_nm
+ATS,ardmore,Ardmore,阿德莫尔,oklahoma,Oklahoma,俄克拉荷马州,dlc_ok
+ATS,enid,Enid,伊尼德,oklahoma,Oklahoma,俄克拉荷马州,dlc_ok
+ATS,bend,Bend,本德,oregon,Oregon,俄勒冈州,dlc_or
+ATS,eugene,Eugene,尤金,oregon,Oregon,俄勒冈州,dlc_or
+ATS,ontario,Ontario,安大略,oregon,Oregon,俄勒冈州,dlc_or
+ATS,salem,Salem,塞勒姆,oregon,Oregon,俄勒冈州,dlc_or
+ATS,pierre,Pierre,皮尔,south_dakota,South Dakota,南达科他州,dlc_sd
+ATS,rapid_city,Rapid City,拉皮德城,south_dakota,South Dakota,南达科他州,dlc_sd
+ATS,sioux_falls,Sioux Falls,苏福尔斯,south_dakota,South Dakota,南达科他州,dlc_sd
+ATS,corpus_chris,Corpus Christi,科珀斯克里斯蒂,texas,Texas,得克萨斯州,dlc_tx
+ATS,dallas,Dallas,达拉斯,texas,Texas,得克萨斯州,dlc_tx
+ATS,el_paso,El Paso,埃尔帕索,texas,Texas,得克萨斯州,dlc_tx
+ATS,houston,Houston,休斯敦,texas,Texas,得克萨斯州,dlc_tx
+ATS,huntsville,Huntsville,亨茨维尔,texas,Texas,得克萨斯州,dlc_tx
+ATS,laredo,Laredo,拉雷多,texas,Texas,得克萨斯州,dlc_tx
+ATS,san_antonio,San Antonio,圣安东尼奥,texas,Texas,得克萨斯州,dlc_tx
+ATS,moab,Moab,摩押,utah,Utah,犹他州,dlc_ut
+ATS,price,Price,普赖斯,utah,Utah,犹他州,dlc_ut
+ATS,salt_lake,Salt Lake City,盐湖城,utah,Utah,犹他州,dlc_ut
+ATS,st_george,St. George,圣乔治,utah,Utah,犹他州,dlc_ut
+ATS,bellingham,Bellingham,贝灵汉,washington,Washington,华盛顿州,dlc_wa
+ATS,olympia,Olympia,奥林匹亚,washington,Washington,华盛顿州,dlc_wa
+ATS,seattle,Seattle,西雅图,washington,Washington,华盛顿州,dlc_wa
+ATS,wenatchee,Wenatchee,韦纳奇,washington,Washington,华盛顿州,dlc_wa
+ATS,yakima,Yakima,亚基马,washington,Washington,华盛顿州,dlc_wa
+ATS,casper,Casper,卡斯珀,wyoming,Wyoming,怀俄明州,dlc_wy
+ATS,cheyenne,Cheyenne,夏延,wyoming,Wyoming,怀俄明州,dlc_wy
+ATS,rock_springs,Rock Springs,石泉城,wyoming,Wyoming,怀俄明州,dlc_wy
+ATS,sheridan,Sheridan,谢里登,wyoming,Wyoming,怀俄明州,dlc_wy
+ETS2,tirana,Tirana,地拉那,albania,Albania,阿尔巴尼亚,dlc_balkan_w
+ETS2,graz,Graz,格拉茨,austria,Austria,奥地利,基础游戏定义
+ETS2,innsbruck,Innsbruck,因斯布鲁克,austria,Austria,奥地利,基础游戏定义
+ETS2,klagenfurt,Klagenfurt am Wörthersee,沃尔特湖畔克拉根福,austria,Austria,奥地利,基础游戏定义
+ETS2,linz,Linz,林茨,austria,Austria,奥地利,基础游戏定义
+ETS2,wien,Vienna,维也纳,austria,Austria,奥地利,基础游戏定义
+ETS2,antwerp,Antwerp,安特卫普,belgium,Belgium,比利时,基础游戏定义
+ETS2,brussel,Brussels,布鲁塞尔,belgium,Belgium,比利时,基础游戏定义
+ETS2,liege,Liège,列日,belgium,Belgium,比利时,基础游戏定义
+ETS2,sarajevo,Sarajevo,萨拉热窝,bosnia,Bosnia and Herzegovina,波斯尼亚和黑塞哥维那,dlc_balkan_w
+ETS2,plovdiv,Plovdiv,普罗夫迪夫,bulgaria,Bulgaria,保加利亚,dlc_balkan_e
+ETS2,sofia,Sofia,索菲亚,bulgaria,Bulgaria,保加利亚,dlc_balkan_e
+ETS2,zagreb,Zagreb,萨格勒布,croatia,Croatia,克罗地亚,dlc_balkan_w
+ETS2,brno,Brno,布尔诺,czech,Czech Republic,捷克共和国,基础游戏定义
+ETS2,ostrava,Ostrava,俄斯特拉发,czech,Czech Republic,捷克共和国,dlc_east
+ETS2,prague,Prague,布拉格,czech,Czech Republic,捷克共和国,基础游戏定义
+ETS2,aalborg,Aalborg,奥尔堡,denmark,Denmark,丹麦,dlc_north
+ETS2,aarhus,Aarhus,奥胡斯,denmark,Denmark,丹麦,dlc_north
+ETS2,kobenhavn,Copenhagen,哥本哈根,denmark,Denmark,丹麦,dlc_north
+ETS2,odense,Odense,欧登塞,denmark,Denmark,丹麦,dlc_north
+ETS2,parnu,Pärnu,派尔努,estonia,Estonia,爱沙尼亚,dlc_balt
+ETS2,tallinn,Tallinn,塔林,estonia,Estonia,爱沙尼亚,dlc_balt
+ETS2,helsinki,Helsinki,赫尔辛基,finland,Finland,芬兰,dlc_balt
+ETS2,kouvola,Kouvola,科沃拉,finland,Finland,芬兰,dlc_balt
+ETS2,kuopio,Kuopio,库奥皮奥,finland,Finland,芬兰,dlc_polar
+ETS2,lahti,Lahti,拉赫蒂,finland,Finland,芬兰,dlc_balt
+ETS2,oulu,Oulu,奥卢,finland,Finland,芬兰,dlc_polar
+ETS2,pori,Pori,波里,finland,Finland,芬兰,dlc_balt
+ETS2,rovaniemi,Rovaniemi,罗瓦涅米,finland,Finland,芬兰,dlc_polar
+ETS2,turku,Turku,图尔库,finland,Finland,芬兰,dlc_balt
+ETS2,ajaccio,Ajaccio,阿雅克肖,france,France,法国,dlc_fr
+ETS2,bordeaux,Bordeaux,波尔多,france,France,法国,dlc_fr
+ETS2,calais,Calais,加来,france,France,法国,基础游戏定义
+ETS2,clermont,Clermont-Ferrand,克莱蒙费朗,france,France,法国,dlc_fr
+ETS2,larochelle,La Rochelle,拉罗谢尔,france,France,法国,dlc_fr
+ETS2,lyon,Lyon,里昂,france,France,法国,基础游戏定义
+ETS2,marseille,Marseille,马赛,france,France,法国,dlc_fr
+ETS2,metz,Metz,梅斯,france,France,法国,基础游戏定义
+ETS2,paris,Paris,巴黎,france,France,法国,基础游戏定义
+ETS2,rennes,Rennes,雷恩,france,France,法国,dlc_fr
+ETS2,toulouse,Toulouse,图卢兹,france,France,法国,dlc_fr
+ETS2,berlin,Berlin,柏林,germany,Germany,德国,基础游戏定义
+ETS2,bremen,Bremen,不莱梅,germany,Germany,德国,基础游戏定义
+ETS2,dortmund,Dortmund,多特蒙德,germany,Germany,德国,基础游戏定义
+ETS2,dresden,Dresden,德累斯顿,germany,Germany,德国,基础游戏定义
+ETS2,dusseldorf,Düsseldorf,杜塞尔多夫,germany,Germany,德国,基础游戏定义
+ETS2,hannover,Hanover,汉诺威,germany,Germany,德国,基础游戏定义
+ETS2,kassel,Kassel,卡塞尔,germany,Germany,德国,基础游戏定义
+ETS2,koln,Cologne,科隆,germany,Germany,德国,基础游戏定义
+ETS2,leipzig,Leipzig,莱比锡,germany,Germany,德国,基础游戏定义
+ETS2,mannheim,Mannheim,曼海姆,germany,Germany,德国,基础游戏定义
+ETS2,munchen,Munich,慕尼黑,germany,Germany,德国,基础游戏定义
+ETS2,nurnberg,Nuremberg,纽伦堡,germany,Germany,德国,基础游戏定义
+ETS2,stuttgart,Stuttgart,斯图加特,germany,Germany,德国,基础游戏定义
+ETS2,travemunde,Travemünde,特拉沃明德,germany,Germany,德国,基础游戏定义
+ETS2,athens,Athens,雅典,greece,Greece,希腊,dlc_greece
+ETS2,kalamata,Kalamata,卡拉马塔,greece,Greece,希腊,dlc_greece
+ETS2,patras,Patras,帕特雷,greece,Greece,希腊,dlc_greece
+ETS2,thessaloniki,Thessaloniki,塞萨洛尼基,greece,Greece,希腊,dlc_greece
+ETS2,budapest,Budapest,布达佩斯,hungary,Hungary,匈牙利,dlc_east
+ETS2,debrecen,Debrecen,德布勒森,hungary,Hungary,匈牙利,dlc_east
+ETS2,pecs,Pécs,佩奇,hungary,Hungary,匈牙利,dlc_east
+ETS2,szeged,Szeged,塞格德,hungary,Hungary,匈牙利,dlc_east
+ETS2,reykjavik,Reykjavík,雷克雅未克,iceland,Iceland,冰岛,dlc_iceland
+ETS2,bologna,Bologna,博洛尼亚,italy,Italy,意大利,dlc_it
+ETS2,cagliari,Cagliari,卡利亚里,italy,Italy,意大利,dlc_it
+ETS2,catania,Catania,卡塔尼亚,italy,Italy,意大利,dlc_it
+ETS2,milano,Milan,米兰,italy,Italy,意大利,基础游戏定义
+ETS2,napoli,Naples,那不勒斯,italy,Italy,意大利,dlc_it
+ETS2,pescara,Pescara,佩斯卡拉,italy,Italy,意大利,dlc_it
+ETS2,roma,Rome,罗马,italy,Italy,意大利,dlc_it
+ETS2,taranto,Taranto,塔兰托,italy,Italy,意大利,dlc_it
+ETS2,venezia,Venice,威尼斯,italy,Italy,意大利,基础游戏定义
+ETS2,daugavpils,Daugavpils,陶格夫匹尔斯,latvia,Latvia,拉脱维亚,dlc_balt
+ETS2,riga,Riga,里加,latvia,Latvia,拉脱维亚,dlc_balt
+ETS2,kaunas,Kaunas,考纳斯,lithuania,Lithuania,立陶宛,dlc_balt
+ETS2,klaipeda,Klaipėda,克莱佩达,lithuania,Lithuania,立陶宛,dlc_balt
+ETS2,vilnius,Vilnius,维尔纽斯,lithuania,Lithuania,立陶宛,dlc_balt
+ETS2,luxembourg,Luxembourg,卢森堡,luxembourg,Luxembourg,卢森堡,基础游戏定义
+ETS2,skopje,Skopje,斯科普里,macedonia,North Macedonia,北马其顿,dlc_balkan_w
+ETS2,groningen,Groningen,格罗宁根,netherlands,Netherlands,荷兰,基础游戏定义
+ETS2,bergen,Bergen,卑尔根,norway,Norway,挪威,dlc_north
+ETS2,bodo,Bodø,博德,norway,Norway,挪威,dlc_polar
+ETS2,oslo,Oslo,奥斯陆,norway,Norway,挪威,dlc_north
+ETS2,stavanger,Stavanger,斯塔万格,norway,Norway,挪威,dlc_north
+ETS2,tromso,Tromsø,特罗姆瑟,norway,Norway,挪威,dlc_polar
+ETS2,trondheim,Trondheim,特隆赫姆,norway,Norway,挪威,dlc_polar
+ETS2,bialystok,Bialystok,比亚韦斯托克,poland,Poland,波兰,dlc_east
+ETS2,gdansk,Gdańsk,格但斯克,poland,Poland,波兰,dlc_east
+ETS2,krakow,Kraków,克拉科夫,poland,Poland,波兰,dlc_east
+ETS2,lodz,Łódź,罗兹,poland,Poland,波兰,dlc_east
+ETS2,poznan,Poznań,波兹南,poland,Poland,波兰,基础游戏定义
+ETS2,szczecin,Szczecin,什切青,poland,Poland,波兰,基础游戏定义
+ETS2,warszawa,Warsaw,华沙,poland,Poland,波兰,dlc_east
+ETS2,lisboa,Lisbon,里斯本,portugal,Portugal,葡萄牙,dlc_iberia
+ETS2,porto,Porto,波尔图,portugal,Portugal,葡萄牙,dlc_iberia
+ETS2,bucuresti,Bucharest,布加勒斯特,romania,Romania,罗马尼亚,dlc_balkan_e
+ETS2,cluj_napoca,Cluj-Napoca,克卢日-纳波卡,romania,Romania,罗马尼亚,dlc_balkan_e
+ETS2,iasi,Iași,雅西,romania,Romania,罗马尼亚,dlc_balkan_e
+ETS2,kaliningrad,Kaliningrad,加里宁格勒,russia,Russia,俄罗斯,dlc_balt
+ETS2,pskov,Pskov,普斯科夫,russia,Russia,俄罗斯,dlc_balt
+ETS2,beograd,Belgrade,贝尔格莱德,serbia,Serbia,塞尔维亚,dlc_balkan_w
+ETS2,kosice,Košice,科希策,slovakia,Slovakia,斯洛伐克,dlc_east
+ETS2,ljubljana,Ljubljana,卢布尔雅那,slovenia,Slovenia,斯洛文尼亚,dlc_balkan_w
+ETS2,maribor,Maribor,马里博尔,slovenia,Slovenia,斯洛文尼亚,dlc_balkan_w
+ETS2,bilbao,Bilbao,毕尔巴鄂,spain,Spain,西班牙,dlc_iberia
+ETS2,leon,León,莱昂,spain,Spain,西班牙,dlc_iberia
+ETS2,madrid,Madrid,马德里,spain,Spain,西班牙,dlc_iberia
+ETS2,malaga,Málaga,马拉加,spain,Spain,西班牙,dlc_iberia
+ETS2,murcia,Murcia,穆尔西亚,spain,Spain,西班牙,dlc_iberia
+ETS2,valencia,Valencia,巴伦西亚,spain,Spain,西班牙,dlc_iberia
+ETS2,zaragoza,Zaragoza,萨拉戈萨,spain,Spain,西班牙,dlc_iberia
+ETS2,helsingborg,Helsingborg,赫尔辛堡,sweden,Sweden,瑞典,dlc_north
+ETS2,jonkoping,Jönköping,延雪平,sweden,Sweden,瑞典,dlc_north
+ETS2,kiruna,Kiruna,基律纳,sweden,Sweden,瑞典,dlc_polar
+ETS2,malmo,Malmö,马尔默,sweden,Sweden,瑞典,dlc_north
+ETS2,skelleftea,Skellefteå,谢莱夫特奥,sweden,Sweden,瑞典,dlc_polar
+ETS2,stockholm,Stockholm,斯德哥尔摩,sweden,Sweden,瑞典,dlc_north
+ETS2,sundsvall,Sundsvall,松兹瓦尔,sweden,Sweden,瑞典,dlc_polar
+ETS2,bern,Bern,伯尔尼,switzerland,Switzerland,瑞士,基础游戏定义
+ETS2,geneve,Geneva,日内瓦,switzerland,Switzerland,瑞士,基础游戏定义
+ETS2,zurich,Zürich,苏黎世,switzerland,Switzerland,瑞士,基础游戏定义
+ETS2,istanbul,Istanbul,伊斯坦布尔,turkey,Türkiye,土耳其,dlc_balkan_e
+ETS2,aberdeen,Aberdeen,阿伯丁,uk,United Kingdom,英国,基础游戏定义
+ETS2,birmingham,Birmingham,伯明翰,uk,United Kingdom,英国,基础游戏定义
+ETS2,dover,Dover,多佛,uk,United Kingdom,英国,基础游戏定义
+ETS2,edinburgh,Edinburgh,爱丁堡,uk,United Kingdom,英国,基础游戏定义
+ETS2,glasgow,Glasgow,格拉斯哥,uk,United Kingdom,英国,基础游戏定义
+ETS2,liverpool,Liverpool,利物浦,uk,United Kingdom,英国,基础游戏定义
+ETS2,london,London,伦敦,uk,United Kingdom,英国,基础游戏定义
+ETS2,manchester,Manchester,曼彻斯特,uk,United Kingdom,英国,基础游戏定义
+ETS2,newcastle,Newcastle upon Tyne,泰恩河畔纽卡斯尔,uk,United Kingdom,英国,基础游戏定义
+ETS2,plymouth,Plymouth,普利茅斯,uk,United Kingdom,英国,基础游戏定义
+ETS2,sheffield,Sheffield,谢菲尔德,uk,United Kingdom,英国,基础游戏定义
+ETS2,southampton,Southampton,南安普敦,uk,United Kingdom,英国,基础游戏定义
+ETS2,swansea,Swansea,斯旺西,uk,United Kingdom,英国,基础游戏定义

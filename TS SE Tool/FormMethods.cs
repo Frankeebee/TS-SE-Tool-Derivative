@@ -20,6 +20,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
@@ -156,7 +157,98 @@ namespace TS_SE_Tool
                     toolTipText += " (" + _option + ")";
 
                 toolStripStatusMessages.Text = toolTipText;
+
+                if (_message == "error_No Save file folders found")
+                    ShowSteamCloudHelp();
             }
+        }
+
+        private Form steamCloudHelpForm;
+
+        private void ShowSteamCloudHelp()
+        {
+            try
+            {
+                if (steamCloudHelpForm != null && !steamCloudHelpForm.IsDisposed)
+                {
+                    if (!steamCloudHelpForm.Visible)
+                        steamCloudHelpForm.Show(this);
+                    steamCloudHelpForm.BringToFront();
+                    return;
+                }
+
+                string imagePath = Path.Combine(Directory.GetCurrentDirectory(), "img", "UI", "disabled_Steam_cloud.png");
+
+                if (!File.Exists(imagePath))
+                    return;
+
+                Image helpImage = Image.FromFile(imagePath);
+
+                Rectangle workArea = Screen.PrimaryScreen.WorkingArea;
+                int maxWidth = Math.Min(960, workArea.Width - 80);
+                int maxHeight = Math.Min(540, workArea.Height - 120);
+                double scale = Math.Min((double)maxWidth / helpImage.Width, (double)maxHeight / helpImage.Height);
+                Size imageSize = new Size(Math.Max(1, (int)(helpImage.Width * scale)), Math.Max(1, (int)(helpImage.Height * scale)));
+
+                Form dialog = new Form();
+                dialog.Text = GetLocalizedText("buttonMainLoadSaveSteamCloud", "Disable Steam Cloud");
+                dialog.FormBorderStyle = FormBorderStyle.FixedDialog;
+                dialog.StartPosition = FormStartPosition.CenterParent;
+                dialog.MaximizeBox = false;
+                dialog.MinimizeBox = false;
+                dialog.ShowInTaskbar = false;
+                dialog.ClientSize = new Size(imageSize.Width, imageSize.Height + 38);
+
+                PictureBox picture = new PictureBox();
+                picture.Image = helpImage;
+                picture.SizeMode = PictureBoxSizeMode.Zoom;
+                picture.Location = new Point(0, 0);
+                picture.Size = imageSize;
+                dialog.Controls.Add(picture);
+
+                Button okButton = new Button();
+                okButton.Text = GetLocalizedText("ui_restart_tool", "Restart Tool");
+                okButton.Size = new Size(140, 26);
+                okButton.Location = new Point(imageSize.Width - okButton.Width - 10, imageSize.Height + 6);
+                okButton.Click += (s, e) => RestartTool();
+                dialog.Controls.Add(okButton);
+                dialog.AcceptButton = okButton;
+                dialog.CancelButton = okButton;
+
+                steamCloudHelpForm = dialog;
+                dialog.Show(this);
+            }
+            catch
+            { }
+        }
+
+        private void RestartTool()
+        {
+            try
+            {
+                if (ProgSettingsV != null)
+                    ProgSettingsV.WriteConfigToFile();
+
+                string arguments = "";
+                string[] args = Environment.GetCommandLineArgs();
+                for (int i = 1; i < args.Length; i++)
+                {
+                    if (args[i].IndexOf(' ') >= 0)
+                        arguments += " \"" + args[i].Replace("\"", "\\\"") + "\"";
+                    else
+                        arguments += " " + args[i];
+                }
+
+                ProcessStartInfo startInfo = new ProcessStartInfo();
+                startInfo.FileName = Application.ExecutablePath;
+                startInfo.WorkingDirectory = Directory.GetCurrentDirectory();
+                startInfo.Arguments = arguments.TrimStart();
+                Process.Start(startInfo);
+                ForseExit = true;
+                Application.Exit();
+            }
+            catch
+            { }
         }
 
         DialogResult ShowMessageBox_OnNewMessageBox(FormMain _this, string _text, string _caption, MessageBoxButtons _buttons, MessageBoxIcon _icon)
@@ -178,6 +270,7 @@ namespace TS_SE_Tool
                 comboBoxFreightMarketTrailerVariant.DrawMode = DrawMode.OwnerDrawVariable;
                 
                 ResourceManagerMain = new PlainTXTResourceManager();
+                localizationManagerCache = ResourceManagerMain;
                 ProgSettingsV = new ProgSettings();
 
                 ProgSettingsV.ProgramVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
@@ -599,6 +692,9 @@ namespace TS_SE_Tool
             listBoxGarages.Items.Clear();
             listBoxUserCompanyDrivers.Items.Clear();
 
+            if (panelDriverAgency != null)
+                panelDriverAgency.ClearAgencies();
+
             // clear labels
 
             labelUserCompanyVisitedCitiesCurrent.Text = "0";
@@ -661,6 +757,7 @@ namespace TS_SE_Tool
             FillUserCompanyTrailerList();
             FillFormFreightMarketControls();
             FillFormCargoOffersControls();      //CargoMarket
+            RefreshDriverAgencyViewIfVisible();
         }
 
         //Help methods for searching controls
@@ -669,6 +766,35 @@ namespace TS_SE_Tool
         // Marks controls that are drawn only with their background image. Their text must
         // survive ChangeLanguage without being restored from the language file.
         internal const string IconOnlyControlTag = "IconOnly";
+
+        // 司机编辑器入口暂未开放：按钮固定显示占位文案，点击只提示开发中。
+        // 文案走语言包键 buttonDriverEditorComingSoon / driverEditorComingSoonMessage；
+        // 其他语言文件留空时回退 Default 的英文。
+        internal static string DriverEditorComingSoonTitle
+        {
+            get
+            {
+                return GetLocalizedText("buttonDriverEditorComingSoon", "Driver Editor Planned");
+            }
+        }
+
+        internal static string DriverEditorComingSoonMessage
+        {
+            get
+            {
+                return GetLocalizedText("driverEditorComingSoonMessage",
+                    "The Driver Editor feature is still under development and is not yet available. Please follow this issue for updates.");
+            }
+        }
+
+        internal void ApplyDriverTabBigButtons()
+        {
+            buttonDriverAgency.AccessibleName = GetLocalizedText("buttonDriverAgency", "Recruitment Agency\\r\\n(One-click view & unlock)");
+            buttonDriverEditor.AccessibleName = DriverEditorComingSoonTitle;
+
+            buttonDriverAgency.Invalidate();
+            buttonDriverEditor.Invalidate();
+        }
 
         internal void HelpTranslateFormMethod(Control parent, ToolTip _formTooltip)
         {
@@ -862,16 +988,22 @@ namespace TS_SE_Tool
         /// </summary>
         /// <param name="_key">lang 键名，如 "messageUnderDevelopment"</param>
         /// <param name="_englishText">英文基准文案（Default 与其它语言的最终兜底）</param>
+        private static PlainTXTResourceManager localizationManagerCache;
+
         internal static string GetLocalizedText(string _key, string _englishText)
         {
             try
             {
                 FormMain mainForm = Application.OpenForms.OfType<FormMain>().FirstOrDefault();
 
-                if (mainForm == null || mainForm.ResourceManagerMain == null)
+                PlainTXTResourceManager manager = mainForm != null && mainForm.ResourceManagerMain != null
+                    ? mainForm.ResourceManagerMain
+                    : localizationManagerCache;
+
+                if (manager == null)
                     return _englishText;
 
-                string translatedText = mainForm.ResourceManagerMain.GetString(_key, Thread.CurrentThread.CurrentUICulture);
+                string translatedText = manager.GetString(_key, Thread.CurrentThread.CurrentUICulture);
 
                 return String.IsNullOrEmpty(translatedText) ? _englishText : translatedText;
             }
@@ -1722,5 +1854,34 @@ namespace TS_SE_Tool
             return result;
         }
 
+    }
+
+    internal class DriverTabBigButton : Button
+    {
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+
+            string[] lines = (AccessibleName ?? "").Replace("\\r\\n", "\r\n")
+                .Split(new string[] { "\r\n", "\n" }, StringSplitOptions.None);
+            string title = lines.Length > 0 ? lines[0] : "";
+            string subtitle = lines.Length > 1 ? lines[1] : "";
+
+            using (Font titleFont = new Font("Microsoft YaHei UI", 11F))
+            using (Font subFont = new Font("Microsoft YaHei UI", 8.25F))
+            {
+                const TextFormatFlags Flags = TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter
+                    | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis;
+
+                // 单行标题时垂直居中；两行时保持与司机列表按钮相同的标题/副标题位置。
+                Rectangle titleRect = string.IsNullOrEmpty(subtitle)
+                    ? new Rectangle(0, (Height - 24) / 2, Width, 24)
+                    : new Rectangle(0, 6, Width, 24);
+
+                TextRenderer.DrawText(e.Graphics, title, titleFont, titleRect, SystemColors.ControlText, Flags);
+                TextRenderer.DrawText(e.Graphics, subtitle, subFont,
+                    new Rectangle(0, Height - 23, Width, 18), Color.DimGray, Flags);
+            }
+        }
     }
 }

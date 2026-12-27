@@ -686,8 +686,8 @@ string modRef = raw.Trim().Trim('"');
                     // 存档里的名称是 SCS 转义形式（\xNN 字节），直接显示会变成乱码。
                     string modDisplay = DecodeModDisplayText(modRef);
 
-                    // 工坊引用自带名称（mod_workshop_package.<hex>|名称），直接用名称，
-                    // 不再拼 modRef，否则同一段名字会出现两次。
+                    // 工坊引用自带名称（mod_workshop_package.<hex>|名称）：取竖线后的名称，
+                    // 再拼 modRef 同一段名字会出现两次。
                     int separator = modDisplay.IndexOf('|');
 
                     if (separator > 0 && separator < modDisplay.Length - 1)
@@ -955,8 +955,7 @@ string modRef = raw.Trim().Trim('"');
 
 UpdateStatusBarMessage.MainForm = this;
 
-            // 失败原因按实际异常说明；只有在存档确实记录了 Mod 时才附带 Mod 列表，
-            // 不再把所有加载失败都写成「使用了以下 Mod」。
+            // 失败原因按实际异常说明；只有存档确实记录了 Mod 时才附带 Mod 列表。
             string reason = DescribeLoadFailure(_ex);
 
             string mods = HasActiveMods() ? GetActiveModsSummary() : null;

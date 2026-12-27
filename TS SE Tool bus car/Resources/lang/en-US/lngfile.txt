@@ -902,3 +902,18 @@ stringCustomPathUnsavedText;You have unsaved changes.\r\nDo you really want to c
 stringCustomPathUnsavedCaption;Dialogue close
 stringCustomPathColumnPath;Path
 stringCustomPathColumnDelete;Delete
+ui_standart_save_folders_not_exist;Standart Save folders does not exist for this game - {0}.
+ui_my_documents_folder_not_exist;Folder in "My documents" for - {0} game does not exist.
+ui_check_game_installation_hint;Check game installation, Start game and Refresh profiles list or Add Custom paths.
+ui_not_found_placeholder;-- not found --
+labelHelpText;[ Help ? ]
+error_No Save file folders found;No Save file folders found
+
+ui_restart_tool;Restart Tool
+
+buttonDriverAgency;Recruitment Agency\r\n(One-click view & unlock)
+buttonDriverEditor;Driver Editor\r\n(Assign truck / garage)
+
+formDriverAgencyCaption;Recruitment Agencies
+formDriverAgencyUnlock;Unlock
+formDriverAgencyCancelUnlock;Cancel Unlock

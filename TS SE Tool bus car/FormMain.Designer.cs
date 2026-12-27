@@ -1,4 +1,4 @@
-﻿namespace TS_SE_Tool
+namespace TS_SE_Tool
 {
     partial class FormMain
     {
@@ -475,7 +475,7 @@
             this.tabControlMain.Location = new System.Drawing.Point(3, 3);
             this.tabControlMain.Name = "tabControlMain";
             this.tabControlMain.SelectedIndex = 0;
-            this.tabControlMain.Size = new System.Drawing.Size(578, 569);
+            this.tabControlMain.Size = new System.Drawing.Size(578, 589);
             this.tabControlMain.TabIndex = 6;
             // 
             // tabPageProfile
@@ -487,7 +487,7 @@
             this.tabPageProfile.Name = "tabPageProfile";
             this.tabPageProfile.AutoScroll = true;
             this.tabPageProfile.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPageProfile.Size = new System.Drawing.Size(570, 537);
+            this.tabPageProfile.Size = new System.Drawing.Size(570, 557);
             this.tabPageProfile.TabIndex = 0;
             this.tabPageProfile.Text = "Profile";
             this.tabPageProfile.UseVisualStyleBackColor = true;
@@ -640,7 +640,7 @@
             // 
             this.groupBoxProfileSkill.Location = new System.Drawing.Point(6, 91);
             this.groupBoxProfileSkill.Name = "groupBoxProfileSkill";
-            this.groupBoxProfileSkill.Size = new System.Drawing.Size(420, 435);
+            this.groupBoxProfileSkill.Size = new System.Drawing.Size(420, 436);
             this.groupBoxProfileSkill.TabIndex = 34;
             this.groupBoxProfileSkill.TabStop = false;
             this.groupBoxProfileSkill.Text = "Skills";
@@ -651,7 +651,7 @@
             this.groupBoxProfileUserColorsShort.Location = new System.Drawing.Point(432, 6);
             this.groupBoxProfileUserColorsShort.Name = "groupBoxProfileUserColorsShort";
             this.groupBoxProfileUserColorsShort.Padding = new System.Windows.Forms.Padding(0);
-            this.groupBoxProfileUserColorsShort.Size = new System.Drawing.Size(124, 520);
+            this.groupBoxProfileUserColorsShort.Size = new System.Drawing.Size(124, 540);
             this.groupBoxProfileUserColorsShort.TabIndex = 7;
             this.groupBoxProfileUserColorsShort.TabStop = false;
             this.groupBoxProfileUserColorsShort.Text = "User colors";
@@ -2935,14 +2935,14 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(834, 621);
+            this.ClientSize = new System.Drawing.Size(834, 641);
             this.Controls.Add(this.tableLayoutPanel15);
             this.Controls.Add(this.statusStripMain);
             this.Controls.Add(this.menuStripMain);
             this.MainMenuStrip = this.menuStripMain;
             this.MaximizeBox = false;
-            this.MaximumSize = new System.Drawing.Size(850, 660);
-            this.MinimumSize = new System.Drawing.Size(850, 660);
+            this.MaximumSize = new System.Drawing.Size(850, 680);
+            this.MinimumSize = new System.Drawing.Size(850, 680);
             this.Name = "FormMain";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "TS SE Tool Bus Car [ 0.1.0.0 ]";

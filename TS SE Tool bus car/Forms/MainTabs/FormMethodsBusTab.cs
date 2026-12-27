@@ -197,7 +197,7 @@ namespace TS_SE_Tool
 
         private void RemoveTruckOnlyTabs()
         {
-            // Bus/Car 版本没有挂车和车队页；车队页整体移除。
+            // Bus/Car 版本没有挂车和车队页。
             if (tabControlMain.TabPages.Contains(tabPageTrailer))
                 tabControlMain.TabPages.Remove(tabPageTrailer);
 
@@ -522,7 +522,7 @@ namespace TS_SE_Tool
             labelBusGarageSummary.Font = CompanyUiFont;
             labelBusGarageSummary.Text = GetLocalizedText("bcNoSaveLoaded", "No save loaded");
 
-            // 客车车库表是全体 Bus/Car 列表的样式基准，其它页直接复用，不再单独设置字体/边框/表头。
+            // 客车车库表是全体 Bus/Car 列表的样式基准，其它页直接复用同一套字体/边框/表头。
             BusCarTableListView garageTable = new BusCarTableListView();
             garageTable.Name = "listViewBusGarage";
             garageTable.Dock = DockStyle.Fill;

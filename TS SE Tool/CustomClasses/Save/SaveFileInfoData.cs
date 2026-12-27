@@ -49,6 +49,19 @@ namespace TS_SE_Tool
 
         internal bool isEdited { get; set; } = false;
 
+        /// <summary>
+        /// 更新 info.sii 里的解锁介绍所数量；数值变化时把存档标记为已修改。
+        /// </summary>
+        internal void SetUnlockedRecruitmentsCount(int _count)
+        {
+            SaveNumber newValue = _count;
+            if (InfoUnlockedRecruitments != newValue)
+            {
+                InfoUnlockedRecruitments = newValue;
+                isEdited = true;
+            }
+        }
+
         int unsortedOrder = 0;
 
         Dictionary<int, List<string>> unsortedDataDict = new Dictionary<int, List<string>>();

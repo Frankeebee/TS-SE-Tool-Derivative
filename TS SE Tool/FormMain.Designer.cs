@@ -1,4 +1,4 @@
-﻿namespace TS_SE_Tool
+namespace TS_SE_Tool
 {
     partial class FormMain
     {
@@ -98,9 +98,10 @@
             this.labelUserCompanyGarages = new System.Windows.Forms.Label();
             this.tabPageDrivers = new System.Windows.Forms.TabPage();
             this.tableLayoutPanelCompanyBottomDataDrivers = new System.Windows.Forms.TableLayoutPanel();
+            this.panelDriverAgency = new DriverAgencyPanel();
             this.tableLayoutPanelCompanyBottomDataDriversControls = new System.Windows.Forms.TableLayoutPanel();
-            this.buttonUserCompanyDriversHire = new System.Windows.Forms.Button();
-            this.buttonUserCompanyDriversFire = new System.Windows.Forms.Button();
+            this.buttonDriverAgency = new DriverTabBigButton();
+            this.buttonDriverEditor = new DriverTabBigButton();
             this.panel1 = new System.Windows.Forms.Panel();
             this.labelUserCompanyDriversTotal = new System.Windows.Forms.Label();
             this.labelUserCompanyDriversDivider = new System.Windows.Forms.Label();
@@ -515,7 +516,7 @@
             this.tabControlMain.Location = new System.Drawing.Point(3, 3);
             this.tabControlMain.Name = "tabControlMain";
             this.tabControlMain.SelectedIndex = 0;
-            this.tabControlMain.Size = new System.Drawing.Size(578, 569);
+            this.tabControlMain.Size = new System.Drawing.Size(578, 589);
             this.tabControlMain.TabIndex = 6;
             // 
             // tabPageProfile
@@ -527,7 +528,7 @@
             this.tabPageProfile.Name = "tabPageProfile";
             this.tabPageProfile.AutoScroll = true;
             this.tabPageProfile.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPageProfile.Size = new System.Drawing.Size(570, 537);
+            this.tabPageProfile.Size = new System.Drawing.Size(570, 557);
             this.tabPageProfile.TabIndex = 0;
             this.tabPageProfile.Text = "Profile";
             this.tabPageProfile.UseVisualStyleBackColor = true;
@@ -680,7 +681,7 @@
             // 
             this.groupBoxProfileSkill.Location = new System.Drawing.Point(6, 91);
             this.groupBoxProfileSkill.Name = "groupBoxProfileSkill";
-            this.groupBoxProfileSkill.Size = new System.Drawing.Size(420, 435);
+            this.groupBoxProfileSkill.Size = new System.Drawing.Size(420, 436);
             this.groupBoxProfileSkill.TabIndex = 34;
             this.groupBoxProfileSkill.TabStop = false;
             this.groupBoxProfileSkill.Text = "Skills";
@@ -691,7 +692,7 @@
             this.groupBoxProfileUserColorsShort.Location = new System.Drawing.Point(432, 6);
             this.groupBoxProfileUserColorsShort.Name = "groupBoxProfileUserColorsShort";
             this.groupBoxProfileUserColorsShort.Padding = new System.Windows.Forms.Padding(0);
-            this.groupBoxProfileUserColorsShort.Size = new System.Drawing.Size(124, 520);
+            this.groupBoxProfileUserColorsShort.Size = new System.Drawing.Size(124, 540);
             this.groupBoxProfileUserColorsShort.TabIndex = 7;
             this.groupBoxProfileUserColorsShort.TabStop = false;
             this.groupBoxProfileUserColorsShort.Text = "User colors";
@@ -1137,61 +1138,60 @@
             this.tableLayoutPanelCompanyBottomDataDrivers.Controls.Add(this.tableLayoutPanelCompanyBottomDataDriversControls, 0, 2);
             this.tableLayoutPanelCompanyBottomDataDrivers.Controls.Add(this.panel1, 0, 0);
             this.tableLayoutPanelCompanyBottomDataDrivers.Controls.Add(this.listBoxUserCompanyDrivers, 0, 1);
+            this.tableLayoutPanelCompanyBottomDataDrivers.Controls.Add(this.panelDriverAgency, 0, 0);
+            this.tableLayoutPanelCompanyBottomDataDrivers.SetRowSpan(this.panelDriverAgency, 3);
             this.tableLayoutPanelCompanyBottomDataDrivers.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanelCompanyBottomDataDrivers.Location = new System.Drawing.Point(3, 3);
             this.tableLayoutPanelCompanyBottomDataDrivers.Name = "tableLayoutPanelCompanyBottomDataDrivers";
             this.tableLayoutPanelCompanyBottomDataDrivers.RowCount = 3;
             this.tableLayoutPanelCompanyBottomDataDrivers.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
             this.tableLayoutPanelCompanyBottomDataDrivers.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanelCompanyBottomDataDrivers.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 72F));
+            this.tableLayoutPanelCompanyBottomDataDrivers.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 64F));
             this.tableLayoutPanelCompanyBottomDataDrivers.Size = new System.Drawing.Size(544, 393);
             this.tableLayoutPanelCompanyBottomDataDrivers.TabIndex = 0;
             // 
             // tableLayoutPanelCompanyBottomDataDriversControls
             // 
-            this.tableLayoutPanelCompanyBottomDataDriversControls.ColumnCount = 3;
+            this.tableLayoutPanelCompanyBottomDataDriversControls.ColumnCount = 2;
             this.tableLayoutPanelCompanyBottomDataDriversControls.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanelCompanyBottomDataDriversControls.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanelCompanyBottomDataDriversControls.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 90F));
-            this.tableLayoutPanelCompanyBottomDataDriversControls.Controls.Add(this.buttonUserCompanyDriversHire, 0, 0);
-            this.tableLayoutPanelCompanyBottomDataDriversControls.Controls.Add(this.buttonUserCompanyDriversFire, 1, 0);
-            this.tableLayoutPanelCompanyBottomDataDriversControls.Controls.Add(this.buttonUserCompanyDriversSelectAll, 2, 0);
-            this.tableLayoutPanelCompanyBottomDataDriversControls.Controls.Add(this.buttonUserCompanyDriversUnSelectAll, 2, 1);
+            this.tableLayoutPanelCompanyBottomDataDriversControls.Controls.Add(this.buttonDriverAgency, 0, 0);
+            this.tableLayoutPanelCompanyBottomDataDriversControls.Controls.Add(this.buttonDriverEditor, 1, 0);
             this.tableLayoutPanelCompanyBottomDataDriversControls.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanelCompanyBottomDataDriversControls.Location = new System.Drawing.Point(0, 321);
+            this.tableLayoutPanelCompanyBottomDataDriversControls.Location = new System.Drawing.Point(0, 329);
             this.tableLayoutPanelCompanyBottomDataDriversControls.Margin = new System.Windows.Forms.Padding(0);
             this.tableLayoutPanelCompanyBottomDataDriversControls.Name = "tableLayoutPanelCompanyBottomDataDriversControls";
-            this.tableLayoutPanelCompanyBottomDataDriversControls.RowCount = 2;
-            this.tableLayoutPanelCompanyBottomDataDriversControls.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanelCompanyBottomDataDriversControls.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanelCompanyBottomDataDriversControls.Size = new System.Drawing.Size(544, 72);
+            this.tableLayoutPanelCompanyBottomDataDriversControls.Padding = new System.Windows.Forms.Padding(6, 3, 6, 3);
+            this.tableLayoutPanelCompanyBottomDataDriversControls.RowCount = 1;
+            this.tableLayoutPanelCompanyBottomDataDriversControls.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanelCompanyBottomDataDriversControls.Size = new System.Drawing.Size(544, 64);
             this.tableLayoutPanelCompanyBottomDataDriversControls.TabIndex = 22;
             // 
-            // buttonUserCompanyDriversHire
+            // buttonDriverAgency
             // 
-            this.buttonUserCompanyDriversHire.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonUserCompanyDriversHire.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.buttonUserCompanyDriversHire.Location = new System.Drawing.Point(3, 3);
-            this.buttonUserCompanyDriversHire.Name = "buttonUserCompanyDriversHire";
-            this.tableLayoutPanelCompanyBottomDataDriversControls.SetRowSpan(this.buttonUserCompanyDriversHire, 2);
-            this.buttonUserCompanyDriversHire.Size = new System.Drawing.Size(221, 66);
-            this.buttonUserCompanyDriversHire.TabIndex = 26;
-            this.buttonUserCompanyDriversHire.Text = "Hire";
-            this.buttonUserCompanyDriversHire.UseVisualStyleBackColor = true;
-            this.buttonUserCompanyDriversHire.Click += new System.EventHandler(this.buttonUserCompanyDriversHire_Click);
+            this.buttonDriverAgency.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.buttonDriverAgency.Location = new System.Drawing.Point(9, 6);
+            this.buttonDriverAgency.Margin = new System.Windows.Forms.Padding(3, 3, 3, 3);
+            this.buttonDriverAgency.Name = "buttonDriverAgency";
+            this.buttonDriverAgency.Size = new System.Drawing.Size(257, 52);
+            this.buttonDriverAgency.TabIndex = 26;
+            this.buttonDriverAgency.Tag = "IconOnly";
+            this.buttonDriverAgency.Text = "";
+            this.buttonDriverAgency.UseVisualStyleBackColor = true;
+            this.buttonDriverAgency.Click += new System.EventHandler(this.buttonDriverAgency_Click);
             // 
-            // buttonUserCompanyDriversFire
+            // buttonDriverEditor
             // 
-            this.buttonUserCompanyDriversFire.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonUserCompanyDriversFire.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.buttonUserCompanyDriversFire.Location = new System.Drawing.Point(230, 3);
-            this.buttonUserCompanyDriversFire.Name = "buttonUserCompanyDriversFire";
-            this.tableLayoutPanelCompanyBottomDataDriversControls.SetRowSpan(this.buttonUserCompanyDriversFire, 2);
-            this.buttonUserCompanyDriversFire.Size = new System.Drawing.Size(221, 66);
-            this.buttonUserCompanyDriversFire.TabIndex = 27;
-            this.buttonUserCompanyDriversFire.Text = "Fire";
-            this.buttonUserCompanyDriversFire.UseVisualStyleBackColor = true;
-            this.buttonUserCompanyDriversFire.Click += new System.EventHandler(this.buttonUserCompanyDriversFire_Click);
+            this.buttonDriverEditor.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.buttonDriverEditor.Location = new System.Drawing.Point(272, 6);
+            this.buttonDriverEditor.Margin = new System.Windows.Forms.Padding(3, 3, 3, 3);
+            this.buttonDriverEditor.Name = "buttonDriverEditor";
+            this.buttonDriverEditor.Size = new System.Drawing.Size(257, 52);
+            this.buttonDriverEditor.TabIndex = 27;
+            this.buttonDriverEditor.Tag = "IconOnly";
+            this.buttonDriverEditor.Text = "";
+            this.buttonDriverEditor.UseVisualStyleBackColor = true;
+            this.buttonDriverEditor.Click += new System.EventHandler(this.buttonDriverEditor_Click);
             // 
             // panel1
             // 
@@ -1246,7 +1246,7 @@
             this.labelUserCompanyDrivers.Name = "labelUserCompanyDrivers";
             this.labelUserCompanyDrivers.Size = new System.Drawing.Size(40, 13);
             this.labelUserCompanyDrivers.TabIndex = 0;
-            this.labelUserCompanyDrivers.Text = "Drivers";
+            this.labelUserCompanyDrivers.Text = "Drivers List";
             // 
             // listBoxUserCompanyDrivers
             // 
@@ -3356,6 +3356,7 @@
             this.buttonUserCompanyDriversSelectAll.TabIndex = 28;
             this.buttonUserCompanyDriversSelectAll.Text = "Select All";
             this.buttonUserCompanyDriversSelectAll.UseVisualStyleBackColor = true;
+            this.buttonUserCompanyDriversSelectAll.Visible = false;
             this.buttonUserCompanyDriversSelectAll.Click += new System.EventHandler(this.buttonUserCompanyDriversSelectAll_Click);
             // 
             // buttonUserCompanyDriversUnSelectAll
@@ -3367,20 +3368,21 @@
             this.buttonUserCompanyDriversUnSelectAll.TabIndex = 29;
             this.buttonUserCompanyDriversUnSelectAll.Text = "Unselect All";
             this.buttonUserCompanyDriversUnSelectAll.UseVisualStyleBackColor = true;
+            this.buttonUserCompanyDriversUnSelectAll.Visible = false;
             this.buttonUserCompanyDriversUnSelectAll.Click += new System.EventHandler(this.buttonUserCompanyDriversUnSelectAll_Click);
             // 
             // FormMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(834, 621);
+            this.ClientSize = new System.Drawing.Size(834, 641);
             this.Controls.Add(this.tableLayoutPanel15);
             this.Controls.Add(this.statusStripMain);
             this.Controls.Add(this.menuStripMain);
             this.MainMenuStrip = this.menuStripMain;
             this.MaximizeBox = false;
-            this.MaximumSize = new System.Drawing.Size(850, 660);
-            this.MinimumSize = new System.Drawing.Size(850, 660);
+            this.MaximumSize = new System.Drawing.Size(850, 680);
+            this.MinimumSize = new System.Drawing.Size(850, 680);
             this.Name = "FormMain";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "TS SE Tool- Truck";
@@ -3699,6 +3701,7 @@
         private System.Windows.Forms.TabPage tabPageVisitedCities;
         private System.Windows.Forms.TabPage tabPageDrivers;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanelCompanyBottomDataDrivers;
+        private DriverAgencyPanel panelDriverAgency;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label labelUserCompanyDrivers;
         private System.Windows.Forms.Label labelUserCompanyDriversTotal;
@@ -3706,8 +3709,8 @@
         private System.Windows.Forms.Label labelUserCompanyDriversCurrent;
         private System.Windows.Forms.ListBox listBoxUserCompanyDrivers;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanelCompanyBottomDataDriversControls;
-        private System.Windows.Forms.Button buttonUserCompanyDriversHire;
-        private System.Windows.Forms.Button buttonUserCompanyDriversFire;
+        private DriverTabBigButton buttonDriverAgency;
+        private DriverTabBigButton buttonDriverEditor;
         private System.Windows.Forms.ToolStripSeparator contextMenuStripFreightMarketJobListSeparator;
         private System.Windows.Forms.ToolStripMenuItem contextMenuStripCompanyDriversEdit;
         private System.Windows.Forms.ToolStripSeparator contextMenuStripCompanyDriversSeparator;

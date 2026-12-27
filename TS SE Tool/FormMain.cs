@@ -252,6 +252,7 @@ namespace TS_SE_Tool
 
             IO_Utilities.LogWriter("Loading translation...");
             GetTranslationFiles();
+            InitDriverAgencyPanel();
             ChangeLanguage();
             IO_Utilities.LogWriter("Done.");
 

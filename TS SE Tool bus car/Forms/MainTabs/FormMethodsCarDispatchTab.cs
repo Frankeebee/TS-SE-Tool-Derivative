@@ -148,7 +148,7 @@ namespace TS_SE_Tool
             list.Columns.Add(FormMain.GetLocalizedText("bcDispColCar", "Vehicle"), 100);
             list.Columns.Add(FormMain.GetLocalizedText("bcDispColExpires", "Expires"), 58);
 
-            // 列宽在句柄建立后按内容自适应（车库样式的单元格按列自身对齐，不再整表居中）。
+            // 列宽在句柄建立后按内容自适应（车库样式的单元格按列自身对齐）。
             list.Resize += delegate { ApplyCarDispatchColumnWidths(); };
             list.HandleCreated += delegate { ApplyCarDispatchColumnWidths(); };
 

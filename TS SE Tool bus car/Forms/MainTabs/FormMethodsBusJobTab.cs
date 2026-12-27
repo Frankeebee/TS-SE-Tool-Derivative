@@ -46,8 +46,8 @@ namespace TS_SE_Tool
         private Label labelBusTouristSummary;
         private Label labelBusContractSummary;
 
-        // 用户拖动过列标题分隔线后，列宽由用户说了算：后续 Resize / 刷新
-        // 不再强行把「路线」列撑满，否则刚拖好的列宽会被立刻覆盖，表现为拖不动。
+        // 用户拖动过列标题分隔线后以用户列宽为准：后续 Resize / 刷新不覆盖，
+        // 否则刚拖好的列宽会被立刻撑回，表现为拖不动。
         private bool busTouristColumnsUserSized;
         private bool busContractColumnsUserSized;
         private bool busJobColumnWidthChanging;
@@ -425,7 +425,7 @@ namespace TS_SE_Tool
             bool tourist = _kind == BusTouristTabKind;
 
             _page.SuspendLayout();
-            // 清空设计器遗留的占位内容，再构建真实页面。
+            // 清空设计器占位内容，再构建真实页面。
             _page.Controls.Clear();
 
             // 两个宿主页来自卡车设计器、内边距不同（货运 3 / 货物 0），统一为 0 才能让
@@ -495,7 +495,7 @@ namespace TS_SE_Tool
             list.Columns.Add("€/km", 54, HorizontalAlignment.Right);
             list.Name = tourist ? "listViewBusTouristJobs" : "listViewBusContractJobs";
 
-            // 「路线」列初次布局随宽度伸缩；用户拖动过列宽后改为用户优先，后续 Resize/刷新不再覆盖。
+            // 「路线」列初次布局随宽度伸缩；用户拖动过列宽后以用户列宽为准。
             if (tourist) busTouristColumnsUserSized = false;
             else busContractColumnsUserSized = false;
 

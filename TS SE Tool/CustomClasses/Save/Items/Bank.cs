@@ -202,7 +202,7 @@ namespace TS_SE_Tool.Save.Items
             returnSB.AppendLine(" sell_players_truck_later: " + sell_players_truck_later.ToString().ToLower());
             returnSB.AppendLine(" sell_players_trailer_later: " + sell_players_trailer_later.ToString().ToLower());
 
-            // [fallback] append attributes that were not recognised on load
+            // write back the attributes that were not recognised on load
             string unidentified = WriteUnidentifiedLines();
             if (unidentified.Length > 0) returnSB.AppendLine(unidentified);
             returnSB.AppendLine("}");

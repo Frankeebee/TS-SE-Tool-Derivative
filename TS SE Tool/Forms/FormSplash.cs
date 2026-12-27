@@ -119,12 +119,9 @@ namespace TS_SE_Tool
 
         private void CheckLatestVersion()
         {
-            // [custom build] The tool does not check for updates: it never determines
-            // whether this build is the latest one, and nothing is fetched from the net.
-            // Only a LOCAL integrity check is left (MainForm.TssetFoldersExist). If the
-            // distribution is missing img/ lang/ etc. the user is still warned and the app
-            // still refuses to continue. The old version-check links still sit in
-            // Web_Utilities but nothing reads them.
+            // No update check: nothing is fetched from the net; only the local
+            // integrity check runs (MainForm.TssetFoldersExist): a distribution missing
+            // img/ lang/ etc. still warns the user and blocks the app.
             tableLayoutPanel2.RowStyles[3] = new RowStyle(SizeType.Absolute, 0F);
 
             if (MainForm.TssetFoldersExist)

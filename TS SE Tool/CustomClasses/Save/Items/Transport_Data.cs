@@ -150,7 +150,7 @@ namespace TS_SE_Tool.Save.Items
             for (int i = 0; i < count_per_dock.Count; i++)
                 returnSB.AppendLine(" count_per_dock[" + i + "]: " + count_per_dock[i].ToString());
 
-            // [fallback] append attributes that were not recognised on load
+            // write back the attributes that were not recognised on load
             string unidentified = WriteUnidentifiedLines();
             if (unidentified.Length > 0) returnSB.AppendLine(unidentified);
             returnSB.AppendLine("}");

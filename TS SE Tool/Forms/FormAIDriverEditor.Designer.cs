@@ -1,4 +1,4 @@
-﻿namespace TS_SE_Tool
+namespace TS_SE_Tool
 {
     partial class FormAIDriverEditor
     {
@@ -56,8 +56,8 @@
             this.tableLayoutPanel1.RowCount = 3;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 45F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(429, 549);
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 63F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(429, 559);
             this.tableLayoutPanel1.TabIndex = 0;
             // 
             // labelDriverName
@@ -76,7 +76,7 @@
             this.tableLayoutPanel1.SetColumnSpan(this.groupBoxDriverSkill, 2);
             this.groupBoxDriverSkill.Location = new System.Drawing.Point(3, 48);
             this.groupBoxDriverSkill.Name = "groupBoxDriverSkill";
-            this.groupBoxDriverSkill.Size = new System.Drawing.Size(420, 435);
+            this.groupBoxDriverSkill.Size = new System.Drawing.Size(420, 436);
             this.groupBoxDriverSkill.TabIndex = 35;
             this.groupBoxDriverSkill.TabStop = false;
             this.groupBoxDriverSkill.Text = "Skills";
@@ -127,7 +127,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(429, 549);
+            this.ClientSize = new System.Drawing.Size(429, 559);
             this.ControlBox = false;
             this.Controls.Add(this.tableLayoutPanel1);
             this.Name = "FormAIDriverEditor";

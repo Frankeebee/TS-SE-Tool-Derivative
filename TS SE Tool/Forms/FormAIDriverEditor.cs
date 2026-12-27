@@ -1,4 +1,4 @@
-﻿/*
+/*
    Copyright 2016-2022 LIPtoH <liptoh.codebase@gmail.com>
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -153,6 +153,40 @@ namespace TS_SE_Tool
                     SkillButtonArray[i, j] = Ppanel;
                 }
             }
+
+            FitDriverSkillGroupBox();
+        }
+
+        /// <summary>
+        /// 按实际控件位置计算技能框高度，避免 AutoScaleMode.Font 缩放后裁切第六行。
+        /// </summary>
+        private void FitDriverSkillGroupBox()
+        {
+            int bottom = 0;
+
+            foreach (Control control in groupBoxDriverSkill.Controls)
+            {
+                if (control is Panel || control is CheckBox)
+                {
+                    if (control.Bottom > bottom)
+                        bottom = control.Bottom;
+                }
+            }
+
+            if (bottom <= 0)
+                return;
+
+            // 12 px keeps the final row off the group box border
+            groupBoxDriverSkill.Height = bottom + 12;
+
+            // Make sure the taller skills box and the bottom buttons still fit the window.
+            int requiredHeight = tableLayoutPanel1.Padding.Vertical +
+                (int)tableLayoutPanel1.RowStyles[0].Height +
+                groupBoxDriverSkill.Height + groupBoxDriverSkill.Margin.Vertical +
+                (int)tableLayoutPanel1.RowStyles[2].Height + 12;
+
+            if (ClientSize.Height < requiredHeight)
+                ClientSize = new Size(ClientSize.Width, requiredHeight);
         }
 
         private void FillFormProfileControls()

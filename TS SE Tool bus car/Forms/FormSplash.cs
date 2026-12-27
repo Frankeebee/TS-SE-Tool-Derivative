@@ -127,7 +127,7 @@ namespace TS_SE_Tool
 
         private void CheckLatestVersion()
         {
-            // 自定义版本已移除在线更新检查，仅保留本地完整性检查。
+            // 本版本不做在线更新检查，只做本地完整性检查。
             tableLayoutPanel2.RowStyles[3] = new RowStyle(SizeType.Absolute, 0F);
 
             if (MainForm.TssetFoldersExist)

@@ -245,6 +245,14 @@
     <Compile Include="CustomClasses\Utilities\ZipDataUtilitiescs.cs" />
     <Compile Include="CustomClasses\Utilities\dotNetCheck.cs" />
     <Compile Include="CustomClasses\UtilitiesExternal\FlexibleMessageBox.cs" />
+    <Compile Include="Forms\DriverAgencyPanel.cs" />
+    <Compile Include="Forms\DriverEditorModels.cs" />
+    <Compile Include="Forms\DriverEditorSaveAdapter.cs" />
+    <Compile Include="Forms\DriverEditorSlotBox.cs" />
+    <Compile Include="Forms\FormDriverEditorAssignModeDialog.cs" />
+    <Compile Include="Forms\FormDriverEditorNew.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Forms\FormAIDriverEditor.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -505,6 +513,13 @@
     <Content Include="Resources\ats_dealers.csv">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Resources\disabled_Steam_cloud.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\driver_slot_truck.png" />
+    <Content Include="Resources\driver_slot_driver.png" />
+    <Content Include="Resources\driver_slot_both.png" />
+    <Content Include="Resources\driver_slot_lock.png" />
     <Content Include="Resources\DealerLogos\daf.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

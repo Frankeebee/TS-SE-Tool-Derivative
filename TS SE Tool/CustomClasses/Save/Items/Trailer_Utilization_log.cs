@@ -116,7 +116,7 @@ namespace TS_SE_Tool.Save.Items
             returnSB.AppendLine(" total_transported_cargoes: " + total_transported_cargoes.ToString());
             returnSB.AppendLine(" total_transported_weight: " + total_transported_weight.ToString());
 
-            // [fallback] append attributes that were not recognised on load
+            // write back the attributes that were not recognised on load
             string unidentified = WriteUnidentifiedLines();
             if (unidentified.Length > 0) returnSB.AppendLine(unidentified);
             returnSB.AppendLine("}");

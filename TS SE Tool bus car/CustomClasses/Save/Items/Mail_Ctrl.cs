@@ -104,7 +104,7 @@ namespace TS_SE_Tool.Save.Items
                     
                          default:
                              {
-                                 // [fallback] keep the line so writing back does not drop newer attributes
+                                 // unknown attribute: keep the line so writing back does not drop it
                                  UnidentifiedLines.Add(currentLine);
                                  break;
                              }
@@ -146,7 +146,7 @@ namespace TS_SE_Tool.Save.Items
             for (int i = 0; i < pmail_timers.Count; i++)
                 returnSB.AppendLine(" pmail_timers[" + i + "]: " + pmail_timers[i].ToString());
 
-            // [fallback] append attributes that were not recognised on load
+            // write back the attributes that were not recognised on load
             string unidentified = WriteUnidentifiedLines();
             if (unidentified.Length > 0) returnSB.AppendLine(unidentified);
             returnSB.AppendLine("}");

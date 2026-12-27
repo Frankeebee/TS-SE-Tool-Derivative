@@ -40,6 +40,10 @@ namespace TS_SE_Tool
         private const string InfoBlockType = "album_landmarks_info";
         private const string DataBlockType = "album_landmarks_data";
 
+        // 占位图阈值：PNG 看边长，非 PNG 看字节数。
+        private const int MinimumImageSide = 2;
+        private const long MinimumImageBytes = 1024;
+
         private static readonly Random IdRandom = new Random();
         private static readonly object IdRandomLock = new object();
 
@@ -166,18 +170,84 @@ namespace TS_SE_Tool
             string albumDir = GetAlbumDirectory(profileDir);
             string thumbnail = Path.Combine(albumDir, "landmarks." + landmarkId + ".png");
 
-            if (File.Exists(thumbnail))
+            if (IsUsableImage(thumbnail))
                 return true;
 
             if (!string.IsNullOrEmpty(screenshotFile))
             {
                 string screenshotDir = GetScreenshotDirectory(profileDir);
 
-                if (!string.IsNullOrEmpty(screenshotDir) && File.Exists(Path.Combine(screenshotDir, screenshotFile)))
+                if (!string.IsNullOrEmpty(screenshotDir) && IsUsableImage(Path.Combine(screenshotDir, screenshotFile)))
                     return true;
             }
 
             return false;
+        }
+
+        // 图片存在且不是占位图：1x1 之类的极小图按“无图”处理。
+        internal static bool IsUsableImage(string path)
+        {
+            if (string.IsNullOrEmpty(path) || !File.Exists(path))
+                return false;
+
+            int width;
+            int height;
+
+            if (TryGetPngSize(path, out width, out height))
+                return width >= MinimumImageSide && height >= MinimumImageSide;
+
+            // 非 PNG（jpg 截图）退化为体积判断。
+            try
+            {
+                return new FileInfo(path).Length >= MinimumImageBytes;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        // 只读前 24 字节的 IHDR 取宽高，不解码像素；非 PNG 返回 false。
+        internal static bool TryGetPngSize(string path, out int width, out int height)
+        {
+            width = 0;
+            height = 0;
+
+            try
+            {
+                using (FileStream stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                {
+                    byte[] header = new byte[24];
+
+                    int read = 0;
+
+                    while (read < header.Length)
+                    {
+                        int chunk = stream.Read(header, read, header.Length - read);
+
+                        if (chunk <= 0)
+                            return false;
+
+                        read += chunk;
+                    }
+
+                    if (header[0] != 0x89 || header[1] != 0x50 || header[2] != 0x4E || header[3] != 0x47 ||
+                        header[4] != 0x0D || header[5] != 0x0A || header[6] != 0x1A || header[7] != 0x0A)
+                        return false;
+
+                    if (header[12] != (byte)'I' || header[13] != (byte)'H' || header[14] != (byte)'D' || header[15] != (byte)'R')
+                        return false;
+
+                    width = (header[16] << 24) | (header[17] << 16) | (header[18] << 8) | header[19];
+                    height = (header[20] << 24) | (header[21] << 16) | (header[22] << 8) | header[23];
+
+                    return width > 0 && height > 0;
+                }
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         /// <summary>

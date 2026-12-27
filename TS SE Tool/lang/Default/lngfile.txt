@@ -212,7 +212,7 @@ labelTruckPartNameEngine;Engine
 labelTruckPartNameTransmission;Transmission
 labelTruckPartNameWheels;Wheels
 labelUserCompanyCompanyName;Company name
-labelUserCompanyDrivers;Drivers
+labelUserCompanyDrivers;Drivers List
 labelUserCompanyGarages;Garages
 labelUserCompanyHQcity;HQ city
 labelUserCompanyMoneyAccount;Account money
@@ -613,4 +613,94 @@ buttonUserCompanyPhotoPointsUnSelectAll;Unselect All
 stringPhotoPointsAlbumInvalidText;The photo album file (album\landmarks.sii) could not be read. Photo point changes were not written. Reload the save and try again.
 stringPhotoPointsAlbumChangedText;The photo album file (album\landmarks.sii) was changed after it was loaded. To avoid overwriting new photos, photo point changes were not written. Reload the save and try again.
 stringPhotoPointsNoImageCaption;Unlock photo points
-stringPhotoPointsNoImageText;The following {0} selected photo point(s) have no image in this profile:\r\n\r\n{1}\r\n\r\nThis tool will not generate images. It will only add/keep the landmark record in album\landmarks.sii so the gallery shows the landmark as photographed and the statistics count increases. In game, these entries may show a placeholder/black image.\r\n\r\nImages you took yourself will not be modified or deleted.\r\n\r\nContinue unlocking?
+stringPhotoPointsNoImageText;The following {0} selected photo point(s) have no image in this profile:\r\n\r\n{1}\r\n\r\nThis tool will not generate images. It will only add/keep the landmark record in album\landmarks.sii so the gallery shows the landmark as photographed and the statistics count increases. In game, these entries may show a placeholder/black image.\r\n\r\nImages you took yourself will not be modified or deleted.\r\n\r\nYou can always take your own photo at a photo point in game and replace it later. Steps: take a screenshot in game, open the Gallery, select the image under My Images, click the three dots in the corner, then click Replace PhotoTrophy.\r\n\r\nContinue unlocking?
+ui_standart_save_folders_not_exist;Standart Save folders does not exist for this game - {0}.
+ui_my_documents_folder_not_exist;Folder in "My documents" for - {0} game does not exist.
+ui_check_game_installation_hint;Check game installation, Start game and Refresh profiles list or Add Custom paths.
+ui_not_found_placeholder;-- not found --
+labelHelpText;[ Help ? ]
+error_No Save file folders found;No Save file folders found
+
+ui_restart_tool;Restart Tool
+
+buttonDriverAgency;Recruitment Agency\r\n(One-click view & unlock)
+buttonDriverEditor;Driver Editor\r\n(Assign truck / garage)
+buttonDriverEditorComingSoon;Driver Editor Planned
+driverEditorComingSoonMessage;The Driver Editor feature is still under development and is not yet available. Please follow this issue for updates.
+
+formDriverAgencyCaption;Recruitment Agencies
+formDriverAgencyUnlock;Unlock
+formDriverAgencyCancelUnlock;Cancel Unlock
+formDriverAgencyUnlockHint;Unlock selected agencies
+formDriverAgencyCancelUnlockHint;Cancel unlock for selection
+
+FormDriverEditorNew;Driver editor
+driverEditorAssignGarage;Assign garage
+driverEditorAssignTruck;Assign truck
+driverEditorCopyTruck;Copy this truck
+driverEditorUseTruck;Use this truck
+driverEditorHireFirst;Hire the selected driver before assigning a garage or truck.
+driverEditorReadonlyStage;Skills, garage slots and truck assignments can be saved. Copy, unassign, hire and dismiss are not enabled yet.
+driverEditorHirePending;Hiring will be connected after the hiring flow is verified.
+driverEditorFirePending;Dismissal will be connected after the dismissal flow is verified.
+driverEditorNoDriver;No editable AI driver was found in this save.
+driverEditorWorking;On a job. Truck and garage changes are not available.
+driverEditorPool;Driver pool
+driverEditorDismissed;Dismissed driver
+driverEditorHired;Hired
+driverEditorNoGarage;No assigned garage slot
+driverEditorCurrentSlot;{0}, slot {1}
+driverEditorNoOwnedGarage;No owned garage is available.
+driverEditorLockedMessage;This slot is locked by the current garage size.
+driverEditorOccupiedMessage;This garage slot is already in use. Choose an empty slot or unassign its driver first.
+driverEditorSlotNumber;Slot {0}
+driverEditorTooltipDriver;Driver:
+driverEditorTooltipTruck;Truck:
+driverEditorTooltipCurrent;Current driver
+driverEditorSaveHint;Apply skill and assignment changes to the main window; use the main Save command to write the save file.
+driverEditorSelectGarage;-- Select an owned garage --
+driverEditorSelectTruck;-- Select a truck --
+driverEditorSlotLocked;Locked
+driverEditorSlotTruck;Truck, no driver
+driverEditorSlotDriver;Driver, no truck
+driverEditorSlotTruckAndDriver;Truck and driver
+driverEditorSlotEmpty;Empty slot
+buttonHire;Hire
+buttonFire;Dismiss
+driverEditorFilter;Filter:
+driverEditorFilterAll;All
+driverEditorFilterHired;Hired
+driverEditorFilterWorking;Working
+driverEditorFilterResting;Resting
+driverEditorStatusResting;Resting
+driverEditorStatusOnDuty;On duty
+driverEditorStatusHeadingBack;Heading back
+driverEditorStatusOnDutyStopped;On duty (stopped to rest)
+driverEditorStatusHeadingBackStopped;Heading back (stopped to rest)
+driverEditorStatusUnknown;State {0}
+driverEditorStatusPrefix;Status: 
+driverEditorGarageSlotCompact;{0} #{1}
+driverEditorNoFilteredDriver;No drivers match the current filter.
+driverEditorDriverId;Driver ID: 
+driverEditorGarage;Garage: 
+driverEditorTruck;Truck: 
+driverEditorJobRoute;Job: 
+driverEditorJobCompanies;Companies: 
+driverEditorJobCargo;Cargo: 
+driverEditorJobDistance;Planned distance: 
+driverEditorRemaining;~{0} h remaining
+driverEditorCargoNone;N/A
+driverEditorNoJob;No job in progress
+driverEditorAssignConfirmTitle;Assign driver
+driverEditorAssignToEmptyConfirm;Assign {0} to {1}, slot {2}? The truck in the old slot, if any, stays there.
+driverEditorUseTruckConfirm;Assign {0} to use the truck in {1}, slot {2}? The truck in the old slot, if any, stays there.
+driverEditorCopyPending;Copying trucks is not enabled yet.
+driverEditorUseNeedsTruckSlot;Select a slot that has a truck but no driver, then click this button.
+driverEditorUseHint;Assign the current driver to the selected truck. The old slot's truck stays behind.
+driverEditorApplyFailed;The assignment change could not be applied: {0}
+driverEditorAssignModeHeader;Assign {0} to {1}, slot {2}.
+driverEditorAssignCurrentTruck;Current truck: {0}
+driverEditorAssignDriverOnly;Assign the driver only
+driverEditorAssignDriverOnlyHint;The truck in the old slot stays behind.
+driverEditorAssignWithTruck;Assign the driver and truck together
+driverEditorAssignWithTruckHint;Move the current truck with the driver to the target slot; the old slot becomes empty.

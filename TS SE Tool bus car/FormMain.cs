@@ -154,10 +154,10 @@ private SqlCeConnection DBconnection;
 
         private Image RepairImg, RefuelImg, CustomizeImg;
 
-        // [bus] icon for the "当前站点乘客满意度" button (active = gray+orange, idle = flat gray)
+        // icon for the "当前站点乘客满意度" button (active = gray+orange, idle = flat gray)
         private Image BusPassengerIconActive, BusPassengerIconIdle;
 
-        // [bus-car] car-mode icons: cargo.dds replaces the passenger icon in 小车 mode,
+        // car-mode icons: cargo.dds replaces the passenger icon in 小车 mode,
         // car_cabin.dds replaces the (ETS2 placeholder) cabin part icon.
         private Image CarCargoIcon, CarCabinIcon;
 

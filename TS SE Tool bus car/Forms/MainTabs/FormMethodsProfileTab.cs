@@ -109,8 +109,15 @@ namespace TS_SE_Tool
             // 12 px keeps the final row off the group box border
             int needed = bottom + 12;
 
-            if (needed > groupBoxProfileSkill.Height)
-                groupBoxProfileSkill.Height = needed;
+            // Always apply the size derived from the real controls: AutoScaleMode.Font can
+            // rescale the designer height and clip the last skill row on systems with a
+            // different default font.
+            groupBoxProfileSkill.Height = needed;
+
+            // Keep the skills box directly under the player level box even if it was shifted
+            // by font auto-scaling.
+            if (groupBoxProfilePlayerLevel != null)
+                groupBoxProfileSkill.Top = groupBoxProfilePlayerLevel.Bottom + 2;
 
             LayoutProfileTab();
         }

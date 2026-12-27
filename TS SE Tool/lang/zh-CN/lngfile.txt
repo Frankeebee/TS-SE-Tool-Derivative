@@ -233,7 +233,7 @@ buttonUserCompanyDriversUnSelectAll;取消全选
 buttonUserCompanyCitiesSelectAll;全选
 buttonUserCompanyCitiesUnSelectAll;取消全选
 tabPageGarages;车库
-labelUserCompanyDrivers;司机
+labelUserCompanyDrivers;司机列表
 tabPageDrivers;司机
 tabPageVisitedCities;已访问城市
 FormLicensePlateEdit;车牌编辑器
@@ -617,4 +617,94 @@ buttonUserCompanyPhotoPointsUnSelectAll;取消全选
 stringPhotoPointsAlbumInvalidText;无法读取相册文件（album\landmarks.sii），拍照点改动没有写回。请重新打开存档后再试。
 stringPhotoPointsAlbumChangedText;相册文件（album\landmarks.sii）在工具打开后被修改。为避免覆盖新照片，拍照点改动没有写回。请重新打开存档后再试。
 stringPhotoPointsNoImageCaption;解锁拍照点
-stringPhotoPointsNoImageText;以下 {0} 个所选的拍照点在当前档案中没有对应图片：\r\n\r\n{1}\r\n\r\n本工具不会生成图片。继续后仅把这些拍照点写入 album\landmarks.sii 的已拍记录，使画廊纪念照显示为已拍、统计界面计数增加；游戏里这些条目可能显示占位图或黑图。\r\n\r\n你自己拍摄的图片不会被修改或删除。\r\n\r\n是否继续解锁？
+stringPhotoPointsNoImageText;以下 {0} 个所选的拍照点在当前档案中没有对应图片：\r\n\r\n{1}\r\n\r\n本工具不会生成图片。继续后仅把这些拍照点写入 album\landmarks.sii 的已拍记录，使画廊纪念照显示为已拍、统计界面计数增加；游戏里这些条目可能显示占位图或黑图。\r\n\r\n你自己拍摄的图片不会被修改或删除。\r\n\r\n您随时可以在游戏中的拍照点进行拍照并替换成您自己的照片。步骤：在游戏中拍照后，打开画廊（Gallery）界面，接着在我的照片（My Images）中选中图片，点击角落的三个点，点击替换纪念照（Replace PhotoTrophy）。\r\n\r\n是否继续解锁？
+ui_standart_save_folders_not_exist;该游戏的标准存档文件夹不存在 - {0}。
+ui_my_documents_folder_not_exist;“我的文档”中 - {0} 游戏的文件夹不存在。
+ui_check_game_installation_hint;请检查游戏安装，启动游戏后刷新档案列表，或添加自定义路径。
+ui_not_found_placeholder;-- 未找到 --
+labelHelpText;[ 帮助 ? ]
+error_No Save file folders found;未找到存档文件夹
+
+ui_restart_tool;重新启动工具
+
+buttonDriverAgency;司机介绍所\r\n(一键查看和解锁)
+buttonDriverEditor;司机编辑器\r\n(分配卡车/车库)
+buttonDriverEditorComingSoon;司机编辑器敬请期待
+driverEditorComingSoonMessage;司机编辑器功能的开发仍在进行中，暂时无法使用，敬请期待
+
+formDriverAgencyCaption;司机介绍所
+formDriverAgencyUnlock;解锁
+formDriverAgencyCancelUnlock;取消解锁
+formDriverAgencyUnlockHint;解锁所选的司机介绍所
+formDriverAgencyCancelUnlockHint;取消解锁所选的司机介绍所
+
+FormDriverEditorNew;司机编辑器
+driverEditorAssignGarage;分配车库
+driverEditorAssignTruck;分配卡车
+driverEditorCopyTruck;复制这辆卡车
+driverEditorUseTruck;使用这辆卡车
+driverEditorHireFirst;请先雇佣当前选择的司机才能分配。
+driverEditorReadonlyStage;可保存技能、库位和卡车分配；复制、取消分配、雇佣/解雇暂未开放。
+driverEditorHirePending;雇佣流程待验证后接入。
+driverEditorFirePending;解雇流程待验证后接入。
+driverEditorNoDriver;当前存档中没有可编辑的 AI 司机。
+driverEditorWorking;司机正在工作，换车、换库及分配操作不可用。
+driverEditorPool;司机池
+driverEditorDismissed;已解雇司机
+driverEditorHired;已雇佣
+driverEditorNoGarage;未分配车库库位
+driverEditorCurrentSlot;{0}，第 {1} 个库位
+driverEditorNoOwnedGarage;没有可用的已购车库。
+driverEditorLockedMessage;该库位已锁定，请升级车库后使用。
+driverEditorOccupiedMessage;该车库的位置已被使用，请分配空的位置，或在对应司机编辑界面取消分配。
+driverEditorSlotNumber;库位 {0}
+driverEditorTooltipDriver;司机：
+driverEditorTooltipTruck;卡车：
+driverEditorTooltipCurrent;当前司机
+driverEditorSaveHint;应用技能和分配修改到主窗口；还需点击主界面保存来写入存档。
+driverEditorSelectGarage;-- 请选择已拥有的车库 --
+driverEditorSelectTruck;-- 请选择卡车 --
+driverEditorSlotLocked;已锁定
+driverEditorSlotTruck;有卡车，无驾驶员
+driverEditorSlotDriver;有驾驶员，无卡车
+driverEditorSlotTruckAndDriver;卡车和驾驶员都有
+driverEditorSlotEmpty;空库位
+buttonHire;雇佣
+buttonFire;解雇
+driverEditorFilter;筛选：
+driverEditorFilterAll;全部
+driverEditorFilterHired;已雇佣
+driverEditorFilterWorking;工作中
+driverEditorFilterResting;休息中
+driverEditorStatusResting;休息中
+driverEditorStatusOnDuty;工作中
+driverEditorStatusHeadingBack;返程中
+driverEditorStatusOnDutyStopped;工作中（停车休息）
+driverEditorStatusHeadingBackStopped;返程中（停车休息）
+driverEditorStatusUnknown;状态 {0}
+driverEditorStatusPrefix;状态：
+driverEditorGarageSlotCompact;{0} {1}号位
+driverEditorNoFilteredDriver;当前筛选条件下没有司机。
+driverEditorDriverId;司机 ID：
+driverEditorGarage;车库：
+driverEditorTruck;卡车：
+driverEditorJobRoute;任务：
+driverEditorJobCompanies;公司：
+driverEditorJobCargo;货物：
+driverEditorJobDistance;计划里程：
+driverEditorRemaining;剩余约 {0} 小时
+driverEditorCargoNone;无货物
+driverEditorNoJob;无进行中的任务
+driverEditorAssignConfirmTitle;分配司机
+driverEditorAssignToEmptyConfirm;将 {0} 分配到 {1} 的 {2} 号位？旧库位的卡车（如有）将留在原处。
+driverEditorUseTruckConfirm;将 {0} 分配去使用 {1} 的 {2} 号位卡车？旧库位的卡车（如有）将留在原处。
+driverEditorCopyPending;复制卡车尚未开放。
+driverEditorUseNeedsTruckSlot;请先选中“有卡车，无驾驶员”的库位，再点击此按钮。
+driverEditorUseHint;把当前司机分配到这个库位的卡车；旧库位的卡车留在原处。
+driverEditorApplyFailed;无法应用库位/卡车分配修改：{0}
+driverEditorAssignModeHeader;将 {0} 分配到 {1} 的 {2} 号位。
+driverEditorAssignCurrentTruck;当前卡车：{0}
+driverEditorAssignDriverOnly;只分配驾驶员
+driverEditorAssignDriverOnlyHint;旧库位的卡车留在原处。
+driverEditorAssignWithTruck;驾驶员和卡车一起分配
+driverEditorAssignWithTruckHint;把当前卡车和司机一起移到目标库位；原库位清空。

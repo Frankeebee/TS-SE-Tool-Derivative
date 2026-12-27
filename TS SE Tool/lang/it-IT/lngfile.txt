@@ -319,3 +319,21 @@ stringCustomPathUnsavedText;
 stringCustomPathUnsavedCaption;
 stringCustomPathColumnPath;
 stringCustomPathColumnDelete;
+ui_standart_save_folders_not_exist;
+ui_my_documents_folder_not_exist;
+ui_check_game_installation_hint;
+ui_not_found_placeholder;
+labelHelpText;
+error_No Save file folders found;
+
+ui_restart_tool;
+
+buttonDriverAgency;
+buttonDriverEditor;
+buttonDriverEditorComingSoon;
+driverEditorComingSoonMessage;
+
+formDriverAgencyCaption;
+formDriverAgencyUnlock;
+formDriverAgencyCancelUnlock;
+stringPhotoPointsNoImageText;

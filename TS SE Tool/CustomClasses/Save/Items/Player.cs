@@ -461,7 +461,7 @@ namespace TS_SE_Tool.Save.Items
                 {
                     UnidentifiedLines.Add(currentLine);
                     IO_Utilities.ErrorLogWriter(WriteErrorMsg(ex.Message, tagLine, dataLine));
-                    continue;   // [fix] do not abandon the rest of the block on one bad attribute
+                    continue;   // one bad attribute must not abort the rest of the block
                 }
             }
         }
@@ -568,7 +568,7 @@ namespace TS_SE_Tool.Save.Items
             for (int i = 0; i < driver_quit_warned.Count; i++)
                 returnSB.AppendLine(" driver_quit_warned[" + i + "]: " + driver_quit_warned[i].ToString().ToLower());
 
-            // [fallback] append attributes that were not recognised on load
+            // write back the attributes that were not recognised on load
             string unidentified = WriteUnidentifiedLines();
             if (unidentified.Length > 0) returnSB.AppendLine(unidentified);
             returnSB.AppendLine("}");

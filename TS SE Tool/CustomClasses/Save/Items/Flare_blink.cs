@@ -112,7 +112,7 @@ namespace TS_SE_Tool.Save.Items
 
                         default:
                             {
-                                // [known defect] Only the value part is kept here, not the whole
+                                // Only the value part is kept here, not the whole
                                 // "tag: value" line, so a line written back by PrintOut becomes a bare
                                 // value without a tag. This class is not registered in
                                 // SiiNunit.DetectTag and every field is commented out (empty shell),

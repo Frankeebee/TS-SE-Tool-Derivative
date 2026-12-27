@@ -39,8 +39,6 @@ namespace TS_SE_Tool
         internal int TimeSatisfactionValue { get { return (int)numericTime.Value; } }
         internal int CarSatisfactionValue { get { return (int)numericCar.Value; } }
 
-        /// <summary>
-        /// </summary>
         internal string RawText
         {
             get { return textBoxRaw == null ? originalRawText : textBoxRaw.Text; }
@@ -55,8 +53,6 @@ namespace TS_SE_Tool
             }
         }
 
-        /// <summary>
-        /// </summary>
         internal FormCarRecordEditor(string _cargo, string _source, string _destination,
                                      int _rating, int _cargoSatisfaction, int _timeSatisfaction, int _carSatisfaction)
             : this(_cargo, _source, _destination, _rating, _cargoSatisfaction, _timeSatisfaction,

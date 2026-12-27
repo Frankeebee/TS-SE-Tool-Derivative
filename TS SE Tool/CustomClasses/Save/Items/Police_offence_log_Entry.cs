@@ -97,7 +97,7 @@ namespace TS_SE_Tool.Save.Items
             returnSB.AppendLine(" type: " + type);
             returnSB.AppendLine(" fine: " + fine);
 
-            // [fallback] append attributes that were not recognised on load
+            // write back the attributes that were not recognised on load
             string unidentified = WriteUnidentifiedLines();
             if (unidentified.Length > 0) returnSB.AppendLine(unidentified);
             returnSB.AppendLine("}");
